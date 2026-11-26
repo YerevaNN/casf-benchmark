@@ -1,0 +1,201 @@
+"""Ordinary HF generation, token-only vLLM, and the exact FP32 decoder."""
+from __future__ import annotations
+
+import time
+import threading
+
+import numpy as np
+import torch
+
+from core import attempt_seed
+
+
+def precision_setup():
+    torch.set_float32_matmul_precision('high')
+    torch.backends.cuda.matmul.allow_tf32 = True
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
+
+
+class DeviceMemory:
+    """Device-wide free memory includes the separate vLLM worker allocation."""
+    def __init__(self):
+        self.stop_event = threading.Event()
+        self.minimum_free, self.total = torch.cuda.mem_get_info(0)
+        self.thread = threading.Thread(target=self._sample, daemon=True)
+
+    def _sample(self):
+        while not self.stop_event.wait(.02):
+            free, _ = torch.cuda.mem_get_info(0)
+            self.minimum_free = min(self.minimum_free, free)
+
+    def start(self):
+        self.thread.start()
+
+    def stop(self):
+        self.stop_event.set()
+        self.thread.join()
+        free, _ = torch.cuda.mem_get_info(0)
+        self.minimum_free = min(self.minimum_free, free)
+        return self.minimum_free / self.total
+
+
+class HF:
+    def __init__(self, config, tokenizer):
+        from transformers import AutoModelForCausalLM, GenerationConfig
+        self.config, self.tokenizer = config, tokenizer
+        self.model = AutoModelForCausalLM.from_pretrained(config['model_path'], dtype=torch.bfloat16, attn_implementation='sdpa', local_files_only=True).eval().to('cuda:0')
+        self.generation_config = GenerationConfig(do_sample=True, temperature=config['temperature'], top_p=config['top_p'], top_k=config['top_k'], suppress_tokens=config['suppress_tokens'], eos_token_id=151672, pad_token_id=tokenizer.pad_token_id, bos_token_id=tokenizer.bos_token_id, max_new_tokens=config['max_new_tokens'], use_cache=True)
+
+    def generate(self, top, begin, count):
+        seed = attempt_seed(self.config['seed_base'], top.row['topology_id'], begin)
+        torch.manual_seed(seed)
+        torch.cuda.manual_seed_all(seed)
+        prompt = '[SMILES]' + top.row['generator_prompt_smiles'] + '[/SMILES]'
+        inputs = self.tokenizer([prompt] * count, return_tensors='pt', padding=True, pad_to_multiple_of=8).to('cuda:0')
+        with torch.inference_mode():
+            out = self.model.generate(**inputs, generation_config=self.generation_config)
+        rows = out[:, inputs.input_ids.shape[1]:].cpu().tolist()
+        # Remove only batch padding after the first completed conformer marker.
+        return [row[:row.index(151672) + 1] if 151672 in row else row for row in rows]
+
+
+class VLLM:
+    def __init__(self, config, tokenizer):
+        from vllm import LLM, SamplingParams
+        self.config, self.tokenizer, self.params = config, tokenizer, SamplingParams
+        self.model = LLM(model=config['model_path'], skip_tokenizer_init=True, dtype='bfloat16', tensor_parallel_size=1, enable_prefix_caching=True, max_num_seqs=config['active_sequences'], max_model_len=config['max_model_len'], gpu_memory_utilization=config['gpu_memory_utilization'], generation_config='vllm', disable_log_stats=False)
+
+    def generate(self, top, begin, count):
+        prompt = '[SMILES]' + top.row['generator_prompt_smiles'] + '[/SMILES]'
+        ids = self.tokenizer.encode(prompt, add_special_tokens=False)
+        params = [self.params(temperature=self.config['temperature'], top_p=self.config['top_p'], top_k=self.config['top_k'], _bad_words_token_ids=[[value] for value in self.config['suppress_tokens']], seed=attempt_seed(self.config['seed_base'], top.row['topology_id'], i), stop_token_ids=[151672], ignore_eos=True, max_tokens=self.config['max_new_tokens'], detokenize=False) for i in range(begin, begin + count)]
+        results = self.model.generate([{'prompt_token_ids': ids} for _ in params], params, use_tqdm=False)
+        if self.model.llm_engine.has_unfinished_requests():
+            raise RuntimeError('vLLM returned before the generation boundary drained')
+        generated = []
+        for result in results:
+            if len(result.outputs) != 1:
+                raise RuntimeError('Unexpected vLLM attempt multiplicity')
+            output = result.outputs[0]
+            row = list(output.token_ids)
+            if output.stop_reason == 151672 and (not row or row[-1] != 151672):
+                row.append(151672)
+            generated.append(row)
+        if len(generated) != count:
+            raise RuntimeError('Missing vLLM attempts')
+        return generated
+
+    def reset_prefix_cache(self):
+        if not self.model.reset_prefix_cache():
+            raise RuntimeError('Cannot establish equivalent prefix-cache state')
+
+
+class Decoder:
+    def __init__(self, config):
+        from molgen3D.data_processing.coordtoken import CoordTokenCodec
+        self.config = config
+        self.codec = CoordTokenCodec(config['decoder_path'], expected_sha256=config['decoder_sha256'], device='cuda:0', precision='fp32')
+        self.cache = {}
+        self.buffers = {}
+
+    def _cached_topology(self, top):
+        key = top.row['topology_id']
+        if key not in self.cache:
+            width = (len(top.tokens) + 7) // 8 * 8
+            ids = torch.full((1, width), -1, dtype=torch.int64, device='cuda:0')
+            ids[0, :len(top.tokens)] = torch.tensor([self.codec.vocab[t] for t in top.tokens], device='cuda:0')
+            atoms = torch.zeros((1, width), dtype=torch.bool, device='cuda:0')
+            atoms[0, list(top.positions)] = True
+            self.cache[key] = ids, atoms, torch.tensor(top.positions, device='cuda:0')
+        return self.cache[key]
+
+    def _buffer(self, width, atoms):
+        key = width, atoms
+        if key not in self.buffers:
+            n = self.config['decoder_chunk']
+            self.buffers[key] = (
+                torch.empty((n, width + 1), dtype=torch.int64, pin_memory=True),
+                torch.empty((n, atoms, 3), dtype=torch.float32, pin_memory=True),
+            )
+        return self.buffers[key]
+
+    def reference(self, top, parsed):
+        statuses = [s for s, _ in parsed]
+        coords = np.full((len(parsed), len(top.positions), 3), np.nan, dtype=np.float32)
+        started = time.perf_counter()
+        for i, (status, stream) in enumerate(parsed):
+            if status != 'ok':
+                continue
+            # An exception is a failed attempt, not a batch-level molecular failure.
+            try:
+                mol = self.codec.decode_mol(stream.serialize())
+                c = np.asarray(mol.GetConformer().GetPositions(), dtype=np.float32)
+                if c.shape != coords[i].shape:
+                    raise ValueError('Decoder atom count changed')
+                if np.isfinite(c).all():
+                    coords[i] = c
+                else:
+                    statuses[i] = 'nonfinite'
+            except (ValueError, RuntimeError) as exc:
+                if isinstance(exc, torch.cuda.OutOfMemoryError):
+                    raise
+                statuses[i] = 'nonfinite' if 'Nonfinite' in str(exc) else 'decode_error'
+        return statuses, coords, {'decode_seconds': time.perf_counter() - started, 'decoder_chunks': [1] * statuses.count('ok'), 'h2d_seconds': None, 'd2h_seconds': None, 'decode_path': 'reference_decode_mol'}
+
+    def batched(self, top, parsed):
+        statuses = [s for s, _ in parsed]
+        coords = np.full((len(parsed), len(top.positions), 3), np.nan, dtype=np.float32)
+        valid = [i for i, (s, _) in enumerate(parsed) if s == 'ok']
+        started = time.perf_counter()
+        metrics = {'h2d_seconds': 0., 'neural_seconds': 0., 'd2h_seconds': 0., 'input_preparation_seconds': 0., 'coordinate_validation_seconds': 0., 'decoder_retries': 0, 'decoder_chunks': [], 'decode_path': 'direct_fp32_arrays'}
+        ids, atoms, positions = self._cached_topology(top)
+        width = ids.shape[1]
+        host_codes, host_xyz = self._buffer(width, len(top.positions))
+
+        def group(indices):
+            prepare_started = time.perf_counter()
+            n = len(indices)
+            metrics['decoder_chunks'].append(n)
+            codes = host_codes[:n]
+            codes.fill_(-1)
+            code_array = codes.numpy()
+            code_array[:, list(top.positions)] = np.asarray([parsed[i][1].atom_codes for i in indices], dtype=np.int64)
+            code_array[:, width] = [parsed[i][1].molecular_code for i in indices]
+            metrics['input_preparation_seconds'] += time.perf_counter() - prepare_started
+            events = [torch.cuda.Event(enable_timing=True) for _ in range(4)]
+            try:
+                with torch.inference_mode():
+                    events[0].record()
+                    device_codes = codes.to('cuda:0', non_blocking=True)
+                    events[1].record()
+                    xyz = self.codec.model.decode(ids.expand(n, -1), device_codes, atoms.expand(n, -1))
+                    xyz = xyz.index_select(1, positions).contiguous()
+                    events[2].record()
+                    host_xyz[:n].copy_(xyz, non_blocking=True)
+                    events[3].record()
+                    # This buffer cannot be consumed/reused until its D2H event.
+                    events[3].synchronize()
+                for key, a, b in [('h2d_seconds', 0, 1), ('neural_seconds', 1, 2), ('d2h_seconds', 2, 3)]:
+                    metrics[key] += events[a].elapsed_time(events[b]) / 1000
+                result = host_xyz[:n].numpy()
+                validate_started = time.perf_counter()
+                for j, i in enumerate(indices):
+                    if np.isfinite(result[j]).all():
+                        coords[i] = result[j]
+                    else:
+                        statuses[i] = 'nonfinite'
+                metrics['coordinate_validation_seconds'] += time.perf_counter() - validate_started
+            except torch.cuda.OutOfMemoryError:
+                raise
+            except RuntimeError:
+                if n == 1:
+                    statuses[indices[0]] = 'decode_error'
+                else:
+                    metrics['decoder_retries'] += 1
+                    group(indices[:n // 2])
+                    group(indices[n // 2:])
+        for begin in range(0, len(valid), self.config['decoder_chunk']):
+            group(valid[begin:begin + self.config['decoder_chunk']])
+        metrics['decode_seconds'] = time.perf_counter() - started
+        return statuses, coords, metrics
