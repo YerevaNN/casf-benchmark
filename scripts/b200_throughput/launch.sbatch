@@ -1,13 +1,13 @@
 #!/bin/bash
-#SBATCH --job-name=qwen-paper-pilot
+#SBATCH --job-name=qwen-paper-pilot-4g
 #SBATCH --account=firebird
 #SBATCH --partition=gpu
 #SBATCH --nodelist=b200-4c
 #SBATCH --nodes=1
-#SBATCH --ntasks=1
-#SBATCH --gres=gpu:b200:1
+#SBATCH --ntasks=4
+#SBATCH --gres=gpu:b200:4
 #SBATCH --cpus-per-task=16
-#SBATCH --mem=128G
+#SBATCH --mem=512G
 #SBATCH --time=20:00:00
 #SBATCH --chdir=/mnt/fs2/casf-chembl34/experiments/qwen-paper-throughput-v1
 #SBATCH --output=/mnt/fs2/casf-chembl34/experiments/qwen-paper-throughput-v1/slurm/%x-%j.out
@@ -43,4 +43,4 @@ cleanup() {
 trap cleanup EXIT
 nvidia-smi --query-gpu=timestamp,index,uuid,utilization.gpu,memory.used,memory.total,power.draw --format=csv,noheader,nounits --loop=5 > "${pilot_root}/results/gpu-telemetry-${SLURM_JOB_ID}.csv" &
 telemetry_pid=$!
-env -u SLURM_TRES_PER_TASK srun --ntasks=1 --gpus-per-task=1 --gpu-bind=single:1 --cpu-bind=cores "${python_bin}" "${pilot_root}/code/campaign.py" "${pilot_root}/config.json"
+"${python_bin}" "${pilot_root}/code/campaign.py" "${pilot_root}/config.json"

@@ -1,4 +1,4 @@
-"""Bounded execution and correctness gates; one GPU, one generation owner."""
+"""One isolated GPU replica; the Slurm parent coordinates the four replicas."""
 from __future__ import annotations
 
 import argparse
@@ -18,6 +18,7 @@ import torch
 
 from core import Budget, Parser, atomic_json, load_tokens, read_manifest, save_tokens, sha256, store_ligand, topology
 from models import Decoder, DeviceMemory, HF, VLLM, precision_setup
+from orchestration import partition, worker_limits
 
 
 def load(config):
@@ -38,8 +39,13 @@ def load(config):
     if shutil.disk_usage(root).free < config['storage_floor_bytes']:
         raise RuntimeError('Shared-storage free-space floor reached')
     manifest = json.loads((root / 'deployment_manifest.json').read_text())
+    verified = json.loads((root / 'JOB_VERIFIED.json').read_text())
+    if verified['job_id'] != os.environ.get('SLURM_JOB_ID') or verified['manifest_sha256'] != sha256(root / 'deployment_manifest.json'):
+        raise ValueError('Missing current-job artifact verification')
     for name, expected in manifest['files'].items():
-        if sha256(root / name) != expected:
+        stamp = (root / name).stat()
+        record = verified['files'][name]
+        if record['sha256'] != expected or record['size'] != stamp.st_size or record['mtime_ns'] != stamp.st_mtime_ns:
             raise ValueError('Deployment changed: ' + name)
     rows = read_manifest(root / 'inputs/primary_1k.csv', config['primary_hash'])
     panel = read_manifest(root / 'inputs/optimization_100.csv', config['panel_hash'])
@@ -57,10 +63,18 @@ def load(config):
     cfg = json.loads((root / 'model/config.json').read_text())
     if cfg['coordtoken_checkpoint_sha256'] != config['decoder_sha256']:
         raise ValueError('Wrong model decoder binding')
-    if sha256(root / 'decoder.pt') != config['decoder_sha256']:
-        raise ValueError('Wrong decoder')
+    rank = int(os.environ['SLURM_PROCID'])
+    world_size = int(os.environ['SLURM_NTASKS'])
+    if world_size != config['world_size']:
+        raise ValueError('Actual Slurm worker count differs from configuration')
+    tops = partition(tops, rank, world_size)
+    panel = partition([by_id[r['topology_id']] for r in panel], rank, world_size)
+    worker_root = root / 'workers' / f'rank-{rank}'
+    config['budget_limits'] = worker_limits(config['budget_limits'], world_size)
+    config['rank'] = rank
     provenance = {
         'gpu_name': torch.cuda.get_device_name(0), 'visible_devices': os.environ.get('CUDA_VISIBLE_DEVICES'),
+        'gpu_uuid': str(getattr(torch.cuda.get_device_properties(0), 'uuid', 'unavailable')),
         'job_id': os.environ.get('SLURM_JOB_ID'), 'cpu_affinity': sorted(os.sched_getaffinity(0)),
         'versions': {name: importlib.metadata.version(name) for name in ['torch', 'transformers', 'vllm', 'numpy', 'rdkit', 'einops']},
         'runtime_module': __import__('molgen3D.data_processing.coordtoken', fromlist=['__file__']).__file__,
@@ -68,8 +82,8 @@ def load(config):
         'config': config, 'input_count': len(tops), 'panel_count': len(panel),
         'actual_cache_environment': {name: os.environ[name] for name in cache_vars},
     }
-    atomic_json(root / 'results' / ('environment-' + str(os.getpid()) + '.json'), provenance)
-    return root, tops, [by_id[r['topology_id']] for r in panel], tokenizer
+    atomic_json(worker_root / 'results' / ('environment-' + config['phase'] + '.json'), provenance)
+    return worker_root, tops, panel, tokenizer
 
 
 def generate(engine, top, n, stage, root, budget, config):
@@ -116,7 +130,8 @@ def parity(decoder, parser, top, ids, tolerance, *, full_chunk=False):
 
 def choose_representatives(tops):
     selected = []
-    for top in [min(tops, key=lambda t: len(t.tokens)), max(tops, key=lambda t: len(t.tokens)), *[t for t in tops if t.row['formal_charge'] != '0'][:3], *[t for t in tops if '@' in t.row['generator_prompt_smiles']][:3], tops[0]]:
+    charged = sorted((t for t in tops if t.row['formal_charge'] != '0'), key=lambda t: abs(int(t.row['formal_charge'])), reverse=True)
+    for top in [min(tops, key=lambda t: len(t.tokens)), max(tops, key=lambda t: len(t.tokens)), *charged[:3], *[t for t in tops if '@' in t.row['generator_prompt_smiles']][:3], tops[0]]:
         if top not in selected:
             selected.append(top)
     return selected[:8]
@@ -130,14 +145,15 @@ def smoke(root, tops, tokenizer, config, budget, kind):
         smoke_top = type(top)({**top.row, 'topology_id': kind + '-' + top.row['topology_id']}, top.tokens, top.positions, top.segments, top.tail)
         if kind == 'vllm':
             engine.reset_prefix_cache()
-        ids, _ = generate(engine, smoke_top, 16, 'smoke', root, budget, config)
+        count = config['smoke_attempts_per_case']
+        ids, _ = generate(engine, smoke_top, count, 'smoke', root, budget, config)
         full_chunk = not any(r['parity'].get('attempts_replayed') == 257 for r in records)
         record = {'topology_id': top.row['topology_id'], 'parity': parity(decoder, parser, top, ids, config['coordinate_atol'], full_chunk=full_chunk)}
         if kind == 'vllm':
             # Identical per-attempt seeds and submission shape; repetitions are budgeted.
             engine.reset_prefix_cache()
-            budget.reserve('smoke', 'repeat-' + smoke_top.row['topology_id'], 0, 16)
-            again = engine.generate(smoke_top, 0, 16)
+            budget.reserve('smoke', 'repeat-' + smoke_top.row['topology_id'], 0, count)
+            again = engine.generate(smoke_top, 0, count)
             save_tokens(root / 'captures/smoke' / ('repeat-' + smoke_top.row['topology_id'] + '.npz'), again)
             if ids != again:
                 raise ValueError('Same-engine seeded smoke tokens differ')
@@ -153,6 +169,7 @@ def run_variant(root, tops, engine, decoder, parser, config, budget, stage, cap,
     if (directory / 'COMPLETE.json').exists():
         raise RuntimeError('Stage already completed; refusing duplicate run')
     started = time.perf_counter()
+    started_unix = time.time()
     torch.cuda.reset_peak_memory_stats()
     memory = DeviceMemory()
     memory.start()
@@ -247,6 +264,8 @@ def run_variant(root, tops, engine, decoder, parser, config, budget, stage, cap,
         overlaps.append(sum(max(0., min(end, b) - max(begin, a)) for a, b in generation_intervals))
     report = {'stage': stage, 'attempts': len(tops) * n, 'successes': successes, 'wall_seconds': wall, 'successful_conformers_per_second': successes / wall, 'attempts_per_second': len(tops) * n / wall, 'failure_counts': dict(failure_counts), 'peak_host_rss_bytes': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024, 'torch_peak_gpu_bytes': torch.cuda.max_memory_allocated(), 'device_wide_peak_used_bytes': memory.total - memory.minimum_free, 'minimum_free_vram_fraction': minimum_free_fraction, 'end_free_vram_fraction': free / total, 'max_global_inflight': maximum_inflight, 'cap': cap, 'cpu_parse_vs_generation_call_overlap_seconds': sum(overlaps), 'model_model_overlap_seconds': 0., 'stage_seconds_sums_not_additive': {k: sum(r['metrics'].get(k) or 0 for r in results) for k in phases}, 'coordinate_max_difference': max((r['metrics'].get('control_coordinate_max_difference', 0) for r in results), default=0), 'parity_passed': True, 'control_stage': control, 'timing_note': 'Generation/decoder intervals include host overhead. CUDA-event neural/transfer times are separate. Stage totals can overlap and must not be summed as wall time.'}
     report['parity_passed'] = eligible
+    report['started_at_unix'] = started_unix
+    report['finished_at_unix'] = time.time()
     report['eligible'] = eligible
     report['ineligible_reasons'] = sorted({r['metrics']['control_parity_reason'] for r in results if not r['metrics']['control_parity_passed']})
     report['parser_completion_wait_seconds'] = parser_wait_seconds
@@ -262,10 +281,11 @@ def run_variant(root, tops, engine, decoder, parser, config, budget, stage, cap,
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--config', required=True)
-    ap.add_argument('--phase', required=True, choices=['smoke_hf', 'smoke_vllm', 'hf_full', 'screens', 'candidate_full'])
+    ap.add_argument('--phase', required=True, choices=['smoke_hf', 'smoke_vllm', 'hf_full', 'screen_control', 'screen_a2', 'screen_a4', 'candidate_full'])
     args = ap.parse_args()
     config = json.loads(Path(args.config).read_text())
-    root = Path(config['root'])
+    config['phase'] = args.phase
+    root = Path(config['root']) / 'workers' / ('rank-' + os.environ.get('SLURM_PROCID', 'unknown'))
     cold_started = time.perf_counter()
     try:
         root, tops, panel, tokenizer = load(config)
@@ -279,8 +299,7 @@ def main():
         loaded = time.perf_counter() - cold_started
         if args.phase == 'hf_full':
             report = run_variant(root, tops, engine, decoder, parser, config, budget, 'hf_full', 1, reference=True)
-        elif args.phase == 'screens':
-            screen = []
+        elif args.phase.startswith('screen_'):
             warmup_started = time.perf_counter()
             # CPU/direct-decoder replay includes rare charged cases from full baseline.
             replay = []
@@ -298,18 +317,12 @@ def main():
                 stream = CodeStream(top.tokens, top.positions, (0,) * len(top.positions), 0)
                 parser.direct(tokenizer.encode('[CONFORMER]' + stream.serialize() + '[/CONFORMER]', add_special_tokens=False), top)
             shared_warmup_seconds = time.perf_counter() - warmup_started
-            for stage, cap in [('screen_control', 1), ('screen_a2', 2), ('screen_a4', 4)]:
-                engine.reset_prefix_cache()
-                screen.append(run_variant(root, panel, engine, decoder, parser, config, budget, stage, cap, control=None if cap == 1 else 'screen_control'))
-            selected = screen[0]
-            for result in screen[1:]:
-                threshold = 1 - config['screen_min_relative_gain']
-                if result['eligible'] and result['wall_seconds'] < selected['wall_seconds'] * threshold and result['successful_conformers_per_second'] > selected['successful_conformers_per_second']:
-                    selected = result
-            atomic_json(root / 'results/selection.json', {'selected': selected, 'screens': screen, 'mode_b': config['mode_b'], 'minimum_relative_gain': config['screen_min_relative_gain']})
-            report = {'screens': screen, 'shared_replay_and_cache_warmup_seconds': shared_warmup_seconds}
+            cap = {'screen_control': 1, 'screen_a2': 2, 'screen_a4': 4}[args.phase]
+            engine.reset_prefix_cache()
+            report = run_variant(root, panel, engine, decoder, parser, config, budget, args.phase, cap, control=None if cap == 1 else 'screen_control')
+            report['replay_and_cache_warmup_seconds'] = shared_warmup_seconds
         else:
-            selection = json.loads((root / 'results/selection.json').read_text())
+            selection = json.loads((Path(config['root']) / 'results/selection.json').read_text())
             report = run_variant(root, tops, engine, decoder, parser, config, budget, 'candidate_full', selection['selected']['cap'])
         report['model_and_preflight_load_seconds'] = loaded
         report['cold_wall_seconds'] = time.perf_counter() - cold_started

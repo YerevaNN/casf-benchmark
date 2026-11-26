@@ -51,6 +51,7 @@ def main():
     shutil.copy2(helpers / 'inference_firebird_toolchain_env.sh', STAGE / 'code/toolchain_env.sh')
     config = {
         'root': REMOTE, 'model_path': REMOTE + '/model', 'decoder_path': REMOTE + '/decoder.pt',
+        'world_size': 4, 'smoke_attempts_per_case': 8,
         'weight_sha256': WEIGHT_HASH, 'decoder_sha256': DECODER_HASH,
         'primary_hash': '71539306ee3b158abaa0441854a7de6c91b7156590c6c17bdd15aa94ed2a1c78',
         'panel_hash': 'cfdb7ea0666d2d3d9230f80185540014f477aa1144695f4d60bf1fa972368bac',

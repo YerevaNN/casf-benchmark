@@ -1,44 +1,59 @@
-Paper-pair B200 throughput pilot
+Paper-pair four-B200 throughput pilot
 
-This finite experiment uses one GPU on Firebird b200-4c. It keeps the other
-jobs and their environments unchanged. The immutable training export is repaired
-only in a derived pilot model directory. The decoder is the CASF release ending
-1390b32, not the legacy FSQ decoder from the old server campaign.
+Use all four GPUs on Firebird b200-4c. Each GPU has one independent Qwen +
+CoordToken replica. Both full implementations use the same four GPUs and 16 CPU
+cores per GPU. Global manifest positions rank::4 assign 250 of the frozen 1,000
+ligands to each full-run worker, and 25 of the frozen 100 to each screen worker.
+Each selected ligand still receives exactly 1,000 attempts, not 4,000.
 
-prepare.py builds a checksummed offline deployment on YSU. launch.sbatch uses
-existing shared dependencies and directs project caches, temporary files and logs
-to shared storage. The shared-storage helper copy preserves account HOME.
+The stages are global Slurm phases, with all four workers finishing each phase
+before the next begins:
+  smoke_hf, smoke_vllm, hf_full, screen_control, screen_a2, screen_a4,
+  candidate_full, report.
 
-campaign.py stops on the first infrastructure or required correctness failure:
-  smoke_hf, smoke_vllm, hf_full, screens, candidate_full.
-Mode B is unsupported by this offline vLLM worker and is skipped. Screens use the
-same frozen 100 ligands, 1,000 attempts each: control, Mode A cap 2, Mode A cap 4.
-Two full runs each use all 1,000 frozen ligands x 1,000 attempts. No 100M run.
-Maximum with three screens and the shared smoke reserve: 2,301,024 attempts.
+Each screen reloads its model replicas and replays/warmups from saved inputs;
+those costs are included in its complete elapsed time. The parent selects ONE
+mode for all four GPUs using aggregate successful outputs / complete elapsed
+wall time. It never sums worker durations to calculate node throughput. An
+ineligible worker makes the entire mode ineligible. Mode B remains unsupported.
 
-Sampling is explicit: temperature=1, top_p=1, top_k=50, 1,000-token limit,
-stop ID 151672, and suppressed IDs 151929..151935. vLLM ignores the model's
-separate default EOS, matching HF's explicit single stop ID, and masks the seven
-suppressed IDs using the pinned engine's token-ID bad-word support. HF seeds
-one ordinary generation call and records the batch seed for its output rows;
-vLLM uses one independent recorded seed per attempt. HF and vLLM tokens need not
-match each other. The vLLM scheduling modes must match the vLLM control exactly.
+Full-run total: two x 1,000,000 attempts. Screen total: three x 100,000 attempts.
+All four workers SHARE the 1,024-attempt smoke/debug reserve; 8 attempts per
+representative case keeps the normal smoke sequence within it. Per-worker budget
+quotas are exactly one quarter of the global limits. Maximum: 2,301,024 attempts.
+No 100M run. Each worker's pipeline limit is 1, 2 or 4 admitted ligand batches;
+node-wide bounds are therefore 4, 8 or 16. There are no cross-GPU work queues.
 
-Each ligand has lossless compressed NPZ coordinates, token IDs, statuses, seeds
-and attempt indices, plus a checksum receipt. Failed attempts retain their slots.
-Raw token captures are incremental. Reservations are append-only and durable
-BEFORE model calls. Failures remain charged. The script refuses duplicate calls
-or overwriting completed results. It does not automatically restart or refill.
-Saved partial IDs/receipts support explicit recovery without a fresh full run.
+Models, environments, temp files, caches, logs and outputs stay on shared storage.
+The four replicas read the same immutable model files; staging does not make four
+filesystem copies or install four environments. The parent verifies all artifact
+hashes once on the compute node; workers check that job's receipt and file stamps.
+The shared-storage helper gives each Slurm rank its own temporary directory.
+It preserves account HOME; application caches are explicitly on shared storage.
 
-STATUS.json reports the active phase. A failed gate writes results/FAILED-*.json.
-Only a successfully completed campaign writes REPORT.json and REPORT.txt.
-Selection requires exact tokens/status/order and <=1e-4 angstrom coordinate
-changes, at least 5% free device-wide memory, and >2% complete wall-time gain
-with higher successful throughput. Otherwise retain the simpler validated mode.
+Sampling remains temperature=1, top_p=1, top_k=50, 1,000-token limit, stop ID
+151672, and suppressed IDs 151929..151935. HF uses ordinary generate with batch
+size 128, BF16 SDPA and the FP32 reference decode_mol. vLLM uses explicit per-
+attempt seeds, ignores the model's separate default EOS, and masks suppressed
+IDs through the pinned token-ID bad-word support. HF records its batch RNG seed.
+HF/vLLM sampled tokens may differ; scheduling variants must match their vLLM
+control exactly, with <=1e-4 angstrom decoder differences and unchanged statuses.
 
-Validation: pytest; validate_cpu.py (all 1,000 inputs and parser negative cases);
-validate_pipeline.py (mocked GPU/model work, queue ordering/bounds and failures).
-The CPU checks do not execute the neural decoder or sample Qwen continuations.
-The actual GPU smoke gate checks scalar/batched decoder parity and full/tail
-chunks using saved IDs. All sampled smoke continuations count in the same ledger.
+Per-worker compressed NPZ files keep raw float32 coordinates, all completion IDs,
+statuses, seeds and attempt indices. Commit receipts are checksummed. The parent
+verifies disjoint coverage against frozen manifests and reconstructs global order
+by those manifests; parallel filesystem completion times do not define order.
+Reservations are durable before model calls. Failures remain charged. No automatic
+retry/refill or overwrite of completed outputs. A failed worker stops the Slurm
+step and blocks all later phases; saved partial files remain for explicit recovery.
+
+STATUS.json records the global phase. Worker logs are slurm/PHASE-JOB-RANK.*;
+worker data/budgets are workers/rank-N/. Only a complete campaign writes REPORT.*.
+Selection requires all four workers to pass parity and memory bounds, >2% complete
+wall-time improvement and higher successful throughput. Small differences retain
+the simpler mode. GPU UUIDs/binding must remain distinct and stable between phases.
+
+Validation: pytest; validate_cpu.py (all 1,000 graph contracts, 1,001 positive and
+3,283 malformed/stereo parser cases, actual four-way manifest splits);
+validate_pipeline.py (no GPU/model work; queue bounds/order and writer failures).
+Actual GPU smoke and 100-ligand experiments run only after Slurm allocates the node.
