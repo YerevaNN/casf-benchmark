@@ -26,6 +26,15 @@ def load(config):
     root = Path(config['root'])
     if not str(root.resolve()).startswith('/mnt/fs2/casf-chembl34/'):
         raise ValueError('Pilot root outside shared project directory')
+    if os.environ.get('CASF_ARTIFACT_ROOT') != str(root):
+        raise ValueError('Actual submitted artifact root differs from pilot root')
+    if torch.cuda.device_count() != 1 or 'B200' not in torch.cuda.get_device_name(0):
+        raise ValueError('Expected exactly one allocated B200')
+    cache_vars = ['TMPDIR', 'HF_HOME', 'TORCH_HOME', 'CUDA_CACHE_PATH', 'NUMBA_CACHE_DIR', 'MPLCONFIGDIR', 'PIP_CACHE_DIR', 'TRITON_CACHE_DIR', 'TORCHINDUCTOR_CACHE_DIR', 'FLASHINFER_WORKSPACE_BASE', 'VLLM_CACHE_ROOT', 'TORCH_EXTENSIONS_DIR', 'XDG_CACHE_HOME', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME']
+    for name in cache_vars:
+        value = os.environ.get(name)
+        if not value or not str(Path(value).resolve()).startswith('/mnt/fs2/casf-chembl34/'):
+            raise ValueError('Actual worker cache/temp path is outside shared project storage: ' + name)
     if shutil.disk_usage(root).free < config['storage_floor_bytes']:
         raise RuntimeError('Shared-storage free-space floor reached')
     manifest = json.loads((root / 'deployment_manifest.json').read_text())
@@ -57,6 +66,7 @@ def load(config):
         'runtime_module': __import__('molgen3D.data_processing.coordtoken', fromlist=['__file__']).__file__,
         'root_free_bytes': shutil.disk_usage('/').free, 'shared_free_bytes': shutil.disk_usage(root).free,
         'config': config, 'input_count': len(tops), 'panel_count': len(panel),
+        'actual_cache_environment': {name: os.environ[name] for name in cache_vars},
     }
     atomic_json(root / 'results' / ('environment-' + str(os.getpid()) + '.json'), provenance)
     return root, tops, [by_id[r['topology_id']] for r in panel], tokenizer
