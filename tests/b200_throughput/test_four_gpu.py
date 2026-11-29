@@ -11,6 +11,33 @@ from core import Budget, Topology, atomic_json, sha256, store_ligand
 from orchestration import aggregate_stage, choose_screen, partition, worker_limits
 
 
+def test_campaign_launches_workers_from_its_verified_code_directory(tmp_path, monkeypatch):
+    import campaign
+    config_path = tmp_path / 'config-v3.json'
+    config = {'root': str(tmp_path), 'world_size': 4, 'validation_config_sha256': 'validated', 'validation_job_id': 123}
+    atomic_json(config_path, config)
+    atomic_json(tmp_path / 'results/decoder-selection.json', {'validation_config_sha256': 'validated', 'job_id': '123'})
+    for kind in ['hf', 'vllm']:
+        atomic_json(tmp_path / 'results' / ('validate_' + kind + '.json'), {'workers': [{'decoder_implementation_sha256': sha256(Path(campaign.__file__).parent / 'models.py')}]})
+    monkeypatch.setattr(sys, 'argv', ['campaign.py', str(config_path)])
+    monkeypatch.setenv('SLURM_NTASKS', '4')
+    monkeypatch.setenv('SLURM_JOB_ID', '456')
+    monkeypatch.setattr(campaign, 'verify_deployment', lambda *args: None)
+    monkeypatch.setattr(campaign, 'mirror_outputs', lambda *args: None)
+    monkeypatch.setattr(campaign, 'collect_budget', lambda *args: {})
+    calls = []
+
+    def launch(command, env):
+        calls.append(command)
+        raise RuntimeError('checked launch; no GPU work')
+
+    monkeypatch.setattr(campaign.subprocess, 'run', launch)
+    with pytest.raises(RuntimeError, match='checked launch'):
+        campaign.main()
+    assert calls[0][-3:] == [str(Path(campaign.__file__).resolve().parent / 'slot.sh'), str(config_path), 'hf_full']
+    assert '--ntasks=4' in calls[0] and '--gpus-per-task=1' in calls[0]
+
+
 @pytest.mark.parametrize('count,per_gpu', [(1000, 250), (100, 25)])
 def test_four_gpu_assignment_has_no_duplicates_or_extra_ligands(count, per_gpu):
     ids = list(range(count))

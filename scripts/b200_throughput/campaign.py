@@ -134,7 +134,7 @@ def main():
             atomic_json(root / 'STATUS.json', {'state': 'running', 'phase': phase, 'gpu_count': config['world_size'], 'job_id': os.environ['SLURM_JOB_ID'], 'started_at': began, 'updated_at': time.time()})
             env = dict(os.environ)
             env.pop('SLURM_TRES_PER_TASK', None)
-            command = ['srun', f"--ntasks={config['world_size']}", '--gpus-per-task=1', '--gpu-bind=single:1', '--distribution=block:block', '--cpu-bind=cores', '--cpus-per-task=16', '--kill-on-bad-exit=1', f'--output={root}/slurm/{phase}-%j-%t.out', f'--error={root}/slurm/{phase}-%j-%t.err', str(root / 'code/slot.sh'), str(config_path), phase]
+            command = ['srun', f"--ntasks={config['world_size']}", '--gpus-per-task=1', '--gpu-bind=single:1', '--distribution=block:block', '--cpu-bind=cores', '--cpus-per-task=16', '--kill-on-bad-exit=1', f'--output={root}/slurm/{phase}-%j-%t.out', f'--error={root}/slurm/{phase}-%j-%t.err', str(Path(__file__).resolve().parent / 'slot.sh'), str(config_path), phase]
             started = time.perf_counter()
             result = subprocess.run(command, env=env)
             budget = collect_budget(root, config)
