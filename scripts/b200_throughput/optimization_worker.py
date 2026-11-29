@@ -48,10 +48,42 @@ def replay(config):
     root, source, tops, tokenizer = load(config)
     parser, decoder = Parser(tokenizer), OptimizedDecoder(config)
     loaded = time.perf_counter() - cold
+    smoke = []
+    smoke_tops = [t for t in tops if t.row['topology_id'] in config['validation_topology_ids']]
+    for variant in config['decoder_variants']:
+        record = {'variant': variant, 'ligands': len(smoke_tops)}
+        try:
+            decoder.prepare(tops, variant['chunk'], variant['graph'])
+            maximum = 0.
+            for top in smoke_tops:
+                path = source / 'results/candidate_full' / (top.row['topology_id'] + '.npz')
+                with np.load(path) as data:
+                    ids = unpack_ids(data['ids'], data['offsets'])[:config['optimization_smoke_attempts']]
+                    reference_status = data['status'][:len(ids)].tolist()
+                    reference_xyz = data['coordinates'][:len(ids)].copy()
+                parsed, _ = parser.batch(ids, top)
+                status, xyz, _ = decoder.decode(top, parsed, variant['chunk'], variant['graph'])
+                if xyz.shape != reference_xyz.shape or status != reference_status:
+                    raise ValueError('Decoder smoke shape or classification mismatch')
+                mask = np.asarray(status) == 'ok'
+                maximum = max(maximum, float(np.abs(xyz[mask] - reference_xyz[mask]).max(initial=0.)))
+            record.update({'state': 'passed', 'max_abs_difference': maximum})
+        except Exception as exc:
+            record.update({'state': 'failed', 'error': repr(exc), 'traceback': traceback.format_exc()})
+        smoke.append(record)
+        atomic_json(root / 'results/decoder-smoke.json', {'new_qwen_attempts': 0, 'records': smoke})
+        print(json.dumps({'smoke': variant['name'], 'state': record['state'], 'ligands': len(smoke_tops)}), flush=True)
+        decoder.plans.clear()
+        torch.cuda.empty_cache()
     for variant in config['decoder_variants']:
         name = variant['name']
         began = time.perf_counter()
         try:
+            if next(r for r in smoke if r['variant']['name'] == name)['state'] != 'passed':
+                raise RuntimeError('Decoder failed preliminary hardware smoke; see decoder-smoke.json')
+            decoder.plans.clear()
+            torch.cuda.empty_cache()
+            torch.cuda.reset_peak_memory_stats()
             warm = time.perf_counter()
             decoder.prepare(tops, variant['chunk'], variant['graph'])
             preparation = time.perf_counter() - warm

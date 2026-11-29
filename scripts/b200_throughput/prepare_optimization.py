@@ -17,7 +17,7 @@ def main():
     old_root = '/mnt/fs2/casf-chembl34/experiments/qwen-paper-throughput-v1'
     new_root = '/mnt/fs2/casf-chembl34/experiments/qwen-throughput-optimization-v2'
     config = json.loads((base / 'campaign-results/config-v3.json').read_text())
-    config.update({'source_root': old_root, 'optimization_root': new_root,
+    config.update({'source_root': old_root, 'optimization_root': new_root, 'optimization_smoke_attempts': 4,
         'source_manifest': 'source-manifest-replay.json', 'preferred_coordinate_atol': .01,
         'permissive_coordinate_atol': .05, 'coordinate_thresholds': [.0001, .001, .005, .01, .02, .05, .1],
         'decoder_variants': [{'name': name, 'chunk': chunk, 'graph': graph} for name, chunk, graph in [
