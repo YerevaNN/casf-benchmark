@@ -89,3 +89,14 @@ The 112 HF captures are reused. The recovered vLLM check uses one request repeat
 for all 112 cases, and two requests repeated on four cases per GPU (including the
 previously failing case and charge/length stress cases). These 256 new attempts
 fit alongside the charged earlier attempts in the unchanged 1,024 reserve.
+
+Experimental engine-process optimization is separately gated. With
+pause_request_admission=true, sleep(level=0) pauses scheduling while the complete
+request group is enqueued, then wake_up(tags=['scheduling']) resumes it. Weights
+and KV memory remain resident. Test async_scheduling=false and true separately;
+neither option is a validated replacement for the frozen in-process campaigns.
+optimization_engine_gate.py repeats the frozen 112-ligand panel at 1,000 attempts
+per ligand, charges both passes, retains every group's tokens before comparing,
+and rejects any same-seed difference. Separate engine workers must also report
+FP32 default dtype and high/TF32 precision. The repeat pass profiles the parent
+on one warmed group; those gate timings are not throughput results.

@@ -28,8 +28,11 @@ def test_offline_vllm_sets_deterministic_scheduling_and_preserves_tf32(monkeypat
     import os
     observed = {}
     backend = SimpleNamespace(cuda=SimpleNamespace(matmul=SimpleNamespace(allow_tf32=False)), cudnn=SimpleNamespace())
-    fake_torch = SimpleNamespace(backends=backend, float32='fp32', get_default_dtype=lambda: 'fp32',
-                                 set_float32_matmul_precision=lambda value: observed.update(precision=value))
+    fake_torch = SimpleNamespace(backends=backend, float32='torch.float32',
+        get_default_dtype=lambda: 'torch.float32', get_float32_matmul_precision=lambda: 'high',
+        set_float32_matmul_precision=lambda value: observed.update(precision=value),
+        cuda=SimpleNamespace(get_device_properties=lambda i: SimpleNamespace(uuid='GPU-owned'),
+                             device_count=lambda: 1))
     monkeypatch.setitem(sys.modules, 'torch', fake_torch)
 
     def engine(**kwargs):

@@ -18,6 +18,8 @@ def test_full_pipeline_commits_ordered_mixed_outcomes_and_never_false_complete(t
     generated_groups = []
 
     class Engine:
+        engine_precision = [{'tf32_enabled': True, 'float32_matmul_precision': 'high',
+                             'default_dtype': 'torch.float32'}]
         def __init__(self, *args): pass
         def reset_prefix_cache(self): pass
         def generate_many(self, group, begin, count):

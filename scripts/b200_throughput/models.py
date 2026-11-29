@@ -18,6 +18,14 @@ def precision_setup():
     torch.backends.cudnn.deterministic = True
 
 
+def engine_precision_state(worker=None):
+    return {'tf32_enabled': bool(torch.backends.cuda.matmul.allow_tf32),
+            'float32_matmul_precision': torch.get_float32_matmul_precision(),
+            'default_dtype': str(torch.get_default_dtype()),
+            'gpu_uuid': str(torch.cuda.get_device_properties(0).uuid),
+            'cuda_device_count': torch.cuda.device_count()}
+
+
 class DeviceMemory:
     """Device-wide free memory includes the separate vLLM worker allocation."""
     def __init__(self):
@@ -71,11 +79,18 @@ class VLLM:
         from vllm import LLM, SamplingParams
         self.config, self.tokenizer, self.params = config, tokenizer, SamplingParams
         options = {key: config[key] for key in ['max_num_batched_tokens', 'compilation_config',
-                   'cudagraph_capture_sizes', 'max_cudagraph_capture_size'] if key in config}
+                   'cudagraph_capture_sizes', 'max_cudagraph_capture_size', 'async_scheduling'] if key in config}
         self.model = LLM(model=config['model_path'], skip_tokenizer_init=True, dtype='bfloat16', tensor_parallel_size=1, enable_prefix_caching=True, max_num_seqs=config['active_sequences'], max_model_len=config['max_model_len'], gpu_memory_utilization=config['gpu_memory_utilization'], generation_config='vllm', disable_log_stats=False, **options)
         precision_setup()
         if not torch.backends.cuda.matmul.allow_tf32 or torch.get_default_dtype() != torch.float32:
             raise RuntimeError('vLLM changed the required FP32/TF32 decoder precision')
+        self.engine_precision = (self.model.collective_rpc(engine_precision_state)
+            if config.get('vllm_multiprocessing', False) else [engine_precision_state()])
+        expected = {'tf32_enabled': True, 'float32_matmul_precision': 'high',
+                    'default_dtype': 'torch.float32',
+                    'gpu_uuid': str(torch.cuda.get_device_properties(0).uuid), 'cuda_device_count': 1}
+        if len(self.engine_precision) != 1 or self.engine_precision[0] != expected:
+            raise RuntimeError('Engine worker changed required GPU or FP32/TF32 precision')
 
     def generate(self, top, begin, count):
         return self.generate_many([top], begin, count)[0]
@@ -90,7 +105,25 @@ class VLLM:
             for i in range(begin, begin + count):
                 requests.append({'prompt_token_ids': ids})
                 params.append(self.params(temperature=self.config['temperature'], top_p=self.config['top_p'], top_k=self.config['top_k'], _bad_words_token_ids=[[value] for value in self.config['suppress_tokens']], seed=attempt_seed(self.config['seed_base'], top.row['topology_id'], i), stop_token_ids=[151672], ignore_eos=True, max_tokens=self.config['max_new_tokens'], detokenize=False))
-        results = self.model.generate(requests, params, use_tqdm=False)
+        if self.config.get('pause_request_admission', False):
+            if self.model.llm_engine.has_unfinished_requests():
+                raise RuntimeError('Cannot pause admission with unfinished requests')
+            # Level zero pauses only scheduling: all weights and KV memory stay
+            # resident. A separate engine process otherwise starts executing
+            # while the front end is still admitting this request group.
+            self.model.sleep(level=0, mode='keep')
+            request_ids = self.model.enqueue(requests, params, use_tqdm=False)
+            if len(request_ids) != len(requests) or len(set(request_ids)) != len(request_ids):
+                raise RuntimeError('Queued request identities are incomplete or duplicated')
+            if not self.model.wake_up(tags=['scheduling']):
+                raise RuntimeError('Engine scheduling did not resume')
+            completed = self.model.wait_for_completion(use_tqdm=False)
+            by_id = {r.request_id: r for r in completed}
+            if len(by_id) != len(completed) or set(by_id) != set(request_ids):
+                raise RuntimeError('Completed request identities differ from queued requests')
+            results = [by_id[request_id] for request_id in request_ids]
+        else:
+            results = self.model.generate(requests, params, use_tqdm=False)
         if self.model.llm_engine.has_unfinished_requests():
             raise RuntimeError('vLLM returned before the generation boundary drained')
         generated = []

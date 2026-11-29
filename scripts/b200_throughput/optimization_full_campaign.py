@@ -15,7 +15,8 @@ from optimization_metrics import aggregate_loss
 
 SCHEDULER_KEYS = ['active_sequences', 'max_num_batched_tokens', 'max_model_len',
                   'gpu_memory_utilization', 'cudagraph_capture_sizes', 'compilation_config',
-                  'max_cudagraph_capture_size']
+                  'max_cudagraph_capture_size', 'vllm_multiprocessing',
+                  'pause_request_admission', 'async_scheduling']
 
 
 def launch(root, config_path, name, phase):

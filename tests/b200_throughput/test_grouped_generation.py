@@ -51,3 +51,92 @@ def test_grouped_generation_rejects_context_truncation_before_model_call(monkeyp
     top = SimpleNamespace(row={'generator_prompt_smiles': 'C'})
     with pytest.raises(ValueError, match='context limit'):
         engine.generate_many([top], 0, 1000)
+
+
+@pytest.mark.parametrize('fault', [None, 'duplicate_queue', 'missing_result', 'duplicate_result'])
+def test_paused_admission_restores_request_order_and_rejects_missing_outputs(monkeypatch, fault):
+    module = model_module(monkeypatch)
+    engine = module.VLLM.__new__(module.VLLM)
+    engine.config = {'seed_base': 123, 'temperature': 1., 'top_p': 1., 'top_k': 50,
+        'suppress_tokens': [151929], 'max_new_tokens': 1000, 'max_model_len': 2048,
+        'pause_request_admission': True}
+    engine.tokenizer = SimpleNamespace(encode=lambda *a, **kw: [1])
+    engine.params = lambda **kw: SimpleNamespace(**kw)
+    calls = []
+
+    def sleep(**kw):
+        assert kw == {'level': 0, 'mode': 'keep'}
+        calls.append('pause')
+
+    def enqueue(requests, params, use_tqdm):
+        assert calls == ['pause'] and len(requests) == len(params) == 4
+        calls.append('enqueue')
+        return ['r3', 'r2', 'r1', 'r0'] if fault != 'duplicate_queue' else ['r0'] * 4
+
+    def wake_up(**kw):
+        assert kw == {'tags': ['scheduling']} and calls == ['pause', 'enqueue']
+        calls.append('resume')
+        return True
+
+    def wait_for_completion(use_tqdm):
+        assert calls == ['pause', 'enqueue', 'resume']
+        calls.append('drain')
+        results = [SimpleNamespace(request_id=f'r{i}', outputs=[SimpleNamespace(
+            token_ids=[i], stop_reason=151672)]) for i in range(4)]
+        if fault == 'missing_result':
+            results.pop()
+        if fault == 'duplicate_result':
+            results[-1] = results[0]
+        return results
+
+    engine.model = SimpleNamespace(sleep=sleep, enqueue=enqueue, wake_up=wake_up,
+        wait_for_completion=wait_for_completion,
+        llm_engine=SimpleNamespace(has_unfinished_requests=lambda: False))
+    tops = [SimpleNamespace(row={'topology_id': x, 'generator_prompt_smiles': 'C'})
+            for x in ['first', 'second']]
+    if fault:
+        with pytest.raises(RuntimeError, match='identities'):
+            engine.generate_many(tops, 0, 2)
+        if fault == 'duplicate_queue':
+            assert calls == ['pause', 'enqueue']
+    else:
+        assert engine.generate_many(tops, 0, 2) == [
+            [[3, 151672], [2, 151672]], [[1, 151672], [0, 151672]]]
+        assert calls == ['pause', 'enqueue', 'resume', 'drain']
+
+
+@pytest.mark.parametrize('fault', [None, 'wrong_gpu', 'tf32_off', 'missing_worker'])
+def test_separate_engine_must_report_assigned_gpu_and_required_precision(monkeypatch, fault):
+    module = model_module(monkeypatch)
+    dtype = 'torch.float32'
+    module.torch = SimpleNamespace(set_float32_matmul_precision=lambda *a: None,
+        get_float32_matmul_precision=lambda: 'high', get_default_dtype=lambda: dtype,
+        float32=dtype, backends=SimpleNamespace(cuda=SimpleNamespace(
+            matmul=SimpleNamespace(allow_tf32=True)), cudnn=SimpleNamespace()),
+        cuda=SimpleNamespace(get_device_properties=lambda i: SimpleNamespace(uuid='GPU-owned'),
+                             device_count=lambda: 1))
+    observed = {}
+
+    def collective_rpc(function):
+        state = function(None)
+        if fault == 'wrong_gpu': state['gpu_uuid'] = 'GPU-other'
+        if fault == 'tf32_off': state['tf32_enabled'] = False
+        return [] if fault == 'missing_worker' else [state]
+
+    def llm(**kwargs):
+        observed.update(kwargs)
+        return SimpleNamespace(collective_rpc=collective_rpc)
+
+    monkeypatch.setitem(sys.modules, 'vllm', SimpleNamespace(LLM=llm, SamplingParams=object))
+    monkeypatch.setenv('VLLM_ENABLE_V1_MULTIPROCESSING', 'previous')
+    monkeypatch.setenv('VLLM_FLOAT32_MATMUL_PRECISION', 'previous')
+    config = {'vllm_multiprocessing': True, 'async_scheduling': False,
+        'precision': {'float32_matmul_precision': 'high'}, 'model_path': 'frozen-model',
+        'active_sequences': 4096, 'max_model_len': 2048, 'gpu_memory_utilization': .7}
+    if fault:
+        with pytest.raises(RuntimeError, match='GPU or FP32/TF32'):
+            module.VLLM(config, None)
+    else:
+        engine = module.VLLM(config, None)
+        assert engine.engine_precision[0]['gpu_uuid'] == 'GPU-owned'
+    assert observed['async_scheduling'] is False

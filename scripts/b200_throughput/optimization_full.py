@@ -99,6 +99,7 @@ def generate_full(config):
         'started_at_unix': started_unix, 'finished_at_unix': time.time(),
         'minimum_free_vram_fraction': minimum_free,
         'tf32_enabled': bool(torch.backends.cuda.matmul.allow_tf32),
+        'engine_precision': engine.engine_precision,
         'resolved_decoder_chunk': config['decoder_chunk'], 'resolved_decoder_graph': config['decoder_graph'],
         'timing_note': 'Generation and decode overlap when enabled; their durations are not additive.'}
     if not report['tf32_enabled']:
