@@ -18,7 +18,7 @@ SCHEDULER_KEYS = ['active_sequences', 'max_num_batched_tokens', 'max_model_len',
                   'max_cudagraph_capture_size', 'vllm_multiprocessing',
                   'pause_request_admission', 'async_scheduling', 'defer_cuda_init',
                   'vllm_multiprocessing_method', 'disable_engine_log_stats', 'compress_outputs',
-                  'skip_empty_gumbel_tiles']
+                  'skip_empty_gumbel_tiles', 'cache_package_distributions']
 
 
 def launch(root, config_path, name, phase):
@@ -116,6 +116,7 @@ def write_report(root, config, experiments, replay, state):
     for row in experiments:
         lines.append(f"{row['name']} | {row['state']} | {row.get('wall_seconds', 0):.3f} | {row.get('speedup_vs_hf', 0):.3f} | {row.get('speedup_vs_previous_candidate', 0):.3f} | {row.get('successes', '')} | {row.get('loss', {}).get('max_abs_difference', '')} | {row.get('eligible', False)}")
     lines += ['', 'Preferred coordinate bound: 0.01 A. Permissive comparison bound: 0.05 A. Exact graph/stereo/charge/H matching and TF32 stay enabled.',
+        'Any one-time package metadata cache build is recorded separately and added to the cold full wall for the strict target decision.',
         'Threshold exceedance counts, raw-coordinate RMSD/displacement distributions, bond-length drift and robust chiral-volume sign flips are in the JSON report.',
         'Validity is strict parser/graph agreement plus finite coordinates; geometry loss is paired with the scalar decoder on the SAME generated codes. HF and changed vLLM schedules may sample different token streams.',
         'The full input set remains the frozen 1,000 ChEMBL ligands, 1,000 attempts per ligand, four disjoint 250-ligand shards.',
@@ -175,6 +176,12 @@ def main():
         resolved['optimization_worker_limits'] = {**config.get('optimization_worker_limits', {}),
             **{e['name']: 250000 for e in config['full_experiments']}}
         resolved['environment_tag'] = name + '-generate'
+        metadata_preparation = 0.
+        if resolved.get('cache_package_distributions'):
+            cache = json.loads((root / 'results/package-distribution-cache-preparation.json').read_text())
+            if cache['sha256'] != resolved['package_distribution_cache_sha256']:
+                raise ValueError('Metadata-cache preparation receipt changed')
+            metadata_preparation = cache['native_scan_seconds']
         actual_path = root / 'resolved' / (name + '.json')
         atomic_json(actual_path, resolved)
         atomic_json(root / 'STATUS.json', {'state': 'running', 'phase': name, 'kind': 'generate',
@@ -194,6 +201,8 @@ def main():
         successes = sum(w['successes'] for w in workers)
         row = {'name': name, 'state': 'generation_complete', 'attempts': 1000000, 'successes': successes,
             'wall_seconds': wall, 'slurm_step_seconds': step_seconds,
+            'metadata_cache_preparation_seconds': metadata_preparation,
+            'wall_seconds_including_metadata_cache_preparation': wall + metadata_preparation,
             'successes_per_second': successes / wall,
             'speedup_vs_hf': config['hf_baseline_seconds'] / wall,
             'speedup_vs_previous_candidate': config['previous_candidate_seconds'] / wall,
@@ -222,7 +231,7 @@ def main():
                     and loss['max_abs_difference'] <= config['permissive_coordinate_atol']
                     and loss['robust_chiral_volume_sign_flips'] == 0
                     and successes / 1000000 >= config['reference_valid_fraction'] - config['valid_fraction_drop_limit']})
-            row['goal_reached'] = row['eligible'] and wall <= config['target_full_seconds']
+            row['goal_reached'] = row['eligible'] and wall + metadata_preparation <= config['target_full_seconds']
         atomic_json(root / 'results' / (name + '.json'), row)
         write_report(root, config, experiments, replay, 'running')
     achieved = any(r.get('goal_reached') for r in experiments)

@@ -127,3 +127,15 @@ checksummed saved tokens, plus its own repeated pass. A qualifying full 1M run
 still needs the complete scalar-reference loss audit. Microbenchmark speedups
 must never be described as full generation speedups. All source patches are
 process-local; the installed environment and earlier payloads remain unchanged.
+
+--metadata-cache stages a separate startup-only follow-up. Before any gate, the
+controller calls the native importlib.metadata.packages_distributions once and
+freezes its mapping, list order, Python environment and checksum. Workers use
+this result only while importing AutoTokenizer, then restore the native API;
+package version lookups and ordinary module imports remain native. Cache build
+time is recorded separately as one-time preparation. Cache read/verification and
+all remaining imports stay inside cold full timing. Reject another Python
+environment or a changed checksum. Require exact prior native tokens on the
+112-ligand panel and its own repeated panel before full 1M and scalar audit.
+The strict target includes the one-time metadata cache build as well as the full
+cold phase, so moving the scan into preparation cannot create a false pass.

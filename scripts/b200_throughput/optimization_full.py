@@ -115,6 +115,8 @@ def generate_full(config):
         'engine_precision': engine.engine_precision,
         'engine_runtime': engine.engine_runtime,
         'engine_sampler': engine.engine_sampler,
+        'package_distribution_cache_sha256': config.get('package_distribution_cache_sha256'),
+        'package_distribution_cache_hits': config.get('package_distribution_cache_hits', 0),
         'resolved_decoder_chunk': config['decoder_chunk'], 'resolved_decoder_graph': config['decoder_graph'],
         'timing_note': 'Generation and decode overlap when enabled; their durations are not additive.'}
     if not report['tf32_enabled']:

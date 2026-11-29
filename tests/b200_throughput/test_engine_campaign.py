@@ -9,7 +9,8 @@ from core import atomic_json, sha256
 
 @pytest.mark.parametrize('outcome', ['pass', 'step_failure', 'incomplete_coverage'])
 @pytest.mark.parametrize('host_bundle', [False, True])
-def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeypatch, outcome, host_bundle):
+@pytest.mark.parametrize('metadata_cache', [False, True])
+def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeypatch, outcome, host_bundle, metadata_cache):
     import optimization_engine_campaign as campaign
     root, previous = tmp_path / 'new', tmp_path / 'previous'
     rows = [{'topology_id': str(i)} for i in range(100)]
@@ -25,6 +26,7 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
         'source_manifest': 'manifest.json', 'source_root': str(tmp_path),
         'deployment_manifest': 'deployment.json', 'primary_hash': 'frozen',
         'validation_topology_ids': [r['topology_id'] for r in rows],
+        'cache_package_distributions': metadata_cache,
         'engine_variants': [{'name': 'mp_sync', 'overlap': host_bundle,
             'settings': {'vllm_multiprocessing': True, 'pause_request_admission': True,
                 **({'disable_engine_log_stats': True, 'compress_outputs': False,
@@ -36,6 +38,15 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
     monkeypatch.setattr(campaign, 'verify_deployment', lambda *args: None)
     monkeypatch.setattr(campaign, 'read_manifest', lambda *args: rows)
     monkeypatch.setattr(campaign, 'collect_budget', lambda *args: {'new_attempts_total': 200000})
+    import package_distribution_cache
+    prepared = []
+
+    def prepare(path):
+        prepared.append(path)
+        atomic_json(path, {'frozen': 'native package mapping'})
+        return {'path': str(path), 'sha256': sha256(path)}
+
+    monkeypatch.setattr(package_distribution_cache, 'prepare', prepare)
     started = []
 
     def launch(root, path, name, phase):
@@ -44,6 +55,8 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
         assert resolved['active_sequences'] == 2048
         assert resolved['pause_request_admission'] and resolved['async_scheduling'] == host_bundle
         assert resolved['experiment']['overlap'] == host_bundle
+        if metadata_cache:
+            assert resolved['package_distribution_cache_sha256'] == sha256(Path(resolved['package_distribution_cache_path']))
         if host_bundle:
             assert resolved['vllm_multiprocessing_method'] == 'fork' and resolved['defer_cuda_init']
             assert resolved['disable_engine_log_stats'] and not resolved['compress_outputs']
@@ -71,10 +84,13 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
         experiment = qualified['full_experiments'][0]
         assert experiment['decoder'] == 'batch256' and experiment['ligand_group_size'] == 2
         assert experiment['settings']['active_sequences'] == 2048
+        if metadata_cache:
+            assert qualified['package_distribution_cache_path'] == str(root / 'results/package-distributions.json')
     else:
         assert not started and not (root / 'qualified-full-config.json').exists()
         if outcome == 'step_failure':
             assert json.loads((root / 'STATUS.json').read_text())['state'] == 'no_engine_variant_passed'
+    assert len(prepared) == int(metadata_cache)
 
 
 @pytest.mark.parametrize('fault', [None, 'step_failure', 'numerical_failure', 'one_slow_gpu'])

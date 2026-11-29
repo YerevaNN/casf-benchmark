@@ -15,10 +15,12 @@ from core import Parser, atomic_json, read_manifest, sha256, store_ligand, topol
 from models import precision_setup
 from optimized_decoder import OptimizedDecoder
 from optimization_metrics import aggregate_loss, geometry_indices, paired_loss
+from package_distribution_cache import during_tokenizer_import
 
 
 def load(config):
-    from transformers import AutoTokenizer
+    with during_tokenizer_import(config):
+        from transformers import AutoTokenizer
     precision_setup()
     if config.get('defer_cuda_init', False):
         if torch.cuda.is_initialized():

@@ -34,6 +34,12 @@ def main():
         raise ValueError('Selected previous scheduler configuration changed')
     atomic_json(root / 'results/previous_best.json', {'report_sha256': sha256(previous / 'OPTIMIZATION_REPORT.json'),
         'previous_attempts': prior['budget']['new_attempts_total'], 'selected': best})
+    if config.get('cache_package_distributions') or best['resolved_scheduler'].get('cache_package_distributions'):
+        from package_distribution_cache import prepare
+        cache = prepare(root / 'results/package-distributions.json')
+        atomic_json(root / 'results/package-distribution-cache-preparation.json', cache)
+        config.update(cache_package_distributions=True, package_distribution_cache_path=cache['path'],
+                      package_distribution_cache_sha256=cache['sha256'])
     rows = read_manifest(Path(config['source_root']) / 'inputs/primary_1k.csv', config['primary_hash'])
     panel = set(config['validation_topology_ids'])
     if len(panel) < 100 or not panel <= {row['topology_id'] for row in rows}:

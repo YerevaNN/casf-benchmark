@@ -16,8 +16,11 @@ def main():
     parser.add_argument('--previous-root')
     parser.add_argument('--host-bundle', action='store_true')
     parser.add_argument('--masked-gumbel', action='store_true')
+    parser.add_argument('--metadata-cache', action='store_true')
     args = parser.parse_args()
-    if args.masked_gumbel:
+    if args.masked_gumbel and args.metadata_cache:
+        raise ValueError('Metadata-only comparison must inherit an already-qualified sampler')
+    if args.masked_gumbel or args.metadata_cache:
         args.host_bundle = True
     base, source = args.stage.parent, Path(__file__).parent
     config = json.loads((base / 'optimization-full-v2/config-full.json').read_text())
@@ -38,8 +41,12 @@ def main():
     if args.masked_gumbel:
         variants[0].update(name='full_masked_gumbel', require_prior_token_match=True)
         variants[0]['settings']['skip_empty_gumbel_tiles'] = True
+    if args.metadata_cache:
+        variants[0].update(name='full_metadata_cache', require_prior_token_match=True)
+        variants[0]['settings']['cache_package_distributions'] = True
     config.update({'optimization_root': root, 'previous_optimization_root': previous,
-        'profile_engine_group': args.host_bundle and not args.masked_gumbel,
+        'cache_package_distributions': args.metadata_cache,
+        'profile_engine_group': args.host_bundle and not (args.masked_gumbel or args.metadata_cache),
         'sampler_micro_gate': args.masked_gumbel,
         'reuse_allocation': args.reuse_allocation,
         'source_manifest': 'source-manifest-engine.json', 'engine_variants': variants,
@@ -59,7 +66,7 @@ def main():
         *(['export PYTORCH_NVML_BASED_CUDA_CHECK=1', 'export CUDA_DEVICE_ORDER=PCI_BUS_ID']
           if args.host_bundle else []),
         'if [[ "$2" == gate ]]; then',
-        f'  exec {python}' + (' -X importtime' if args.host_bundle and not args.masked_gumbel else '') +
+        f'  exec {python}' + (' -X importtime' if args.host_bundle and not (args.masked_gumbel or args.metadata_cache) else '') +
         f' {root}/code-engine/optimization_engine_gate.py "$1"', 'fi',
         'if [[ "$2" == micro ]]; then',
         f'  exec {python} {root}/code-engine/sampler_microbenchmark.py "$1"', 'fi',

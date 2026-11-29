@@ -85,6 +85,7 @@ def validate(config):
         'engine_precision': engine.engine_precision, 'captures': captures,
         'engine_sampler': getattr(engine, 'engine_sampler', None),
         'prior_engine_tokens_exact': bool(config.get('reference_gate_root')),
+        'package_distribution_cache_hits': config.get('package_distribution_cache_hits', 0),
         'wall_seconds_after_model_load': time.perf_counter() - began,
         'timing_note': 'Repeatability gate with parent profiling (and optional engine CUDA profiling) on the repeat pass first group; not a throughput benchmark.'}
     if config.get('defer_cuda_init', False):

@@ -39,6 +39,17 @@ def main():
         raise ValueError('Expected frozen 1,000-ligand workload')
     began, results = time.perf_counter(), []
     reference = config['reference']
+    references, read_bytes = {}, 0
+    read_limit = config.get('read_limit_bytes_per_second', 0)
+
+    def checked(path):
+        nonlocal read_bytes
+        arrays = load_checked(path)
+        # Checksum plus NPZ reads are bounded by two complete file reads.
+        read_bytes += 2 * path.stat().st_size
+        if read_limit:
+            time.sleep(max(0., began + read_bytes / read_limit - time.perf_counter()))
+        return arrays
     for candidate in config['candidates']:
         totals = {'attempts': 0, 'identical_token_sequences': 0, 'different_token_sequences': 0,
                   'status_mismatches': 0, 'status_mismatches_with_identical_tokens': 0}
@@ -47,8 +58,10 @@ def main():
             for row in rows[rank::4]:
                 ligand = row['topology_id']
                 relative = Path('workers') / f'rank-{rank}' / 'results'
-                left = load_checked(Path(reference['root']) / relative / reference['phase'] / (ligand + '.npz'))
-                right = load_checked(Path(candidate['root']) / relative / candidate['phase'] / (ligand + '.npz'))
+                if ligand not in references:
+                    references[ligand] = checked(Path(reference['root']) / relative / reference['phase'] / (ligand + '.npz'))
+                left = references[ligand]
+                right = checked(Path(candidate['root']) / relative / candidate['phase'] / (ligand + '.npz'))
                 if not np.array_equal(left['seeds'], right['seeds']):
                     raise ValueError('Per-attempt seed assignment changed: ' + ligand)
                 same = equal_sequences(left, right)
@@ -70,6 +83,7 @@ def main():
         print(json.dumps(results[-1]), flush=True)
     atomic_json(Path(config['output']), {'reference': reference, 'comparisons': results,
         'state': 'complete', 'new_qwen_attempts': 0, 'wall_seconds': time.perf_counter() - began,
+        'read_limit_bytes_per_second': read_limit,
         'note': 'Seeded replays are paired controls, not independent draws. Decoder loss compares the same codes.'})
 
 
