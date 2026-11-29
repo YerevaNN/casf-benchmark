@@ -122,13 +122,23 @@ class VLLM:
             request_ids = self.model.enqueue(requests, params, use_tqdm=False)
             if len(request_ids) != len(requests) or len(set(request_ids)) != len(request_ids):
                 raise RuntimeError('Queued request identities are incomplete or duplicated')
+            # enqueue returns internal IDs; RequestOutput uses the external ID.
+            # Read this mapping while scheduling is paused, before completion
+            # removes the request states from the output processor.
+            states = self.model.llm_engine.output_processor.request_states
+            try:
+                output_ids = [states[request_id].external_req_id for request_id in request_ids]
+            except KeyError as exc:
+                raise RuntimeError('Queued request state is missing before resume') from exc
+            if len(set(output_ids)) != len(output_ids):
+                raise RuntimeError('External request identities are duplicated')
             if not self.model.wake_up(tags=['scheduling']):
                 raise RuntimeError('Engine scheduling did not resume')
             completed = self.model.wait_for_completion(use_tqdm=False)
             by_id = {r.request_id: r for r in completed}
-            if len(by_id) != len(completed) or set(by_id) != set(request_ids):
+            if len(by_id) != len(completed) or set(by_id) != set(output_ids):
                 raise RuntimeError('Completed request identities differ from queued requests')
-            results = [by_id[request_id] for request_id in request_ids]
+            results = [by_id[request_id] for request_id in output_ids]
         else:
             results = self.model.generate(requests, params, use_tqdm=False)
         if self.model.llm_engine.has_unfinished_requests():

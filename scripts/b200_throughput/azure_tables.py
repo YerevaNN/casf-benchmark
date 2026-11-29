@@ -22,10 +22,11 @@ def queue_outputs(root, checkpoint):
                  'source-manifest-replay.json', 'source-manifest-full.json',
                  'SUBMITTED_REPLAY.json', 'SUBMITTED_FULL.json', 'ENGINE_GATE_REPORT.json',
                  'config-engine.json', 'qualified-full-config.json', 'source-identity-engine.json',
-                 'source-manifest-engine.json', 'SUBMITTED_ENGINE.json']:
+                 'source-manifest-engine.json', 'SUBMITTED_ENGINE.json',
+                 'STOPPED_SERIALIZATION.json', 'RECOVERY_PAUSED.json']:
         if (root / name).is_file():
             paths.add(root / name)
-    for directory in [root / name for name in ['results', 'diagnostics', 'validation-v2',
+    for directory in [root / name for name in ['results', 'diagnostics', 'failures', 'validation-v2',
             'resolved', 'inputs', 'baseline-provenance', 'figures', 'code-replay', 'code-full',
             'code-engine', 'azure-publisher']] + sorted((root / 'workers').glob('rank-*')):
         for path in directory.rglob('*'):

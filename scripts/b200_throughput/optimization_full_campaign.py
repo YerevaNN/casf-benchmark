@@ -27,6 +27,8 @@ def launch(root, config_path, name, phase):
         f'--output={root}/slurm/{name}-{phase}-%j-%t.out',
         f'--error={root}/slurm/{name}-{phase}-%j-%t.err',
         str(Path(__file__).parent / 'optimization_full_slot.sh'), str(config_path), phase]
+    if json.loads(Path(config_path).read_text()).get('reuse_allocation', False):
+        command.insert(1, '--overlap')
     began = time.perf_counter()
     result = subprocess.run(command, env=env)
     return result.returncode, time.perf_counter() - began

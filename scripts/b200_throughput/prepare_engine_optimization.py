@@ -12,6 +12,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--stage', type=Path, required=True)
     parser.add_argument('--root', default='/mnt/fs2/casf-chembl34/experiments/qwen-throughput-optimization-v3')
+    parser.add_argument('--reuse-allocation', action='store_true')
     args = parser.parse_args()
     base, source = args.stage.parent, Path(__file__).parent
     config = json.loads((base / 'optimization-full-v2/config-full.json').read_text())
@@ -24,6 +25,7 @@ def main():
         {'name': 'full_mp_async_admission', 'settings': {'vllm_multiprocessing': True,
         'pause_request_admission': True, 'async_scheduling': True}}]
     config.update({'optimization_root': root, 'previous_optimization_root': previous,
+        'reuse_allocation': args.reuse_allocation,
         'source_manifest': 'source-manifest-engine.json', 'engine_variants': variants,
         'optimization_worker_limits': {
             **{v['name']: 250000 for v in variants},

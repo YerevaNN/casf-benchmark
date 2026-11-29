@@ -58,6 +58,7 @@ def test_optimization_export_snapshots_provenance_and_excludes_cache_and_models(
              'code-engine/optimization_engine_gate.py': '# frozen repeatability gate\n',
              'config-engine.json': '{"pause_request_admission":true}\n',
              'ENGINE_GATE_REPORT.json': '{"gates":[]}\n',
+             'failures/setup.json': '{"error":"request mapping"}\n',
              'inputs/primary_1k.csv': 'topology_id\nligand\n',
              'figures/throughput.png': 'opaque image bytes',
              'baseline-provenance/source.json': '{}', 'cache/private.json': 'secret',

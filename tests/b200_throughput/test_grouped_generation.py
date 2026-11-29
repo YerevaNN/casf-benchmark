@@ -53,7 +53,8 @@ def test_grouped_generation_rejects_context_truncation_before_model_call(monkeyp
         engine.generate_many([top], 0, 1000)
 
 
-@pytest.mark.parametrize('fault', [None, 'duplicate_queue', 'missing_result', 'duplicate_result'])
+@pytest.mark.parametrize('fault', [None, 'duplicate_queue', 'missing_state', 'duplicate_external',
+                                  'missing_result', 'duplicate_result'])
 def test_paused_admission_restores_request_order_and_rejects_missing_outputs(monkeypatch, fault):
     module = model_module(monkeypatch)
     engine = module.VLLM.__new__(module.VLLM)
@@ -71,7 +72,7 @@ def test_paused_admission_restores_request_order_and_rejects_missing_outputs(mon
     def enqueue(requests, params, use_tqdm):
         assert calls == ['pause'] and len(requests) == len(params) == 4
         calls.append('enqueue')
-        return ['r3', 'r2', 'r1', 'r0'] if fault != 'duplicate_queue' else ['r0'] * 4
+        return [f'r{i}-abcd1234' for i in [3, 2, 1, 0]] if fault != 'duplicate_queue' else ['r0-abcd1234'] * 4
 
     def wake_up(**kw):
         assert kw == {'tags': ['scheduling']} and calls == ['pause', 'enqueue']
@@ -81,7 +82,7 @@ def test_paused_admission_restores_request_order_and_rejects_missing_outputs(mon
     def wait_for_completion(use_tqdm):
         assert calls == ['pause', 'enqueue', 'resume']
         calls.append('drain')
-        results = [SimpleNamespace(request_id=f'r{i}', outputs=[SimpleNamespace(
+        results = [SimpleNamespace(request_id=str(i), outputs=[SimpleNamespace(
             token_ids=[i], stop_reason=151672)]) for i in range(4)]
         if fault == 'missing_result':
             results.pop()
@@ -89,15 +90,19 @@ def test_paused_admission_restores_request_order_and_rejects_missing_outputs(mon
             results[-1] = results[0]
         return results
 
+    states = {f'r{i}-abcd1234': SimpleNamespace(external_req_id=str(i)) for i in range(4)}
+    if fault == 'missing_state': del states['r2-abcd1234']
+    if fault == 'duplicate_external': states['r2-abcd1234'].external_req_id = '0'
     engine.model = SimpleNamespace(sleep=sleep, enqueue=enqueue, wake_up=wake_up,
         wait_for_completion=wait_for_completion,
-        llm_engine=SimpleNamespace(has_unfinished_requests=lambda: False))
+        llm_engine=SimpleNamespace(has_unfinished_requests=lambda: False,
+            output_processor=SimpleNamespace(request_states=states)))
     tops = [SimpleNamespace(row={'topology_id': x, 'generator_prompt_smiles': 'C'})
             for x in ['first', 'second']]
     if fault:
-        with pytest.raises(RuntimeError, match='identities'):
+        with pytest.raises(RuntimeError, match='state is missing' if fault == 'missing_state' else 'identities'):
             engine.generate_many(tops, 0, 2)
-        if fault == 'duplicate_queue':
+        if fault in ['duplicate_queue', 'missing_state', 'duplicate_external']:
             assert calls == ['pause', 'enqueue']
     else:
         assert engine.generate_many(tops, 0, 2) == [
