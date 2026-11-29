@@ -70,16 +70,27 @@ class VLLM:
         os.environ['VLLM_FLOAT32_MATMUL_PRECISION'] = config['precision']['float32_matmul_precision']
         from vllm import LLM, SamplingParams
         self.config, self.tokenizer, self.params = config, tokenizer, SamplingParams
-        self.model = LLM(model=config['model_path'], skip_tokenizer_init=True, dtype='bfloat16', tensor_parallel_size=1, enable_prefix_caching=True, max_num_seqs=config['active_sequences'], max_model_len=config['max_model_len'], gpu_memory_utilization=config['gpu_memory_utilization'], generation_config='vllm', disable_log_stats=False)
+        options = {key: config[key] for key in ['max_num_batched_tokens', 'compilation_config',
+                   'cudagraph_capture_sizes', 'max_cudagraph_capture_size'] if key in config}
+        self.model = LLM(model=config['model_path'], skip_tokenizer_init=True, dtype='bfloat16', tensor_parallel_size=1, enable_prefix_caching=True, max_num_seqs=config['active_sequences'], max_model_len=config['max_model_len'], gpu_memory_utilization=config['gpu_memory_utilization'], generation_config='vllm', disable_log_stats=False, **options)
         precision_setup()
         if not torch.backends.cuda.matmul.allow_tf32 or torch.get_default_dtype() != torch.float32:
             raise RuntimeError('vLLM changed the required FP32/TF32 decoder precision')
 
     def generate(self, top, begin, count):
-        prompt = '[SMILES]' + top.row['generator_prompt_smiles'] + '[/SMILES]'
-        ids = self.tokenizer.encode(prompt, add_special_tokens=False)
-        params = [self.params(temperature=self.config['temperature'], top_p=self.config['top_p'], top_k=self.config['top_k'], _bad_words_token_ids=[[value] for value in self.config['suppress_tokens']], seed=attempt_seed(self.config['seed_base'], top.row['topology_id'], i), stop_token_ids=[151672], ignore_eos=True, max_tokens=self.config['max_new_tokens'], detokenize=False) for i in range(begin, begin + count)]
-        results = self.model.generate([{'prompt_token_ids': ids} for _ in params], params, use_tqdm=False)
+        return self.generate_many([top], begin, count)[0]
+
+    def generate_many(self, tops, begin, count):
+        requests, params = [], []
+        for top in tops:
+            prompt = '[SMILES]' + top.row['generator_prompt_smiles'] + '[/SMILES]'
+            ids = self.tokenizer.encode(prompt, add_special_tokens=False)
+            if len(ids) + self.config['max_new_tokens'] > self.config['max_model_len']:
+                raise ValueError('Prompt plus generation budget exceeds context limit')
+            for i in range(begin, begin + count):
+                requests.append({'prompt_token_ids': ids})
+                params.append(self.params(temperature=self.config['temperature'], top_p=self.config['top_p'], top_k=self.config['top_k'], _bad_words_token_ids=[[value] for value in self.config['suppress_tokens']], seed=attempt_seed(self.config['seed_base'], top.row['topology_id'], i), stop_token_ids=[151672], ignore_eos=True, max_tokens=self.config['max_new_tokens'], detokenize=False))
+        results = self.model.generate(requests, params, use_tqdm=False)
         if self.model.llm_engine.has_unfinished_requests():
             raise RuntimeError('vLLM returned before the generation boundary drained')
         generated = []
@@ -91,9 +102,9 @@ class VLLM:
             if output.stop_reason == 151672 and (not row or row[-1] != 151672):
                 row.append(151672)
             generated.append(row)
-        if len(generated) != count:
+        if len(generated) != count * len(tops):
             raise RuntimeError('Missing vLLM attempts')
-        return generated
+        return [generated[i * count:(i + 1) * count] for i in range(len(tops))]
 
     def reset_prefix_cache(self):
         if not self.model.reset_prefix_cache():

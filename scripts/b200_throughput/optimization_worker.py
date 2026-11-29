@@ -36,7 +36,7 @@ def load(config):
     tokenizer = AutoTokenizer.from_pretrained(config['model_path'], local_files_only=True, padding_side='left')
     tokenizer.pad_token = tokenizer.eos_token
     worker = root / 'workers' / f'rank-{rank}'
-    atomic_json(worker / 'environment.json', {'job_id': os.environ['SLURM_JOB_ID'],
+    atomic_json(worker / ('environment-' + config.get('environment_tag', 'replay') + '.json'), {'job_id': os.environ['SLURM_JOB_ID'],
         'gpu_uuid': str(torch.cuda.get_device_properties(0).uuid), 'gpu_name': torch.cuda.get_device_name(0),
         'torch': torch.__version__, 'tf32_enabled': torch.backends.cuda.matmul.allow_tf32,
         'config': config})

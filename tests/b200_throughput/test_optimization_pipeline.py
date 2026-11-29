@@ -1,0 +1,78 @@
+from contextlib import nullcontext
+import importlib.util
+import json
+from pathlib import Path
+import sys
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+
+@pytest.mark.parametrize('overlap', [False, True])
+@pytest.mark.parametrize('write_failure', [False, True])
+def test_full_pipeline_commits_ordered_mixed_outcomes_and_never_false_complete(tmp_path, monkeypatch, overlap, write_failure):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts/b200_throughput'))
+    from core import Topology, sha256
+    tops = [Topology({'topology_id': str(i), 'generator_prompt_smiles': 'C'}, ('[C]',), (0,), ('[C]',), '') for i in range(5)]
+    generated_groups = []
+
+    class Engine:
+        def __init__(self, *args): pass
+        def reset_prefix_cache(self): pass
+        def generate_many(self, group, begin, count):
+            generated_groups.append([t.row['topology_id'] for t in group])
+            return [[[j] for j in range(count)] for _ in group]
+
+    class Parser:
+        def __init__(self, *args): pass
+        def batch(self, ids, top):
+            return [('graph_mismatch' if row == [1] else 'ok', None) for row in ids], .001
+
+    class Decoder:
+        def __init__(self, *args): pass
+        def prepare(self, *args): pass
+        def batched(self, top, parsed):
+            xyz = np.zeros((len(parsed), 1, 3), np.float32)
+            xyz[[i for i, p in enumerate(parsed) if p[0] != 'ok']] = np.nan
+            return [p[0] for p in parsed], xyz, {'decode_seconds': .001}
+
+    class Memory:
+        def start(self): pass
+        def stop(self): return .1
+
+    fake_torch = SimpleNamespace(cuda=SimpleNamespace(Stream=lambda: object(),
+        stream=lambda stream: nullcontext(), current_stream=lambda: object()),
+        backends=SimpleNamespace(cuda=SimpleNamespace(matmul=SimpleNamespace(allow_tf32=True))))
+    monkeypatch.setitem(sys.modules, 'torch', fake_torch)
+    monkeypatch.setitem(sys.modules, 'models', SimpleNamespace(DeviceMemory=Memory, VLLM=Engine))
+    monkeypatch.setitem(sys.modules, 'optimized_decoder', SimpleNamespace(OptimizedDecoder=Decoder))
+    monkeypatch.setitem(sys.modules, 'optimization_worker', SimpleNamespace(load=lambda config: (tmp_path, None, tops, None)))
+    path = Path(__file__).resolve().parents[2] / 'scripts/b200_throughput/optimization_full.py'
+    spec = importlib.util.spec_from_file_location('mock_optimization_full', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(module, 'Parser', Parser)
+    config = {'experiment': {'name': 'trial', 'ligand_group_size': 2, 'overlap': overlap},
+        'optimization_worker_limits': {'trial': 15}, 'decoder_chunk': 4, 'decoder_graph': False,
+        'minimum_free_vram_fraction': .05, 'attempts_per_ligand': 3, 'seed_base': 123}
+    if write_failure:
+        def fail(*args): raise OSError('storage failed')
+        monkeypatch.setattr(module, 'store_ligand', fail)
+        with pytest.raises(OSError, match='storage failed'):
+            module.generate_full(config)
+        assert not (tmp_path / 'results/trial/COMPLETE.json').exists()
+    else:
+        report = module.generate_full(config)
+        assert report['attempts'] == 15 and report['successes'] == 10
+        assert report['failure_counts'] == {'graph_mismatch': 5}
+        assert report['ordered_ligand_ids'] == [str(i) for i in range(5)]
+        assert generated_groups == [['0', '1'], ['2', '3'], ['4']]
+        for i in range(5):
+            receipt = json.loads((tmp_path / f'results/trial/{i}.json').read_text())
+            assert receipt['sha256'] == sha256(tmp_path / f'results/trial/{i}.npz')
+            with np.load(tmp_path / f'results/trial/{i}.npz') as data:
+                assert data['attempt_index'].tolist() == [0, 1, 2]
+                assert data['status'].tolist() == ['ok', 'graph_mismatch', 'ok']
+    budget = json.loads((tmp_path / 'generation_budget.json').read_text())
+    assert budget['counts']['trial'] <= 15

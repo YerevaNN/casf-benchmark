@@ -40,3 +40,15 @@ def test_loss_detects_geometry_stereo_flip_and_status_loss():
 def test_loss_rejects_nonfinite_success():
     with pytest.raises(ValueError, match='nonfinite'):
         paired_loss(['ok'], np.full((1, 1, 3), np.nan), ['ok'], np.zeros((1, 1, 3)), [.05])
+
+
+def test_aligned_rmsd_removes_rigid_motion_but_preserves_reflection_error():
+    ref = np.asarray([[[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]]], np.float64)
+    rotation = np.asarray([[0, 1, 0], [-1, 0, 0], [0, 0, 1]])
+    _, arrays = paired_loss(['ok'], ref @ rotation + 3, ['ok'], ref, [.05])
+    assert arrays['conformer_rmsd'][0] > 1
+    assert arrays['aligned_conformer_rmsd'][0] == pytest.approx(0, abs=1e-7)
+    reflected = ref.copy()
+    reflected[:, :, 2] *= -1
+    _, arrays = paired_loss(['ok'], reflected, ['ok'], ref, [.05])
+    assert arrays['aligned_conformer_rmsd'][0] > .1
