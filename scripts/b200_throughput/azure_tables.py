@@ -20,12 +20,14 @@ def queue_outputs(root, checkpoint):
                  'OPTIMIZATION_REPORT.json', 'OPTIMIZATION_REPORT.txt', 'FINAL_OPTIMIZATION_ANALYSIS.txt',
                  'config-replay.json', 'config-full.json', 'source-identity-replay.json', 'source-identity-full.json',
                  'source-manifest-replay.json', 'source-manifest-full.json',
-                 'SUBMITTED_REPLAY.json', 'SUBMITTED_FULL.json']:
+                 'SUBMITTED_REPLAY.json', 'SUBMITTED_FULL.json', 'ENGINE_GATE_REPORT.json',
+                 'config-engine.json', 'qualified-full-config.json', 'source-identity-engine.json',
+                 'source-manifest-engine.json', 'SUBMITTED_ENGINE.json']:
         if (root / name).is_file():
             paths.add(root / name)
     for directory in [root / name for name in ['results', 'diagnostics', 'validation-v2',
             'resolved', 'inputs', 'baseline-provenance', 'figures', 'code-replay', 'code-full',
-            'azure-publisher']] + sorted((root / 'workers').glob('rank-*')):
+            'code-engine', 'azure-publisher']] + sorted((root / 'workers').glob('rank-*')):
         for path in directory.rglob('*'):
             if path.is_file() and path.suffix in TEXT_SUFFIXES | {'.npz', '.png'} and '.partial' not in path.name:
                 paths.add(path)
@@ -87,7 +89,8 @@ def upload(table, root, manifest, receipt_path):
                              'max_abs_difference', 'wall_seconds', 'passed', 'state', 'name', 'eligible',
                              'speedup_vs_hf', 'speedup_vs_previous_candidate', 'preferred_bound_passed',
                              'permissive_bound_passed', 'goal_reached', 'paired_valid',
-                             'robust_chiral_volume_sign_flips']:
+                             'robust_chiral_volume_sign_flips', 'token_repeat_exact',
+                             'eligible_for_full_run']:
                     value = document.get(name)
                     if isinstance(value, (str, bool, int, float)) and len(str(value)) < 4096:
                         entity['Metric_' + name] = value

@@ -54,7 +54,11 @@ def test_optimization_export_snapshots_provenance_and_excludes_cache_and_models(
     monkeypatch.delenv('AZURE_TABLE_ENDPOINT', raising=False)
     files = {'OPTIMIZATION_REPORT.json': '{"name":"trial","speedup_vs_hf":12.5,"goal_reached":false}',
              'config-full.json': '{}', 'resolved/trial.json': '{}',
-             'code-full/optimization_full.py': '# frozen source\n', 'inputs/primary_1k.csv': 'topology_id\nligand\n',
+             'code-full/optimization_full.py': '# frozen source\n',
+             'code-engine/optimization_engine_gate.py': '# frozen repeatability gate\n',
+             'config-engine.json': '{"pause_request_admission":true}\n',
+             'ENGINE_GATE_REPORT.json': '{"gates":[]}\n',
+             'inputs/primary_1k.csv': 'topology_id\nligand\n',
              'figures/throughput.png': 'opaque image bytes',
              'baseline-provenance/source.json': '{}', 'cache/private.json': 'secret',
              'model/weights.npz': 'large frozen weights', 'results/incomplete.json.partial': '{}'}

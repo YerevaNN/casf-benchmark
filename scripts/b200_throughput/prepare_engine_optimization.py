@@ -1,0 +1,67 @@
+"""Stage optional CPU-scheduling trials without changing the running payload."""
+import argparse
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+from core import atomic_json, sha256
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--stage', type=Path, required=True)
+    args = parser.parse_args()
+    base, source = args.stage.parent, Path(__file__).parent
+    config = json.loads((base / 'optimization-full-v2/config-full.json').read_text())
+    previous = config['optimization_root']
+    root = '/mnt/fs2/casf-chembl34/experiments/qwen-throughput-optimization-v3'
+    variants = [{'name': 'full_mp_sync_admission', 'settings': {'vllm_multiprocessing': True,
+        'pause_request_admission': True, 'async_scheduling': False}},
+        {'name': 'full_mp_async_admission', 'settings': {'vllm_multiprocessing': True,
+        'pause_request_admission': True, 'async_scheduling': True}}]
+    config.update({'optimization_root': root, 'previous_optimization_root': previous,
+        'source_manifest': 'source-manifest-engine.json', 'engine_variants': variants,
+        'optimization_worker_limits': {
+            **{v['name']: 250000 for v in variants},
+            **{v['name'] + '-gate-' + phase: 33000 for v in variants for phase in ['first', 'repeat']}}})
+    target = args.stage / 'code-engine'
+    target.mkdir(parents=True, exist_ok=True)
+    for path in source.iterdir():
+        if path.is_file() and path.suffix in ['.py', '.sh', '.sbatch']:
+            shutil.copy2(path, target / path.name)
+    for name in ['shared_storage_env.sh', 'toolchain_env.sh']:
+        shutil.copy2(base / 'deployment/code' / name, target / name)
+    python = '/mnt/fs2/casf-chembl34/node-runtime/b200-4c/envs/qwen-vllm/bin/python'
+    slot = '\n'.join(['#!/bin/bash', 'set -euo pipefail',
+        f'source {root}/code-engine/shared_storage_env.sh', f'source {root}/code-engine/toolchain_env.sh',
+        'if [[ "$2" == gate ]]; then',
+        f'  exec {python} {root}/code-engine/optimization_engine_gate.py "$1"', 'fi',
+        f'exec {python} {root}/code-engine/optimization_full.py --config "$1" --phase "$2"', ''])
+    (target / 'optimization_full_slot.sh').write_text(slot)
+    (target / 'optimization_full_slot.sh').chmod(0o755)
+    launch = (base / 'optimization-full-v2/code-full/optimization_full_launch.sbatch').read_text()
+    launch = launch.replace(previous, root).replace('/code-full', '/code-engine')
+    launch = launch.replace('qwen-full-opt-4g', 'qwen-engine-opt-4g').replace('/config-full.json', '/config-engine.json')
+    launch = launch.replace('/optimization_full_campaign.py', '/optimization_engine_campaign.py')
+    (target / 'optimization_engine_launch.sbatch').write_text(launch)
+    selection = base / 'optimization-results/results/decoder_selection.json'
+    if not selection.exists():
+        raise FileNotFoundError('Copy the completed decoder replay proof before staging')
+    (args.stage / 'results').mkdir(exist_ok=True)
+    shutil.copy2(selection, args.stage / 'results/decoder_selection.json')
+    atomic_json(args.stage / 'config-engine.json', config)
+    atomic_json(args.stage / 'source-identity-engine.json', {
+        'git_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source, text=True).strip(),
+        'new_large_artifact_copies': 0, 'expected_maximum_additional_attempts': 2448000,
+        'ledger_hard_ceiling': 2528000, 'previous_root': previous,
+        'authorization': 'User requested autonomous full-million throughput optimization until target.'})
+    atomic_json(args.stage / 'source-manifest-engine.json', {
+        str(path.relative_to(args.stage)): sha256(path) for path in args.stage.rglob('*')
+        if path.is_file() and path.name != 'source-manifest-engine.json'})
+    print(json.dumps({'stage': str(args.stage), 'conditional_full_trials': len(variants),
+                      'repeat_panel': len(config['validation_topology_ids'])}))
+
+
+if __name__ == '__main__':
+    main()

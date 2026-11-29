@@ -1,0 +1,69 @@
+import json
+from pathlib import Path
+import sys
+
+import pytest
+
+from core import atomic_json, sha256
+
+
+@pytest.mark.parametrize('outcome', ['pass', 'step_failure', 'incomplete_coverage'])
+def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeypatch, outcome):
+    import optimization_engine_campaign as campaign
+    root, previous = tmp_path / 'new', tmp_path / 'previous'
+    rows = [{'topology_id': str(i)} for i in range(100)]
+    atomic_json(previous / 'resolved/prior.json', {'active_sequences': 2048})
+    prior = {'state': 'further_optimization_needed', 'budget': {'new_attempts_total': 1000000},
+        'experiments': [{'name': 'prior', 'eligible': True, 'wall_seconds': 800,
+            'resolved_config_sha256': sha256(previous / 'resolved/prior.json'),
+            'resolved_scheduler': {'active_sequences': 2048},
+            'decoder': {'name': 'batch256'}, 'experiment': {'ligand_group_size': 2}}]}
+    atomic_json(previous / 'OPTIMIZATION_REPORT.json', prior)
+    atomic_json(root / 'manifest.json', {})
+    config = {'optimization_root': str(root), 'previous_optimization_root': str(previous),
+        'source_manifest': 'manifest.json', 'source_root': str(tmp_path),
+        'deployment_manifest': 'deployment.json', 'primary_hash': 'frozen',
+        'validation_topology_ids': [r['topology_id'] for r in rows],
+        'engine_variants': [{'name': 'mp_sync', 'settings': {'vllm_multiprocessing': True,
+            'pause_request_admission': True, 'async_scheduling': False}}]}
+    atomic_json(root / 'config.json', config)
+    monkeypatch.setenv('SLURM_JOB_ID', '123')
+    monkeypatch.setattr(sys, 'argv', ['campaign', str(root / 'config.json')])
+    monkeypatch.setattr(campaign, 'verify_deployment', lambda *args: None)
+    monkeypatch.setattr(campaign, 'read_manifest', lambda *args: rows)
+    monkeypatch.setattr(campaign, 'collect_budget', lambda *args: {'new_attempts_total': 200000})
+    started = []
+
+    def launch(root, path, name, phase):
+        assert phase == 'gate'
+        resolved = json.loads(path.read_text())
+        assert resolved['active_sequences'] == 2048
+        assert resolved['pause_request_admission'] and not resolved['async_scheduling']
+        if outcome == 'step_failure':
+            return 1, 10.
+        for rank in range(4):
+            expected = [r['topology_id'] for r in rows[rank::4]]
+            atomic_json(root / f'workers/rank-{rank}/results/mp_sync-gate.json', {
+                'state': 'passed', 'token_repeat_exact': True, 'ordered_ligand_ids': expected,
+                'attempts': 0 if outcome == 'incomplete_coverage' and rank == 2 else len(expected) * 2000,
+                'engine_precision': [{'gpu_uuid': f'gpu-{rank}'}]})
+        return 0, 10.
+
+    monkeypatch.setattr(campaign, 'launch', launch)
+    monkeypatch.setattr(campaign.subprocess, 'run', lambda command, **kw: started.append(command))
+    if outcome == 'incomplete_coverage':
+        with pytest.raises(ValueError, match='coverage'):
+            campaign.main()
+    else:
+        campaign.main()
+    if outcome == 'pass':
+        assert len(started) == 1
+        qualified = json.loads((root / 'qualified-full-config.json').read_text())
+        assert qualified['minimum_full_experiments'] == 1
+        experiment = qualified['full_experiments'][0]
+        assert experiment['decoder'] == 'batch256' and experiment['ligand_group_size'] == 2
+        assert experiment['settings']['active_sequences'] == 2048
+    else:
+        assert not started and not (root / 'qualified-full-config.json').exists()
+        if outcome == 'step_failure':
+            assert json.loads((root / 'STATUS.json').read_text())['state'] == 'no_engine_variant_passed'

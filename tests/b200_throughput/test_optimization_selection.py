@@ -19,6 +19,7 @@ def test_full_selection_leaves_room_for_qwen_when_replay_graph_pool_is_large(tmp
     config = {'optimization_root': str(tmp_path), 'source_root': str(tmp_path),
               'source_manifest': 'manifest.json', 'deployment_manifest': 'old.json',
               'maximum_decoder_graph_bytes': 32, 'minimum_full_experiments': 7,
+              'optimization_worker_limits': {'prior-repeat-gate': 33000},
               'full_experiments': [{'name': 'trial', 'ligand_group_size': 1, 'overlap': False}]}
     atomic_json(tmp_path / 'config.json', config)
     monkeypatch.setenv('SLURM_JOB_ID', '123')
@@ -35,6 +36,7 @@ def test_full_selection_leaves_room_for_qwen_when_replay_graph_pool_is_large(tmp
     resolved = json.loads((tmp_path / 'resolved/trial.json').read_text())
     assert selection['selected']['variant']['name'] == 'batch256'
     assert not resolved['decoder_graph'] and resolved['decoder_chunk'] == 256
+    assert resolved['optimization_worker_limits'] == {'prior-repeat-gate': 33000, 'trial': 250000}
 
 
 def test_overlap_reuses_exact_best_scheduler_without_leftover_capture_sizes(tmp_path, monkeypatch):

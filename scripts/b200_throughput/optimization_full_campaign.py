@@ -168,7 +168,8 @@ def main():
                 resolved['experiment']['ligand_group_size'] = best['experiment']['ligand_group_size']
         resolved['decoder_chunk'] = proof['variant']['chunk']
         resolved['decoder_graph'] = proof['variant']['graph']
-        resolved['optimization_worker_limits'] = {e['name']: 250000 for e in config['full_experiments']}
+        resolved['optimization_worker_limits'] = {**config.get('optimization_worker_limits', {}),
+            **{e['name']: 250000 for e in config['full_experiments']}}
         resolved['environment_tag'] = name + '-generate'
         actual_path = root / 'resolved' / (name + '.json')
         atomic_json(actual_path, resolved)
