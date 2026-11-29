@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import time
 import traceback
 
@@ -19,8 +20,24 @@ from optimization_metrics import aggregate_loss, geometry_indices, paired_loss
 def load(config):
     from transformers import AutoTokenizer
     precision_setup()
-    if torch.cuda.device_count() != 1 or 'B200' not in torch.cuda.get_device_name(0):
-        raise ValueError('Expected exactly one assigned B200')
+    if config.get('defer_cuda_init', False):
+        if torch.cuda.is_initialized():
+            raise RuntimeError('Parent CUDA initialized before deferred engine setup')
+        assigned = os.environ.get('CUDA_VISIBLE_DEVICES', '')
+        if not assigned or ',' in assigned:
+            raise ValueError('Expected exactly one assigned B200')
+        identity = subprocess.check_output(['nvidia-smi', '-i', assigned,
+            '--query-gpu=uuid,name', '--format=csv,noheader'], text=True).strip().splitlines()
+        if len(identity) != 1 or ', ' not in identity[0]:
+            raise ValueError('Cannot resolve assigned GPU without initializing CUDA')
+        uuid, name = identity[0].split(', ', 1)
+        if 'B200' not in name:
+            raise ValueError('Expected exactly one assigned B200')
+        config['preflight_gpu_uuid'] = uuid
+    else:
+        if torch.cuda.device_count() != 1 or 'B200' not in torch.cuda.get_device_name(0):
+            raise ValueError('Expected exactly one assigned B200')
+        uuid, name = str(torch.cuda.get_device_properties(0).uuid), torch.cuda.get_device_name(0)
     if any(not os.environ.get(k, '').startswith('/mnt/fs2/casf-chembl34/')
            for k in ['TMPDIR', 'HF_HOME', 'TORCH_HOME', 'CUDA_CACHE_PATH', 'VLLM_CACHE_ROOT']):
         raise ValueError('Cache/temp escaped shared project storage')
@@ -40,7 +57,7 @@ def load(config):
     tokenizer.pad_token = tokenizer.eos_token
     worker = root / 'workers' / f'rank-{rank}'
     atomic_json(worker / ('environment-' + config.get('environment_tag', 'replay') + '.json'), {'job_id': os.environ['SLURM_JOB_ID'],
-        'gpu_uuid': str(torch.cuda.get_device_properties(0).uuid), 'gpu_name': torch.cuda.get_device_name(0),
+        'gpu_uuid': uuid, 'gpu_name': name,
         'torch': torch.__version__, 'tf32_enabled': torch.backends.cuda.matmul.allow_tf32,
         'config': config})
     return worker, source / 'workers' / f'rank-{rank}', tops, tokenizer

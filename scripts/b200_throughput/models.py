@@ -4,6 +4,7 @@ from __future__ import annotations
 import time
 import threading
 import os
+import multiprocessing
 
 import numpy as np
 import torch
@@ -27,8 +28,43 @@ def engine_precision_state(worker=None):
 
 
 class ThroughputWorkerExtension:
+    def init_worker_extension(self):
+        if os.environ.get('THROUGHPUT_MONITOR_ENGINE_MEMORY') == '1':
+            self.throughput_memory = DeviceMemory()
+            self.throughput_memory.start()
+
+    def destroy_worker_extension(self):
+        if getattr(self, 'throughput_memory', None) is not None:
+            self.throughput_memory.stop()
+            self.throughput_memory = None
+
     def throughput_precision_state(self):
         return engine_precision_state()
+
+    def throughput_runtime_state(self):
+        return {'start_method': multiprocessing.get_start_method(),
+                'memory_monitor_active': getattr(self, 'throughput_memory', None) is not None}
+
+    def throughput_finish_memory(self):
+        value = self.throughput_memory.stop()
+        self.throughput_memory = None
+        return value
+
+    def throughput_profile_start(self):
+        self.throughput_profile = torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CUDA])
+        self.throughput_profile.start()
+
+    def throughput_profile_stop(self, directory):
+        from pathlib import Path
+        directory = Path(directory)
+        if not str(directory).startswith('/mnt/fs2/casf-chembl34/experiments/'):
+            raise ValueError('GPU profile escaped shared project storage')
+        self.throughput_profile.stop()
+        directory.mkdir(parents=True, exist_ok=True)
+        (directory / 'cuda-kernels.txt').write_text(self.throughput_profile.key_averages().table(
+            sort_by='self_cuda_time_total', row_limit=80))
+        self.throughput_profile.export_chrome_trace(str(directory / 'cuda-trace.json'))
+        self.throughput_profile = None
 
 
 class DeviceMemory:
@@ -81,13 +117,27 @@ class VLLM:
         # paper's high/TF32 setting when the engine shares this process.
         os.environ['VLLM_ENABLE_V1_MULTIPROCESSING'] = '1' if config.get('vllm_multiprocessing', False) else '0'
         os.environ['VLLM_FLOAT32_MATMUL_PRECISION'] = config['precision']['float32_matmul_precision']
+        method = config.get('vllm_multiprocessing_method')
+        if method is not None:
+            if (method != 'fork' or not config.get('defer_cuda_init')
+                    or not config.get('vllm_multiprocessing') or torch.cuda.is_initialized()):
+                raise RuntimeError('Fork requires a separate engine and an uninitialized parent CUDA runtime')
+            os.environ['VLLM_WORKER_MULTIPROC_METHOD'] = method
+        os.environ['THROUGHPUT_MONITOR_ENGINE_MEMORY'] = '1' if config.get('defer_cuda_init') else '0'
         from vllm import LLM, SamplingParams
+        if method == 'fork' and torch.cuda.is_initialized():
+            raise RuntimeError('vLLM import initialized CUDA before fork')
         self.config, self.tokenizer, self.params = config, tokenizer, SamplingParams
         options = {key: config[key] for key in ['max_num_batched_tokens', 'compilation_config',
                    'cudagraph_capture_sizes', 'max_cudagraph_capture_size', 'async_scheduling'] if key in config}
         if config.get('vllm_multiprocessing', False):
             options['worker_extension_cls'] = 'models.ThroughputWorkerExtension'
-        self.model = LLM(model=config['model_path'], skip_tokenizer_init=True, dtype='bfloat16', tensor_parallel_size=1, enable_prefix_caching=True, max_num_seqs=config['active_sequences'], max_model_len=config['max_model_len'], gpu_memory_utilization=config['gpu_memory_utilization'], generation_config='vllm', disable_log_stats=False, **options)
+        self.model = LLM(model=config['model_path'], skip_tokenizer_init=True, dtype='bfloat16', tensor_parallel_size=1, enable_prefix_caching=True, max_num_seqs=config['active_sequences'], max_model_len=config['max_model_len'], gpu_memory_utilization=config['gpu_memory_utilization'], generation_config='vllm', disable_log_stats=config.get('disable_engine_log_stats', False), **options)
+        self.engine_runtime = None
+        if method is not None:
+            self.engine_runtime = self.model.collective_rpc('throughput_runtime_state')
+            if self.engine_runtime != [{'start_method': method, 'memory_monitor_active': True}]:
+                raise RuntimeError('Engine did not use the required fork method and startup memory monitor')
         precision_setup()
         if not torch.backends.cuda.matmul.allow_tf32 or torch.get_default_dtype() != torch.float32:
             raise RuntimeError('vLLM changed the required FP32/TF32 decoder precision')
@@ -96,6 +146,8 @@ class VLLM:
         expected = {'tf32_enabled': True, 'float32_matmul_precision': 'high',
                     'default_dtype': 'torch.float32',
                     'gpu_uuid': str(torch.cuda.get_device_properties(0).uuid), 'cuda_device_count': 1}
+        if config.get('preflight_gpu_uuid', expected['gpu_uuid']) != expected['gpu_uuid']:
+            raise RuntimeError('Deferred NVML identity differs from the assigned CUDA GPU')
         if len(self.engine_precision) != 1 or self.engine_precision[0] != expected:
             raise RuntimeError('Engine worker changed required GPU or FP32/TF32 precision')
 

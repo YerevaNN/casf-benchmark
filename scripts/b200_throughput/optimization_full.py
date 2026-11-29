@@ -24,10 +24,16 @@ def generate_full(config):
     if (stage / 'COMPLETE.json').exists():
         raise RuntimeError('Refusing to repeat a completed full run')
     budget = Budget(root / 'generation_budget.json', config['optimization_worker_limits'])
-    parser, decoder = Parser(tokenizer), OptimizedDecoder(config)
+    parser = Parser(tokenizer)
+    if config.get('defer_cuda_init', False):
+        engine = VLLM(config, tokenizer)
+        decoder = OptimizedDecoder(config)
+    else:
+        decoder = OptimizedDecoder(config)
     memory = DeviceMemory()
     memory.start()
-    engine = VLLM(config, tokenizer)
+    if not config.get('defer_cuda_init', False):
+        engine = VLLM(config, tokenizer)
     decoder.prepare(tops, config['decoder_chunk'], config['decoder_graph'])
     engine.reset_prefix_cache()
     loaded = time.perf_counter() - cold
@@ -48,7 +54,8 @@ def generate_full(config):
                 metrics.update({'parse_seconds': parsing, 'generation_group_seconds': seconds,
                     'generation_group_size': len(group), 'generation_group_interval': interval,
                     'generation_seed_mode': 'per_attempt_seed', 'hf_batch_size': None})
-                result.append(store_ligand(stage, top, ids, statuses, xyz, metrics, config['seed_base']))
+                result.append(store_ligand(stage, top, ids, statuses, xyz, metrics, config['seed_base'],
+                                           compressed=config.get('compress_outputs', True)))
         return result
 
     def collect(future):
@@ -73,7 +80,8 @@ def generate_full(config):
             generation_seconds += seconds
             for top, ids in zip(group, generated):
                 save_tokens(root / 'captures' / name / top.row['topology_id'] /
-                            f"0000-{config['attempts_per_ligand']:04d}.npz", ids)
+                            f"0000-{config['attempts_per_ligand']:04d}.npz", ids,
+                            compressed=config.get('compress_outputs', True))
             arguments = (group, generated, [generation_begin, generation_end], seconds)
             if stream is not None:
                 pending.append(decoder_worker.submit(process, *arguments))
@@ -86,6 +94,11 @@ def generate_full(config):
     if [r['topology_id'] for r in records] != [t.row['topology_id'] for t in tops]:
         raise ValueError('Committed ligand order or coverage changed')
     minimum_free = memory.stop()
+    if config.get('defer_cuda_init', False):
+        child_minima = engine.model.collective_rpc('throughput_finish_memory')
+        if len(child_minima) != 1 or not 0 <= child_minima[0] <= 1:
+            raise RuntimeError('Missing device-wide startup memory coverage')
+        minimum_free = min(minimum_free, child_minima[0])
     if minimum_free < config['minimum_free_vram_fraction']:
         raise RuntimeError('Device-wide free-VRAM floor failed')
     report = {'state': 'complete', 'experiment': config['experiment'], 'attempts': len(tops) * config['attempts_per_ligand'],
@@ -100,6 +113,7 @@ def generate_full(config):
         'minimum_free_vram_fraction': minimum_free,
         'tf32_enabled': bool(torch.backends.cuda.matmul.allow_tf32),
         'engine_precision': engine.engine_precision,
+        'engine_runtime': engine.engine_runtime,
         'resolved_decoder_chunk': config['decoder_chunk'], 'resolved_decoder_graph': config['decoder_graph'],
         'timing_note': 'Generation and decode overlap when enabled; their durations are not additive.'}
     if not report['tf32_enabled']:

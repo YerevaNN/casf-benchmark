@@ -8,7 +8,8 @@ from core import atomic_json, sha256
 
 
 @pytest.mark.parametrize('outcome', ['pass', 'step_failure', 'incomplete_coverage'])
-def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeypatch, outcome):
+@pytest.mark.parametrize('host_bundle', [False, True])
+def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeypatch, outcome, host_bundle):
     import optimization_engine_campaign as campaign
     root, previous = tmp_path / 'new', tmp_path / 'previous'
     rows = [{'topology_id': str(i)} for i in range(100)]
@@ -16,7 +17,7 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
     prior = {'state': 'further_optimization_needed', 'budget': {'new_attempts_total': 1000000},
         'experiments': [{'name': 'prior', 'eligible': True, 'wall_seconds': 800,
             'resolved_config_sha256': sha256(previous / 'resolved/prior.json'),
-            'resolved_scheduler': {'active_sequences': 2048},
+            'resolved_scheduler': {'active_sequences': 2048, 'async_scheduling': True},
             'decoder': {'name': 'batch256'}, 'experiment': {'ligand_group_size': 2}}]}
     atomic_json(previous / 'OPTIMIZATION_REPORT.json', prior)
     atomic_json(root / 'manifest.json', {})
@@ -24,8 +25,11 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
         'source_manifest': 'manifest.json', 'source_root': str(tmp_path),
         'deployment_manifest': 'deployment.json', 'primary_hash': 'frozen',
         'validation_topology_ids': [r['topology_id'] for r in rows],
-        'engine_variants': [{'name': 'mp_sync', 'settings': {'vllm_multiprocessing': True,
-            'pause_request_admission': True, 'async_scheduling': False}}]}
+        'engine_variants': [{'name': 'mp_sync', 'overlap': host_bundle,
+            'settings': {'vllm_multiprocessing': True, 'pause_request_admission': True,
+                **({'disable_engine_log_stats': True, 'compress_outputs': False,
+                    'defer_cuda_init': True, 'vllm_multiprocessing_method': 'fork'}
+                   if host_bundle else {'async_scheduling': False})}}]}
     atomic_json(root / 'config.json', config)
     monkeypatch.setenv('SLURM_JOB_ID', '123')
     monkeypatch.setattr(sys, 'argv', ['campaign', str(root / 'config.json')])
@@ -38,7 +42,11 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
         assert phase == 'gate'
         resolved = json.loads(path.read_text())
         assert resolved['active_sequences'] == 2048
-        assert resolved['pause_request_admission'] and not resolved['async_scheduling']
+        assert resolved['pause_request_admission'] and resolved['async_scheduling'] == host_bundle
+        assert resolved['experiment']['overlap'] == host_bundle
+        if host_bundle:
+            assert resolved['vllm_multiprocessing_method'] == 'fork' and resolved['defer_cuda_init']
+            assert resolved['disable_engine_log_stats'] and not resolved['compress_outputs']
         if outcome == 'step_failure':
             return 1, 10.
         for rank in range(4):

@@ -183,13 +183,13 @@ def unpack_ids(values, offsets):
     return [values[a:b].tolist() for a, b in zip(offsets[:-1], offsets[1:])]
 
 
-def save_tokens(path, ids):
+def save_tokens(path, ids, compressed=True):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     values, offsets = pack_ids(ids)
     tmp = path.with_suffix('.partial')
     with tmp.open('wb') as f:
-        np.savez_compressed(f, ids=values, offsets=offsets)
+        (np.savez_compressed if compressed else np.savez)(f, ids=values, offsets=offsets)
         f.flush()
         os.fsync(f.fileno())
     os.replace(tmp, path)
@@ -200,7 +200,7 @@ def load_tokens(path):
         return unpack_ids(d['ids'], d['offsets'])
 
 
-def store_ligand(directory, top, ids, statuses, coords, metrics, seed_base):
+def store_ligand(directory, top, ids, statuses, coords, metrics, seed_base, compressed=True):
     started = time.perf_counter()
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
@@ -219,7 +219,7 @@ def store_ligand(directory, top, ids, statuses, coords, metrics, seed_base):
     seeds = np.asarray([attempt_seed(seed_base, name, (i // batch_size) * batch_size if batch_size else i) for i in range(len(ids))], dtype=np.int64)
     tmp = path.with_suffix('.partial')
     with tmp.open('wb') as f:
-        np.savez_compressed(f, ids=values, offsets=offsets, status=np.asarray(statuses, dtype='U24'), coordinates=coords, attempt_index=np.arange(len(ids)), seeds=seeds)
+        (np.savez_compressed if compressed else np.savez)(f, ids=values, offsets=offsets, status=np.asarray(statuses, dtype='U24'), coordinates=coords, attempt_index=np.arange(len(ids)), seeds=seeds)
         f.flush()
         os.fsync(f.fileno())
     os.replace(tmp, path)
@@ -227,7 +227,7 @@ def store_ligand(directory, top, ids, statuses, coords, metrics, seed_base):
     with np.load(path, allow_pickle=False) as d:
         if d['coordinates'].tobytes() != coords.tobytes() or not np.array_equal(d['ids'], values):
             raise ValueError('Lossless storage verification failed')
-    result = {'topology_id': name, 'smiles': top.row['generator_prompt_smiles'], 'attempts': len(ids), 'successes': statuses.count('ok'), 'failure_counts': {s: statuses.count(s) for s in set(statuses) if s != 'ok'}, 'sha256': sha256(path), 'bytes': path.stat().st_size, 'metrics': metrics}
+    result = {'topology_id': name, 'smiles': top.row['generator_prompt_smiles'], 'attempts': len(ids), 'successes': statuses.count('ok'), 'failure_counts': {s: statuses.count(s) for s in set(statuses) if s != 'ok'}, 'sha256': sha256(path), 'bytes': path.stat().st_size, 'compressed': compressed, 'metrics': metrics}
     result['metrics']['compress_write_verify_seconds'] = time.perf_counter() - started
     result['metrics']['storage_interval'] = [started, time.perf_counter()]
     atomic_json(receipt, result)

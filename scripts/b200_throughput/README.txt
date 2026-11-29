@@ -100,3 +100,16 @@ per ligand, charges both passes, retains every group's tokens before comparing,
 and rejects any same-seed difference. Separate engine workers must also report
 FP32 default dtype and high/TF32 precision. The repeat pass profiles the parent
 on one warmed group; those gate timings are not throughput results.
+
+prepare_engine_optimization.py --host-bundle --previous-root ROOT stages one
+combined follow-up using the fastest eligible completed engine mode from ROOT.
+It disables per-token engine statistics, writes lossless uncompressed NPZ arrays,
+overlaps decode/storage, and defers parent CUDA initialization to permit fork.
+Fork is rejected if parent CUDA is already initialized, if NVML/CUDA GPU identity
+differs, or if the engine reports another start method. The worker extension
+starts device-wide VRAM monitoring before model loading; both child and parent
+minima must pass the original floor. These optional settings leave the defaults
+unchanged. The same 112-ligand repeatability panel is mandatory before 1M timing.
+CUDA and parent CPU profiles on the repeat pass first group are diagnostic only;
+the subsequent cold full run contains no profiler. Shared storage, fixed seeds,
+TF32, BF16 Qwen, FP32 decoding and exact ordered molecular checks stay required.

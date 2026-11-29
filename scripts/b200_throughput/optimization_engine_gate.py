@@ -36,19 +36,25 @@ def validate(config):
             for top in group:
                 budget.reserve(phase, top.row['topology_id'], 0, config['attempts_per_ligand'])
             profile = cProfile.Profile() if repeat and begin == 0 else None
+            gpu_profile = profile is not None and config.get('profile_engine_group', False)
+            profile_dir = root / 'results' / (name + '-profile')
+            if gpu_profile:
+                engine.model.collective_rpc('throughput_profile_start')
             if profile is not None:
                 profile.enable()
             try:
                 generated = engine.generate_many(group, 0, config['attempts_per_ligand'])
             finally:
+                if gpu_profile:
+                    engine.model.collective_rpc('throughput_profile_stop', args=(str(profile_dir),))
                 if profile is not None:
                     profile.disable()
-                    profile_dir = root / 'results' / (name + '-profile')
                     profile_dir.mkdir(parents=True, exist_ok=True)
                     with (profile_dir / 'parent-cumulative.txt').open('w') as stream:
                         pstats.Stats(profile, stream=stream).strip_dirs().sort_stats('cumulative').print_stats(50)
             for top, ids in zip(group, generated):
-                save_tokens(root / 'captures' / phase / top.row['topology_id'] / '0000-1000.npz', ids)
+                save_tokens(root / 'captures' / phase / top.row['topology_id'] / '0000-1000.npz', ids,
+                            compressed=config.get('compress_outputs', True))
             for top, ids in zip(group, generated):
                 ligand = top.row['topology_id']
                 path = root / 'captures' / phase / ligand / '0000-1000.npz'
@@ -68,7 +74,15 @@ def validate(config):
         'token_repeat_exact': True, 'parser_status_counts_both_passes': dict(statuses),
         'engine_precision': engine.engine_precision, 'captures': captures,
         'wall_seconds_after_model_load': time.perf_counter() - began,
-        'timing_note': 'Repeatability gate with parent profiling on the repeat pass first group; not a throughput benchmark.'}
+        'timing_note': 'Repeatability gate with parent profiling (and optional engine CUDA profiling) on the repeat pass first group; not a throughput benchmark.'}
+    if config.get('defer_cuda_init', False):
+        report['engine_runtime'] = engine.engine_runtime
+        minimum = engine.model.collective_rpc('throughput_finish_memory')
+        if len(minimum) != 1 or not 0 <= minimum[0] <= 1:
+            raise RuntimeError('Missing startup memory coverage')
+        report['minimum_free_vram_fraction'] = minimum[0]
+        if minimum[0] < config['minimum_free_vram_fraction']:
+            raise RuntimeError('Device-wide free-VRAM floor failed during repeatability gate')
     atomic_json(root / 'results' / (name + '.json'), report)
 
 

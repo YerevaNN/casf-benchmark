@@ -13,10 +13,13 @@ def main():
     parser.add_argument('--stage', type=Path, required=True)
     parser.add_argument('--root', default='/mnt/fs2/casf-chembl34/experiments/qwen-throughput-optimization-v3')
     parser.add_argument('--reuse-allocation', action='store_true')
+    parser.add_argument('--previous-root')
+    parser.add_argument('--host-bundle', action='store_true')
     args = parser.parse_args()
     base, source = args.stage.parent, Path(__file__).parent
     config = json.loads((base / 'optimization-full-v2/config-full.json').read_text())
-    previous = config['optimization_root']
+    template_root = config['optimization_root']
+    previous = args.previous_root or template_root
     root = args.root
     if not root.startswith('/mnt/fs2/casf-chembl34/experiments/') or root == previous:
         raise ValueError('Engine trials require a separate shared-project experiment root')
@@ -24,7 +27,13 @@ def main():
         'pause_request_admission': True, 'async_scheduling': False}},
         {'name': 'full_mp_async_admission', 'settings': {'vllm_multiprocessing': True,
         'pause_request_admission': True, 'async_scheduling': True}}]
+    if args.host_bundle:
+        variants = [{'name': 'full_host_bundle', 'overlap': True, 'settings': {
+            'vllm_multiprocessing': True, 'pause_request_admission': True,
+            'defer_cuda_init': True, 'vllm_multiprocessing_method': 'fork',
+            'disable_engine_log_stats': True, 'compress_outputs': False}}]
     config.update({'optimization_root': root, 'previous_optimization_root': previous,
+        'profile_engine_group': args.host_bundle,
         'reuse_allocation': args.reuse_allocation,
         'source_manifest': 'source-manifest-engine.json', 'engine_variants': variants,
         'optimization_worker_limits': {
@@ -40,13 +49,16 @@ def main():
     python = '/mnt/fs2/casf-chembl34/node-runtime/b200-4c/envs/qwen-vllm/bin/python'
     slot = '\n'.join(['#!/bin/bash', 'set -euo pipefail',
         f'source {root}/code-engine/shared_storage_env.sh', f'source {root}/code-engine/toolchain_env.sh',
+        *(['export PYTORCH_NVML_BASED_CUDA_CHECK=1', 'export CUDA_DEVICE_ORDER=PCI_BUS_ID']
+          if args.host_bundle else []),
         'if [[ "$2" == gate ]]; then',
-        f'  exec {python} {root}/code-engine/optimization_engine_gate.py "$1"', 'fi',
+        f'  exec {python}' + (' -X importtime' if args.host_bundle else '') +
+        f' {root}/code-engine/optimization_engine_gate.py "$1"', 'fi',
         f'exec {python} {root}/code-engine/optimization_full.py --config "$1" --phase "$2"', ''])
     (target / 'optimization_full_slot.sh').write_text(slot)
     (target / 'optimization_full_slot.sh').chmod(0o755)
     launch = (base / 'optimization-full-v2/code-full/optimization_full_launch.sbatch').read_text()
-    launch = launch.replace(previous, root).replace('/code-full', '/code-engine')
+    launch = launch.replace(template_root, root).replace('/code-full', '/code-engine')
     launch = launch.replace('qwen-full-opt-4g', 'qwen-engine-opt-4g').replace('/config-full.json', '/config-engine.json')
     launch = launch.replace('/optimization_full_campaign.py', '/optimization_engine_campaign.py')
     (target / 'optimization_engine_launch.sbatch').write_text(launch)
@@ -58,8 +70,9 @@ def main():
     atomic_json(args.stage / 'config-engine.json', config)
     atomic_json(args.stage / 'source-identity-engine.json', {
         'git_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source, text=True).strip(),
-        'new_large_artifact_copies': 0, 'expected_maximum_additional_attempts': 2448000,
-        'ledger_hard_ceiling': 2528000, 'previous_root': previous,
+        'new_large_artifact_copies': 0,
+        'expected_maximum_additional_attempts': len(variants) * (1000000 + len(config['validation_topology_ids']) * 2000),
+        'ledger_hard_ceiling': len(variants) * (1000000 + 33000 * 4 * 2), 'previous_root': previous,
         'authorization': 'User requested autonomous full-million throughput optimization until target.'})
     atomic_json(args.stage / 'source-manifest-engine.json', {
         str(path.relative_to(args.stage)): sha256(path) for path in args.stage.rglob('*')

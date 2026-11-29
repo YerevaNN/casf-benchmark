@@ -10,17 +10,22 @@ import pytest
 
 
 @pytest.mark.parametrize('overlap', [False, True])
+@pytest.mark.parametrize('deferred', [False, True])
 @pytest.mark.parametrize('failure', ['none', 'write', 'space'])
-def test_full_pipeline_commits_ordered_mixed_outcomes_and_never_false_complete(tmp_path, monkeypatch, overlap, failure):
+def test_full_pipeline_commits_ordered_mixed_outcomes_and_never_false_complete(tmp_path, monkeypatch, overlap, deferred, failure):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts/b200_throughput'))
     from core import Topology, sha256
     tops = [Topology({'topology_id': str(i), 'generator_prompt_smiles': 'C'}, ('[C]',), (0,), ('[C]',), '') for i in range(5)]
     generated_groups = []
+    initialization = []
 
     class Engine:
+        engine_runtime = None
         engine_precision = [{'tf32_enabled': True, 'float32_matmul_precision': 'high',
                              'default_dtype': 'torch.float32'}]
-        def __init__(self, *args): pass
+        def __init__(self, *args):
+            initialization.append('engine')
+            self.model = SimpleNamespace(collective_rpc=lambda method: [.08])
         def reset_prefix_cache(self): pass
         def generate_many(self, group, begin, count):
             generated_groups.append([t.row['topology_id'] for t in group])
@@ -32,7 +37,7 @@ def test_full_pipeline_commits_ordered_mixed_outcomes_and_never_false_complete(t
             return [('graph_mismatch' if row == [1] else 'ok', None) for row in ids], .001
 
     class Decoder:
-        def __init__(self, *args): pass
+        def __init__(self, *args): initialization.append('decoder')
         def prepare(self, *args): pass
         def batched(self, top, parsed):
             xyz = np.zeros((len(parsed), 1, 3), np.float32)
@@ -56,6 +61,7 @@ def test_full_pipeline_commits_ordered_mixed_outcomes_and_never_false_complete(t
     spec.loader.exec_module(module)
     monkeypatch.setattr(module, 'Parser', Parser)
     config = {'experiment': {'name': 'trial', 'ligand_group_size': 2, 'overlap': overlap},
+        'defer_cuda_init': deferred, 'compress_outputs': not deferred,
         'optimization_worker_limits': {'trial': 15}, 'decoder_chunk': 4, 'decoder_graph': False,
         'minimum_free_vram_fraction': .05, 'attempts_per_ligand': 3, 'seed_base': 123, 'storage_floor_bytes': 1}
     if failure == 'space':
@@ -67,13 +73,15 @@ def test_full_pipeline_commits_ordered_mixed_outcomes_and_never_false_complete(t
         assert not (tmp_path / 'results/trial/COMPLETE.json').exists()
         return
     if failure == 'write':
-        def fail(*args): raise OSError('storage failed')
+        def fail(*args, **kwargs): raise OSError('storage failed')
         monkeypatch.setattr(module, 'store_ligand', fail)
         with pytest.raises(OSError, match='storage failed'):
             module.generate_full(config)
         assert not (tmp_path / 'results/trial/COMPLETE.json').exists()
     else:
         report = module.generate_full(config)
+        assert initialization == (['engine', 'decoder'] if deferred else ['decoder', 'engine'])
+        assert report['minimum_free_vram_fraction'] == (.08 if deferred else .1)
         assert report['attempts'] == 15 and report['successes'] == 10
         assert report['failure_counts'] == {'graph_mismatch': 5}
         assert report['ordered_ligand_ids'] == [str(i) for i in range(5)]

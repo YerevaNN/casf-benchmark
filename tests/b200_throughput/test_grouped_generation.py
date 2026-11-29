@@ -147,3 +147,50 @@ def test_separate_engine_must_report_assigned_gpu_and_required_precision(monkeyp
         assert engine.engine_precision[0]['gpu_uuid'] == 'GPU-owned'
     assert observed['async_scheduling'] is False
     assert observed['worker_extension_cls'] == 'models.ThroughputWorkerExtension'
+
+
+@pytest.mark.parametrize('fault', [None, 'initialized_cuda', 'import_initializes_cuda',
+                                  'child_spawned', 'missing_monitor', 'nvml_mismatch'])
+def test_fork_rejects_unsafe_parent_or_unverified_child(monkeypatch, fault):
+    module = model_module(monkeypatch)
+    initialized = [fault == 'initialized_cuda']
+    dtype = 'torch.float32'
+    module.torch = SimpleNamespace(set_float32_matmul_precision=lambda *a: None,
+        get_float32_matmul_precision=lambda: 'high', get_default_dtype=lambda: dtype,
+        float32=dtype, backends=SimpleNamespace(cuda=SimpleNamespace(
+            matmul=SimpleNamespace(allow_tf32=True)), cudnn=SimpleNamespace()),
+        cuda=SimpleNamespace(is_initialized=lambda: initialized[0],
+            get_device_properties=lambda i: SimpleNamespace(uuid='GPU-owned'), device_count=lambda: 1))
+    observed = {}
+
+    def rpc(method):
+        if method == 'throughput_runtime_state':
+            return [{'start_method': 'spawn' if fault == 'child_spawned' else 'fork',
+                     'memory_monitor_active': fault != 'missing_monitor'}]
+        assert method == 'throughput_precision_state'
+        return [module.engine_precision_state()]
+
+    def llm(**kwargs):
+        observed.update(kwargs)
+        return SimpleNamespace(collective_rpc=rpc)
+
+    class FakeVllm:
+        def __getattr__(self, name):
+            if fault == 'import_initializes_cuda': initialized[0] = True
+            return llm if name == 'LLM' else object
+
+    monkeypatch.setitem(sys.modules, 'vllm', FakeVllm())
+    config = {'vllm_multiprocessing': True, 'vllm_multiprocessing_method': 'fork',
+        'defer_cuda_init': True, 'disable_engine_log_stats': True,
+        'preflight_gpu_uuid': 'GPU-other' if fault == 'nvml_mismatch' else 'GPU-owned',
+        'precision': {'float32_matmul_precision': 'high'}, 'model_path': 'frozen-model',
+        'active_sequences': 2048, 'max_model_len': 2048, 'gpu_memory_utilization': .7}
+    if fault:
+        with pytest.raises(RuntimeError): module.VLLM(config, None)
+        if fault in ['initialized_cuda', 'import_initializes_cuda']: assert not observed
+    else:
+        engine = module.VLLM(config, None)
+        assert engine.engine_runtime == [{'start_method': 'fork', 'memory_monitor_active': True}]
+        assert observed['disable_log_stats'] is True
+        assert module.os.environ['VLLM_WORKER_MULTIPROC_METHOD'] == 'fork'
+        assert module.os.environ['THROUGHPUT_MONITOR_ENGINE_MEMORY'] == '1'
