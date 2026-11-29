@@ -13,6 +13,10 @@ from campaign import verify_deployment
 from core import atomic_json, read_manifest, sha256
 from optimization_metrics import aggregate_loss
 
+SCHEDULER_KEYS = ['active_sequences', 'max_num_batched_tokens', 'max_model_len',
+                  'gpu_memory_utilization', 'cudagraph_capture_sizes', 'compilation_config',
+                  'max_cudagraph_capture_size']
+
 
 def launch(root, config_path, name, phase):
     env = dict(os.environ)
@@ -157,6 +161,8 @@ def main():
             previous = [r for r in experiments if r.get('eligible')]
             if previous:
                 best = min(previous, key=lambda r: r['wall_seconds'])
+                for key in SCHEDULER_KEYS:
+                    resolved.pop(key, None)
                 resolved.update(best['resolved_scheduler'])
                 resolved['experiment']['ligand_group_size'] = best['experiment']['ligand_group_size']
         resolved['decoder_chunk'] = proof['variant']['chunk']
@@ -186,8 +192,7 @@ def main():
             'speedup_vs_hf': config['hf_baseline_seconds'] / wall,
             'speedup_vs_previous_candidate': config['previous_candidate_seconds'] / wall,
             'experiment': resolved['experiment'],
-            'resolved_scheduler': {k: resolved[k] for k in ['active_sequences', 'max_num_batched_tokens',
-                'max_model_len', 'gpu_memory_utilization', 'cudagraph_capture_sizes'] if k in resolved},
+            'resolved_scheduler': {k: resolved[k] for k in SCHEDULER_KEYS if k in resolved},
             'decoder': proof['variant'], 'workers': workers,
             'failure_counts': dict(sum((Counter(w['failure_counts']) for w in workers), Counter())),
             'resolved_config_sha256': sha256(actual_path)}
