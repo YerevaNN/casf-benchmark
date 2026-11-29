@@ -112,8 +112,8 @@ class Decoder:
 
     def _buffer(self, width, atoms):
         key = width, atoms
-        if key not in self.buffers:
-            n = self.config['decoder_chunk']
+        n = self.config['decoder_chunk']
+        if key not in self.buffers or self.buffers[key][0].shape[0] < n:
             self.buffers[key] = (
                 torch.empty((n, width + 1), dtype=torch.int64, pin_memory=True),
                 torch.empty((n, atoms, 3), dtype=torch.float32, pin_memory=True),

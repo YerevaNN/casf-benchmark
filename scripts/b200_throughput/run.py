@@ -38,9 +38,11 @@ def load(config):
             raise ValueError('Actual worker cache/temp path is outside shared project storage: ' + name)
     if shutil.disk_usage(root).free < config['storage_floor_bytes']:
         raise RuntimeError('Shared-storage free-space floor reached')
-    manifest = json.loads((root / 'deployment_manifest.json').read_text())
-    verified = json.loads((root / 'JOB_VERIFIED.json').read_text())
-    if verified['job_id'] != os.environ.get('SLURM_JOB_ID') or verified['manifest_sha256'] != sha256(root / 'deployment_manifest.json'):
+    manifest_path = root / config.get('deployment_manifest', 'deployment_manifest.json')
+    manifest = json.loads(manifest_path.read_text())
+    verified_name = 'JOB_VERIFIED-' + os.environ['SLURM_JOB_ID'] + '.json' if config.get('deployment_manifest') else 'JOB_VERIFIED.json'
+    verified = json.loads((root / verified_name).read_text())
+    if verified['job_id'] != os.environ.get('SLURM_JOB_ID') or verified['manifest_sha256'] != sha256(manifest_path):
         raise ValueError('Missing current-job artifact verification')
     for name, expected in manifest['files'].items():
         stamp = (root / name).stat()
@@ -281,10 +283,16 @@ def run_variant(root, tops, engine, decoder, parser, config, budget, stage, cap,
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--config', required=True)
-    ap.add_argument('--phase', required=True, choices=['smoke_hf', 'smoke_vllm', 'hf_full', 'screen_control', 'screen_a2', 'screen_a4', 'candidate_full'])
+    ap.add_argument('--phase', required=True, choices=['smoke_hf', 'smoke_vllm', 'hf_full', 'baseline_replay', 'screen_control', 'screen_a2', 'screen_a4', 'candidate_full'])
     args = ap.parse_args()
     config = json.loads(Path(args.config).read_text())
     config['phase'] = args.phase
+    if config.get('expanded_validation_required'):
+        selection = json.loads((Path(config['root']) / 'results/decoder-selection.json').read_text())['selected']
+        if selection['tf32_enabled'] is not True or selection['decoder_chunk'] not in [1, config['decoder_chunk']]:
+            raise ValueError('Unapproved decoder numerical policy')
+        config['decoder_chunk'] = selection['decoder_chunk']
+        config['coordinate_atol'] = selection['coordinate_atol']
     root = Path(config['root']) / 'workers' / ('rank-' + os.environ.get('SLURM_PROCID', 'unknown'))
     cold_started = time.perf_counter()
     try:
@@ -293,6 +301,10 @@ def main():
         if args.phase.startswith('smoke_'):
             smoke(root, tops, tokenizer, config, budget, args.phase[6:])
             atomic_json(root / 'results' / (args.phase + '-timing.json'), {'cold_wall_seconds': time.perf_counter() - cold_started, 'cache_note': 'First engine startup/compilation costs are included here; later model-reload timings retain shared compiler caches.'})
+            return
+        if args.phase == 'baseline_replay':
+            from validation import baseline_replay
+            baseline_replay(root, tops, tokenizer, config)
             return
         parser, decoder = Parser(tokenizer), Decoder(config)
         engine = HF(config, tokenizer) if args.phase == 'hf_full' else VLLM(config, tokenizer)

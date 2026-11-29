@@ -11,11 +11,18 @@ import traceback
 from core import atomic_json, read_manifest, sha256
 from orchestration import aggregate_stage, choose_screen, partition
 
-PHASES = ['smoke_hf', 'smoke_vllm', 'hf_full', 'screen_control', 'screen_a2', 'screen_a4', 'candidate_full']
+PHASES = ['hf_full', 'baseline_replay', 'screen_control', 'screen_a2', 'screen_a4', 'candidate_full']
 
 
-def verify_deployment(root):
-    manifest_path = root / 'deployment_manifest.json'
+def mirror_outputs(root, checkpoint):
+    from azure_tables import queue_outputs
+    # Cloud publication runs separately: never hold four idle GPUs while waiting
+    # for a storage-service connection or a large verified transfer.
+    queue_outputs(root, checkpoint)
+
+
+def verify_deployment(root, manifest_name=None):
+    manifest_path = root / (manifest_name or 'deployment_manifest.json')
     manifest = json.loads(manifest_path.read_text())
     files = {}
     for name, expected in manifest['files'].items():
@@ -26,7 +33,8 @@ def verify_deployment(root):
         files[name] = {'sha256': expected, 'size': stamp.st_size, 'mtime_ns': stamp.st_mtime_ns}
     # Hash large artifacts once on the compute node, then workers verify this
     # job's receipt and file stamps instead of each rereading the full 8 GB.
-    atomic_json(root / 'JOB_VERIFIED.json', {'job_id': os.environ['SLURM_JOB_ID'], 'manifest_sha256': sha256(manifest_path), 'files': files})
+    receipt = 'JOB_VERIFIED-' + os.environ['SLURM_JOB_ID'] + '.json' if manifest_name else 'JOB_VERIFIED.json'
+    atomic_json(root / receipt, {'job_id': os.environ['SLURM_JOB_ID'], 'manifest_sha256': sha256(manifest_path), 'files': files})
 
 
 def collect_budget(root, config):
@@ -107,8 +115,18 @@ def main():
     phase = 'verify_deployment'
     try:
         verify_started = time.perf_counter()
-        verify_deployment(root)
+        verify_deployment(root, config.get('deployment_manifest'))
         verification_seconds = time.perf_counter() - verify_started
+        validation = json.loads((root / 'results/decoder-selection.json').read_text())
+        if validation['validation_config_sha256'] != config['validation_config_sha256']:
+            raise ValueError('Missing the frozen 112-ligand validation receipt')
+        if validation['job_id'] != str(config['validation_job_id']):
+            raise ValueError('The required validation job has not completed')
+        for kind in ['hf', 'vllm']:
+            validated = json.loads((root / 'results' / ('validate_' + kind + '.json')).read_text())
+            if any(r['decoder_implementation_sha256'] != sha256(Path(__file__).parent / 'models.py') for r in validated['workers']):
+                raise ValueError('The decoder implementation differs from the validated source')
+        mirror_outputs(root, 'validation')
         screens = []
         gpu_assignment = None
         for phase in PHASES:
@@ -123,6 +141,24 @@ def main():
             if result.returncode:
                 raise RuntimeError(f'Four-GPU phase {phase} failed with return code {result.returncode}')
             gpu_assignment = check_gpu_assignment(root, phase, config['world_size'], gpu_assignment)
+            if phase == 'baseline_replay':
+                rows = read_manifest(root / 'inputs/primary_1k.csv', config['primary_hash'])
+                ordered = [row['topology_id'] for row in rows]
+                workers = []
+                for rank in range(config['world_size']):
+                    report = json.loads((root / 'workers' / f'rank-{rank}' / 'results/baseline_replay.json').read_text())
+                    if report['ordered_ligand_ids'] != partition(ordered, rank, config['world_size']) or report['attempts'] != 250000:
+                        raise ValueError('Full baseline replay coverage changed')
+                    workers.append(report)
+                if not all(r['passed'] and r['scalar_fallback_passed'] for r in workers):
+                    raise ValueError('Baseline numerical replay failed')
+                atomic_json(root / 'results/baseline_replay.json', {'passed': True, 'attempts': 1000000, 'new_qwen_attempts': 0, 'workers': workers, 'wall_seconds': time.perf_counter() - started})
+                if not all(r['batched_passed'] for r in workers):
+                    validation['selected'].update({'decoder_chunk': 1, 'coordinate_atol': config['reference_coordinate_atol'], 'batched_eligible': False, 'tf32_enabled': True, 'reason': 'Full-baseline replay exceeded the fixed bound; use reference-preserving scalar decoding.'})
+                    validation['baseline_replay_withdrew_batching'] = True
+                    atomic_json(root / 'results/decoder-selection.json', validation)
+                mirror_outputs(root, phase)
+                continue
             if phase.startswith('smoke_'):
                 workers = [json.loads((root / 'workers' / f'rank-{rank}' / 'results' / (phase + '.json')).read_text()) for rank in range(config['world_size'])]
                 if not all(r['passed'] for r in workers):
@@ -140,10 +176,11 @@ def main():
             if phase == 'screen_a4':
                 selected = choose_screen(screens, config['screen_min_relative_gain'])
                 atomic_json(root / 'results/selection.json', {'selected': selected, 'screens': screens, 'mode_b': config['mode_b'], 'minimum_relative_gain': config['screen_min_relative_gain']})
+            mirror_outputs(root, phase)
         hf = json.loads((root / 'results/hf_full.json').read_text())
         candidate = json.loads((root / 'results/candidate_full.json').read_text())
         selected = json.loads((root / 'results/selection.json').read_text())
-        report = {'gpu_count': config['world_size'], 'hf': hf, 'candidate': candidate, 'selection': selected, 'budget': collect_budget(root, config), 'one_time_artifact_verification_seconds': verification_seconds, 'campaign_wall_seconds': time.time() - began, 'complete_wall_speedup': hf['wall_seconds'] / candidate['wall_seconds'], 'successful_throughput_ratio': candidate['successful_conformers_per_second'] / hf['successful_conformers_per_second'], 'limitations': ['One full run per implementation; tiny differences are not statistically established.', '100-ligand neutral screen, 25 ligands per GPU; rare charges checked by baseline replay.', 'Mode B skipped: separate vLLM worker has no verified shared-stream integration.', 'Each screen is a separate Slurm phase; all model reloads and warmups are included in its complete wall time.', 'Generation intervals include host work; no claim of exclusive Qwen kernel time.']}
+        report = {'gpu_count': config['world_size'], 'hf': hf, 'candidate': candidate, 'selection': selected, 'decoder_selection': json.loads((root / 'results/decoder-selection.json').read_text()), 'baseline_replay': {'attempts': 1000000, 'new_qwen_attempts': 0, 'passed': True}, 'budget': collect_budget(root, config), 'one_time_artifact_verification_seconds': verification_seconds, 'campaign_wall_seconds': time.time() - began, 'complete_wall_speedup': hf['wall_seconds'] / candidate['wall_seconds'], 'successful_throughput_ratio': candidate['successful_conformers_per_second'] / hf['successful_conformers_per_second'], 'limitations': ['One full run per implementation; tiny differences are not statistically established.', '100-ligand neutral screen, 25 ligands per GPU; rare charges checked by baseline replay.', 'Mode B skipped: separate vLLM worker has no verified shared-stream integration.', 'Each screen is a separate Slurm phase; all model reloads and warmups are included in its complete wall time.', 'Generation intervals include host work; no claim of exclusive Qwen kernel time.']}
         atomic_json(root / 'REPORT.json', report)
         lines = ['Four-B200 paper-pair throughput pilot', '', 'Implementation | GPUs | Attempts | Successes | Complete seconds | Successes/second', '--- | ---: | ---: | ---: | ---: | ---:']
         for label, row in [('Basic Hugging Face', hf), ('Selected candidate', candidate)]:
@@ -151,6 +188,7 @@ def main():
         lines += ['', f"Complete wall speedup: {report['complete_wall_speedup']:.3f}x", f"New sampled generations: {report['budget']['total_new_attempts']:,}", '', *report['limitations']]
         (root / 'REPORT.txt').write_text('\n'.join(lines) + '\n')
         atomic_json(root / 'STATUS.json', {'state': 'complete', 'gpu_count': config['world_size'], 'updated_at': time.time(), 'report': str(root / 'REPORT.json')})
+        mirror_outputs(root, 'complete')
     except BaseException as exc:
         atomic_json(root / 'STATUS.json', {'state': 'failed', 'phase': phase, 'error': repr(exc), 'traceback': traceback.format_exc(), 'updated_at': time.time(), 'note': 'Stopped; no automatic retry, refill or additional generation.'})
         raise

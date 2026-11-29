@@ -6,10 +6,15 @@ cores per GPU. Global manifest positions rank::4 assign 250 of the frozen 1,000
 ligands to each full-run worker, and 25 of the frozen 100 to each screen worker.
 Each selected ligand still receives exactly 1,000 attempts, not 4,000.
 
-The stages are global Slurm phases, with all four workers finishing each phase
-before the next begins:
-  smoke_hf, smoke_vllm, hf_full, screen_control, screen_a2, screen_a4,
+First validate the frozen 100-ligand panel plus 12 charge/length stress cases,
+with four HF attempts per case and two vLLM attempts repeated with identical
+seeds. validate_campaign.py runs this as two four-worker phases. These use at
+most 896 new attempts and retain the original failed smoke reservations.
+The continuation then runs global phases, all four workers finishing each:
+  hf_full, baseline_replay, screen_control, screen_a2, screen_a4,
   candidate_full, report.
+baseline_replay compares every saved baseline attempt across all 1,000 ligands
+with the optimized parser/decoder. It samples no new Qwen continuations.
 
 Each screen reloads its model replicas and replays/warmups from saved inputs;
 those costs are included in its complete elapsed time. The parent selects ONE
@@ -18,8 +23,7 @@ wall time. It never sums worker durations to calculate node throughput. An
 ineligible worker makes the entire mode ineligible. Mode B remains unsupported.
 
 Full-run total: two x 1,000,000 attempts. Screen total: three x 100,000 attempts.
-All four workers SHARE the 1,024-attempt smoke/debug reserve; 8 attempts per
-representative case keeps the normal smoke sequence within it. Per-worker budget
+All four workers SHARE the 1,024-attempt smoke/debug reserve. Per-worker budget
 quotas are exactly one quarter of the global limits. Maximum: 2,301,024 attempts.
 No 100M run. Each worker's pipeline limit is 1, 2 or 4 admitted ligand batches;
 node-wide bounds are therefore 4, 8 or 16. There are no cross-GPU work queues.
@@ -37,15 +41,22 @@ size 128, BF16 SDPA and the FP32 reference decode_mol. vLLM uses explicit per-
 attempt seeds, ignores the model's separate default EOS, and masks suppressed
 IDs through the pinned token-ID bad-word support. HF records its batch RNG seed.
 HF/vLLM sampled tokens may differ; scheduling variants must match their vLLM
-control exactly, with <=1e-4 angstrom decoder differences and unchanged statuses.
+control exactly, with unchanged graph/stereo/charge/hydrogen decisions and statuses.
+TF32 stays enabled. Expanded validation measures a fixed 0.001-angstrom bound
+for batching and the original 0.0001 bound for scalar decoding. If ANY validation
+case exceeds the batching bound, decoder-selection.json chooses the validated
+scalar direct-array path. Full-baseline replay can also withdraw batching before
+the screens. Neither threshold increases automatically. Report the selected path
+and actual numerical differences; do not claim a batched optimization if rejected.
 
 Per-worker compressed NPZ files keep raw float32 coordinates, all completion IDs,
 statuses, seeds and attempt indices. Commit receipts are checksummed. The parent
 verifies disjoint coverage against frozen manifests and reconstructs global order
 by those manifests; parallel filesystem completion times do not define order.
-Reservations are durable before model calls. Failures remain charged. No automatic
-retry/refill or overwrite of completed outputs. A failed worker stops the Slurm
-step and blocks all later phases; saved partial files remain for explicit recovery.
+Reservations are durable before model calls. Failures remain charged. Completed
+outputs are never overwritten. Explicit validation recovery reuses captured IDs;
+an unfinished debug call can receive a separately charged recovery identity within
+the same fixed reserve. Full-run failures never trigger replacement full runs.
 
 STATUS.json records the global phase. Worker logs are slurm/PHASE-JOB-RANK.*;
 worker data/budgets are workers/rank-N/. Only a complete campaign writes REPORT.*.
@@ -57,3 +68,13 @@ Validation: pytest; validate_cpu.py (all 1,000 graph contracts, 1,001 positive a
 3,283 malformed/stereo parser cases, actual four-way manifest splits);
 validate_pipeline.py (no GPU/model work; queue bounds/order and writer failures).
 Actual GPU smoke and 100-ligand experiments run only after Slurm allocates the node.
+
+Azure Tables: every completed main phase creates a durable azure-outbox manifest,
+including lossless NPZ outputs and immutable snapshots of changing JSON reports.
+azure_tables.py publishes those files as checked binary chunks plus queryable
+summary fields, with read-back verification and content-based resume identities.
+Publication runs separately from GPU benchmark timing. Set AZURE_TABLE_NAME and
+AZURE_STORAGE_CONNECTION_STRING, or AZURE_TABLE_ENDPOINT with an existing Azure
+identity. Until configured, retain all files and report awaiting_connection.
+Use --publish --outbox PATH to publish an existing checkpoint without requeueing it.
+Dependencies for the separate publisher: azure-data-tables and azure-identity.

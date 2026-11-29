@@ -163,7 +163,7 @@ class Budget:
         if tuple(key) in self.submitted:
             raise RuntimeError('Attempt already submitted; recover saved IDs before resuming')
         counts[stage] = counts.get(stage, 0) + count
-        if sum(counts.values()) > 2501024:
+        if sum(counts.values()) > sum(self.limits.values()):
             raise RuntimeError('Total generation budget exceeded')
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.journal.open('a') as f:
