@@ -11,11 +11,14 @@ from core import atomic_json, sha256
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--stage', type=Path, required=True)
+    parser.add_argument('--root', default='/mnt/fs2/casf-chembl34/experiments/qwen-throughput-optimization-v3')
     args = parser.parse_args()
     base, source = args.stage.parent, Path(__file__).parent
     config = json.loads((base / 'optimization-full-v2/config-full.json').read_text())
     previous = config['optimization_root']
-    root = '/mnt/fs2/casf-chembl34/experiments/qwen-throughput-optimization-v3'
+    root = args.root
+    if not root.startswith('/mnt/fs2/casf-chembl34/experiments/') or root == previous:
+        raise ValueError('Engine trials require a separate shared-project experiment root')
     variants = [{'name': 'full_mp_sync_admission', 'settings': {'vllm_multiprocessing': True,
         'pause_request_admission': True, 'async_scheduling': False}},
         {'name': 'full_mp_async_admission', 'settings': {'vllm_multiprocessing': True,

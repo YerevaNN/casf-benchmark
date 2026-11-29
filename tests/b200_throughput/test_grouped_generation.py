@@ -117,8 +117,9 @@ def test_separate_engine_must_report_assigned_gpu_and_required_precision(monkeyp
                              device_count=lambda: 1))
     observed = {}
 
-    def collective_rpc(function):
-        state = function(None)
+    def collective_rpc(method):
+        assert method == 'throughput_precision_state'
+        state = module.ThroughputWorkerExtension().throughput_precision_state()
         if fault == 'wrong_gpu': state['gpu_uuid'] = 'GPU-other'
         if fault == 'tf32_off': state['tf32_enabled'] = False
         return [] if fault == 'missing_worker' else [state]
@@ -140,3 +141,4 @@ def test_separate_engine_must_report_assigned_gpu_and_required_precision(monkeyp
         engine = module.VLLM(config, None)
         assert engine.engine_precision[0]['gpu_uuid'] == 'GPU-owned'
     assert observed['async_scheduling'] is False
+    assert observed['worker_extension_cls'] == 'models.ThroughputWorkerExtension'

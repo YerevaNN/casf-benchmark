@@ -26,6 +26,11 @@ def engine_precision_state(worker=None):
             'cuda_device_count': torch.cuda.device_count()}
 
 
+class ThroughputWorkerExtension:
+    def throughput_precision_state(self):
+        return engine_precision_state()
+
+
 class DeviceMemory:
     """Device-wide free memory includes the separate vLLM worker allocation."""
     def __init__(self):
@@ -80,11 +85,13 @@ class VLLM:
         self.config, self.tokenizer, self.params = config, tokenizer, SamplingParams
         options = {key: config[key] for key in ['max_num_batched_tokens', 'compilation_config',
                    'cudagraph_capture_sizes', 'max_cudagraph_capture_size', 'async_scheduling'] if key in config}
+        if config.get('vllm_multiprocessing', False):
+            options['worker_extension_cls'] = 'models.ThroughputWorkerExtension'
         self.model = LLM(model=config['model_path'], skip_tokenizer_init=True, dtype='bfloat16', tensor_parallel_size=1, enable_prefix_caching=True, max_num_seqs=config['active_sequences'], max_model_len=config['max_model_len'], gpu_memory_utilization=config['gpu_memory_utilization'], generation_config='vllm', disable_log_stats=False, **options)
         precision_setup()
         if not torch.backends.cuda.matmul.allow_tf32 or torch.get_default_dtype() != torch.float32:
             raise RuntimeError('vLLM changed the required FP32/TF32 decoder precision')
-        self.engine_precision = (self.model.collective_rpc(engine_precision_state)
+        self.engine_precision = (self.model.collective_rpc('throughput_precision_state')
             if config.get('vllm_multiprocessing', False) else [engine_precision_state()])
         expected = {'tf32_enabled': True, 'float32_matmul_precision': 'high',
                     'default_dtype': 'torch.float32',
