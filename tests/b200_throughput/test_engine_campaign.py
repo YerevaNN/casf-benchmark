@@ -75,3 +75,50 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
         assert not started and not (root / 'qualified-full-config.json').exists()
         if outcome == 'step_failure':
             assert json.loads((root / 'STATUS.json').read_text())['state'] == 'no_engine_variant_passed'
+
+
+@pytest.mark.parametrize('fault', [None, 'step_failure', 'numerical_failure', 'one_slow_gpu'])
+def test_sampler_micro_gate_rejects_incorrect_or_unhelpful_kernels_before_generation(tmp_path, monkeypatch, fault):
+    import optimization_engine_campaign as campaign
+    root, previous = tmp_path / 'new', tmp_path / 'previous'
+    rows = [{'topology_id': str(i)} for i in range(100)]
+    atomic_json(previous / 'resolved/prior.json', {})
+    atomic_json(previous / 'OPTIMIZATION_REPORT.json', {'state': 'further_optimization_needed',
+        'budget': {'new_attempts_total': 1000000}, 'experiments': [{'name': 'prior',
+            'eligible': True, 'wall_seconds': 800, 'resolved_scheduler': {},
+            'resolved_config_sha256': sha256(previous / 'resolved/prior.json'),
+            'decoder': {'name': 'batch256'}, 'experiment': {'ligand_group_size': 2}}]})
+    atomic_json(root / 'manifest.json', {})
+    config = {'optimization_root': str(root), 'previous_optimization_root': str(previous),
+        'source_manifest': 'manifest.json', 'source_root': str(tmp_path), 'deployment_manifest': 'old.json',
+        'primary_hash': 'frozen', 'validation_topology_ids': [r['topology_id'] for r in rows],
+        'sampler_micro_gate': True, 'engine_variants': [{'name': 'masked', 'settings': {}}]}
+    atomic_json(root / 'config.json', config)
+    monkeypatch.setenv('SLURM_JOB_ID', '123')
+    monkeypatch.setattr(sys, 'argv', ['campaign', str(root / 'config.json')])
+    monkeypatch.setattr(campaign, 'verify_deployment', lambda *a: None)
+    monkeypatch.setattr(campaign, 'read_manifest', lambda *a: rows)
+    monkeypatch.setattr(campaign, 'collect_budget', lambda *a: {'new_attempts_total': 0})
+    phases = []
+
+    def launch(root, path, name, phase):
+        phases.append(phase)
+        if phase == 'gate' or fault == 'step_failure': return 1, 1.
+        assert phase == 'micro' and json.loads(path.read_text())['defer_cuda_init'] is False
+        for rank in range(4):
+            atomic_json(root / f'workers/rank-{rank}/results/sampler-micro.json', {
+                'state': 'passed', 'new_qwen_attempts': 0,
+                'checks': [{'exact_token_match': fault != 'numerical_failure'}] * 30,
+                'measurements': [{'rows': 2048, 'mode': 'clustered',
+                    'speedup': 1.04 if fault == 'one_slow_gpu' and rank == 2 else 1.5}]})
+        return 0, 1.
+
+    monkeypatch.setattr(campaign, 'launch', launch)
+    if fault == 'numerical_failure':
+        with pytest.raises(ValueError, match='numerical coverage'): campaign.main()
+    else:
+        campaign.main()
+        report = json.loads((root / 'SAMPLER_MICRO_REPORT.json').read_text())
+        assert report['passed'] == (fault is None)
+    assert phases == (['micro', 'gate'] if fault is None else ['micro'])
+    assert not (root / 'qualified-full-config.json').exists()

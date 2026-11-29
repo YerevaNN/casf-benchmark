@@ -20,7 +20,7 @@ def queue_outputs(root, checkpoint):
                  'OPTIMIZATION_REPORT.json', 'OPTIMIZATION_REPORT.txt', 'FINAL_OPTIMIZATION_ANALYSIS.txt',
                  'config-replay.json', 'config-full.json', 'source-identity-replay.json', 'source-identity-full.json',
                  'source-manifest-replay.json', 'source-manifest-full.json',
-                 'SUBMITTED_REPLAY.json', 'SUBMITTED_FULL.json', 'ENGINE_GATE_REPORT.json',
+                 'SUBMITTED_REPLAY.json', 'SUBMITTED_FULL.json', 'ENGINE_GATE_REPORT.json', 'SAMPLER_MICRO_REPORT.json',
                  'config-engine.json', 'qualified-full-config.json', 'source-identity-engine.json',
                  'source-manifest-engine.json', 'SUBMITTED_ENGINE.json',
                  'STOPPED_SERIALIZATION.json', 'RECOVERY_PAUSED.json']:

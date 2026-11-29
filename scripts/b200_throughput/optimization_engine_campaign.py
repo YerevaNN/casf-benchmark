@@ -38,6 +38,34 @@ def main():
     panel = set(config['validation_topology_ids'])
     if len(panel) < 100 or not panel <= {row['topology_id'] for row in rows}:
         raise ValueError('Engine repeatability panel lost frozen ligand coverage')
+    if config.get('sampler_micro_gate'):
+        resolved = {**config, **best['resolved_scheduler'], 'defer_cuda_init': False,
+                    'environment_tag': 'sampler-micro'}
+        path = root / 'resolved/sampler-micro.json'
+        atomic_json(path, resolved)
+        atomic_json(root / 'STATUS.json', {'state': 'running', 'phase': 'sampler_micro',
+            'kind': 'kernel_equivalence_and_timing', 'job_id': os.environ['SLURM_JOB_ID'],
+            'updated_at': time.time()})
+        code, seconds = launch(root, path, 'sampler', 'micro')
+        reports = []
+        if code == 0:
+            for rank in range(4):
+                report = json.loads((root / 'workers' / f'rank-{rank}' /
+                                     'results/sampler-micro.json').read_text())
+                if (report['state'] != 'passed' or report['new_qwen_attempts'] != 0
+                        or len(report['checks']) < 30 or not all(c['exact_token_match'] for c in report['checks'])):
+                    raise ValueError('Sampler microbenchmark lost numerical coverage')
+                reports.append(report)
+        # Require a measured gain on every GPU at the production request count.
+        passed = code == 0 and all(next(m['speedup'] for m in report['measurements']
+            if m['rows'] == 2048 and m['mode'] == 'clustered') >= 1.05 for report in reports)
+        atomic_json(root / 'SAMPLER_MICRO_REPORT.json', {'passed': passed, 'returncode': code,
+            'wall_seconds': seconds, 'workers': reports, 'new_qwen_attempts': 0,
+            'note': 'Isolated post-top-k sampler timings, not full-million generation speedups.'})
+        if not passed:
+            atomic_json(root / 'STATUS.json', {'state': 'sampler_micro_rejected',
+                'job_id': os.environ['SLURM_JOB_ID'], 'new_qwen_attempts': 0})
+            return
     qualified, gates = [], []
     for variant in config['engine_variants']:
         name = variant['name']
@@ -48,6 +76,18 @@ def main():
             'settings': settings}
         resolved = {**config, **settings, 'gate_name': name + '-gate',
                     'environment_tag': name + '-gate', 'experiment': experiment}
+        if variant.get('require_prior_token_match'):
+            phase = best['name'] + '-gate-first'
+            prior_gate = json.loads((previous / 'ENGINE_GATE_REPORT.json').read_text())
+            gate = next(g for g in prior_gate['gates'] if g['name'] == best['name'])
+            if not gate['eligible_for_full_run']:
+                raise ValueError('Native sampler reference gate was not eligible')
+            hashes = {c['topology_id']: c['sha256'] for worker in gate['workers']
+                      for c in worker['captures'] if c['phase'] == phase}
+            if set(hashes) != panel:
+                raise ValueError('Native sampler token reference lost the validation panel')
+            resolved.update(reference_gate_root=str(previous), reference_gate_phase=phase,
+                            reference_gate_hashes=hashes)
         path = root / 'resolved' / (name + '-gate.json')
         atomic_json(path, resolved)
         atomic_json(root / 'STATUS.json', {'state': 'running', 'phase': name, 'kind': 'seed_repeat_gate',
@@ -62,7 +102,8 @@ def main():
                 worker = json.loads((root / 'workers' / f'rank-{rank}' / 'results' /
                                      (resolved['gate_name'] + '.json')).read_text())
                 if (worker['state'] != 'passed' or not worker['token_repeat_exact']
-                        or worker['ordered_ligand_ids'] != expected or worker['attempts'] != len(expected) * 2000):
+                        or worker['ordered_ligand_ids'] != expected or worker['attempts'] != len(expected) * 2000
+                        or (variant.get('require_prior_token_match') and not worker['prior_engine_tokens_exact'])):
                     raise ValueError('Seeded engine gate coverage or repeatability changed')
                 workers.append(worker)
             if len({worker['engine_precision'][0]['gpu_uuid'] for worker in workers}) != 4:

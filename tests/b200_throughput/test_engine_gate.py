@@ -56,3 +56,55 @@ def test_engine_gate_charges_repeats_and_preserves_entire_failed_group(tmp_path,
     for i in range(3):
         for phase in ['trial-first', 'trial-repeat']:
             assert len(load_tokens(tmp_path / f'captures/{phase}/{i}/0000-1000.npz')) == 1000
+
+
+@pytest.mark.parametrize('fault', [None, 'token', 'checksum'])
+def test_sampler_gate_compares_frozen_native_tokens_before_allowing_full_run(tmp_path, monkeypatch, fault):
+    from core import save_tokens, sha256
+    root = tmp_path / 'rank-0'
+    root.mkdir()
+    tops = [SimpleNamespace(row={'topology_id': str(i)}) for i in range(3)]
+
+    class Engine:
+        engine_precision = [{'tf32_enabled': True}]
+        def __init__(self, *args): pass
+        def reset_prefix_cache(self): pass
+        def generate_many(self, group, begin, count):
+            return [[[j] for j in range(count)] for _ in group]
+
+    class Parser:
+        def __init__(self, *args): pass
+        def batch(self, ids, top): return [('ok', None)] * len(ids), 0.
+
+    monkeypatch.setitem(sys.modules, 'models', SimpleNamespace(VLLM=Engine))
+    monkeypatch.setitem(sys.modules, 'optimization_worker', SimpleNamespace(load=lambda config: (root, None, tops, None)))
+    path = Path(__file__).resolve().parents[2] / 'scripts/b200_throughput/optimization_engine_gate.py'
+    spec = importlib.util.spec_from_file_location('native_token_gate', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(module, 'Parser', Parser)
+    hashes = {}
+    for i in range(3):
+        reference = tmp_path / f'prior/workers/rank-0/captures/native-first/{i}/0000-1000.npz'
+        ids = [[j] for j in range(1000)]
+        if fault == 'token' and i == 0: ids[0] = [9999]
+        save_tokens(reference, ids)
+        hashes[str(i)] = sha256(reference)
+        if fault == 'checksum' and i == 0:
+            with reference.open('ab') as stream: stream.write(b'changed')
+    config = {'gate_name': 'trial', 'attempts_per_ligand': 1000,
+        'validation_topology_ids': ['0', '1', '2'], 'storage_floor_bytes': 1,
+        'experiment': {'ligand_group_size': 3},
+        'reference_gate_root': str(tmp_path / 'prior'), 'reference_gate_phase': 'native-first',
+        'reference_gate_hashes': hashes,
+        'optimization_worker_limits': {'trial-first': 3000, 'trial-repeat': 3000}}
+    if fault:
+        with pytest.raises(ValueError, match='Sampler changed' if fault == 'token' else 'reference tokens changed'):
+            module.validate(config)
+        assert not (root / 'results/trial.json').exists()
+        for i in range(3): assert (root / f'captures/trial-first/{i}/0000-1000.npz').exists()
+        assert json.loads((root / 'generation_budget.json').read_text())['counts'] == {'trial-first': 3000}
+    else:
+        module.validate(config)
+        report = json.loads((root / 'results/trial.json').read_text())
+        assert report['prior_engine_tokens_exact'] and report['token_repeat_exact']

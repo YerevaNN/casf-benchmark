@@ -150,7 +150,7 @@ def test_separate_engine_must_report_assigned_gpu_and_required_precision(monkeyp
 
 
 @pytest.mark.parametrize('fault', [None, 'initialized_cuda', 'import_initializes_cuda',
-                                  'child_spawned', 'missing_monitor', 'nvml_mismatch'])
+                                  'child_spawned', 'missing_monitor', 'nvml_mismatch', 'wrong_sampler'])
 def test_fork_rejects_unsafe_parent_or_unverified_child(monkeypatch, fault):
     module = model_module(monkeypatch)
     initialized = [fault == 'initialized_cuda']
@@ -167,6 +167,9 @@ def test_fork_rejects_unsafe_parent_or_unverified_child(monkeypatch, fault):
         if method == 'throughput_runtime_state':
             return [{'start_method': 'spawn' if fault == 'child_spawned' else 'fork',
                      'memory_monitor_active': fault != 'missing_monitor'}]
+        if method == 'throughput_sampler_info':
+            return [{'native_source_sha256': 'changed' if fault == 'wrong_sampler' else 'pinned',
+                     'kernel': 'masked_gumbel.masked_gumbel_kernel'}]
         assert method == 'throughput_precision_state'
         return [module.engine_precision_state()]
 
@@ -180,8 +183,10 @@ def test_fork_rejects_unsafe_parent_or_unverified_child(monkeypatch, fault):
             return llm if name == 'LLM' else object
 
     monkeypatch.setitem(sys.modules, 'vllm', FakeVllm())
+    monkeypatch.setitem(sys.modules, 'masked_gumbel', SimpleNamespace(PINNED_SOURCE_SHA256='pinned'))
     config = {'vllm_multiprocessing': True, 'vllm_multiprocessing_method': 'fork',
         'defer_cuda_init': True, 'disable_engine_log_stats': True,
+        'skip_empty_gumbel_tiles': True,
         'preflight_gpu_uuid': 'GPU-other' if fault == 'nvml_mismatch' else 'GPU-owned',
         'precision': {'float32_matmul_precision': 'high'}, 'model_path': 'frozen-model',
         'active_sequences': 2048, 'max_model_len': 2048, 'gpu_memory_utilization': .7}
@@ -191,6 +196,7 @@ def test_fork_rejects_unsafe_parent_or_unverified_child(monkeypatch, fault):
     else:
         engine = module.VLLM(config, None)
         assert engine.engine_runtime == [{'start_method': 'fork', 'memory_monitor_active': True}]
+        assert engine.engine_sampler[0]['native_source_sha256'] == 'pinned'
         assert observed['disable_log_stats'] is True
         assert module.os.environ['VLLM_WORKER_MULTIPROC_METHOD'] == 'fork'
         assert module.os.environ['THROUGHPUT_MONITOR_ENGINE_MEMORY'] == '1'

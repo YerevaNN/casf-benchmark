@@ -58,6 +58,16 @@ def validate(config):
             for top, ids in zip(group, generated):
                 ligand = top.row['topology_id']
                 path = root / 'captures' / phase / ligand / '0000-1000.npz'
+                if not repeat and config.get('reference_gate_root'):
+                    reference = (Path(config['reference_gate_root']) / 'workers' / root.name /
+                        'captures' / config['reference_gate_phase'] / ligand / '0000-1000.npz')
+                    if sha256(reference) != config['reference_gate_hashes'][ligand]:
+                        raise ValueError('Native sampler reference tokens changed')
+                    if ids != load_tokens(reference):
+                        atomic_json(root / 'results' / (name + '-prior-mismatch.json'), {
+                            'topology_id': ligand, 'reference_sha256': sha256(reference),
+                            'candidate_sha256': sha256(path)})
+                        raise ValueError('Sampler changed native-engine generated tokens')
                 parsed, _ = parser.batch(ids, top)
                 statuses.update(status for status, _ in parsed)
                 original = root / 'captures' / (name + '-first') / ligand / '0000-1000.npz'
@@ -73,6 +83,8 @@ def validate(config):
         'attempts': len(tops) * config['attempts_per_ligand'] * 2,
         'token_repeat_exact': True, 'parser_status_counts_both_passes': dict(statuses),
         'engine_precision': engine.engine_precision, 'captures': captures,
+        'engine_sampler': getattr(engine, 'engine_sampler', None),
+        'prior_engine_tokens_exact': bool(config.get('reference_gate_root')),
         'wall_seconds_after_model_load': time.perf_counter() - began,
         'timing_note': 'Repeatability gate with parent profiling (and optional engine CUDA profiling) on the repeat pass first group; not a throughput benchmark.'}
     if config.get('defer_cuda_init', False):

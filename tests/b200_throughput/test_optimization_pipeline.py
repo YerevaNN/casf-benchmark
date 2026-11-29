@@ -21,6 +21,7 @@ def test_full_pipeline_commits_ordered_mixed_outcomes_and_never_false_complete(t
 
     class Engine:
         engine_runtime = None
+        engine_sampler = None
         engine_precision = [{'tf32_enabled': True, 'float32_matmul_precision': 'high',
                              'default_dtype': 'torch.float32'}]
         def __init__(self, *args):

@@ -113,3 +113,17 @@ unchanged. The same 112-ligand repeatability panel is mandatory before 1M timing
 CUDA and parent CPU profiles on the repeat pass first group are diagnostic only;
 the subsequent cold full run contains no profiler. Shared storage, fixed seeds,
 TF32, BF16 Qwen, FP32 decoding and exact ordered molecular checks stay required.
+
+--masked-gumbel stages a further conditional follow-up to the host bundle.
+The pinned native top-k mask, seed/position/token-index noise helper and final
+reduction stay intact. Only a tile containing exclusively -inf can bypass its
+noise calculation, and cached-logit paths always use the original helper.
+A zero-generation GPU microbenchmark first checks native token equality for
+NaNs, infinities, ties, temperatures, FP32/BF16, FP64 noise, cache writes, strided
+logits, vocabulary padding and request permutation. Require at least 5% isolated
+sampler gain at 2,048 requests on every GPU before spending Qwen attempts. Then
+require the entire 112-ligand first pass to match the previous native sampler's
+checksummed saved tokens, plus its own repeated pass. A qualifying full 1M run
+still needs the complete scalar-reference loss audit. Microbenchmark speedups
+must never be described as full generation speedups. All source patches are
+process-local; the installed environment and earlier payloads remain unchanged.

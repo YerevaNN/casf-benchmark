@@ -29,6 +29,10 @@ def engine_precision_state(worker=None):
 
 class ThroughputWorkerExtension:
     def init_worker_extension(self):
+        self.throughput_sampler_identity = None
+        if os.environ.get('THROUGHPUT_SKIP_EMPTY_GUMBEL_TILES') == '1':
+            from masked_gumbel import install
+            self.throughput_sampler_identity = install()
         if os.environ.get('THROUGHPUT_MONITOR_ENGINE_MEMORY') == '1':
             self.throughput_memory = DeviceMemory()
             self.throughput_memory.start()
@@ -44,6 +48,9 @@ class ThroughputWorkerExtension:
     def throughput_runtime_state(self):
         return {'start_method': multiprocessing.get_start_method(),
                 'memory_monitor_active': getattr(self, 'throughput_memory', None) is not None}
+
+    def throughput_sampler_info(self):
+        return self.throughput_sampler_identity
 
     def throughput_finish_memory(self):
         value = self.throughput_memory.stop()
@@ -124,6 +131,9 @@ class VLLM:
                 raise RuntimeError('Fork requires a separate engine and an uninitialized parent CUDA runtime')
             os.environ['VLLM_WORKER_MULTIPROC_METHOD'] = method
         os.environ['THROUGHPUT_MONITOR_ENGINE_MEMORY'] = '1' if config.get('defer_cuda_init') else '0'
+        os.environ['THROUGHPUT_SKIP_EMPTY_GUMBEL_TILES'] = '1' if config.get('skip_empty_gumbel_tiles') else '0'
+        if config.get('skip_empty_gumbel_tiles') and not config.get('vllm_multiprocessing'):
+            raise RuntimeError('Empty-tile sampler requires a separately verified engine worker')
         from vllm import LLM, SamplingParams
         if method == 'fork' and torch.cuda.is_initialized():
             raise RuntimeError('vLLM import initialized CUDA before fork')
@@ -134,10 +144,17 @@ class VLLM:
             options['worker_extension_cls'] = 'models.ThroughputWorkerExtension'
         self.model = LLM(model=config['model_path'], skip_tokenizer_init=True, dtype='bfloat16', tensor_parallel_size=1, enable_prefix_caching=True, max_num_seqs=config['active_sequences'], max_model_len=config['max_model_len'], gpu_memory_utilization=config['gpu_memory_utilization'], generation_config='vllm', disable_log_stats=config.get('disable_engine_log_stats', False), **options)
         self.engine_runtime = None
+        self.engine_sampler = None
         if method is not None:
             self.engine_runtime = self.model.collective_rpc('throughput_runtime_state')
             if self.engine_runtime != [{'start_method': method, 'memory_monitor_active': True}]:
                 raise RuntimeError('Engine did not use the required fork method and startup memory monitor')
+        if config.get('skip_empty_gumbel_tiles'):
+            from masked_gumbel import PINNED_SOURCE_SHA256
+            self.engine_sampler = self.model.collective_rpc('throughput_sampler_info')
+            if self.engine_sampler != [{'native_source_sha256': PINNED_SOURCE_SHA256,
+                                        'kernel': 'masked_gumbel.masked_gumbel_kernel'}]:
+                raise RuntimeError('Engine did not install the verified empty-tile sampler')
         precision_setup()
         if not torch.backends.cuda.matmul.allow_tf32 or torch.get_default_dtype() != torch.float32:
             raise RuntimeError('vLLM changed the required FP32/TF32 decoder precision')
