@@ -9,29 +9,37 @@ import shutil
 from core import atomic_json, sha256
 
 CHUNK_BYTES = 48 * 1024
+TEXT_SUFFIXES = {'.json', '.jsonl', '.txt', '.csv', '.py', '.sh', '.sbatch'}
 
 
 def queue_outputs(root, checkpoint):
     root = Path(root)
     paths = set()
-    for name in ['STATUS.json', 'generation_budget.json', 'REPORT.json', 'REPORT.txt', 'config-v3.json', 'source_identity-v3.json', 'deployment_manifest-v3.json']:
+    for name in ['STATUS.json', 'generation_budget.json', 'REPORT.json', 'REPORT.txt',
+                 'config-v3.json', 'source_identity-v3.json', 'deployment_manifest-v3.json',
+                 'OPTIMIZATION_REPORT.json', 'OPTIMIZATION_REPORT.txt', 'FINAL_OPTIMIZATION_ANALYSIS.txt',
+                 'config-replay.json', 'config-full.json', 'source-identity-replay.json', 'source-identity-full.json',
+                 'source-manifest-replay.json', 'source-manifest-full.json',
+                 'SUBMITTED_REPLAY.json', 'SUBMITTED_FULL.json']:
         if (root / name).is_file():
             paths.add(root / name)
-    for directory in [root / 'results', root / 'diagnostics', root / 'validation-v2', *sorted((root / 'workers').glob('rank-*'))]:
+    for directory in [root / name for name in ['results', 'diagnostics', 'validation-v2',
+            'resolved', 'inputs', 'baseline-provenance', 'figures', 'code-replay', 'code-full',
+            'azure-publisher']] + sorted((root / 'workers').glob('rank-*')):
         for path in directory.rglob('*'):
-            if path.is_file() and path.suffix in ['.json', '.npz', '.jsonl', '.csv'] and '.partial' not in path.name:
+            if path.is_file() and path.suffix in TEXT_SUFFIXES | {'.npz', '.png'} and '.partial' not in path.name:
                 paths.add(path)
     records = []
     for path in sorted(paths):
         logical = str(path.relative_to(root))
-        if path.suffix in ['.json', '.jsonl', '.txt', '.csv']:
+        if path.suffix in TEXT_SUFFIXES | {'.png'}:
             snapshot = root / 'azure-outbox/snapshots' / checkpoint / logical
             snapshot.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(path, snapshot)
             path = snapshot
         records.append({'path': str(path.relative_to(root)), 'logical_path': logical, 'sha256': sha256(path), 'bytes': path.stat().st_size})
     outbox = root / 'azure-outbox' / (checkpoint + '.json')
-    atomic_json(outbox, {'run_id': 'qwen-paper-throughput-v1', 'checkpoint': checkpoint, 'files': records})
+    atomic_json(outbox, {'run_id': root.resolve().name, 'checkpoint': checkpoint, 'files': records})
     atomic_json(root / 'azure-outbox/STATUS.json', {'state': 'awaiting_connection' if not configured() else 'ready_to_publish', 'checkpoint': checkpoint, 'files': len(records), 'scientific_outputs_retained': True})
     return outbox
 
@@ -75,7 +83,11 @@ def upload(table, root, manifest, receipt_path):
         if path.suffix == '.json':
             document = json.loads(path.read_text())
             if isinstance(document, dict):
-                for name in ['topology_id', 'smiles', 'attempts', 'successes', 'phase', 'stage', 'max_abs_difference', 'wall_seconds', 'passed', 'state']:
+                for name in ['topology_id', 'smiles', 'attempts', 'successes', 'phase', 'stage',
+                             'max_abs_difference', 'wall_seconds', 'passed', 'state', 'name', 'eligible',
+                             'speedup_vs_hf', 'speedup_vs_previous_candidate', 'preferred_bound_passed',
+                             'permissive_bound_passed', 'goal_reached', 'paired_valid',
+                             'robust_chiral_volume_sign_flips']:
                     value = document.get(name)
                     if isinstance(value, (str, bool, int, float)) and len(str(value)) < 4096:
                         entity['Metric_' + name] = value
