@@ -3,6 +3,7 @@ from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
+import shutil
 import time
 
 import numpy as np
@@ -58,6 +59,8 @@ def generate_full(config):
     with ThreadPoolExecutor(max_workers=1) as decoder_worker:
         group_size = config['experiment']['ligand_group_size']
         for begin in range(0, len(tops), group_size):
+            if shutil.disk_usage(root).free < config['storage_floor_bytes']:
+                raise RuntimeError('Shared-storage floor reached; stop admission')
             while pending and (pending[0].done() or len(pending) >= 2):
                 collect(pending.popleft())
             group = tops[begin:begin + group_size]
@@ -113,6 +116,8 @@ def audit_full(config):
     decoder.prepare(tops, 1, graph_reference)
     rows, arrays = [], []
     for top in tops:
+        if shutil.disk_usage(root).free < config['storage_floor_bytes']:
+            raise RuntimeError('Shared-storage floor reached during scalar audit')
         ligand = top.row['topology_id']
         path = root / 'results' / name / (ligand + '.npz')
         receipt = json.loads(path.with_suffix('.json').read_text())

@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shutil
 import time
 import traceback
 
@@ -25,6 +26,8 @@ def load(config):
         raise ValueError('Cache/temp escaped shared project storage')
     rank = int(os.environ['SLURM_PROCID'])
     source, root = Path(config['source_root']), Path(config['optimization_root'])
+    if shutil.disk_usage(root).free < config['storage_floor_bytes']:
+        raise RuntimeError('Shared-storage free-space floor reached')
     verified = json.loads((root / ('VERIFIED-' + os.environ['SLURM_JOB_ID'] + '.json')).read_text())
     for name, digest in verified['code'].items():
         if sha256(root / name) != digest:
@@ -90,6 +93,8 @@ def replay(config):
             rows, arrays = [], []
             decode_seconds = 0.
             for top in tops:
+                if shutil.disk_usage(root).free < config['storage_floor_bytes']:
+                    raise RuntimeError('Shared-storage free-space floor reached')
                 ligand = top.row['topology_id']
                 path = source / 'results/candidate_full' / (ligand + '.npz')
                 receipt = json.loads(path.with_suffix('.json').read_text())

@@ -10,8 +10,8 @@ import pytest
 
 
 @pytest.mark.parametrize('overlap', [False, True])
-@pytest.mark.parametrize('write_failure', [False, True])
-def test_full_pipeline_commits_ordered_mixed_outcomes_and_never_false_complete(tmp_path, monkeypatch, overlap, write_failure):
+@pytest.mark.parametrize('failure', ['none', 'write', 'space'])
+def test_full_pipeline_commits_ordered_mixed_outcomes_and_never_false_complete(tmp_path, monkeypatch, overlap, failure):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts/b200_throughput'))
     from core import Topology, sha256
     tops = [Topology({'topology_id': str(i), 'generator_prompt_smiles': 'C'}, ('[C]',), (0,), ('[C]',), '') for i in range(5)]
@@ -55,8 +55,16 @@ def test_full_pipeline_commits_ordered_mixed_outcomes_and_never_false_complete(t
     monkeypatch.setattr(module, 'Parser', Parser)
     config = {'experiment': {'name': 'trial', 'ligand_group_size': 2, 'overlap': overlap},
         'optimization_worker_limits': {'trial': 15}, 'decoder_chunk': 4, 'decoder_graph': False,
-        'minimum_free_vram_fraction': .05, 'attempts_per_ligand': 3, 'seed_base': 123}
-    if write_failure:
+        'minimum_free_vram_fraction': .05, 'attempts_per_ligand': 3, 'seed_base': 123, 'storage_floor_bytes': 1}
+    if failure == 'space':
+        monkeypatch.setattr(module.shutil, 'disk_usage', lambda *a: SimpleNamespace(free=0))
+        with pytest.raises(RuntimeError, match='Shared-storage floor'):
+            module.generate_full(config)
+        assert not generated_groups
+        assert not (tmp_path / 'generation_budget.json').exists()
+        assert not (tmp_path / 'results/trial/COMPLETE.json').exists()
+        return
+    if failure == 'write':
         def fail(*args): raise OSError('storage failed')
         monkeypatch.setattr(module, 'store_ligand', fail)
         with pytest.raises(OSError, match='storage failed'):
