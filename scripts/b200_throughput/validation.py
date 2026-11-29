@@ -27,6 +27,10 @@ def captured(engine, seed_top, count, call_id, root, budget):
             raise ValueError('Validation capture checksum changed')
         return ids
     if key in budget.submitted:
+        for previous in sorted((root / 'captures/smoke').glob(call_id + '-recovery-*/' + path.name)):
+            recovered_key = ('smoke', previous.parent.name, 0, count)
+            if recovered_key in budget.submitted:
+                return captured(engine, seed_top, count, previous.parent.name, root, budget)
         # Explicitly budget this debug retry under a new call identity, preserving
         # its seed for the repeatability check. The old call remains charged.
         call_id += '-recovery-' + os.environ['SLURM_JOB_ID']
@@ -94,10 +98,14 @@ def validate(root, tops, tokenizer, config, budget, kind):
     engine = HF(config, tokenizer) if kind == 'hf' else VLLM(config, tokenizer)
     phase = 'validate_' + kind
     records = []
-    for top in tops:
-        name = phase + '-' + top.row['topology_id']
-        seed_top = type(top)({**top.row, 'topology_id': name}, top.tokens, top.positions, top.segments, top.tail)
+    for case_index, top in enumerate(tops):
+        prefix = config.get('validation_vllm_call_prefix', phase) if kind == 'vllm' else phase
+        name = prefix + '-' + top.row['topology_id']
+        seed_name = phase + '-' + top.row['topology_id']
+        seed_top = type(top)({**top.row, 'topology_id': seed_name}, top.tokens, top.positions, top.segments, top.tail)
         count = config['validation_hf_attempts'] if kind == 'hf' else config['validation_vllm_attempts']
+        if kind == 'vllm' and case_index in config.get('validation_vllm_multi_case_offsets', []):
+            count = config['validation_vllm_multi_attempts']
         if kind == 'vllm':
             engine.reset_prefix_cache()
         ids = captured(engine, seed_top, count, name, root, budget)
@@ -111,6 +119,7 @@ def validate(root, tops, tokenizer, config, budget, kind):
         records.append(record)
         atomic_json(root / 'results' / phase / (top.row['topology_id'] + '.json'), record)
         print(json.dumps({'phase': phase, 'finished_ligands': len(records), 'total_ligands': len(tops), 'topology_id': record['topology_id'], 'max_abs_difference': record['max_abs_difference'], 'batched_passed': record['batched_passed']}), flush=True)
+    import torch
     report = {'passed': True, 'phase': phase, 'ligands': len(records), 'ordered_ligand_ids': [r['topology_id'] for r in records],
               'decoder_implementation_sha256': sha256(Path(__import__('models').__file__)),
               'scalar_fallback_passed': all(r['scalar_fallback']['passed'] for r in records),
@@ -118,7 +127,12 @@ def validate(root, tops, tokenizer, config, budget, kind):
               'max_abs_difference': max(r['max_abs_difference'] for r in records),
               'ligands_without_real_valid_streams': [r['topology_id'] for r in records if r['synthetic_neural_coverage']],
               'new_attempts_charged_cumulative': budget.state['counts'], 'wall_seconds': time.perf_counter() - began,
-              'tf32_enabled': True, 'records': records}
+              'tf32_enabled': bool(torch.backends.cuda.matmul.allow_tf32),
+              'actual_float32_matmul_precision': torch.get_float32_matmul_precision(),
+              'actual_vllm_multiprocessing': os.environ.get('VLLM_ENABLE_V1_MULTIPROCESSING'),
+              'records': records}
+    if not report['tf32_enabled']:
+        raise ValueError('TF32 must remain enabled')
     if not report['scalar_fallback_passed']:
         raise ValueError('The original-precision scalar fallback failed correctness')
     atomic_json(root / 'results' / (phase + '.json'), report)

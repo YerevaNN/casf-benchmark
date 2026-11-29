@@ -7,9 +7,10 @@ ligands to each full-run worker, and 25 of the frozen 100 to each screen worker.
 Each selected ligand still receives exactly 1,000 attempts, not 4,000.
 
 First validate the frozen 100-ligand panel plus 12 charge/length stress cases,
-with four HF attempts per case and two vLLM attempts repeated with identical
-seeds. validate_campaign.py runs this as two four-worker phases. These use at
-most 896 new attempts and retain the original failed smoke reservations.
+with four HF attempts per case. Recover with those saved HF IDs, then check one
+vLLM request repeated on all 112 cases and two requests repeated on 16 cases.
+validate_campaign.py runs this as two four-worker phases. The recovery adds
+256 attempts to the 656 already charged, within the unchanged 1,024 reserve.
 The continuation then runs global phases, all four workers finishing each:
   hf_full, baseline_replay, screen_control, screen_a2, screen_a4,
   candidate_full, report.
@@ -78,3 +79,13 @@ AZURE_STORAGE_CONNECTION_STRING, or AZURE_TABLE_ENDPOINT with an existing Azure
 identity. Until configured, retain all files and report awaiting_connection.
 Use --publish --outbox PATH to publish an existing checkpoint without requeueing it.
 Dependencies for the separate publisher: azure-data-tables and azure-identity.
+
+vLLM reproducibility recovery: the default multiprocessing engine produced a
+same-seed token mismatch. Use VLLM_ENABLE_V1_MULTIPROCESSING=0 for deterministic
+offline scheduling, with VLLM_FLOAT32_MATMUL_PRECISION=high and an explicit TF32
+check after engine construction. The generation owner runs the engine in-process;
+CPU workers never change RNGs or precision. Mode B remains untested and skipped.
+The 112 HF captures are reused. The recovered vLLM check uses one request repeated
+for all 112 cases, and two requests repeated on four cases per GPU (including the
+previously failing case and charge/length stress cases). These 256 new attempts
+fit alongside the charged earlier attempts in the unchanged 1,024 reserve.

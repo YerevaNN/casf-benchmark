@@ -22,3 +22,29 @@ def test_pinned_buffer_grows_after_scalar_validation(monkeypatch):
     assert large[0].shape == (256, 9) and large[1].shape == (256, 3, 3)
     decoder.config['decoder_chunk'] = 8
     assert decoder._buffer(8, 3) is large
+
+
+def test_offline_vllm_sets_deterministic_scheduling_and_preserves_tf32(monkeypatch):
+    import os
+    observed = {}
+    backend = SimpleNamespace(cuda=SimpleNamespace(matmul=SimpleNamespace(allow_tf32=False)), cudnn=SimpleNamespace())
+    fake_torch = SimpleNamespace(backends=backend, float32='fp32', get_default_dtype=lambda: 'fp32',
+                                 set_float32_matmul_precision=lambda value: observed.update(precision=value))
+    monkeypatch.setitem(sys.modules, 'torch', fake_torch)
+
+    def engine(**kwargs):
+        observed['multiprocessing'] = os.environ['VLLM_ENABLE_V1_MULTIPROCESSING']
+        observed['vllm_precision'] = os.environ['VLLM_FLOAT32_MATMUL_PRECISION']
+        return object()
+
+    monkeypatch.setitem(sys.modules, 'vllm', SimpleNamespace(LLM=engine, SamplingParams=object))
+    monkeypatch.setenv('VLLM_ENABLE_V1_MULTIPROCESSING', '1')
+    monkeypatch.setenv('VLLM_FLOAT32_MATMUL_PRECISION', 'highest')
+    path = Path(__file__).resolve().parents[2] / 'scripts/b200_throughput/models.py'
+    specification = importlib.util.spec_from_file_location('deterministic_models', path)
+    module = importlib.util.module_from_spec(specification)
+    specification.loader.exec_module(module)
+    module.VLLM({'precision': {'float32_matmul_precision': 'high'}, 'model_path': 'frozen',
+                 'active_sequences': 512, 'max_model_len': 4096, 'gpu_memory_utilization': 0.7}, None)
+    assert observed == {'multiprocessing': '0', 'vllm_precision': 'high', 'precision': 'high'}
+    assert backend.cuda.matmul.allow_tf32

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import time
 import threading
+import os
 
 import numpy as np
 import torch
@@ -62,9 +63,17 @@ class HF:
 
 class VLLM:
     def __init__(self, config, tokenizer):
+        # Offline in-process scheduling is deterministic. Set before importing
+        # vLLM; its default FP32 precision is highest, so explicitly retain the
+        # paper's high/TF32 setting when the engine shares this process.
+        os.environ['VLLM_ENABLE_V1_MULTIPROCESSING'] = '1' if config.get('vllm_multiprocessing', False) else '0'
+        os.environ['VLLM_FLOAT32_MATMUL_PRECISION'] = config['precision']['float32_matmul_precision']
         from vllm import LLM, SamplingParams
         self.config, self.tokenizer, self.params = config, tokenizer, SamplingParams
         self.model = LLM(model=config['model_path'], skip_tokenizer_init=True, dtype='bfloat16', tensor_parallel_size=1, enable_prefix_caching=True, max_num_seqs=config['active_sequences'], max_model_len=config['max_model_len'], gpu_memory_utilization=config['gpu_memory_utilization'], generation_config='vllm', disable_log_stats=False)
+        precision_setup()
+        if not torch.backends.cuda.matmul.allow_tf32 or torch.get_default_dtype() != torch.float32:
+            raise RuntimeError('vLLM changed the required FP32/TF32 decoder precision')
 
     def generate(self, top, begin, count):
         prompt = '[SMILES]' + top.row['generator_prompt_smiles'] + '[/SMILES]'
@@ -115,8 +124,8 @@ class Decoder:
         n = self.config['decoder_chunk']
         if key not in self.buffers or self.buffers[key][0].shape[0] < n:
             self.buffers[key] = (
-                torch.empty((n, width + 1), dtype=torch.int64, pin_memory=True),
-                torch.empty((n, atoms, 3), dtype=torch.float32, pin_memory=True),
+                torch.empty((n, width + 1), dtype=torch.int64, device='cpu', pin_memory=True),
+                torch.empty((n, atoms, 3), dtype=torch.float32, device='cpu', pin_memory=True),
             )
         return self.buffers[key]
 
