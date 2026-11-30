@@ -339,6 +339,13 @@ python scripts/b200_final_generation/submit.py \
 Workers derive completion from sealed local shards plus returned offload receipts and
 skip completed ligands. They never overwrite a committed shard.
 
+Keep the active generation checkout at the same commit throughout a run, including
+selective job submissions and recovery. `run_manifest.json` records that source
+commit and is immutable; pulling even a documentation-only commit into the active
+checkout changes the manifest identity and is rejected. Inspect newer documentation
+in a separate checkout. A code change during production requires an explicit
+provenance/recovery decision, not an unrecorded hot update.
+
 ## Final coverage audit
 
 After the pull loop has drained every shard, copy the campaign directory to the audit

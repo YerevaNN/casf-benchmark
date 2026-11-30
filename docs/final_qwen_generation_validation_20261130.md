@@ -149,3 +149,25 @@ This is the user's launch command; it was not executed during qualification. It
 requests the unchanged eight-GPU production deployment and submits the 66-job array
 at `%1` concurrency. Reuse its run ID only for recovery, and finish with the runbook's
 complete coverage audit.
+
+## Subsequent eight-GPU launch
+
+At the user's request, production **job 0 only** was submitted on 2026-11-30 at
+19:18:32 UTC as Slurm **10576_0**, using run ID `chembl34-qwen-v22-v4-final`.
+It requests all eight B200s on one node. Jobs 1–65 have not yet been submitted:
+the first job must pass the eight-worker generation/storage/transfer checks first.
+The initial scheduler state was `PENDING / ReqNodeNotAvail`; all four eight-B200
+nodes were DOWN/not responding, awaiting administrator activation. The continuous
+YSU pull loop was started with four parallel transfers and its empty initial passes
+succeeded. Queue and job logs are checked every 30 seconds during startup.
+
+The generation checkout is pinned at
+`64c7a1e4bb0bc4071349e239d8ed4aa0559e1677`. Keep this checkout unchanged for
+subsequent jobs and recovery of this run. Documentation commits made after launch
+are not pulled into the active checkout: the immutable run manifest records its
+source commit and rejects a changed generation checkout.
+
+The latest destination snapshot during this launch had only about 673 GiB free on
+YSU, and was decreasing because of other filesystem users. This first, 10-attempt
+tier is bounded and fits; restore the runbook's 1 TB destination reserve before
+queuing the remaining campaign. No production output existed at submission.
