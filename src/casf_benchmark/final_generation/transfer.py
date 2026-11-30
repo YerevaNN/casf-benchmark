@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import shlex
@@ -153,10 +154,13 @@ def pull_once(
     run_id: str,
     destination_root: Path,
     identity_file: Path,
+    parallel_transfers: int = 4,
 ) -> dict[str, Any]:
     """Copy every currently sealed shard and return durable source receipts."""
     if not host or not run_id or not remote_spools:
         raise TransferError("Host, run ID, and at least one remote spool are required")
+    if parallel_transfers < 1:
+        raise TransferError("Parallel transfer count must be positive")
     if not identity_file.is_file():
         raise TransferError(f"SSH identity is missing: {identity_file}")
     destination_root = Path(destination_root).resolve()
@@ -165,8 +169,8 @@ def pull_once(
     local_receipts = dataset / "offload_receipts"
     shards_root.mkdir(parents=True, exist_ok=True)
     local_receipts.mkdir(parents=True, exist_ok=True)
-    copied = existing = 0
-    copied_bytes = 0
+    began = time.monotonic()
+    pending = []
     for remote_spool in remote_spools:
         remote_run_root = Path(remote_spool) / run_id
         _pull_run_manifest(
@@ -181,34 +185,32 @@ def pull_once(
             run_id=run_id,
             identity_file=identity_file,
         ):
-            shard_id = Path(remote).name
-            final = shards_root / shard_id
-            partial = shards_root / f".{shard_id}.partial"
-            if final.exists():
-                metadata = validate_shard(final)
-                existing += 1
-            else:
-                partial.mkdir(exist_ok=True)
-                subprocess.run(
-                    [
-                        "rsync",
-                        "-a",
-                        "--partial",
-                        "--append-verify",
-                        "-e",
-                        _rsync_shell(identity_file),
-                        f"{host}:{remote}/",
-                        str(partial) + "/",
-                    ],
-                    check=True,
-                )
-                metadata = validate_shard(partial)
-                if metadata["shard_id"] != shard_id:
-                    raise TransferError(f"Remote directory and shard identity disagree: {remote}")
-                os.replace(partial, final)
-                copied += 1
-                copied_bytes += tree_bytes(final)
-            receipt_payload = {
+            pending.append((remote_run_root, remote))
+    if len({Path(remote).name for _, remote in pending}) != len(pending):
+        raise TransferError("The same shard ID appears in multiple source spools")
+
+    def copy_shard(item: tuple[Path, str]) -> tuple[int, int]:
+        remote_run_root, remote = item
+        shard_id = Path(remote).name
+        final = shards_root / shard_id
+        partial = shards_root / f".{shard_id}.partial"
+        copied = not final.exists()
+        if copied:
+            partial.mkdir(exist_ok=True)
+            subprocess.run(
+                ["rsync", "-a", "--compress", "--compress-choice=zstd",
+                 "--partial", "--append-verify", "-e", _rsync_shell(identity_file),
+                 f"{host}:{remote}/", str(partial) + "/"],
+                check=True,
+            )
+            metadata = validate_shard(partial)
+            if metadata["shard_id"] != shard_id:
+                raise TransferError(f"Remote directory and shard identity disagree: {remote}")
+            os.replace(partial, final)
+        else:
+            metadata = validate_shard(final)
+        size = tree_bytes(final)
+        receipt_payload = {
                 "format_version": 1,
                 "state": "verified_at_destination",
                 "run_id": run_id,
@@ -216,25 +218,29 @@ def pull_once(
                 "ligand_ids": metadata["ligand_ids"],
                 "source": f"{host}:{remote}",
                 "destination": str(final),
-                "tree_bytes": tree_bytes(final),
+                "tree_bytes": size,
                 "shard_json_sha256": file_sha256(final / "shard.json"),
                 "checksums_sha256": file_sha256(final / "checksums.sha256"),
                 "verified_at_unix": time.time(),
-            }
-            receipt = local_receipts / f"{shard_id}.json"
-            _atomic_json(receipt, receipt_payload)
-            _publish_remote_receipt(
-                host=host,
-                receipt=receipt,
-                remote_run_root=remote_run_root,
-                identity_file=identity_file,
-            )
+        }
+        receipt = local_receipts / f"{shard_id}.json"
+        _atomic_json(receipt, receipt_payload)
+        _publish_remote_receipt(host=host, receipt=receipt, remote_run_root=remote_run_root, identity_file=identity_file)
+        return int(copied), size if copied else 0
+
+    with ThreadPoolExecutor(max_workers=parallel_transfers) as executor:
+        results = list(executor.map(copy_shard, pending))
+    copied = sum(count for count, _ in results)
+    copied_bytes = sum(size for _, size in results)
     return {
         "state": "complete",
         "run_id": run_id,
         "new_shards": copied,
-        "existing_shards": existing,
+        "existing_shards": len(results) - copied,
         "new_bytes": copied_bytes,
+        "wall_seconds": time.monotonic() - began,
+        "parallel_transfers": parallel_transfers,
+        "wire_compression": "zstd",
     }
 
 
@@ -293,6 +299,7 @@ def main() -> None:
     pull.add_argument("--run-id", required=True)
     pull.add_argument("--destination-root", type=Path, required=True)
     pull.add_argument("--identity-file", type=Path, required=True)
+    pull.add_argument("--parallel-transfers", type=int, default=4)
     reclaim = subparsers.add_parser("reclaim")
     reclaim.add_argument("--run-id", required=True)
     reclaim.add_argument("--spool", action="append", required=True, help="NAME:ABSOLUTE_PATH")
@@ -304,6 +311,7 @@ def main() -> None:
             run_id=args.run_id,
             destination_root=args.destination_root,
             identity_file=args.identity_file,
+            parallel_transfers=args.parallel_transfers,
         )
     else:
         policies = []
