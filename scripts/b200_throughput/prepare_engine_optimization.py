@@ -22,6 +22,8 @@ def main():
                         help='Cache immutable import stats and use native request-owned shallow parameter clones')
     parser.add_argument('--nvml-monitor', action='store_true',
                         help='Keep 20ms device-wide memory checks without CUDA memory-query calls')
+    parser.add_argument('--backend-final-only', action='store_true',
+                        help='Use native async state updates but deliver each token sequence to the frontend once')
     parser.add_argument('--queue-sizes', type=int, nargs='+',
                         help='Ligands waiting per generation call; inherits the qualified active-request limit')
     parser.add_argument('--profile-engine-group', action='store_true')
@@ -33,7 +35,7 @@ def main():
         raise ValueError('Queue trials require distinct sizes in 1..250 and an already-qualified sampler/cache')
     if args.masked_gumbel and args.metadata_cache:
         raise ValueError('Metadata-only comparison must inherit an already-qualified sampler')
-    if args.masked_gumbel or args.metadata_cache or args.cpu_bundle or args.nvml_monitor:
+    if args.masked_gumbel or args.metadata_cache or args.cpu_bundle or args.nvml_monitor or args.backend_final_only:
         args.host_bundle = True
     base, source = args.stage.parent, Path(__file__).parent
     config = json.loads((base / 'optimization-full-v2/config-full.json').read_text())
@@ -74,6 +76,12 @@ def main():
         variants[0].update(name='full_nvml_cpu_sampler_bundle' if args.cpu_bundle else 'full_nvml_monitor',
                            require_prior_token_match=True)
         variants[0]['settings']['memory_monitor_backend'] = 'nvml'
+    if args.backend_final_only:
+        if args.queue_sizes or args.cpu_bundle or args.masked_gumbel or args.metadata_cache or args.nvml_monitor:
+            raise ValueError('Final-only trial inherits qualified sampler, CPU and queue settings')
+        variants[0].update(name='full_backend_final_only', require_prior_token_match=True)
+        variants[0]['settings'].update(backend_final_only=True,
+                                       scheduler_cls='final_only_scheduler.FinalOnlyAsyncScheduler')
     config.update({'optimization_root': root, 'previous_optimization_root': previous,
         'previous_alternative_roots': args.previous_alternatives,
         'allocation_time_limit': args.time_limit,

@@ -198,7 +198,13 @@ class VLLM:
             raise RuntimeError('vLLM import initialized CUDA before fork')
         self.config, self.tokenizer, self.params = config, tokenizer, SamplingParams
         options = {key: config[key] for key in ['max_num_batched_tokens', 'compilation_config',
-                   'cudagraph_capture_sizes', 'max_cudagraph_capture_size', 'async_scheduling'] if key in config}
+                   'cudagraph_capture_sizes', 'max_cudagraph_capture_size', 'async_scheduling',
+                   'scheduler_cls'] if key in config}
+        if config.get('backend_final_only') and not (
+                config.get('vllm_multiprocessing') and config.get('async_scheduling')
+                and config.get('disable_engine_log_stats')
+                and config.get('scheduler_cls') == 'final_only_scheduler.FinalOnlyAsyncScheduler'):
+            raise ValueError('Backend final-only delivery requires the separate async pilot scheduler')
         if config.get('vllm_multiprocessing', False):
             options['worker_extension_cls'] = 'models.ThroughputWorkerExtension'
         # The forked engine inherits the cache for this immutable environment;
@@ -244,6 +250,10 @@ class VLLM:
 
     def generate_many(self, tops, begin, count):
         requests, params = [], []
+        extra = {}
+        if self.config.get('backend_final_only'):
+            from vllm.sampling_params import RequestOutputKind
+            extra['output_kind'] = RequestOutputKind.FINAL_ONLY
         for top in tops:
             prompt = '[SMILES]' + top.row['generator_prompt_smiles'] + '[/SMILES]'
             ids = self.tokenizer.encode(prompt, add_special_tokens=False)
@@ -254,7 +264,7 @@ class VLLM:
                 # Each attempt owns these fresh nested lists. The original
                 # params are discarded after admission, so a native shallow
                 # clone can safely replace recursive copying when requested.
-                params.append(self.params(temperature=self.config['temperature'], top_p=self.config['top_p'], top_k=self.config['top_k'], _bad_words_token_ids=[[value] for value in self.config['suppress_tokens']], seed=attempt_seed(self.config['seed_base'], top.row['topology_id'], i), stop_token_ids=[151672], ignore_eos=True, max_tokens=self.config['max_new_tokens'], detokenize=False, skip_clone=self.config.get('sampling_params_skip_clone', False)))
+                params.append(self.params(temperature=self.config['temperature'], top_p=self.config['top_p'], top_k=self.config['top_k'], _bad_words_token_ids=[[value] for value in self.config['suppress_tokens']], seed=attempt_seed(self.config['seed_base'], top.row['topology_id'], i), stop_token_ids=[151672], ignore_eos=True, max_tokens=self.config['max_new_tokens'], detokenize=False, skip_clone=self.config.get('sampling_params_skip_clone', False), **extra))
         if self.config.get('pause_request_admission', False):
             if self.model.llm_engine.has_unfinished_requests():
                 raise RuntimeError('Cannot pause admission with unfinished requests')
