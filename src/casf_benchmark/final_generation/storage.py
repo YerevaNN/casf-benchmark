@@ -28,6 +28,31 @@ class StorageBackpressure(StorageError):
     """No configured spool currently has enough safe writable space."""
 
 
+def topology_molecule(ligand_id: str, smiles: str, expected_atoms: int):
+    """Make a topology-only drawing and require an exact stereo/atom-order round trip."""
+    from rdkit import Chem, rdBase
+    from rdkit.Chem import rdCoordGen, rdDepictor
+
+    Chem.SetUseLegacyStereoPerception(False)
+    params = Chem.SmilesParserParams()
+    params.removeHs = False
+    original = Chem.MolFromSmiles(smiles, params)
+    if original is None or original.GetNumAtoms() != expected_atoms:
+        raise StorageError(f"Cannot preserve topology atom order for {ligand_id}")
+    identity = Chem.MolToSmiles(original, canonical=False, isomericSmiles=True)
+    for method in ("coordgen", "rdkit"):
+        molecule = Chem.Mol(original)
+        if method == "coordgen":
+            rdCoordGen.AddCoords(molecule)
+        else:
+            rdDepictor.Compute2DCoords(molecule, useRingTemplates=True)
+        with rdBase.BlockLogs():
+            recovered = Chem.MolFromMolBlock(Chem.MolToMolBlock(molecule), removeHs=False)
+        if recovered is not None and Chem.MolToSmiles(recovered, canonical=False, isomericSmiles=True) == identity:
+            return molecule
+    raise StorageError(f"Topology SDF drawing loses input stereo for {ligand_id}")
+
+
 @dataclass(frozen=True)
 class SpoolPolicy:
     name: str
@@ -486,13 +511,8 @@ class ShardWriter:
         if writer is None:
             raise StorageError("Cannot create topology SDF")
         try:
-            Chem.SetUseLegacyStereoPerception(False)
-            params = Chem.SmilesParserParams()
-            params.removeHs = False
             for ligand_id, smiles, expected_atoms in self.topologies:
-                molecule = Chem.MolFromSmiles(smiles, params)
-                if molecule is None or molecule.GetNumAtoms() != expected_atoms:
-                    raise StorageError(f"Cannot preserve topology atom order for {ligand_id}")
+                molecule = topology_molecule(ligand_id, smiles, expected_atoms)
                 molecule.SetProp("LIGAND_ID", ligand_id)
                 molecule.SetProp("CANONICAL_ISOMERIC_SMILES", smiles)
                 molecule.SetProp("GENERATOR", "qwen_1p7b_fsq_v22")

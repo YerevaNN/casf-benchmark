@@ -16,6 +16,7 @@ from casf_benchmark.final_generation.storage import (
     validate_shard,
     _write_zarr_v2,
     validate_zarr_v2,
+    topology_molecule,
 )
 from casf_benchmark.final_generation.transfer import reclaim_verified
 
@@ -71,6 +72,14 @@ def test_success_and_failure_only_shards_share_readable_parquet_schemas(tmp_path
         paths = [str(shard / table) for shard in shards]
         assert pq.read_schema(paths[0]) == pq.read_schema(paths[1])
         assert ds.dataset(paths, format="parquet").to_table().num_rows == (1 if table == "failures.parquet" else 2)
+
+
+def test_complex_rings_keep_stereo_when_default_rdkit_depiction_overlaps():
+    smiles = "COC(=O)N1c2c(OC)cccc2[C@@]23CCN4CC[C@H](O)[C@@]5(CC[C@]12[C@](O)(C(=O)OC)[C@H]5O)[C@H]43"
+    original = Chem.MolFromSmiles(smiles)
+    molecule = topology_molecule("complex-ring", smiles, original.GetNumAtoms())
+    recovered = Chem.MolFromMolBlock(Chem.MolToMolBlock(molecule), removeHs=False)
+    assert Chem.MolToSmiles(recovered, canonical=False, isomericSmiles=True) == Chem.MolToSmiles(original, canonical=False, isomericSmiles=True)
 
 
 def test_hybrid_shard_round_trip_and_resume(tmp_path):
