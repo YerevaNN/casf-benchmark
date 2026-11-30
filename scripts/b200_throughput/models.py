@@ -52,26 +52,41 @@ class ThroughputWorkerExtension:
     def throughput_sampler_info(self):
         return self.throughput_sampler_identity
 
+    def throughput_import_cache_state(self):
+        import importlib._bootstrap_external as imports
+        return {'lstat_cached': os.lstat.__module__ == 'immutable_import_cache',
+                'import_path_stat_cached': imports._path_stat.__module__ == 'immutable_import_cache'}
+
     def throughput_finish_memory(self):
         value = self.throughput_memory.stop()
         self.throughput_memory = None
         return value
 
     def throughput_profile_start(self):
+        import cProfile
         self.throughput_profile = torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CUDA])
         self.throughput_profile.start()
+        self.throughput_cpu_profile = cProfile.Profile()
+        self.throughput_cpu_profile.enable()
 
     def throughput_profile_stop(self, directory):
         from pathlib import Path
+        import pstats
         directory = Path(directory)
         if not str(directory).startswith('/mnt/fs2/casf-chembl34/experiments/'):
             raise ValueError('GPU profile escaped shared project storage')
+        self.throughput_cpu_profile.disable()
         self.throughput_profile.stop()
         directory.mkdir(parents=True, exist_ok=True)
+        with (directory / 'engine-cumulative.txt').open('w') as stream:
+            pstats.Stats(self.throughput_cpu_profile, stream=stream).strip_dirs().sort_stats('cumulative').print_stats(80)
+        with (directory / 'engine-self.txt').open('w') as stream:
+            pstats.Stats(self.throughput_cpu_profile, stream=stream).strip_dirs().sort_stats('tottime').print_stats(80)
         (directory / 'cuda-kernels.txt').write_text(self.throughput_profile.key_averages().table(
             sort_by='self_cuda_time_total', row_limit=80))
         self.throughput_profile.export_chrome_trace(str(directory / 'cuda-trace.json'))
         self.throughput_profile = None
+        self.throughput_cpu_profile = None
 
 
 class DeviceMemory:
@@ -134,7 +149,12 @@ class VLLM:
         os.environ['THROUGHPUT_SKIP_EMPTY_GUMBEL_TILES'] = '1' if config.get('skip_empty_gumbel_tiles') else '0'
         if config.get('skip_empty_gumbel_tiles') and not config.get('vllm_multiprocessing'):
             raise RuntimeError('Empty-tile sampler requires a separately verified engine worker')
-        from vllm import LLM, SamplingParams
+        from immutable_import_cache import during_engine_import
+        with during_engine_import(config):
+            from vllm import LLM, SamplingParams
+        self.import_stat_cache = config.get('immutable_import_stat_cache')
+        if config.get('cache_immutable_import_stats') and not self.import_stat_cache['hits']:
+            raise RuntimeError('Immutable-environment import cache was not exercised')
         if method == 'fork' and torch.cuda.is_initialized():
             raise RuntimeError('vLLM import initialized CUDA before fork')
         self.config, self.tokenizer, self.params = config, tokenizer, SamplingParams
@@ -142,7 +162,15 @@ class VLLM:
                    'cudagraph_capture_sizes', 'max_cudagraph_capture_size', 'async_scheduling'] if key in config}
         if config.get('vllm_multiprocessing', False):
             options['worker_extension_cls'] = 'models.ThroughputWorkerExtension'
-        self.model = LLM(model=config['model_path'], skip_tokenizer_init=True, dtype='bfloat16', tensor_parallel_size=1, enable_prefix_caching=True, max_num_seqs=config['active_sequences'], max_model_len=config['max_model_len'], gpu_memory_utilization=config['gpu_memory_utilization'], generation_config='vllm', disable_log_stats=config.get('disable_engine_log_stats', False), **options)
+        # The forked engine inherits the cache for this immutable environment;
+        # generated compiler/cache files live outside that prefix and bypass it.
+        with during_engine_import(config):
+            self.model = LLM(model=config['model_path'], skip_tokenizer_init=True, dtype='bfloat16', tensor_parallel_size=1, enable_prefix_caching=True, max_num_seqs=config['active_sequences'], max_model_len=config['max_model_len'], gpu_memory_utilization=config['gpu_memory_utilization'], generation_config='vllm', disable_log_stats=config.get('disable_engine_log_stats', False), **options)
+        self.engine_import_stat_cache = config.get('immutable_import_stat_cache')
+        if config.get('cache_immutable_import_stats'):
+            state = self.model.collective_rpc('throughput_import_cache_state')
+            if state != [{'lstat_cached': True, 'import_path_stat_cached': True}]:
+                raise RuntimeError('Forked engine did not inherit the immutable import cache')
         self.engine_runtime = None
         self.engine_sampler = None
         if method is not None:
@@ -181,7 +209,10 @@ class VLLM:
                 raise ValueError('Prompt plus generation budget exceeds context limit')
             for i in range(begin, begin + count):
                 requests.append({'prompt_token_ids': ids})
-                params.append(self.params(temperature=self.config['temperature'], top_p=self.config['top_p'], top_k=self.config['top_k'], _bad_words_token_ids=[[value] for value in self.config['suppress_tokens']], seed=attempt_seed(self.config['seed_base'], top.row['topology_id'], i), stop_token_ids=[151672], ignore_eos=True, max_tokens=self.config['max_new_tokens'], detokenize=False))
+                # Each attempt owns these fresh nested lists. The original
+                # params are discarded after admission, so a native shallow
+                # clone can safely replace recursive copying when requested.
+                params.append(self.params(temperature=self.config['temperature'], top_p=self.config['top_p'], top_k=self.config['top_k'], _bad_words_token_ids=[[value] for value in self.config['suppress_tokens']], seed=attempt_seed(self.config['seed_base'], top.row['topology_id'], i), stop_token_ids=[151672], ignore_eos=True, max_tokens=self.config['max_new_tokens'], detokenize=False, skip_clone=self.config.get('sampling_params_skip_clone', False)))
         if self.config.get('pause_request_admission', False):
             if self.model.llm_engine.has_unfinished_requests():
                 raise RuntimeError('Cannot pause admission with unfinished requests')

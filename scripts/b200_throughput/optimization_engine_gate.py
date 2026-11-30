@@ -87,6 +87,8 @@ def validate(config):
         'token_repeat_exact': True, 'parser_status_counts_both_passes': dict(statuses),
         'engine_precision': engine.engine_precision, 'captures': captures,
         'engine_sampler': getattr(engine, 'engine_sampler', None),
+        'immutable_import_stat_cache': getattr(engine, 'import_stat_cache', None),
+        'engine_import_stat_cache': getattr(engine, 'engine_import_stat_cache', None),
         'prior_engine_tokens_exact': bool(config.get('reference_gate_root')),
         'package_distribution_cache_hits': config.get('package_distribution_cache_hits', 0),
         'wall_seconds_after_model_load': time.perf_counter() - began,

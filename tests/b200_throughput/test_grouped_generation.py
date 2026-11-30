@@ -15,12 +15,14 @@ def model_module(monkeypatch):
     return module
 
 
-def test_grouped_generation_preserves_ligand_attempt_seeds_and_output_order(monkeypatch):
+@pytest.mark.parametrize('skip_clone', [False, True])
+def test_grouped_generation_preserves_ligand_attempt_seeds_and_output_order(monkeypatch, skip_clone):
     from core import attempt_seed
     module = model_module(monkeypatch)
     engine = module.VLLM.__new__(module.VLLM)
     engine.config = {'seed_base': 123, 'temperature': 1., 'top_p': 1., 'top_k': 50,
-        'suppress_tokens': [151929], 'max_new_tokens': 1000, 'max_model_len': 2048}
+        'suppress_tokens': [151929], 'max_new_tokens': 1000, 'max_model_len': 2048,
+        'sampling_params_skip_clone': skip_clone}
     engine.tokenizer = SimpleNamespace(encode=lambda text, **kw: [len(text)])
     engine.params = lambda **kw: SimpleNamespace(**kw)
     observed = {}
@@ -38,6 +40,9 @@ def test_grouped_generation_preserves_ligand_attempt_seeds_and_output_order(monk
     assert [p.seed for p in observed['params']] == [attempt_seed(123, name, i)
         for name in ['first', 'second'] for i in [3, 4]]
     assert all(p._bad_words_token_ids == [[151929]] and p.max_tokens == 1000 for p in observed['params'])
+    assert all(p.skip_clone == skip_clone for p in observed['params'])
+    assert len({id(p.stop_token_ids) for p in observed['params']}) == 4
+    assert len({id(p._bad_words_token_ids[0]) for p in observed['params']}) == 4
     assert observed['requests'][0] == observed['requests'][1]
     assert observed['requests'][1] != observed['requests'][2]
     assert engine.generate(tops[0], 3, 2) == result[0]

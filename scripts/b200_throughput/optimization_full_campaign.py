@@ -18,7 +18,8 @@ SCHEDULER_KEYS = ['active_sequences', 'max_num_batched_tokens', 'max_model_len',
                   'max_cudagraph_capture_size', 'vllm_multiprocessing',
                   'pause_request_admission', 'async_scheduling', 'defer_cuda_init',
                   'vllm_multiprocessing_method', 'disable_engine_log_stats', 'compress_outputs',
-                  'skip_empty_gumbel_tiles', 'cache_package_distributions']
+                  'skip_empty_gumbel_tiles', 'cache_package_distributions',
+                  'cache_immutable_import_stats', 'sampling_params_skip_clone']
 
 
 def launch(root, config_path, name, phase):
