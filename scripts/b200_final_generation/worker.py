@@ -45,10 +45,37 @@ def _load_yaml(path: Path) -> dict[str, Any]:
     return payload
 
 
-def _load_job(campaign_root: Path, job_id: int, rank: int) -> tuple[dict[str, Any], list[dict[str, str]]]:
-    campaign = json.loads((campaign_root / "campaign.json").read_text(encoding="utf-8"))
+def _load_job(
+    campaign_root: Path, job_id: int, rank: int, deployment: dict[str, Any]
+) -> tuple[dict[str, Any], list[dict[str, str]]]:
+    campaign_path = campaign_root / "campaign.json"
+    campaign_contract = deployment["campaign"]
+    if file_sha256(campaign_path) != campaign_contract["sha256"]:
+        raise ValueError("Campaign manifest does not match the frozen v4 campaign")
+    campaign = json.loads(campaign_path.read_text(encoding="utf-8"))
+    index_contract = deployment["index"]
     if campaign.get("world_size") != 8:
         raise ValueError("Campaign was not planned for eight workers")
+    expected_campaign = {
+        "source_index_version": index_contract["version"],
+        "source_index": index_contract["qwen_input"],
+        "source_index_sha256": index_contract["sha256"],
+        "ligands": int(index_contract["molecules"]),
+        "required_id_prefix": index_contract["resolved_id_prefix"],
+        "attempts": int(campaign_contract["attempts"]),
+    }
+    for key, expected in expected_campaign.items():
+        if campaign.get(key) != expected:
+            raise ValueError(f"Campaign does not match the v4 index contract for {key}")
+    source_contract = campaign.get("source_index_contract", {})
+    if source_contract.get("legacy_stereo_perception") is not False:
+        raise ValueError("Campaign was not planned with modern RDKit stereo perception")
+    if source_contract.get("remove_hs") is not False:
+        raise ValueError("Campaign planning removed explicit hydrogens")
+    if source_contract.get("rdkit_version") != index_contract["rdkit_version"]:
+        raise ValueError("Campaign was planned with the wrong RDKit release")
+    if len(campaign.get("jobs", [])) != int(campaign_contract["jobs"]):
+        raise ValueError("Campaign job count differs from the frozen v4 campaign")
     try:
         job = next(item for item in campaign["jobs"] if int(item["job_id"]) == job_id)
     except StopIteration as exc:
@@ -66,6 +93,9 @@ def _load_job(campaign_root: Path, job_id: int, rank: int) -> tuple[dict[str, An
         raise ValueError("Job rows and campaign budget disagree")
     if len({row["topology_id"] for row in rows}) != len(rows):
         raise ValueError("Job contains duplicate topology IDs")
+    prefix = str(index_contract["resolved_id_prefix"])
+    if any(not row["topology_id"].startswith(prefix) for row in rows):
+        raise ValueError("Job contains an ID outside the v4 resolved-ID namespace")
     return job, rows
 
 
@@ -151,7 +181,7 @@ def run_worker(
     world_size = int(generation["world_size"])
     rank = int(os.environ["SLURM_PROCID"])
     identity = _hardware_identity(rank, world_size)
-    job, rows = _load_job(campaign_root, job_id, rank)
+    job, rows = _load_job(campaign_root, job_id, rank, deployment)
     if max_ligands_per_worker is not None:
         if max_ligands_per_worker < 1:
             raise ValueError("Pilot ligand limit must be positive")
@@ -177,6 +207,10 @@ def run_worker(
             "campaign_source_index_sha256": json.loads(
                 (campaign_root / "campaign.json").read_text(encoding="utf-8")
             )["source_index_sha256"],
+            "index_version": deployment["index"]["version"],
+            "resolved_id_prefix": deployment["index"]["resolved_id_prefix"],
+            "legacy_stereo_perception": False,
+            "remove_explicit_hydrogens": False,
             "seed_base": int(generation["seed_base"]),
             "budgets_by_strict_rotatable_bonds": generation[
                 "budgets_by_strict_rotatable_bonds"
@@ -222,6 +256,10 @@ def run_worker(
     runtime = str(Path(deployment["v22"]["molgen_runtime_path"]))
     if runtime not in sys.path:
         sys.path.insert(0, runtime)
+
+    from rdkit import Chem
+
+    Chem.SetUseLegacyStereoPerception(False)
 
     # These imports intentionally resolve from the exact staged V22 commit.
     from core import Parser, topology

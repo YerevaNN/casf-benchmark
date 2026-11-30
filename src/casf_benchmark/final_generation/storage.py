@@ -463,6 +463,7 @@ class ShardWriter:
         if writer is None:
             raise StorageError("Cannot create topology SDF")
         try:
+            Chem.SetUseLegacyStereoPerception(False)
             params = Chem.SmilesParserParams()
             params.removeHs = False
             for ligand_id, smiles, expected_atoms in self.topologies:

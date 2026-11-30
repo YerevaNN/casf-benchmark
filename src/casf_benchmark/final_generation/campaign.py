@@ -9,7 +9,7 @@ import hashlib
 import io
 import json
 import os
-import tempfile
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Iterable
@@ -84,6 +84,76 @@ def _read_csv(path: Path) -> tuple[list[str], list[dict[str, str]]]:
     if not rows:
         raise CampaignPlanError(f"Input index has no rows: {path}")
     return fields, rows
+
+
+def _version_tuple(value: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in re.findall(r"\d+", value)[:3])
+
+
+def _read_smi(
+    path: Path, *, required_rdkit_version: str | None
+) -> tuple[list[str], list[dict[str, str]], dict[str, Any]]:
+    """Read ``<isomeric SMILES> <resolved ID>`` without stripping explicit H."""
+    try:
+        from rdkit import Chem
+        from rdkit.Chem import rdMolDescriptors
+    except ImportError as exc:
+        raise CampaignPlanError("Planning a .smi index requires RDKit") from exc
+
+    observed_version = str(Chem.rdBase.rdkitVersion)
+    if required_rdkit_version and _version_tuple(observed_version) != _version_tuple(
+        required_rdkit_version
+    ):
+        raise CampaignPlanError(
+            f"RDKit {required_rdkit_version} is required, observed {observed_version}"
+        )
+    Chem.SetUseLegacyStereoPerception(False)
+    params = Chem.SmilesParserParams()
+    params.removeHs = False
+    opener = gzip.open if path.suffix == ".gz" else open
+    rows: list[dict[str, str]] = []
+    with opener(path, "rt", encoding="utf-8", newline="") as handle:
+        for line_number, line in enumerate(handle, start=1):
+            fields = line.split()
+            if len(fields) != 2:
+                raise CampaignPlanError(
+                    f"{path}:{line_number} must contain exactly '<SMILES> <resolved_id>'"
+                )
+            smiles, identity = fields
+            molecule = Chem.MolFromSmiles(smiles, params)
+            if molecule is None:
+                raise CampaignPlanError(f"{path}:{line_number} has invalid SMILES")
+            rotors = rdMolDescriptors.CalcNumRotatableBonds(
+                molecule, rdMolDescriptors.NumRotatableBondsOptions.Strict
+            )
+            rows.append(
+                {
+                    "generator_prompt_smiles": smiles,
+                    "topology_id": identity,
+                    "strict_rotatable_bonds": str(rotors),
+                    "prompt_atom_count": str(molecule.GetNumAtoms()),
+                }
+            )
+    if not rows:
+        raise CampaignPlanError(f"Input index has no rows: {path}")
+    metadata = {
+        "source_format": "isomeric_smiles_resolved_id",
+        "rdkit_version": observed_version,
+        "legacy_stereo_perception": False,
+        "remove_hs": False,
+        "rotatable_bond_definition": "rdMolDescriptors.CalcNumRotatableBonds(Strict)",
+    }
+    return list(rows[0]), rows, metadata
+
+
+def _read_index(
+    path: Path, *, required_rdkit_version: str | None
+) -> tuple[list[str], list[dict[str, str]], dict[str, Any]]:
+    uncompressed_suffix = path.with_suffix("").suffix if path.suffix == ".gz" else path.suffix
+    if uncompressed_suffix == ".smi":
+        return _read_smi(path, required_rdkit_version=required_rdkit_version)
+    fields, rows = _read_csv(path)
+    return fields, rows, {"source_format": "headered_csv"}
 
 
 def _normalize_rows(
@@ -186,18 +256,47 @@ def materialize_campaign(
     *,
     world_size: int = 8,
     max_attempts_per_job: int = 20_000_000,
+    index_version: str | None = None,
+    expected_sha256: str | None = None,
+    expected_ligands: int | None = None,
+    required_id_prefix: str | None = None,
+    required_rdkit_version: str | None = None,
 ) -> dict[str, Any]:
     """Freeze deterministic per-job CSVs without expanding attempt-level rows."""
     index_path = Path(index_path).resolve()
     output_root = Path(output_root).resolve()
     if world_size < 1 or max_attempts_per_job < world_size:
         raise CampaignPlanError("world_size and max_attempts_per_job must be positive")
+    source_sha256 = _sha256(index_path)
+    if expected_sha256 and source_sha256 != expected_sha256:
+        raise CampaignPlanError(
+            f"Source index SHA256 differs: expected {expected_sha256}, observed {source_sha256}"
+        )
     if output_root.exists() and any(output_root.iterdir()):
         raise CampaignPlanError(f"Refusing to overwrite nonempty campaign directory {output_root}")
+    source_fields, source_rows, source_metadata = _read_index(
+        index_path, required_rdkit_version=required_rdkit_version
+    )
+    fields, rows = _normalize_rows(source_fields, source_rows)
+    if expected_ligands is not None and len(rows) != expected_ligands:
+        raise CampaignPlanError(
+            f"Source index has {len(rows)} ligands, expected {expected_ligands}"
+        )
+    if required_id_prefix:
+        invalid_id = next(
+            (
+                row["topology_id"]
+                for row in rows
+                if not row["topology_id"].startswith(required_id_prefix)
+            ),
+            None,
+        )
+        if invalid_id:
+            raise CampaignPlanError(
+                f"Resolved ID does not start with {required_id_prefix!r}: {invalid_id}"
+            )
     output_root.mkdir(parents=True, exist_ok=True)
     (output_root / "jobs").mkdir()
-    source_fields, source_rows = _read_csv(index_path)
-    fields, rows = _normalize_rows(source_fields, source_rows)
     output_fields = fields + [field for field in CAMPAIGN_COLUMNS if field not in fields]
 
     tiers: dict[int, list[dict[str, str]]] = defaultdict(list)
@@ -255,8 +354,11 @@ def materialize_campaign(
     summary = {
         "schema_version": 1,
         "budget_policy_version": BUDGET_POLICY_VERSION,
+        "source_index_version": index_version,
         "source_index": str(index_path),
-        "source_index_sha256": _sha256(index_path),
+        "source_index_sha256": source_sha256,
+        "source_index_contract": source_metadata,
+        "required_id_prefix": required_id_prefix,
         "world_size": world_size,
         "max_attempts_per_job": max_attempts_per_job,
         "ligands": len(rows),
@@ -277,12 +379,22 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--world-size", type=int, default=8)
     parser.add_argument("--max-attempts-per-job", type=int, default=20_000_000)
+    parser.add_argument("--index-version")
+    parser.add_argument("--expected-sha256")
+    parser.add_argument("--expected-ligands", type=int)
+    parser.add_argument("--required-id-prefix")
+    parser.add_argument("--required-rdkit-version")
     args = parser.parse_args()
     report = materialize_campaign(
         args.index,
         args.output,
         world_size=args.world_size,
         max_attempts_per_job=args.max_attempts_per_job,
+        index_version=args.index_version,
+        expected_sha256=args.expected_sha256,
+        expected_ligands=args.expected_ligands,
+        required_id_prefix=args.required_id_prefix,
+        required_rdkit_version=args.required_rdkit_version,
     )
     print(json.dumps({key: report[key] for key in ("ligands", "attempts", "by_budget")}, indent=2))
 

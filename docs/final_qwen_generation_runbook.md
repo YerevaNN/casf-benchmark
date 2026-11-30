@@ -2,25 +2,39 @@
 
 ## Frozen scope
 
-This run generates unminimized Qwen/CoordToken conformers for the 1,780,588-ligand
-ChEMBL 34 parent-level generation index. It does not choose a lowest-energy
-conformer, optimize geometry, repair generated chemistry, or silently remove failed
-attempts. The generator input is each row's `canonical_isomeric_smiles`, exposed to
-the worker as `generator_prompt_smiles`.
+This run generates unminimized Qwen/CoordToken conformers for the 1,763,929 structures
+in the Qwen-compatible ChEMBL 34 parent-isomeric explicit-stereo v4 index. It does not
+choose a lowest-energy conformer, optimize geometry, repair generated chemistry, or
+silently remove failed attempts. The two-column input is consumed directly as
+canonical isomeric SMILES plus its resolved `ch34_...` ID; that ID remains attached to
+every generated attempt.
 
-The source index is:
+The complete Qwen index contract is:
 
 ```text
-/mnt/weka/mbedrosian/data/chembl_34/generation_index_v1/generation_index.csv.gz
-SHA256 a6d1d3a0f17deb9709c69245e9f9722db9b845b2765ea3091cbba729f9e66227
+Index version: chembl34-parent-isomeric-explicit-encodable-stereo-v4
+Qwen input: /mnt/weka/mbedrosian/data/chembl_34/generation_index_v4_explicit_encodable_stereo/generation_smiles_qwen_compatible.smi
+Molecules: 1,763,929 unique structures
+Line format: <canonical isomeric SMILES> <resolved_id>
+SHA256: dad7e67a62745b71065a9881614f860183be072d04b0ab54d80d90c11c54f91e
 ```
+
+For example, `CCNCC ch34_070d85ddd27b46d448b44225`. Parse with RDKit 2026.09.2,
+call `Chem.SetUseLegacyStereoPerception(False)`, and use `removeHs=False`. Some explicit
+hydrogens encode required stereochemistry and must not be removed. The deterministic
+newly assigned stereo is a reproducible modeling choice, not a claim of experimental
+confirmation. The complete master contains 1,769,245 structures; exactly 5,316 are
+absent from the Qwen file because current Qwen/FSQ vocabulary cannot represent their
+stereochemistry. No stereochemistry was removed merely to force compatibility. The
+index README and complete checksum manifest remain alongside the Qwen input; the Qwen
+campaign itself is contracted only to the input above.
 
 ### Frozen scientific decisions
 
 - A budget means generation **attempts**, not accepted conformers. Failed decoding or
   invalid/non-finite coordinates are recorded and are not replaced by top-up attempts.
 - The index is consumed exactly as supplied. The generation pipeline does not expand,
-  normalize, or select protonation states, tautomers, or stereoisomers.
+  normalize, or select additional protonation states, tautomers, or stereoisomers.
 - The SMILES is parsed with `removeHs=False`, so an explicit hydrogen already present
   in the input is retained. The pipeline never calls `AddHs` and does not invent new
   hydrogen coordinates.
@@ -28,30 +42,31 @@ SHA256 a6d1d3a0f17deb9709c69245e9f9722db9b845b2765ea3091cbba729f9e66227
   hydrogen placement, or energy-based selection.
 - This campaign is Qwen-only. LOQI generation is outside its scope.
 
-The materialized campaign embeds the SMILES from the hashed source index in its job
-manifests. If the source index is replaced with a version containing more explicit
-stereoisomers, create a new versioned campaign and record its new index and campaign
-hashes; existing immutable manifests will not observe later index edits.
+The materialized campaign embeds the exact SMILES and resolved ID from the hashed
+source in its job manifests. Existing immutable manifests never observe later source
+edits.
 
-The budget is based on the index's strict RDKit rotatable-bond count:
+The planner derives strict rotatable-bond counts directly from each Qwen SMILES using
+`rdMolDescriptors.CalcNumRotatableBonds(..., NumRotatableBondsOptions.Strict)` under
+the modern stereo/explicit-H settings above:
 
 | Strict rotatable bonds | Ligands | Qwen attempts per ligand | Total attempts |
 |---:|---:|---:|---:|
-| 0–2 | 247,921 | 10 | 2,479,210 |
-| 3 | 221,180 | 100 | 22,118,000 |
-| 4 | 268,631 | 800 | 214,904,800 |
-| 5+ | 1,042,856 | 1,000 | 1,042,856,000 |
-| **Total** | **1,780,588** | — | **1,282,358,010** |
+| 0–2 | 243,885 | 10 | 2,438,850 |
+| 3 | 218,893 | 100 | 21,889,300 |
+| 4 | 266,345 | 800 | 213,076,000 |
+| 5+ | 1,034,806 | 1,000 | 1,034,806,000 |
+| **Total** | **1,763,929** | — | **1,272,210,150** |
 
 The real campaign is already materialized at:
 
 ```text
-/mnt/weka/mbedrosian/data/chembl_34/final_generation_qwen_v22_campaign
-campaign.json SHA256 64c52a9da316c918c709f01c87ca020ba6264a882b401b9773a3b43b57451f25
+/mnt/weka/mbedrosian/data/chembl_34/final_generation_qwen_v22_campaign_v4_explicit_encodable_stereo
+campaign.json SHA256 abdd7f7e039db0896a474090c7f42e57b75c87184754c7a20cd1f4cb3fb90630
 ```
 
-It contains 67 immutable gzip job files and occupies 197 MB. The decomposition is
-1/2/11/53 jobs for the 10/100/800/1,000-attempt tiers. No attempt-level manifest is
+It contains 66 immutable gzip job files and occupies 67 MB. The decomposition is
+1/2/11/52 jobs for the 10/100/800/1,000-attempt tiers. No attempt-level manifest is
 materialized.
 
 ## Generator identity
@@ -75,8 +90,8 @@ Each B200 runs an independent complete model and decoder replica. There is no te
 parallelism or cross-GPU token/coordinate copy.
 
 V22 measured 1 million attempts in 486.391 seconds on four B200s including metadata
-preparation. Ideal linear scaling of 1,282,358,010 attempts to eight B200s is 86.63
-hours (3.61 days). Queueing, 67 allocation/model startups, rsync, and storage
+preparation. Ideal linear scaling of 1,272,210,150 attempts to eight B200s is 85.94
+hours (3.58 days). Queueing, 66 allocation/model startups, rsync, and storage
 backpressure make 4–6 elapsed days a safer operational expectation.
 
 ## Throughput grouping and the required pilot
@@ -148,10 +163,11 @@ writers reserve 12 GB before admission. Consequently:
 - generation waits up to 15 minutes for transfer/reclaim, then exits safely for retry.
 
 Do not interpret the nominal 120 GB as disposable space. With the reported free
-space, the safe combined transient output window is about 58 GB. Based on the index's
-28.25 mean heavy atoms, coordinates alone are approximately 431 GB at V22's 99.23%
-parse/graph acceptance. Plan roughly 0.5–0.8 TB for the final hybrid dataset and
-verify at least 1 TB free at the durable destination before starting.
+space, the safe combined transient output window is about 58 GB. The v4 Qwen cohort
+has 28.27 explicit input atoms per molecule on average; after weighting by generation
+budget it has 30.48 atoms per attempt. Coordinates alone are approximately 461.7 GB
+at V22's 99.2301% parse/graph acceptance. Plan roughly 0.55–0.85 TB for the final
+hybrid dataset and verify at least 1 TB free at the durable destination before starting.
 
 YSU pulls sealed shards from both spools every minute with rsync. It validates the
 complete checksum manifest, atomically commits the destination shard, and sends a
@@ -161,13 +177,19 @@ receipt remains the durable restart checkpoint after the local copy is deleted.
 
 ## Prepare the campaign
 
-From this branch, with the normal development environment active:
+The published campaign above is already complete. To reproduce it, use the pinned
+RDKit release and all contract guards:
 
 ```bash
-PYTHONPATH=src python -m casf_benchmark.final_generation.campaign \
-  --index /mnt/weka/mbedrosian/data/chembl_34/generation_index_v1/generation_index.csv.gz \
-  --output /mnt/weka/mbedrosian/data/chembl_34/final_generation_qwen_v22_campaign \
-  --world-size 8 --max-attempts-per-job 20000000
+PYTHONPATH=src uv run --python 3.13 --isolated --no-project \
+  --with rdkit==2026.9.2 python -m casf_benchmark.final_generation.campaign \
+  --index /mnt/weka/mbedrosian/data/chembl_34/generation_index_v4_explicit_encodable_stereo/generation_smiles_qwen_compatible.smi \
+  --output /mnt/weka/mbedrosian/data/chembl_34/final_generation_qwen_v22_campaign_v4_explicit_encodable_stereo \
+  --world-size 8 --max-attempts-per-job 20000000 \
+  --index-version chembl34-parent-isomeric-explicit-encodable-stereo-v4 \
+  --expected-sha256 dad7e67a62745b71065a9881614f860183be072d04b0ab54d80d90c11c54f91e \
+  --expected-ligands 1763929 --required-id-prefix ch34_ \
+  --required-rdkit-version 2026.09.2
 ```
 
 The command refuses to overwrite a nonempty destination. Reuse the already frozen
@@ -176,12 +198,12 @@ campaign above unless the index or policy intentionally changes.
 ## Stage Firebird
 
 Clone the `codex/final-generation` branch under `/mnt/fs2/casf-chembl34`, then copy
-the 197 MB campaign directory there. Do not copy the 1.8 GB SQLite index to Firebird;
-the workers need only the planned job files.
+the 67 MB campaign directory there. Do not copy the 1.8 GB SQLite master index to
+Firebird; the workers need only the planned job files.
 
 ```bash
 rsync -a --partial --append-verify \
-  /mnt/weka/mbedrosian/data/chembl_34/final_generation_qwen_v22_campaign/ \
+  /mnt/weka/mbedrosian/data/chembl_34/final_generation_qwen_v22_campaign_v4_explicit_encodable_stereo/ \
   FIREBIRD:/mnt/fs2/casf-chembl34/final-generation/campaign/
 ```
 
@@ -219,7 +241,7 @@ On YSU, in a checkout of the same branch:
 export CASF_REPO_ROOT="$PWD"
 export CASF_FIREBIRD_HOST='USER@FIREBIRD_HOST'
 export CASF_FIREBIRD_IDENTITY='/absolute/path/to/firebird_key'
-nohup deployment/final_generation/ysu_pull_loop.sh chembl34-qwen-v22-pilot \
+nohup deployment/final_generation/ysu_pull_loop.sh chembl34-qwen-v22-v4-pilot \
   > /mnt/weka/mbedrosian/firebird-artifacts/pilot-pull.out 2>&1 &
 ```
 
@@ -237,7 +259,7 @@ export CASF_MAX_LIGANDS_PER_WORKER=200
 python scripts/b200_final_generation/submit.py \
   --repo "$PWD" \
   --campaign-root /mnt/fs2/casf-chembl34/final-generation/campaign \
-  --run-id chembl34-qwen-v22-pilot \
+  --run-id chembl34-qwen-v22-v4-pilot \
   --jobs '0,1,3,14'
 ```
 
@@ -264,10 +286,10 @@ unset CASF_MAX_LIGANDS_PER_WORKER
 python scripts/b200_final_generation/submit.py \
   --repo "$PWD" \
   --campaign-root /mnt/fs2/casf-chembl34/final-generation/campaign \
-  --run-id chembl34-qwen-v22-final
+  --run-id chembl34-qwen-v22-v4-final
 ```
 
-This submits one Slurm array covering jobs 0–66 with a `%1` concurrency limit. A job
+This submits one Slurm array covering jobs 0–65 with a `%1` concurrency limit. A job
 contains at most 20 million attempts. If task 27 fails, rerun only that task with the
 same run ID:
 
@@ -275,7 +297,7 @@ same run ID:
 python scripts/b200_final_generation/submit.py \
   --repo "$PWD" \
   --campaign-root /mnt/fs2/casf-chembl34/final-generation/campaign \
-  --run-id chembl34-qwen-v22-final --jobs 27
+  --run-id chembl34-qwen-v22-v4-final --jobs 27
 ```
 
 Workers derive completion from sealed local shards plus returned offload receipts and
@@ -288,13 +310,13 @@ host and run:
 
 ```bash
 PYTHONPATH=src python -m casf_benchmark.final_generation.audit \
-  --campaign-root /mnt/weka/mbedrosian/data/chembl_34/final_generation_qwen_v22_campaign \
+  --campaign-root /mnt/weka/mbedrosian/data/chembl_34/final_generation_qwen_v22_campaign_v4_explicit_encodable_stereo \
   --destination-root /mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final \
-  --run-id chembl34-qwen-v22-final \
-  --output /mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-final/completion_audit.json
+  --run-id chembl34-qwen-v22-v4-final \
+  --output /mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/completion_audit.json
 ```
 
 The audit uses compact ensemble tables to require every campaign ligand exactly once,
 the correct budget/job/rank assignment, terminal success+failure counts equal to its
-budget, exactly 1,282,358,010 total attempts, and a matching verified transfer receipt
+budget, exactly 1,272,210,150 total attempts, and a matching verified transfer receipt
 for every shard.

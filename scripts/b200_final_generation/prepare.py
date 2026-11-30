@@ -30,6 +30,36 @@ CRITICAL_SETTINGS = (
     "metadata_cache_workers",
     "minimum_free_vram_fraction",
 )
+INDEX_CONTRACT = {
+    "version": "chembl34-parent-isomeric-explicit-encodable-stereo-v4",
+    "qwen_input": "/mnt/weka/mbedrosian/data/chembl_34/generation_index_v4_explicit_encodable_stereo/generation_smiles_qwen_compatible.smi",
+    "molecules": 1_763_929,
+    "line_format": "<canonical isomeric SMILES> <resolved_id>",
+    "sha256": "dad7e67a62745b71065a9881614f860183be072d04b0ab54d80d90c11c54f91e",
+    "resolved_id_prefix": "ch34_",
+    "retain_resolved_id_with_every_conformer": True,
+    "rdkit_version": "2026.09.2",
+    "legacy_stereo_perception": False,
+    "remove_explicit_hydrogens": False,
+    "complete_master_structures": 1_769_245,
+    "qwen_incompatible_omissions": 5_316,
+    "assigned_stereo_note": (
+        "Selected stereo is deterministic and reproducible; newly assigned stereo is not "
+        "claimed to be experimentally confirmed."
+    ),
+    "compatibility_note": (
+        "Omitted structures have stereochemistry that the current Qwen/FSQ vocabulary "
+        "cannot represent; no stereochemistry was removed to force compatibility."
+    ),
+    "documentation": "/mnt/weka/mbedrosian/data/chembl_34/generation_index_v4_explicit_encodable_stereo/README.txt",
+    "checksums_manifest": "/mnt/weka/mbedrosian/data/chembl_34/generation_index_v4_explicit_encodable_stereo/checksums.sha256",
+}
+CAMPAIGN_CONTRACT = {
+    "path": "/mnt/weka/mbedrosian/data/chembl_34/final_generation_qwen_v22_campaign_v4_explicit_encodable_stereo",
+    "sha256": "abdd7f7e039db0896a474090c7f42e57b75c87184754c7a20cd1f4cb3fb90630",
+    "jobs": 66,
+    "attempts": 1_272_210_150,
+}
 
 
 def sha256(path: Path) -> str:
@@ -57,6 +87,14 @@ def load_deployment(path: Path) -> dict[str, Any]:
         raise ValueError("Deployment config must have schema_version: 1")
     if payload.get("v22", {}).get("source_commit") != V22_COMMIT:
         raise ValueError("Deployment config does not pin the documented V22 source")
+    index = payload.get("index", {})
+    for key, expected in INDEX_CONTRACT.items():
+        if index.get(key) != expected:
+            raise ValueError(f"Final Qwen index contract changed for {key}")
+    campaign = payload.get("campaign", {})
+    for key, expected in CAMPAIGN_CONTRACT.items():
+        if campaign.get(key) != expected:
+            raise ValueError(f"Final Qwen campaign contract changed for {key}")
     generation = payload.get("generation", {})
     if generation.get("world_size") != 8:
         raise ValueError("Final deployment must use eight independent B200 workers")
