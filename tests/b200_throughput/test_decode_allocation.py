@@ -1,0 +1,66 @@
+from types import SimpleNamespace
+
+import pytest
+
+import decode_allocation
+
+
+@pytest.mark.parametrize('case', ['fits', 'exact_boundary', 'new_block', 'prefill',
+                                'waiting', 'preempted', 'lookahead', 'prefix_hit',
+                                'computed_blocks', 'external', 'delayed', 'encoder',
+                                'full_sequence', 'reserved', 'zeroing', 'zero_tokens',
+                                'over_context', 'missing_blocks'])
+def test_only_owned_ordinary_decode_slots_can_bypass_native_allocation(monkeypatch, case):
+    blocks = [object(), object()]
+    part = SimpleNamespace(block_size=16, req_to_blocks={'r': blocks})
+    empty = object()
+    manager = SimpleNamespace(_throughput_full_attention=part, max_model_len=64,
+                              empty_kv_cache_blocks=empty)
+    request = SimpleNamespace(request_id='r', status='running',
+                              num_computed_tokens=20, num_prompt_tokens=8)
+    kwargs = {}
+    count = 1
+    if case == 'exact_boundary': request.num_computed_tokens = 31
+    if case == 'new_block': request.num_computed_tokens = 32
+    if case == 'prefill': request.num_computed_tokens = 7
+    if case in ['waiting', 'preempted']: request.status = case
+    for name, argument in [('lookahead', 'num_lookahead_tokens'),
+                           ('prefix_hit', 'num_new_computed_tokens'),
+                           ('external', 'num_external_computed_tokens'),
+                           ('delayed', 'delay_cache_blocks'),
+                           ('encoder', 'num_encoder_tokens'),
+                           ('full_sequence', 'full_sequence_must_fit'),
+                           ('reserved', 'reserved_blocks')]:
+        if case == name: kwargs[argument] = 1
+    if case == 'computed_blocks': kwargs['new_computed_blocks'] = empty
+    if case == 'zeroing': kwargs['skip_zeroing_group_ids'] = (0,)
+    if case == 'zero_tokens': count = 0
+    if case == 'over_context':
+        request.num_computed_tokens = 64
+        part.req_to_blocks['r'] = blocks * 3
+    if case == 'missing_blocks': part.req_to_blocks.clear()
+    observed = []
+    native_result = object()
+    monkeypatch.setattr(decode_allocation, '_running', 'running')
+    monkeypatch.setattr(decode_allocation, '_counts', {'fast_calls': 0, 'native_calls': 0, 'managers': 1})
+
+    def native(*args):
+        observed.append(args)
+        return native_result
+
+    monkeypatch.setattr(decode_allocation, '_native_allocate', native)
+    result = decode_allocation.allocate_slots(manager, request, count, **kwargs)
+    if case in ['fits', 'exact_boundary']:
+        assert result is empty and not observed
+        assert decode_allocation.info()['fast_calls'] == 1
+        assert part.req_to_blocks['r'] is blocks and len(blocks) == 2
+    else:
+        assert result is native_result and len(observed) == 1
+        args = observed[0]
+        assert args[:3] == (manager, request, count)
+        defaults = [0, None, 0, 0, False, 0, False, 0, True, ()]
+        names = ['num_new_computed_tokens', 'new_computed_blocks', 'num_lookahead_tokens',
+                 'num_external_computed_tokens', 'delay_cache_blocks', 'num_encoder_tokens',
+                 'full_sequence_must_fit', 'reserved_blocks', 'has_scheduled_reqs', 'skip_zeroing_group_ids']
+        assert args[3:] == tuple(kwargs.get(name, default) for name, default in zip(names, defaults))
+        assert decode_allocation.info()['native_calls'] == 1

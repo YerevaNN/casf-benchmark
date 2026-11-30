@@ -93,6 +93,7 @@ def generate_full(config):
             collect(pending.popleft())
     if [r['topology_id'] for r in records] != [t.row['topology_id'] for t in tops]:
         raise ValueError('Committed ligand order or coverage changed')
+    allocation_info = engine.allocation_info(require_exercised=True) if config.get('fast_decode_allocation') else None
     minimum_free = memory.stop()
     if config.get('defer_cuda_init', False):
         child_minima = engine.model.collective_rpc('throughput_finish_memory')
@@ -116,6 +117,7 @@ def generate_full(config):
         'engine_precision': engine.engine_precision,
         'engine_runtime': engine.engine_runtime,
         'engine_sampler': engine.engine_sampler,
+        'decode_allocation': allocation_info,
         'immutable_import_stat_cache': getattr(engine, 'import_stat_cache', None),
         'engine_import_stat_cache': getattr(engine, 'engine_import_stat_cache', None),
         'package_distribution_cache_sha256': config.get('package_distribution_cache_sha256'),

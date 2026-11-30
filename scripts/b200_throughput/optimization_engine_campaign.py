@@ -85,6 +85,8 @@ def main():
     qualified, gates = [], []
     for variant in config['engine_variants']:
         name = variant['name']
+        if variant['settings'].get('fast_decode_allocation') and best['resolved_scheduler'].get('enable_prefix_caching', True):
+            raise ValueError('Fast-allocation reference must already have qualified with prefix caching disabled')
         settings = {**best['resolved_scheduler'], **variant['settings']}
         experiment = {'name': name, 'decoder': best['decoder']['name'],
             'ligand_group_size': variant.get('ligand_group_size', best['experiment']['ligand_group_size']),

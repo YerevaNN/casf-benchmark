@@ -30,6 +30,9 @@ def engine_precision_state(worker=None):
 class ThroughputWorkerExtension:
     def init_worker_extension(self):
         self.throughput_sampler_identity = None
+        if os.environ.get('THROUGHPUT_FAST_DECODE_ALLOCATION') == '1':
+            from decode_allocation import install
+            install()
         if os.environ.get('THROUGHPUT_SKIP_EMPTY_GUMBEL_TILES') == '1':
             from masked_gumbel import install
             self.throughput_sampler_identity = install()
@@ -59,6 +62,10 @@ class ThroughputWorkerExtension:
 
     def throughput_memory_backend(self):
         return self.throughput_memory.backend
+
+    def throughput_allocation_info(self):
+        from decode_allocation import info
+        return info()
 
     def throughput_finish_memory(self):
         value = self.throughput_memory.stop()
@@ -186,6 +193,10 @@ class VLLM:
         os.environ['THROUGHPUT_MONITOR_ENGINE_MEMORY'] = '1' if config.get('defer_cuda_init') else '0'
         os.environ['THROUGHPUT_MEMORY_MONITOR_BACKEND'] = config.get('memory_monitor_backend', 'cuda')
         os.environ['THROUGHPUT_SKIP_EMPTY_GUMBEL_TILES'] = '1' if config.get('skip_empty_gumbel_tiles') else '0'
+        os.environ['THROUGHPUT_FAST_DECODE_ALLOCATION'] = '1' if config.get('fast_decode_allocation') else '0'
+        if config.get('fast_decode_allocation') and (
+                not config.get('vllm_multiprocessing') or config.get('enable_prefix_caching', True)):
+            raise ValueError('Fast allocation requires a separate engine with prefix caching disabled')
         if config.get('skip_empty_gumbel_tiles') and not config.get('vllm_multiprocessing'):
             raise RuntimeError('Empty-tile sampler requires a separately verified engine worker')
         from immutable_import_cache import during_engine_import
@@ -244,6 +255,18 @@ class VLLM:
             raise RuntimeError('Deferred NVML identity differs from the assigned CUDA GPU')
         if len(self.engine_precision) != 1 or self.engine_precision[0] != expected:
             raise RuntimeError('Engine worker changed required GPU or FP32/TF32 precision')
+        if config.get('fast_decode_allocation'):
+            self.allocation_info()
+
+    def allocation_info(self, require_exercised=False):
+        from decode_allocation import PINNED_SOURCES
+        states = self.model.collective_rpc('throughput_allocation_info')
+        if (len(states) != 1 or not states[0]['installed']
+                or states[0]['native_sources_sha256'] != PINNED_SOURCES
+                or (require_exercised and (states[0]['managers'] != 1
+                    or states[0]['fast_calls'] <= 0 or states[0]['native_calls'] <= 0))):
+            raise RuntimeError('Missing verified fast-allocation coverage')
+        return states[0]
 
     def generate(self, top, begin, count):
         return self.generate_many([top], begin, count)[0]
