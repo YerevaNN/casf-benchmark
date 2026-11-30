@@ -184,3 +184,12 @@ space floor, rechecks before each new shard, and defers copying below the floor.
 The loop retries while source shards remain intact. Regression tests cover initial
 exhaustion and exhaustion between shard discovery and copying. After this change,
 the full suite has **510 passed, 1 skipped, and the same 2 dashboard-asset failures**.
+
+The completion auditor now also accepts an explicit job selection (`--jobs 0` for
+the first production gate). It checks exact scoped coverage against the original
+frozen campaign without deriving or modifying any manifests, and marks partial
+reports as `selected_jobs`. The final completion check still defaults to the entire
+campaign. Regression tests cover missing unstarted jobs, mixed completed jobs, and
+invalid selections. The latest full suite has **516 passed, 1 skipped, and the same
+2 dashboard-asset failures**; all **49 final-generation tests pass**. These YSU-side
+audit changes are not pulled into the active pinned generation checkout.

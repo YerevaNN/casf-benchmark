@@ -9,7 +9,7 @@ import json
 import os
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 import pyarrow.parquet as pq
 
@@ -45,20 +45,34 @@ def _expected(campaign_root: Path) -> tuple[dict[str, tuple[int, int, int]], dic
 
 
 def audit_completion(
-    *, campaign_root: Path, destination_root: Path, run_id: str, output: Path
+    *, campaign_root: Path, destination_root: Path, run_id: str, output: Path,
+    job_ids: Sequence[int] | None = None,
 ) -> dict[str, Any]:
     expected, campaign = _expected(campaign_root)
+    selected = None if job_ids is None else set(job_ids)
+    known_jobs = {int(job["job_id"]) for job in campaign["jobs"]}
+    if selected is not None:
+        if not selected or selected - known_jobs:
+            raise CompletionAuditError(f"Invalid selected campaign jobs: {sorted(selected)}")
+        expected = {ligand_id: value for ligand_id, value in expected.items() if value[1] in selected}
+    expected_attempts = (
+        int(campaign["attempts"]) if selected is None else sum(value[0] for value in expected.values())
+    )
     dataset = destination_root / run_id / "generated_dataset"
     manifest = json.loads((dataset / "run_manifest.json").read_text(encoding="utf-8"))
     if manifest.get("campaign_sha256") != file_sha256(campaign_root / "campaign.json"):
         raise CompletionAuditError("Run manifest refers to a different campaign")
     observed: dict[str, tuple[int, int, int]] = {}
     attempts = successes = failures = coordinate_rows = 0
+    audited_shards = 0
     shards = sorted((dataset / "shards").glob("shard_*"))
     if not shards:
         raise CompletionAuditError("Destination has no sealed shards")
     for shard in shards:
         metadata = json.loads((shard / "shard.json").read_text(encoding="utf-8"))
+        if selected is not None and int(metadata["job_id"]) not in selected:
+            continue
+        audited_shards += 1
         receipt_path = dataset / "offload_receipts" / f"{shard.name}.json"
         receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
         if (
@@ -106,13 +120,15 @@ def audit_completion(
         raise CompletionAuditError(
             f"Coverage differs: missing={len(missing)}, extra={len(extra)}"
         )
-    if attempts != int(campaign["attempts"]):
+    if attempts != expected_attempts:
         raise CompletionAuditError(
-            f"Observed {attempts} attempts, expected {campaign['attempts']}"
+            f"Observed {attempts} attempts, expected {expected_attempts}"
         )
     report = {
         "format_version": 1,
         "state": "passed",
+        "audit_scope": "campaign" if selected is None else "selected_jobs",
+        "job_ids": sorted(known_jobs if selected is None else selected),
         "run_id": run_id,
         "campaign_sha256": file_sha256(campaign_root / "campaign.json"),
         "run_manifest_sha256": file_sha256(dataset / "run_manifest.json"),
@@ -122,7 +138,7 @@ def audit_completion(
         "failures": failures,
         "valid_fraction": successes / attempts,
         "coordinate_atom_rows": coordinate_rows,
-        "shards": len(shards),
+        "shards": audited_shards,
         "audited_at_unix": time.time(),
     }
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -138,6 +154,7 @@ def main() -> None:
     parser.add_argument("--destination-root", type=Path, required=True)
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--jobs", type=int, nargs="+", help="Audit only these jobs; default requires the complete campaign")
     args = parser.parse_args()
     print(
         json.dumps(
@@ -146,6 +163,7 @@ def main() -> None:
                 destination_root=args.destination_root,
                 run_id=args.run_id,
                 output=args.output,
+                job_ids=args.jobs,
             ),
             indent=2,
             sort_keys=True,

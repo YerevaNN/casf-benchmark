@@ -355,6 +355,12 @@ provenance/recovery decision, not an unrecorded hot update.
 
 ## Final coverage audit
 
+For the initial production gate, use the same frozen campaign and add `--jobs 0`
+to the audit command below. The report explicitly marks this as `selected_jobs`;
+it requires all job-0 ligands and attempts without treating unstarted jobs as missing.
+Subsequent completed jobs can be checked similarly. Never use `--jobs` for the final
+campaign-wide completion check.
+
 After the pull loop has drained every shard, copy the campaign directory to the audit
 host and run:
 
