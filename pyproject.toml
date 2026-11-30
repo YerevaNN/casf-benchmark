@@ -39,6 +39,7 @@ casf-match-casf16-chembl3d = "casf_benchmark.cli.match_casf16_chembl3d:main"
 casf-materialize-generation-sets = "casf_benchmark.cli.materialize_generation_sets:main"
 casf-plot-conformer-report = "casf_benchmark.cli.plot_conformer_report:main"
 casf-final-plan = "casf_benchmark.final_generation.campaign:main"
+casf-final-transfer = "casf_benchmark.final_generation.transfer:main"
 
 [build-system]
 requires = ["setuptools>=61", "wheel"]

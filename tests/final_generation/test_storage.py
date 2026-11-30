@@ -1,0 +1,127 @@
+import json
+from pathlib import Path
+
+import numpy as np
+import pyarrow.parquet as pq
+import pytest
+
+from casf_benchmark.final_generation.storage import (
+    ShardWriter,
+    SpoolPolicy,
+    StorageBackpressure,
+    completed_ligands,
+    read_zarr_v2,
+    select_spool,
+    validate_shard,
+)
+from casf_benchmark.final_generation.transfer import reclaim_verified
+
+
+def _policies(tmp_path):
+    return (
+        SpoolPolicy("fs1", tmp_path / "fs1", 20),
+        SpoolPolicy("fs2", tmp_path / "fs2", 10),
+    )
+
+
+def test_spool_preference_fallback_and_backpressure(tmp_path):
+    policies = _policies(tmp_path)
+    assert select_spool(policies, reserve_bytes=30, free_bytes={"fs1": 100, "fs2": 100}).name == "fs1"
+    assert select_spool(policies, reserve_bytes=30, free_bytes={"fs1": 40, "fs2": 100}).name == "fs2"
+    with pytest.raises(StorageBackpressure):
+        select_spool(policies, reserve_bytes=30, free_bytes={"fs1": 40, "fs2": 39})
+
+
+def test_hybrid_shard_round_trip_and_resume(tmp_path):
+    policies = _policies(tmp_path)
+    writer = ShardWriter(
+        run_id="run-1",
+        job_id=3,
+        worker_rank=1,
+        spool_policies=policies,
+        target_shard_bytes=10_000_000,
+        maximum_shard_bytes=20_000_000,
+        concurrent_writer_reserve=20_000_000,
+        seed_base=20261127,
+        token_audit_modulus=1,
+    )
+    coordinates = np.arange(18, dtype=np.float32).reshape(2, 3, 3)
+    coordinates[1] = np.nan
+    writer.add_ligand(
+        ligand_id="lig-1",
+        smiles="CCO",
+        strict_rotatable_bonds=0,
+        token_ids=[[1, 2, 3], [4, 5]],
+        statuses=["ok", "parse_error"],
+        coordinates=coordinates,
+    )
+    receipt = writer.close()[0]
+    shard = Path(receipt["path"])
+    metadata = validate_shard(shard)
+    assert metadata["attempts"] == 2
+    assert metadata["successes"] == 1
+    assert read_zarr_v2(shard / "coordinates.zarr").shape == (3, 3)
+    attempts = pq.read_table(shard / "attempts.parquet").to_pylist()
+    assert attempts[0]["coordinate_offset"] == 0
+    assert attempts[1]["coordinate_offset"] is None
+    assert completed_ligands(policies, run_id="run-1", job_id=3, worker_rank=1) == {"lig-1"}
+
+
+def test_offload_receipt_preserves_completion_after_local_reclaim(tmp_path):
+    policies = _policies(tmp_path)
+    root = policies[0].path / "run-1" / "generated_dataset"
+    receipts = root / "offload_receipts"
+    receipts.mkdir(parents=True)
+    (receipts / "shard_j0002_r00_00000.json").write_text(
+        json.dumps(
+            {
+                "state": "verified_at_destination",
+                "shard_id": "shard_j0002_r00_00000",
+                "ligand_ids": ["a", "b"],
+            }
+        )
+    )
+    assert completed_ligands(policies, run_id="run-1", job_id=2, worker_rank=0) == {"a", "b"}
+
+
+def test_reclaim_requires_matching_verified_receipt(tmp_path):
+    policies = _policies(tmp_path)
+    writer = ShardWriter(
+        run_id="run-2",
+        job_id=1,
+        worker_rank=0,
+        spool_policies=policies,
+        target_shard_bytes=1_000_000,
+        maximum_shard_bytes=2_000_000,
+        concurrent_writer_reserve=2_000_000,
+        seed_base=7,
+    )
+    writer.add_ligand(
+        ligand_id="lig",
+        smiles="C",
+        strict_rotatable_bonds=0,
+        token_ids=[[1]],
+        statuses=["ok"],
+        coordinates=np.zeros((1, 1, 3), dtype=np.float32),
+    )
+    sealed = writer.close()[0]
+    shard = Path(sealed["path"])
+    receipt = shard.parent.parent / "offload_receipts" / f"{shard.name}.json"
+    receipt.parent.mkdir()
+    receipt.write_text(
+        json.dumps(
+            {
+                "state": "verified_at_destination",
+                "run_id": "run-2",
+                "shard_id": shard.name,
+                "ligand_ids": ["lig"],
+                "shard_json_sha256": sealed["shard_json_sha256"],
+                "checksums_sha256": sealed["checksums_sha256"],
+            }
+        )
+    )
+    report = reclaim_verified(policies, run_id="run-2")
+    assert report["reclaimed_shards"] == 1
+    assert not shard.exists()
+    assert (shard.parent.parent / "reclaimed" / f"{shard.name}.json").is_file()
+    assert completed_ligands(policies, run_id="run-2", job_id=1, worker_rank=0) == {"lig"}
