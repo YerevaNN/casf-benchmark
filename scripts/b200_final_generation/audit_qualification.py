@@ -65,7 +65,12 @@ def audit(campaign_root: Path, destination_root: Path, run_id: str, output: Path
             assert molecule.GetProp("COORDINATE_ROLE").startswith("topology-only")
             assert Chem.MolToSmiles(molecule, canonical=False, isomericSmiles=True) == Chem.MolToSmiles(original, canonical=False, isomericSmiles=True), ligand_id
             assert [(a.GetAtomicNum(), a.GetIsotope(), a.GetFormalCharge()) for a in molecule.GetAtoms()] == [(a.GetAtomicNum(), a.GetIsotope(), a.GetFormalCharge()) for a in original.GetAtoms()]
-            assert [(b.GetBeginAtomIdx(), b.GetEndAtomIdx(), str(b.GetBondType())) for b in molecule.GetBonds()] == [(b.GetBeginAtomIdx(), b.GetEndAtomIdx(), str(b.GetBondType())) for b in original.GetBonds()]
+            # SDF may reverse a bond's endpoint order to encode a stereo wedge.
+            def edges(mol):
+                return sorted((min(b.GetBeginAtomIdx(), b.GetEndAtomIdx()),
+                               max(b.GetBeginAtomIdx(), b.GetEndAtomIdx()), str(b.GetBondType()))
+                              for b in mol.GetBonds())
+            assert edges(molecule) == edges(original)
             budget = int(row["generation_budget"])
             ligand_attempts = attempts[attempt_cursor:attempt_cursor + budget]
             assert len(ligand_attempts) == budget
