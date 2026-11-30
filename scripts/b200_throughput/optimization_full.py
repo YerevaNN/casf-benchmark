@@ -131,6 +131,7 @@ def generate_full(config):
         'engine_precision': engine.engine_precision,
         'engine_runtime': engine.engine_runtime,
         'engine_sampler': engine.engine_sampler,
+        'vllm_environment_cache_enabled': getattr(engine, 'environment_cache_enabled', False),
         'decoder_memory_preflight': preflight,
         'decode_allocation': allocation_info,
         'immutable_import_stat_cache': getattr(engine, 'import_stat_cache', None),

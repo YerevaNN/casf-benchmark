@@ -156,7 +156,8 @@ def test_paused_admission_restores_request_order_and_rejects_missing_outputs(mon
 
 @pytest.mark.parametrize('fault', [None, 'wrong_gpu', 'tf32_off', 'missing_worker'])
 @pytest.mark.parametrize('prefix_caching', [True, False])
-def test_separate_engine_must_report_assigned_gpu_and_required_precision(monkeypatch, fault, prefix_caching):
+@pytest.mark.parametrize('environment_cache', [False, True])
+def test_separate_engine_must_report_assigned_gpu_and_required_precision(monkeypatch, fault, prefix_caching, environment_cache):
     module = model_module(monkeypatch)
     dtype = 'torch.float32'
     module.torch = SimpleNamespace(set_float32_matmul_precision=lambda *a: None,
@@ -178,19 +179,29 @@ def test_separate_engine_must_report_assigned_gpu_and_required_precision(monkeyp
         observed.update(kwargs)
         return SimpleNamespace(collective_rpc=collective_rpc)
 
-    monkeypatch.setitem(sys.modules, 'vllm', SimpleNamespace(LLM=llm, SamplingParams=object))
+    cache_calls = []
+    def enable_cache():
+        assert observed, 'Cache only after the engine is initialized'
+        assert module.os.environ['VLLM_FLOAT32_MATMUL_PRECISION'] == 'high'
+        cache_calls.append(True)
+    envs = SimpleNamespace(enable_envs_cache=enable_cache,
+                           _is_envs_cache_enabled=lambda: bool(cache_calls))
+    monkeypatch.setitem(sys.modules, 'vllm', SimpleNamespace(LLM=llm, SamplingParams=object, envs=envs))
     monkeypatch.setenv('VLLM_ENABLE_V1_MULTIPROCESSING', 'previous')
     monkeypatch.setenv('VLLM_FLOAT32_MATMUL_PRECISION', 'previous')
     config = {'vllm_multiprocessing': True, 'async_scheduling': False,
         'enable_prefix_caching': prefix_caching, 'max_num_batched_tokens': 4096,
         'precision': {'float32_matmul_precision': 'high'}, 'model_path': 'frozen-model',
-        'active_sequences': 4096, 'max_model_len': 2048, 'gpu_memory_utilization': .7}
+        'active_sequences': 4096, 'max_model_len': 2048, 'gpu_memory_utilization': .7,
+        'cache_vllm_environment': environment_cache}
     if fault:
         with pytest.raises(RuntimeError, match='GPU or FP32/TF32'):
             module.VLLM(config, None)
     else:
         engine = module.VLLM(config, None)
         assert engine.engine_precision[0]['gpu_uuid'] == 'GPU-owned'
+        assert engine.environment_cache_enabled is environment_cache
+    assert len(cache_calls) == int(environment_cache and fault is None)
     assert observed['async_scheduling'] is False
     assert observed['enable_prefix_caching'] is prefix_caching
     assert observed['max_num_batched_tokens'] == 4096

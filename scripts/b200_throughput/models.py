@@ -274,6 +274,15 @@ class VLLM:
             raise RuntimeError('Engine worker changed required GPU or FP32/TF32 precision')
         if config.get('fast_decode_allocation'):
             self.allocation_info()
+        self.environment_cache_enabled = False
+        if config.get('cache_vllm_environment'):
+            # vLLM's supported cache is intended for the initialized service.
+            # All pilot environment settings are final before this boundary.
+            from vllm import envs
+            envs.enable_envs_cache()
+            self.environment_cache_enabled = envs._is_envs_cache_enabled()
+            if not self.environment_cache_enabled:
+                raise RuntimeError('Native vLLM environment cache was not enabled')
 
     def allocation_info(self, require_exercised=False):
         from decode_allocation import PINNED_SOURCES
