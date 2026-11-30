@@ -251,3 +251,21 @@ sampling active; this CPU audit is not a substitute for that GPU gate.
 
 Durable reports are under the final-run YSU directory:
 `decoder_width_coverage_job0.json` and `encoder_preflight_campaign.json`.
+
+### First production startup on the activated node
+
+Slurm **10576_0** started on `b200-8d` at **22:14:53 UTC on 2026-11-30**.
+Read-only checks on the allocated node confirmed x86_64, eight distinct B200 UUIDs,
+183,359 MiB per GPU, driver 580.178.04, both expected shared-filesystem identities,
+and the unchanged pinned checkout. All eight model engines initialized and began
+generation; approximately 148,000 of job 0's 243,885 structures had been processed
+at the first post-start checkpoint. These progress counters are not durable
+completion: the workers must seal their shards and produce completion reports,
+and YSU must verify the transfer and scoped coverage audit.
+
+One diagnostic Slurm step reported `No devices were found` because it requested
+`--gres=none`; it did not affect the main generation step. Subsequent read-only GPU
+queries used `--overlap --gres=gpu:b200:8 --gpu-bind=none` and saw all eight devices.
+This diagnostic can leave a nonzero **DerivedExitCode** on the allocation; assess
+the main worker step, batch exit code and eight completion reports separately.
+Do not mistake that diagnostic exit code for a production sampling failure.

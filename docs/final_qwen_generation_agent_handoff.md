@@ -19,8 +19,11 @@ down node back into service; the user is arranging administrator activation.
 ## Live continuation state
 
 - Production run ID: `chembl34-qwen-v22-v4-final`.
-- Slurm **10576_0** already requests eight B200s for production job 0. Its last state
-  was `PENDING / ReqNodeNotAvail`. Inspect it; do not submit a duplicate.
+- Slurm **10576_0** started on `b200-8d` at 22:14:53 UTC on 2026-11-30 after
+  administrator activation. All eight engines initialized and generation is progressing;
+  inspect its live state rather than submitting a duplicate. The eight distinct GPU
+  UUIDs, x86 runtime, shared-mount identities and pinned checkout were verified on
+  the new node. No worker completion or durable-transfer gate has passed yet.
 - Job 0 covers 243,885 structures and 2,438,850 attempts. Require eight complete
   workers, correct counts, unique GPU assignments, memory-floor compliance, sealed
   shard validation and verified transfer. Use the scoped coverage audit `--jobs 0`.
