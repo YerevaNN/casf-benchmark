@@ -46,6 +46,20 @@ class OptimizedDecoder(Decoder):
             self._plan(width, chunk, graph)
         torch.cuda.synchronize()
 
+    def memory_preflight(self, tops, chunk):
+        from molgen3D.data_processing.coordtoken import CodeStream
+        representatives = {}
+        for top in tops:
+            width = (len(top.tokens) + 7) // 8 * 8
+            if width not in representatives or len(top.positions) > len(representatives[width].positions):
+                representatives[width] = top
+        for width, top in sorted(representatives.items()):
+            stream = CodeStream(top.tokens, top.positions, (0,) * len(top.positions), 0)
+            self.decode(top, [('ok', stream)] * chunk, chunk, graph=False)
+        return {'shapes': len(representatives), 'batch_size': chunk,
+                'synthetic_decodes': len(representatives) * chunk, 'new_qwen_attempts': 0,
+                'note': 'Zero-code fixtures warm every decoder width; these are memory checks, not generated conformers.'}
+
     def decode(self, top, parsed, chunk, graph=False):
         began = time.perf_counter()
         statuses = [s for s, _ in parsed]

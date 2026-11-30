@@ -67,6 +67,13 @@ class ThroughputWorkerExtension:
         from decode_allocation import info
         return info()
 
+    def throughput_allocation_set_enabled(self, enabled):
+        from decode_allocation import set_enabled
+        return set_enabled(enabled)
+
+    def throughput_assert_memory_floor(self, fraction):
+        return self.throughput_memory.assert_floor(fraction)
+
     def throughput_finish_memory(self):
         value = self.throughput_memory.stop()
         self.throughput_memory = None
@@ -143,6 +150,16 @@ class DeviceMemory:
 
     def start(self):
         self.thread.start()
+
+    def assert_floor(self, fraction):
+        if self.error is not None:
+            raise RuntimeError('Device-memory monitoring failed') from self.error
+        free, _ = self.read()
+        self.minimum_free = min(self.minimum_free, free)
+        observed = self.minimum_free / self.total
+        if observed < fraction:
+            raise RuntimeError(f'Device-wide free-VRAM floor failed: minimum {observed:.6f}, required {fraction:.6f}')
+        return observed
 
     def stop(self):
         self.stop_event.set()
@@ -262,11 +279,19 @@ class VLLM:
         from decode_allocation import PINNED_SOURCES
         states = self.model.collective_rpc('throughput_allocation_info')
         if (len(states) != 1 or not states[0]['installed']
+                or not states[0]['enabled']
                 or states[0]['native_sources_sha256'] != PINNED_SOURCES
                 or (require_exercised and (states[0]['managers'] != 1
                     or states[0]['fast_calls'] <= 0 or states[0]['native_calls'] <= 0))):
             raise RuntimeError('Missing verified fast-allocation coverage')
         return states[0]
+
+    def set_allocation_enabled(self, enabled):
+        if self.model.llm_engine.has_unfinished_requests():
+            raise RuntimeError('Cannot change allocation mode with unfinished requests')
+        states = self.model.collective_rpc('throughput_allocation_set_enabled', args=(enabled,))
+        if len(states) != 1 or states[0]['enabled'] is not enabled:
+            raise RuntimeError('Worker did not apply the required allocation mode')
 
     def generate(self, top, begin, count):
         return self.generate_many([top], begin, count)[0]

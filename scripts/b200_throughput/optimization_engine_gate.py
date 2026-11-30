@@ -17,21 +17,47 @@ def validate(config):
     if config['attempts_per_ligand'] != 1000:
         raise ValueError('Engine gate requires 1,000 attempts per ligand')
     root, _, tops, tokenizer = load(config)
+    if config.get('preflight_decoder_memory') and not config.get('defer_cuda_init'):
+        raise ValueError('Joint decoder memory preflight requires the monitored separate engine')
+    all_tops = tops
     name = config['gate_name']
     tops = [top for top in tops if top.row['topology_id'] in config['validation_topology_ids']]
     if not tops:
         raise ValueError('Empty engine repeatability panel shard')
     budget = Budget(root / 'generation_budget.json', config['optimization_worker_limits'])
     parser, engine = Parser(tokenizer), VLLM(config, tokenizer)
+    native_allocation = config.get('same_engine_native_allocation', False)
+    if native_allocation and not config.get('fast_decode_allocation'):
+        raise ValueError('Native allocation comparison requires the installed optional shortcut')
+    decoder, memory_preflight = None, None
+    if config.get('preflight_decoder_memory'):
+        from optimized_decoder import OptimizedDecoder
+        import torch
+        decoder_config = {**config, 'decoder_chunk': config['preflight_decoder_chunk'], 'decoder_graph': False}
+        decoder = OptimizedDecoder(decoder_config)
+        decoder.prepare(all_tops, config['preflight_decoder_chunk'], False)
+        decoder_stream = torch.cuda.Stream() if config['experiment']['overlap'] else torch.cuda.current_stream()
+        with torch.cuda.stream(decoder_stream):
+            memory_preflight = decoder.memory_preflight(all_tops, config['preflight_decoder_chunk'])
+        minimum = engine.model.collective_rpc(
+            'throughput_assert_memory_floor', args=(config['minimum_free_vram_fraction'],))
+        if len(minimum) != 1: raise RuntimeError('Missing joint-memory preflight coverage')
+        memory_preflight['minimum_free_vram_fraction'] = minimum[0]
     began = time.perf_counter()
     statuses, captures = Counter(), []
-    for repeat in [False, True]:
-        phase = name + ('-repeat' if repeat else '-first')
+    for suffix in (['native', 'first', 'repeat'] if native_allocation else ['first', 'repeat']):
+        repeat = suffix == 'repeat'
+        phase = name + '-' + suffix
+        if native_allocation:
+            engine.set_allocation_enabled(suffix != 'native')
         engine.reset_prefix_cache()
         size = config['experiment']['ligand_group_size']
         for begin in range(0, len(tops), size):
             if shutil.disk_usage(root).free < config['storage_floor_bytes']:
                 raise RuntimeError('Shared-storage floor reached during engine validation')
+            if config.get('fail_fast_vram'):
+                engine.model.collective_rpc('throughput_assert_memory_floor',
+                                            args=(config['minimum_free_vram_fraction'],))
             group = tops[begin:begin + size]
             for top in group:
                 budget.reserve(phase, top.row['topology_id'], 0, config['attempts_per_ligand'])
@@ -71,6 +97,13 @@ def validate(config):
                             'topology_id': ligand, 'reference_sha256': sha256(reference),
                             'candidate_sha256': sha256(path)})
                         raise ValueError('Sampler changed native-engine generated tokens')
+                if native_allocation and suffix == 'first':
+                    reference = root / 'captures' / (name + '-native') / ligand / '0000-1000.npz'
+                    if ids != load_tokens(reference):
+                        atomic_json(root / 'results' / (name + '-native-mismatch.json'), {
+                            'topology_id': ligand, 'native_sha256': sha256(reference),
+                            'candidate_sha256': sha256(path)})
+                        raise ValueError('Allocation shortcut changed native-engine generated tokens')
                 parsed, _ = parser.batch(ids, top)
                 statuses.update(status for status, _ in parsed)
                 original = root / 'captures' / (name + '-first') / ligand / '0000-1000.npz'
@@ -83,14 +116,17 @@ def validate(config):
                 print(json.dumps({'gate': name, 'phase': phase, 'captured_ligands': len(captures)}), flush=True)
     report = {'state': 'passed', 'ligands': len(tops),
         'ordered_ligand_ids': [t.row['topology_id'] for t in tops],
-        'attempts': len(tops) * config['attempts_per_ligand'] * 2,
+        'attempts': len(tops) * config['attempts_per_ligand'] * (3 if native_allocation else 2),
         'token_repeat_exact': True, 'parser_status_counts_both_passes': dict(statuses),
+        'parser_status_counts_all_passes': dict(statuses), 'passes': 3 if native_allocation else 2,
         'engine_precision': engine.engine_precision, 'captures': captures,
         'engine_sampler': getattr(engine, 'engine_sampler', None),
         'decode_allocation': engine.allocation_info(require_exercised=True) if config.get('fast_decode_allocation') else None,
         'immutable_import_stat_cache': getattr(engine, 'import_stat_cache', None),
         'engine_import_stat_cache': getattr(engine, 'engine_import_stat_cache', None),
         'prior_engine_tokens_exact': bool(config.get('reference_gate_root')),
+        'native_allocation_tokens_exact': native_allocation,
+        'decoder_memory_preflight': memory_preflight,
         'package_distribution_cache_hits': config.get('package_distribution_cache_hits', 0),
         'wall_seconds_after_model_load': time.perf_counter() - began,
         'timing_note': 'Repeatability gate with parent profiling (and optional engine CUDA profiling) on the repeat pass first group; not a throughput benchmark.'}

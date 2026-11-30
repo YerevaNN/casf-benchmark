@@ -35,6 +35,10 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
                    if host_bundle else {'async_scheduling': False})}}]}
     if metadata_cache:
         config['metadata_cache_workers'] = 2 if host_bundle else 1
+    native_control = host_bundle and metadata_cache and queue_size is None
+    if native_control:
+        config['same_engine_native_allocation'] = True
+        config['engine_variants'][0]['settings'].update(fast_decode_allocation=True, enable_prefix_caching=False)
     if queue_size is not None:
         config['engine_variants'][0]['ligand_group_size'] = queue_size
         # A newer queue trial may regress: inherit the faster qualified source.
@@ -80,7 +84,8 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
             expected = [r['topology_id'] for r in rows[rank::4]]
             atomic_json(root / f'workers/rank-{rank}/results/mp_sync-gate.json', {
                 'state': 'passed', 'token_repeat_exact': True, 'ordered_ligand_ids': expected,
-                'attempts': 0 if outcome == 'incomplete_coverage' and rank == 2 else len(expected) * 2000,
+                'attempts': 0 if outcome == 'incomplete_coverage' and rank == 2 else len(expected) * (3000 if native_control else 2000),
+                'native_allocation_tokens_exact': native_control,
                 'engine_precision': [{'gpu_uuid': f'gpu-{rank}'}]})
         return 0, 10.
 

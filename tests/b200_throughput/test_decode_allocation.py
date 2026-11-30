@@ -5,6 +5,21 @@ import pytest
 import decode_allocation
 
 
+def test_native_control_bypasses_the_shortcut_until_explicitly_enabled(monkeypatch):
+    calls = []
+    result = object()
+    monkeypatch.setattr(decode_allocation, '_native_allocate', lambda *args: (calls.append(args), result)[1])
+    monkeypatch.setattr(decode_allocation, '_enabled', True)
+    monkeypatch.setattr(decode_allocation, '_counts', {'native_calls': 0, 'fast_calls': 0, 'managers': 0})
+    assert decode_allocation.set_enabled(False)['enabled'] is False
+    manager, request = object(), object()
+    assert decode_allocation.allocate_slots(manager, request, 1, reserved_blocks=4) is result
+    assert calls[0][:3] == (manager, request, 1) and calls[0][10] == 4
+    assert decode_allocation.info()['fast_calls'] == 0
+    assert decode_allocation.set_enabled(True)['enabled'] is True
+    with pytest.raises(ValueError): decode_allocation.set_enabled(1)
+
+
 @pytest.mark.parametrize('case', ['fits', 'exact_boundary', 'new_block', 'prefill',
                                 'waiting', 'preempted', 'lookahead', 'prefix_hit',
                                 'computed_blocks', 'external', 'delayed', 'encoder',

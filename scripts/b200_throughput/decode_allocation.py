@@ -10,6 +10,7 @@ PINNED_SOURCES = {
 }
 _native_allocate = None
 _running = None
+_enabled = True
 _counts = {'fast_calls': 0, 'native_calls': 0, 'managers': 0}
 
 
@@ -41,6 +42,13 @@ def allocate_slots(self, request, num_new_tokens, num_new_computed_tokens=0,
                    num_external_computed_tokens=0, delay_cache_blocks=False,
                    num_encoder_tokens=0, full_sequence_must_fit=False,
                    reserved_blocks=0, has_scheduled_reqs=True, skip_zeroing_group_ids=()):
+    if not _enabled:
+        _counts['native_calls'] += 1
+        return _native_allocate(self, request, num_new_tokens, num_new_computed_tokens,
+                                new_computed_blocks, num_lookahead_tokens,
+                                num_external_computed_tokens, delay_cache_blocks,
+                                num_encoder_tokens, full_sequence_must_fit, reserved_blocks,
+                                has_scheduled_reqs, skip_zeroing_group_ids)
     part = getattr(self, '_throughput_full_attention', None)
     if part is None:
         part = configure(self)
@@ -70,7 +78,15 @@ def allocate_slots(self, request, num_new_tokens, num_new_computed_tokens=0,
 
 def info():
     return {'installed': _native_allocate is not None,
-            'native_sources_sha256': PINNED_SOURCES, **_counts}
+            'enabled': _enabled, 'native_sources_sha256': PINNED_SOURCES, **_counts}
+
+
+def set_enabled(enabled):
+    global _enabled
+    if type(enabled) is not bool or _native_allocate is None:
+        raise ValueError('Allocation mode requires an installed worker and an explicit boolean')
+    _enabled = enabled
+    return info()
 
 
 def install():

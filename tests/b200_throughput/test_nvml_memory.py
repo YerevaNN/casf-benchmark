@@ -50,3 +50,20 @@ def test_nvml_tracks_the_assigned_device_floor_without_cuda_memory_queries(monke
         assert monitor.stop() == .45
         assert monitor.backend == 'nvml'
     assert closed == [True]
+
+
+def test_admission_check_preserves_the_historical_minimum_and_does_not_stop_monitoring(monkeypatch):
+    monkeypatch.setitem(sys.modules, 'torch', SimpleNamespace())
+    path = Path(__file__).resolve().parents[2] / 'scripts/b200_throughput/models.py'
+    spec = importlib.util.spec_from_file_location('floor_models', path)
+    module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+    monitor = module.DeviceMemory.__new__(module.DeviceMemory)
+    monitor.error, monitor.minimum_free, monitor.total = None, 9, 100
+    monitor.read = lambda: (70, 100)
+    assert monitor.assert_floor(.05) == .09
+    monitor.read = lambda: (2, 100)
+    with pytest.raises(RuntimeError, match='minimum 0.020000'):
+        monitor.assert_floor(.05)
+    monitor.read = lambda: (80, 100)
+    with pytest.raises(RuntimeError): monitor.assert_floor(.05)
+    assert monitor.minimum_free == 2

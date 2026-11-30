@@ -87,15 +87,19 @@ def main():
     qualified, gates = [], []
     for variant in config['engine_variants']:
         name = variant['name']
-        if variant['settings'].get('fast_decode_allocation') and best['resolved_scheduler'].get('enable_prefix_caching', True):
-            raise ValueError('Fast-allocation reference must already have qualified with prefix caching disabled')
         settings = {**best['resolved_scheduler'], **variant['settings']}
+        if settings.get('fast_decode_allocation') and settings.get('enable_prefix_caching', True):
+            raise ValueError('Fast allocation requires prefix caching disabled')
         experiment = {'name': name, 'decoder': best['decoder']['name'],
             'ligand_group_size': variant.get('ligand_group_size', best['experiment']['ligand_group_size']),
             'overlap': variant.get('overlap', False),
             'settings': settings}
         resolved = {**config, **settings, 'gate_name': name + '-gate',
                     'environment_tag': name + '-gate', 'experiment': experiment}
+        if resolved.get('preflight_decoder_memory'):
+            if best['decoder']['graph']:
+                raise ValueError('Joint memory recovery preflight requires the buffered eager decoder')
+            resolved['preflight_decoder_chunk'] = best['decoder']['chunk']
         if variant.get('require_prior_token_match'):
             phase = best['name'] + '-gate-first'
             prior_gate = json.loads((previous / 'ENGINE_GATE_REPORT.json').read_text())
@@ -121,8 +125,11 @@ def main():
                 expected = [r['topology_id'] for r in rows[rank::4] if r['topology_id'] in panel]
                 worker = json.loads((root / 'workers' / f'rank-{rank}' / 'results' /
                                      (resolved['gate_name'] + '.json')).read_text())
+                native_allocation = resolved.get('same_engine_native_allocation', False)
                 if (worker['state'] != 'passed' or not worker['token_repeat_exact']
-                        or worker['ordered_ligand_ids'] != expected or worker['attempts'] != len(expected) * 2000
+                        or worker['ordered_ligand_ids'] != expected
+                        or worker['attempts'] != len(expected) * (3000 if native_allocation else 2000)
+                        or (native_allocation and not worker.get('native_allocation_tokens_exact'))
                         or (variant.get('require_prior_token_match') and not worker['prior_engine_tokens_exact'])):
                     raise ValueError('Seeded engine gate coverage or repeatability changed')
                 workers.append(worker)

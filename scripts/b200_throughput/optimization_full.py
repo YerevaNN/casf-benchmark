@@ -19,6 +19,8 @@ from optimized_decoder import OptimizedDecoder
 def generate_full(config):
     cold = time.perf_counter()
     root, _, tops, tokenizer = load(config)
+    if config.get('preflight_decoder_memory') and not config.get('defer_cuda_init'):
+        raise ValueError('Joint decoder memory preflight requires the monitored separate engine')
     name = config['experiment']['name']
     stage = root / 'results' / name
     if (stage / 'COMPLETE.json').exists():
@@ -35,9 +37,19 @@ def generate_full(config):
     if not config.get('defer_cuda_init', False):
         engine = VLLM(config, tokenizer)
     decoder.prepare(tops, config['decoder_chunk'], config['decoder_graph'])
+    stream = torch.cuda.Stream() if config['experiment']['overlap'] else None
+    preflight = None
+    if config.get('preflight_decoder_memory'):
+        # Warm the actual decoder stream: warming a different stream can leave
+        # a second allocator cache resident rather than reusing these blocks.
+        with torch.cuda.stream(stream if stream is not None else torch.cuda.current_stream()):
+            preflight = decoder.memory_preflight(tops, config['decoder_chunk'])
+        preflight['minimum_free_vram_fraction'] = memory.assert_floor(config['minimum_free_vram_fraction'])
+        child_minimum = engine.model.collective_rpc('throughput_assert_memory_floor', args=(config['minimum_free_vram_fraction'],))
+        if len(child_minimum) != 1: raise RuntimeError('Missing joint-memory preflight coverage')
+        preflight['minimum_free_vram_fraction'] = min(preflight['minimum_free_vram_fraction'], child_minimum[0])
     engine.reset_prefix_cache()
     loaded = time.perf_counter() - cold
-    stream = torch.cuda.Stream() if config['experiment']['overlap'] else None
     began, started_unix = time.perf_counter(), time.time()
     records, pending = [], deque()
     generation_seconds = 0.
@@ -70,6 +82,8 @@ def generate_full(config):
                 raise RuntimeError('Shared-storage floor reached; stop admission')
             while pending and (pending[0].done() or len(pending) >= 2):
                 collect(pending.popleft())
+            if config.get('fail_fast_vram'):
+                memory.assert_floor(config['minimum_free_vram_fraction'])
             group = tops[begin:begin + group_size]
             for top in group:
                 budget.reserve(name, top.row['topology_id'], 0, config['attempts_per_ligand'])
@@ -117,6 +131,7 @@ def generate_full(config):
         'engine_precision': engine.engine_precision,
         'engine_runtime': engine.engine_runtime,
         'engine_sampler': engine.engine_sampler,
+        'decoder_memory_preflight': preflight,
         'decode_allocation': allocation_info,
         'immutable_import_stat_cache': getattr(engine, 'import_stat_cache', None),
         'engine_import_stat_cache': getattr(engine, 'engine_import_stat_cache', None),

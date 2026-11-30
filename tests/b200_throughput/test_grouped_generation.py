@@ -58,12 +58,12 @@ def test_grouped_generation_rejects_context_truncation_before_model_call(monkeyp
         engine.generate_many([top], 0, 1000)
 
 
-@pytest.mark.parametrize('fault', [None, 'missing', 'source', 'not_installed', 'unused', 'no_native', 'two_managers'])
+@pytest.mark.parametrize('fault', [None, 'missing', 'source', 'not_installed', 'unused', 'no_native', 'two_managers', 'disabled'])
 def test_fast_allocation_requires_matching_native_sources_and_actual_coverage(monkeypatch, fault):
     from decode_allocation import PINNED_SOURCES
     module = model_module(monkeypatch)
     engine = module.VLLM.__new__(module.VLLM)
-    state = {'installed': True, 'native_sources_sha256': PINNED_SOURCES,
+    state = {'installed': True, 'enabled': fault != 'disabled', 'native_sources_sha256': PINNED_SOURCES,
              'managers': 1, 'fast_calls': 100, 'native_calls': 3}
     if fault == 'source': state['native_sources_sha256'] = {}
     if fault == 'not_installed': state['installed'] = False
@@ -78,6 +78,23 @@ def test_fast_allocation_requires_matching_native_sources_and_actual_coverage(mo
         assert engine.allocation_info(require_exercised=True) == state
         state.update(managers=0, fast_calls=0, native_calls=0)
         assert engine.allocation_info() == state
+
+
+@pytest.mark.parametrize('fault', [None, 'unfinished', 'wrong_mode'])
+def test_allocation_mode_changes_only_at_drained_request_boundaries(monkeypatch, fault):
+    module = model_module(monkeypatch)
+    engine = module.VLLM.__new__(module.VLLM)
+    calls = []
+    def rpc(method, args):
+        calls.append((method, args))
+        return [{'enabled': not args[0] if fault == 'wrong_mode' else args[0]}]
+    engine.model = SimpleNamespace(collective_rpc=rpc,
+        llm_engine=SimpleNamespace(has_unfinished_requests=lambda: fault == 'unfinished'))
+    if fault:
+        with pytest.raises(RuntimeError): engine.set_allocation_enabled(False)
+    else:
+        engine.set_allocation_enabled(False)
+    assert bool(calls) == (fault != 'unfinished')
 
 
 @pytest.mark.parametrize('fault', [None, 'duplicate_queue', 'missing_state', 'duplicate_external',
