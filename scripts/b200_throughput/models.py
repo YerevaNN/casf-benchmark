@@ -9,7 +9,7 @@ import multiprocessing
 import numpy as np
 import torch
 
-from core import attempt_seed
+from core import attempt_seed, canonical_gpu_uuid
 
 
 def precision_setup():
@@ -163,7 +163,8 @@ class VLLM:
         expected = {'tf32_enabled': True, 'float32_matmul_precision': 'high',
                     'default_dtype': 'torch.float32',
                     'gpu_uuid': str(torch.cuda.get_device_properties(0).uuid), 'cuda_device_count': 1}
-        if config.get('preflight_gpu_uuid', expected['gpu_uuid']) != expected['gpu_uuid']:
+        if ('preflight_gpu_uuid' in config and
+                canonical_gpu_uuid(config['preflight_gpu_uuid']) != canonical_gpu_uuid(expected['gpu_uuid'])):
             raise RuntimeError('Deferred NVML identity differs from the assigned CUDA GPU')
         if len(self.engine_precision) != 1 or self.engine_precision[0] != expected:
             raise RuntimeError('Engine worker changed required GPU or FP32/TF32 precision')

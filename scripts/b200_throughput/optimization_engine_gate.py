@@ -44,17 +44,20 @@ def validate(config):
                 profile.enable()
             try:
                 generated = engine.generate_many(group, 0, config['attempts_per_ligand'])
+                if profile is not None:
+                    profile.disable()
+                # Scientific captures take precedence over diagnostic teardown.
+                for top, ids in zip(group, generated):
+                    save_tokens(root / 'captures' / phase / top.row['topology_id'] / '0000-1000.npz', ids,
+                                compressed=config.get('compress_outputs', True))
             finally:
-                if gpu_profile:
-                    engine.model.collective_rpc('throughput_profile_stop', args=(str(profile_dir),))
                 if profile is not None:
                     profile.disable()
                     profile_dir.mkdir(parents=True, exist_ok=True)
                     with (profile_dir / 'parent-cumulative.txt').open('w') as stream:
                         pstats.Stats(profile, stream=stream).strip_dirs().sort_stats('cumulative').print_stats(50)
-            for top, ids in zip(group, generated):
-                save_tokens(root / 'captures' / phase / top.row['topology_id'] / '0000-1000.npz', ids,
-                            compressed=config.get('compress_outputs', True))
+                if gpu_profile:
+                    engine.model.collective_rpc('throughput_profile_stop', args=(str(profile_dir),))
             for top, ids in zip(group, generated):
                 ligand = top.row['topology_id']
                 path = root / 'captures' / phase / ligand / '0000-1000.npz'

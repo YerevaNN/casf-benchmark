@@ -128,7 +128,9 @@ still needs the complete scalar-reference loss audit. Microbenchmark speedups
 must never be described as full generation speedups. All source patches are
 process-local; the installed environment and earlier payloads remain unchanged.
 
---metadata-cache stages a separate startup-only follow-up. Before any gate, the
+--metadata-cache stages the host bundle with a cached dependency scan. To isolate
+the cache's full-run effect, select a previous root with a qualified host bundle;
+otherwise report the combined effect. Before any gate, the
 controller calls the native importlib.metadata.packages_distributions once and
 freezes its mapping, list order, Python environment and checksum. Workers use
 this result only while importing AutoTokenizer, then restore the native API;

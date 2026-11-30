@@ -8,8 +8,13 @@ import os
 import time
 from dataclasses import dataclass
 from pathlib import Path
+from uuid import UUID
 
 import numpy as np
+
+
+def canonical_gpu_uuid(value):
+    return str(UUID(value.removeprefix('GPU-')))
 
 
 def sha256(path):

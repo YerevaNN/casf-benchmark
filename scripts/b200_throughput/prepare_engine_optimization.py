@@ -17,6 +17,8 @@ def main():
     parser.add_argument('--host-bundle', action='store_true')
     parser.add_argument('--masked-gumbel', action='store_true')
     parser.add_argument('--metadata-cache', action='store_true')
+    parser.add_argument('--profile-engine-group', action='store_true')
+    parser.add_argument('--time-limit', default='01:00:00')
     args = parser.parse_args()
     if args.masked_gumbel and args.metadata_cache:
         raise ValueError('Metadata-only comparison must inherit an already-qualified sampler')
@@ -45,8 +47,10 @@ def main():
         variants[0].update(name='full_metadata_cache', require_prior_token_match=True)
         variants[0]['settings']['cache_package_distributions'] = True
     config.update({'optimization_root': root, 'previous_optimization_root': previous,
+        'allocation_time_limit': args.time_limit,
         'cache_package_distributions': args.metadata_cache,
-        'profile_engine_group': args.host_bundle and not (args.masked_gumbel or args.metadata_cache),
+        'profile_engine_group': args.profile_engine_group or
+            (args.host_bundle and not (args.masked_gumbel or args.metadata_cache)),
         'sampler_micro_gate': args.masked_gumbel,
         'reuse_allocation': args.reuse_allocation,
         'source_manifest': 'source-manifest-engine.json', 'engine_variants': variants,
@@ -77,6 +81,7 @@ def main():
     launch = launch.replace(template_root, root).replace('/code-full', '/code-engine')
     launch = launch.replace('qwen-full-opt-4g', 'qwen-engine-opt-4g').replace('/config-full.json', '/config-engine.json')
     launch = launch.replace('/optimization_full_campaign.py', '/optimization_engine_campaign.py')
+    launch = launch.replace('--time=08:00:00', '--time=' + args.time_limit)
     (target / 'optimization_engine_launch.sbatch').write_text(launch)
     selection = base / 'optimization-results/results/decoder_selection.json'
     if not selection.exists():

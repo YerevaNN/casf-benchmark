@@ -11,7 +11,7 @@ import traceback
 import numpy as np
 import torch
 
-from core import Parser, atomic_json, read_manifest, sha256, store_ligand, topology, unpack_ids
+from core import Parser, atomic_json, canonical_gpu_uuid, read_manifest, sha256, store_ligand, topology, unpack_ids
 from models import precision_setup
 from optimized_decoder import OptimizedDecoder
 from optimization_metrics import aggregate_loss, geometry_indices, paired_loss
@@ -33,6 +33,7 @@ def load(config):
         if len(identity) != 1 or ', ' not in identity[0]:
             raise ValueError('Cannot resolve assigned GPU without initializing CUDA')
         uuid, name = identity[0].split(', ', 1)
+        uuid = canonical_gpu_uuid(uuid)
         if 'B200' not in name:
             raise ValueError('Expected exactly one assigned B200')
         config['preflight_gpu_uuid'] = uuid

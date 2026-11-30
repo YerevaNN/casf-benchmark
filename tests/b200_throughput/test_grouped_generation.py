@@ -154,13 +154,15 @@ def test_separate_engine_must_report_assigned_gpu_and_required_precision(monkeyp
 def test_fork_rejects_unsafe_parent_or_unverified_child(monkeypatch, fault):
     module = model_module(monkeypatch)
     initialized = [fault == 'initialized_cuda']
+    owned = 'd2f3002e-15ce-7958-2502-c098f51d32be'
+    other = 'b7b17fd3-ccea-a778-e3a0-9454cb18bf4f'
     dtype = 'torch.float32'
     module.torch = SimpleNamespace(set_float32_matmul_precision=lambda *a: None,
         get_float32_matmul_precision=lambda: 'high', get_default_dtype=lambda: dtype,
         float32=dtype, backends=SimpleNamespace(cuda=SimpleNamespace(
             matmul=SimpleNamespace(allow_tf32=True)), cudnn=SimpleNamespace()),
         cuda=SimpleNamespace(is_initialized=lambda: initialized[0],
-            get_device_properties=lambda i: SimpleNamespace(uuid='GPU-owned'), device_count=lambda: 1))
+            get_device_properties=lambda i: SimpleNamespace(uuid=owned), device_count=lambda: 1))
     observed = {}
 
     def rpc(method):
@@ -187,7 +189,7 @@ def test_fork_rejects_unsafe_parent_or_unverified_child(monkeypatch, fault):
     config = {'vllm_multiprocessing': True, 'vllm_multiprocessing_method': 'fork',
         'defer_cuda_init': True, 'disable_engine_log_stats': True,
         'skip_empty_gumbel_tiles': True,
-        'preflight_gpu_uuid': 'GPU-other' if fault == 'nvml_mismatch' else 'GPU-owned',
+        'preflight_gpu_uuid': 'GPU-' + (other if fault == 'nvml_mismatch' else owned),
         'precision': {'float32_matmul_precision': 'high'}, 'model_path': 'frozen-model',
         'active_sequences': 2048, 'max_model_len': 2048, 'gpu_memory_utilization': .7}
     if fault:

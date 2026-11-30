@@ -27,7 +27,8 @@ def test_deferred_preflight_resolves_gpu_without_parent_cuda_queries(tmp_path, m
     for name in ['TMPDIR', 'HF_HOME', 'TORCH_HOME', 'CUDA_CACHE_PATH', 'VLLM_CACHE_ROOT']:
         monkeypatch.setenv(name, '/mnt/fs2/casf-chembl34/cache')
     (tmp_path / 'VERIFIED-123.json').write_text('{"code": {}}')
-    monkeypatch.setattr(module.subprocess, 'check_output', lambda *a, **kw: 'GPU-owned, NVIDIA B200\n')
+    owned = 'd2f3002e-15ce-7958-2502-c098f51d32be'
+    monkeypatch.setattr(module.subprocess, 'check_output', lambda *a, **kw: 'GPU-' + owned + ', NVIDIA B200\n')
     monkeypatch.setattr(module, 'read_manifest', lambda *a: [{'topology_id': str(i)} for i in range(1000)])
     monkeypatch.setattr(module, 'topology', lambda row: row)
     config = {'defer_cuda_init': True, 'source_root': str(tmp_path), 'optimization_root': str(tmp_path),
@@ -37,5 +38,5 @@ def test_deferred_preflight_resolves_gpu_without_parent_cuda_queries(tmp_path, m
     else:
         worker, _, tops, _ = module.load(config)
         assert len(tops) == 250 and tops[0]['topology_id'] == '1'
-        assert config['preflight_gpu_uuid'] == 'GPU-owned'
-        assert json.loads((worker / 'environment-replay.json').read_text())['gpu_uuid'] == 'GPU-owned'
+        assert config['preflight_gpu_uuid'] == owned
+        assert json.loads((worker / 'environment-replay.json').read_text())['gpu_uuid'] == owned
