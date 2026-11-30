@@ -1,34 +1,59 @@
-# Agent handoff: qualify Qwen V22 before final ChEMBL 34 generation
+# Agent handoff: continue final ChEMBL 34 Qwen generation
 
 ## Mission and authority
 
-Prepare the Firebird system, reproduce the frozen Qwen V22 result on the same
-1,000-ligand panel using the same four B200s, qualify the new final-generation wrapper
-and storage path with short four-B200 runs, and report whether production is ready.
+Qualification is complete. The user has now authorized the agent to submit the
+remaining production jobs after job 0 passes, monitor continuously, diagnose and
+recover infrastructure failures, and continue until the complete dataset is generated,
+transferred and audited. This supersedes the earlier user-owned-launch/mandatory-stop
+instructions. Read the completed evidence in
+[`final_qwen_generation_validation_20261130.md`](final_qwen_generation_validation_20261130.md).
 **Four GPUs are validation-only. The main generation always uses eight B200s and the
 frozen eight-rank production campaign.** No output from a four-GPU qualification run
 is part of the final dataset.
 
-You are authorized to stage files, add the minimal replay/qualification code, submit
-short four-B200 jobs, transfer their outputs, diagnose failures, and make and test
-local fixes. **Do not submit the 1.272-billion-attempt production campaign.** Stop
-after the qualification report and hand the final launch procedure to the user, who
-will start the eight-GPU main phase. Do not interfere with another Slurm job or bring
-a down node back into service.
+The agent may submit/retry this campaign's jobs, transfer output, make minimal tested
+fixes, and commit/push regularly. Do not interfere with another Slurm job or bring a
+down node back into service; the user is arranging administrator activation.
 
-The order is mandatory:
+## Live continuation state
 
-1. stage and verify every dependency;
-2. replay the exact historical V22 1,000-ligand workload on four B200s;
-3. compare the complete replay with the frozen V22 result;
-4. run only the short tests needed to qualify the new campaign/storage/offload path;
-5. write a gate report and stop for user review;
-6. hand over the eight-B200 smoke-test and production commands for the user to run.
+- Production run ID: `chembl34-qwen-v22-v4-final`.
+- Slurm **10576_0** already requests eight B200s for production job 0. Its last state
+  was `PENDING / ReqNodeNotAvail`. Inspect it; do not submit a duplicate.
+- Job 0 covers 243,885 structures and 2,438,850 attempts. Require eight complete
+  workers, correct counts, unique GPU assignments, memory-floor compliance, sealed
+  shard validation and verified transfer. Use the scoped coverage audit `--jobs 0`.
+- Jobs **1–65 have not been submitted**. Submit them once job 0 passes, using the
+  same run ID and `%1` concurrency. Retry only failed/incomplete campaign jobs;
+  completed ligands are recovered from sealed shards and verified receipts.
+- The active Firebird checkout is
+  `/mnt/fs2/casf-chembl34/repos/casf-benchmark`, pinned at
+  `64c7a1e4bb0bc4071349e239d8ed4aa0559e1677`. **Do not pull newer documentation or
+  YSU-only tooling into this checkout.** The immutable run manifest includes its
+  source commit. Investigate any required generation-code change with an explicit
+  provenance/recovery plan rather than bypassing that guard.
+- The final-run YSU pull loop uses **16 streams and a 64 GB destination floor**.
+  It is separate from qualification loops. Confirm one live loop, inspect `pull.log`,
+  and do not start duplicates. The runbook explains safe restart/launcher updates.
+- The complete index passed both SDF stereo preservation and exact frozen V22
+  `core.topology(row)` checks: 1,763,929 inputs, zero failures, zero new Qwen attempts.
+  Global decoder width is at most 144; job 0 has 17–18 cached widths per GPU, versus
+  10–11 in the short panel. Actual GPU memory still must pass with sampling active.
+- Weka free space was decreasing and below the full-dataset estimate. Check live
+  capacity. An alternate durable share at `/data/mbedrosian` had about 374 GiB free,
+  but overflow use is **awaiting the user's answer**. Do not assume permission from
+  a preselected question option. Do not use container-root or nearly-full home storage.
+
+Phases 1–4 below describe the **completed qualification procedure**, retained for
+reproduction and targeted requalification if necessary. Do not rerun them merely
+because this is a new agent turn. The live production continuation is Phase 5.
 
 ## Source-control discipline
 
 Work on `codex/final-generation`, which is the dedicated branch for this campaign.
-Start with a clean checkout and fast-forward it from `origin`; never work on `main`.
+Use a clean YSU working copy for new fixes/docs; never work on `main`. Keep the active
+Firebird generation checkout pinned as stated above, rather than fast-forwarding it.
 Record `git rev-parse HEAD` in every run manifest. If Firebird cannot authenticate to
 GitHub, make a Git bundle on YSU and clone the bundle on Firebird so the checkout
 still has real history. The exact V22 commit
@@ -40,6 +65,7 @@ Commit and push small, reviewable checkpoints. A reasonable sequence is:
 2. replay comparison tooling and documentation;
 3. fixes discovered by the short qualification runs;
 4. final gate report and production runbook corrections.
+5. production recovery fixes, operational evidence, and final completion audit.
 
 Do not commit weights, generated conformers, campaign manifests, logs, caches,
 credentials, host addresses, or Slurm output. Keep the working tree clean between
@@ -344,7 +370,10 @@ If a code defect appears, make the smallest local fix, add a regression test, co
 and push it, restage the exact new commit, and rerun only the failed gate. Never edit a
 staged file without making the corresponding Git change and recording the new hash.
 
-## Phase 4: readiness report and mandatory stop
+## Phase 4: completed readiness report and original stop
+
+This gate and its original stop have already been completed. The user subsequently
+authorized production continuation; do not stop the current work at this old gate.
 
 Write a compact JSON report plus a readable Markdown summary. Store the full evidence
 under durable YSU storage and commit only the small summary/pointers. Include:
@@ -366,12 +395,12 @@ Report `four_gpu_validation_passed` or `not_ready`, with reasons and remaining
 eight-GPU hardware/storage prerequisites. Then hand the launch commands to the user.
 The user will start the main campaign.
 
-## Phase 5: user's eight-GPU production launch
+## Phase 5: agent-owned eight-GPU production continuation
 
-The user starts this phase when an eight-B200 node is healthy and idle. An optional
-tiny eight-rank smoke test through the unchanged production deployment can confirm
-task/GPU mapping and shared mounts. Do not use a four-GPU node for an eight-rank campaign and
-do not repartition the frozen production campaign.
+Production job 0 is already queued as described above. Monitor its startup when an
+administrator makes an eight-B200 node available. Check GPU mapping and that both
+mounts are the expected shared filesystems visible from the controller; do not use a
+four-GPU node for an eight-rank campaign or repartition the frozen campaign.
 
 Before submission, verify again:
 
@@ -380,15 +409,34 @@ Before submission, verify again:
 - model, decoder, runtime and resolved-config hashes;
 - YSU pull loop is running with the final run ID;
 - both Firebird spools satisfy their floor plus concurrent-writer reserve;
-- at least 1 TB remains at the durable destination;
+- durable destination headroom and the remaining capacity gap are understood; the
+  1 TB campaign reserve is recommended but currently unmet, and the live 64 GB
+  transfer floor and source-spool floors must never be bypassed;
 - no pilot environment override is set, especially
-  `CASF_MAX_LIGANDS_PER_WORKER`;
-- the production run ID has never been used.
+  `CASF_MAX_LIGANDS_PER_WORKER` and `CASF_PREFLIGHT_ONLY`;
+- the existing production run's identity and completion evidence match, rather than
+  choosing a new run ID for an ordinary retry.
 
-Then follow `docs/final_qwen_generation_runbook.md`. Submit jobs 0--65 with `%1`
-array concurrency, continuously offload sealed shards, and retry only failed array
-tasks using the same run ID. Do not claim completion until the final coverage audit
-proves 1,763,929 unique structures and exactly 1,272,210,150 terminal attempts.
+Once job 0 passes, follow `docs/final_qwen_generation_runbook.md` and submit the rest
+from the **pinned** Firebird checkout, without a `git pull`:
+
+```bash
+cd /mnt/fs2/casf-chembl34/repos/casf-benchmark
+unset CASF_MAX_LIGANDS_PER_WORKER CASF_PREFLIGHT_ONLY CASF_JOB_ID
+python3 scripts/b200_final_generation/submit.py \
+  --repo "$PWD" \
+  --campaign-root /mnt/fs2/casf-chembl34/final-generation/campaign \
+  --run-id chembl34-qwen-v22-v4-final --jobs 1-65
+```
+
+This gives `%1` array concurrency. Continuously offload sealed shards and retry only
+failed/incomplete tasks with the same run ID. Hold pending work when necessary to
+avoid exhausting storage; resume when safe. Never delete a source shard without its
+verified receipt. Model/parser failures remain recorded attempts, not top-up requests.
+Do not claim completion until all shards are durable and the **full** coverage audit,
+without `--jobs`, proves 1,763,929 unique structures and exactly 1,272,210,150 terminal
+attempts. Record final successes/failures, output bytes, GPU time, tests, provenance,
+and unresolved limitations in the committed report.
 
 ## Non-negotiable scientific rules
 

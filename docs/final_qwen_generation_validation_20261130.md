@@ -1,9 +1,13 @@
 # Qwen final-generation qualification — 2026-11-30
 
 Status: **four_gpu_validation_passed**. Code, model, decoder, runtime and the frozen
-66-job campaign are staged on Firebird. The user will launch the eight-GPU main run.
-The eight-B200 nodes still reported DOWN/not responding at the last check, and the
-durable destination needs its capacity reserve restored before production.
+66-job campaign are staged on Firebird. The user subsequently delegated full
+production and recovery to the agent. Eight-GPU job **10576_0** is submitted and was
+last pending administrator activation; jobs 1–65 remain gated on its success. The
+eight-B200 nodes still reported DOWN/not responding at the last check, and the
+durable destination's capacity gap remains unresolved. See the live continuation
+section in the agent handoff before taking action; do not repeat qualification or
+resubmit job 0 merely because this is a new turn.
 
 ## Results
 

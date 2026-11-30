@@ -99,7 +99,8 @@ backpressure make 4–6 elapsed days a safer operational expectation.
 Before using the production commands in this runbook, complete the staged four-B200
 V22 replay and production-wrapper qualification in
 [`final_qwen_generation_agent_handoff.md`](final_qwen_generation_agent_handoff.md).
-That handoff assigns the full eight-GPU launch to the user. Completed four-GPU
+The user has since delegated full production and recovery to the agent; that
+handoff records the already queued first job and the live continuation rules. Completed four-GPU
 qualification and its evidence are recorded in
 [`final_qwen_generation_validation_20261130.md`](final_qwen_generation_validation_20261130.md).
 The optional eight-B200 check below verifies the new node's hardware mapping.
