@@ -124,6 +124,9 @@ def run_replay(root: Path) -> dict:
     from optimization_full_campaign import full_receipts
     workers, assignment = full_receipts(root, config)
     reference = Path(staged["reference"])
+    reference_report = json.loads((reference / "OPTIMIZATION_REPORT.json").read_text())
+    reference_run = next(row for row in reference_report["experiments"]
+                         if row["name"] == config["experiment"]["name"])
     comparison_config = {
         "primary_manifest": str(source / "inputs/primary_1k.csv"), "primary_hash": config["primary_hash"],
         "reference": {"root": str(reference), "phase": config["experiment"]["name"]},
@@ -139,7 +142,10 @@ def run_replay(root: Path) -> dict:
               and coords["paired_valid_identical_token_streams"] == coords["bitwise_equal_coordinate_streams"] == 992_301)
     report = {"state": "passed" if passed else "failed", "job_id": os.environ["SLURM_JOB_ID"],
               "generation_cold_wall_seconds": generation_wall, "reference_cold_wall_seconds": 471.8139554479858,
-              "timing_ratio": generation_wall / 471.8139554479858,
+              "generation_slurm_step_seconds": generation_wall,
+              "reference_slurm_step_seconds": reference_run["slurm_step_seconds"],
+              "timing_ratio": generation_wall / reference_run["slurm_step_seconds"],
+              "timing_scope": "srun generation step; excludes separate cache build, deployment verification, controller receipt checks and paired comparison",
               "metadata_cache_reused": True, "comparison": comparison,
               "attempts": sum(w["attempts"] for w in workers), "successes": sum(w["successes"] for w in workers),
               "gpu_assignment": assignment, "minimum_free_vram_fraction": min(w["minimum_free_vram_fraction"] for w in workers),
