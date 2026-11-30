@@ -54,6 +54,10 @@ def run_round(config, root, tops, engine, decoder, parser, memory, stream, spec,
     stage = root / 'results' / tag
     if stage.exists():
         raise RuntimeError('Refusing to repeat an existing resident round')
+    batch_before = None
+    if config.get('batch_request_updates'):
+        batch_before = engine.model.collective_rpc('throughput_batch_update_mode',
+            args=(spec.get('batch_request_updates', False),))[0]
     barrier(config, tag)
     began, started_unix = time.perf_counter(), time.time()
     engine.model.collective_rpc('throughput_execution_mode', args=(spec.get('execution_tuning', False),))
@@ -116,6 +120,12 @@ def run_round(config, root, tops, engine, decoder, parser, memory, stream, spec,
         'note': 'Round timing includes processing/storage, mode setup and cleanup; comparison and scalar audit are separate.'}
     if spec.get('execution_tuning') and not result['execution_state'][0]['fast_stop_calls']:
         raise ValueError('Execution experiment did not exercise its certified stopping path')
+    if batch_before is not None:
+        batch_after = engine.model.collective_rpc('throughput_batch_update_state')[0]
+        result['batch_updates'] = {**batch_after, 'round_fast_requests':
+            batch_after['fast_requests'] - batch_before['fast_requests']}
+        if bool(result['batch_updates']['round_fast_requests']) != spec.get('batch_request_updates', False):
+            raise ValueError('Batch update experiment was not exercised in the expected mode')
     if spec.get('reference_round'):
         reference = root / 'results' / spec['reference_round']
         comparisons = [compare_outputs(stage / (t.row['topology_id'] + '.npz'),

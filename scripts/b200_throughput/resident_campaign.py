@@ -60,6 +60,7 @@ def collect(root, config):
             'max_worker_seconds': max(p['wall_seconds'] for p in parts),
             'four_gpu_window_seconds': max(p['finished_at_unix'] for p in parts) - min(p['started_at_unix'] for p in parts),
             'max_generation_call_seconds': max(p['generation_call_seconds'] for p in parts),
+            'worker_batch_updates': [p.get('batch_updates') for p in parts],
             'comparison': [p.get('comparison') for p in parts]})
     distributions = []
     for worker in workers:
@@ -147,6 +148,7 @@ def main():
             'ligands_compared': len(comparisons),
             'different_token_streams': sum(c['different_token_streams'] for c in comparisons),
             'status_mismatches': sum(c['status_mismatches'] for c in comparisons),
+            'coordinates_bitwise_equal': all(c['coordinates_bitwise_equal'] for c in comparisons),
             'v22_panel_valid_fraction': control_fraction,
             'larger_batch_panel_valid_fraction': changed_fraction,
             'valid_fraction_drop': control_fraction - changed_fraction,
@@ -155,6 +157,13 @@ def main():
             'note': 'Changed batching may change sampled tokens. Each session separately passed exact native/repeat comparison and its own paired scalar audit.'}
         if len(comparisons) != len(base['validation_topology_ids']):
             raise ValueError('Cross-schedule comparison lost ligand coverage')
+        if campaign.get('require_exact_cross_schedule'):
+            schedule_comparison['exact_outputs_required'] = True
+            schedule_comparison['exact_outputs_passed'] = (
+                schedule_comparison['different_token_streams'] == 0
+                and schedule_comparison['status_mismatches'] == 0
+                and schedule_comparison['coordinates_bitwise_equal'])
+            complete = complete and schedule_comparison['exact_outputs_passed']
     report = {'state': 'complete' if complete else 'failed',
         'job_id': os.environ['SLURM_JOB_ID'], 'sessions': sessions,
         'new_attempts_by_round': dict(charged), 'charged_new_attempts': sum(charged.values()),

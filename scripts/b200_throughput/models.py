@@ -83,6 +83,14 @@ class ThroughputWorkerExtension:
         from execution_overhead import info
         return info()
 
+    def throughput_batch_update_mode(self, enabled):
+        from batch_request_updates import configure
+        return configure(enabled)
+
+    def throughput_batch_update_state(self):
+        from batch_request_updates import info
+        return info()
+
     def throughput_assert_memory_floor(self, fraction):
         return self.throughput_memory.assert_floor(fraction)
 
@@ -245,7 +253,9 @@ class VLLM:
         if config.get('backend_final_only') and not (
                 config.get('vllm_multiprocessing') and config.get('async_scheduling')
                 and config.get('disable_engine_log_stats')
-                and config.get('scheduler_cls') == 'final_only_scheduler.FinalOnlyAsyncScheduler'):
+                and config.get('scheduler_cls') in (
+                    'final_only_scheduler.FinalOnlyAsyncScheduler',
+                    'batched_scheduler.BatchRequestAsyncScheduler')):
             raise ValueError('Backend final-only delivery requires the separate async pilot scheduler')
         if config.get('vllm_multiprocessing', False):
             options['worker_extension_cls'] = 'models.ThroughputWorkerExtension'
