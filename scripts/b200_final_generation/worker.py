@@ -19,6 +19,8 @@ from typing import Any, Sequence
 
 import yaml
 
+from casf_benchmark.final_generation.qualification import validate_qualification, validate_rows
+
 from casf_benchmark.final_generation.storage import (
     ShardWriter,
     SpoolPolicy,
@@ -54,13 +56,12 @@ def _load_job(
         raise ValueError("Campaign manifest does not match the frozen v4 campaign")
     campaign = json.loads(campaign_path.read_text(encoding="utf-8"))
     index_contract = deployment["index"]
-    if campaign.get("world_size") != 8:
-        raise ValueError("Campaign was not planned for eight workers")
+    qualification = validate_qualification(deployment, campaign)
     expected_campaign = {
         "source_index_version": index_contract["version"],
         "source_index": index_contract["qwen_input"],
         "source_index_sha256": index_contract["sha256"],
-        "ligands": int(index_contract["molecules"]),
+        "ligands": int(campaign_contract["ligands"] if qualification else index_contract["molecules"]),
         "required_id_prefix": index_contract["resolved_id_prefix"],
         "attempts": int(campaign_contract["attempts"]),
     }
@@ -96,6 +97,8 @@ def _load_job(
     prefix = str(index_contract["resolved_id_prefix"])
     if any(not row["topology_id"].startswith(prefix) for row in rows):
         raise ValueError("Job contains an ID outside the v4 resolved-ID namespace")
+    if qualification:
+        validate_rows(rows)
     return job, rows
 
 
@@ -220,6 +223,7 @@ def run_worker(
             "post_generation_processing": "none",
             "storage_format": "SDF topology + flat float32 Zarr + Parquet attempt tables",
             "pilot_max_ligands_per_worker": max_ligands_per_worker,
+            "qualification_only": bool(deployment.get("qualification")),
         }
         for policy in policies:
             policy.validate()
