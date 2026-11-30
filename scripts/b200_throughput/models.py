@@ -210,7 +210,7 @@ class VLLM:
         # The forked engine inherits the cache for this immutable environment;
         # generated compiler/cache files live outside that prefix and bypass it.
         with during_engine_import(config):
-            self.model = LLM(model=config['model_path'], skip_tokenizer_init=True, dtype='bfloat16', tensor_parallel_size=1, enable_prefix_caching=True, max_num_seqs=config['active_sequences'], max_model_len=config['max_model_len'], gpu_memory_utilization=config['gpu_memory_utilization'], generation_config='vllm', disable_log_stats=config.get('disable_engine_log_stats', False), **options)
+            self.model = LLM(model=config['model_path'], skip_tokenizer_init=True, dtype='bfloat16', tensor_parallel_size=1, enable_prefix_caching=config.get('enable_prefix_caching', True), max_num_seqs=config['active_sequences'], max_model_len=config['max_model_len'], gpu_memory_utilization=config['gpu_memory_utilization'], generation_config='vllm', disable_log_stats=config.get('disable_engine_log_stats', False), **options)
         self.engine_import_stat_cache = config.get('immutable_import_stat_cache')
         if config.get('cache_immutable_import_stats'):
             state = self.model.collective_rpc('throughput_import_cache_state')

@@ -116,7 +116,8 @@ def test_paused_admission_restores_request_order_and_rejects_missing_outputs(mon
 
 
 @pytest.mark.parametrize('fault', [None, 'wrong_gpu', 'tf32_off', 'missing_worker'])
-def test_separate_engine_must_report_assigned_gpu_and_required_precision(monkeypatch, fault):
+@pytest.mark.parametrize('prefix_caching', [True, False])
+def test_separate_engine_must_report_assigned_gpu_and_required_precision(monkeypatch, fault, prefix_caching):
     module = model_module(monkeypatch)
     dtype = 'torch.float32'
     module.torch = SimpleNamespace(set_float32_matmul_precision=lambda *a: None,
@@ -142,6 +143,7 @@ def test_separate_engine_must_report_assigned_gpu_and_required_precision(monkeyp
     monkeypatch.setenv('VLLM_ENABLE_V1_MULTIPROCESSING', 'previous')
     monkeypatch.setenv('VLLM_FLOAT32_MATMUL_PRECISION', 'previous')
     config = {'vllm_multiprocessing': True, 'async_scheduling': False,
+        'enable_prefix_caching': prefix_caching, 'max_num_batched_tokens': 4096,
         'precision': {'float32_matmul_precision': 'high'}, 'model_path': 'frozen-model',
         'active_sequences': 4096, 'max_model_len': 2048, 'gpu_memory_utilization': .7}
     if fault:
@@ -151,6 +153,8 @@ def test_separate_engine_must_report_assigned_gpu_and_required_precision(monkeyp
         engine = module.VLLM(config, None)
         assert engine.engine_precision[0]['gpu_uuid'] == 'GPU-owned'
     assert observed['async_scheduling'] is False
+    assert observed['enable_prefix_caching'] is prefix_caching
+    assert observed['max_num_batched_tokens'] == 4096
     assert observed['worker_extension_cls'] == 'models.ThroughputWorkerExtension'
 
 
