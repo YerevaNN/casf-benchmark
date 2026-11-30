@@ -302,3 +302,11 @@ loop remains active with the 64 GB destination floor. Continuous monitoring,
 same-run-ID infrastructure recovery and the final full-campaign audit remain to
 be completed. The small-tier storage result is not a full-campaign size forecast;
 destination capacity is still below the recommended reserve and must be monitored.
+
+After source reclamation, the pinned native `completed_ligands()` recovery path was
+also checked directly on the controller, without allocating a GPU or sampling.
+Verified receipts recovered all **243,885** job-0 identities with exact per-rank
+counts (30,486 for ranks 0–4; 30,485 for ranks 5–7), using **zero new Qwen attempts**.
+`job-0000-post-reclaim-recovery.json` in the final-run YSU directory records this
+additional production-receipt check. This was a read-only recovery-path check, not
+a second production submission.
