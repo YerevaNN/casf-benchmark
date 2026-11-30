@@ -82,6 +82,19 @@ def test_complex_rings_keep_stereo_when_default_rdkit_depiction_overlaps():
     assert Chem.MolToSmiles(recovered, canonical=False, isomericSmiles=True) == Chem.MolToSmiles(original, canonical=False, isomericSmiles=True)
 
 
+@pytest.mark.parametrize("smiles", [
+    "N#CC(C#N)=c1ccc(=C2NC[C@@H]3CCCN23)cc1",
+    "N#CC(C#N)=C1c2ccccc2C(=NN)c2ccccc21",
+    "C/C1=C\\CC/C(C)=C/[C@@H](O)[C@]2(C(C)C)CC/C(=C\\CC1)C(=O)O2",
+])
+def test_topology_drawing_preserves_assigned_and_unassigned_double_bonds(smiles):
+    Chem.SetUseLegacyStereoPerception(False)
+    original = Chem.MolFromSmiles(smiles)
+    molecule = topology_molecule("stereo-edge", smiles, original.GetNumAtoms())
+    recovered = Chem.MolFromMolBlock(Chem.MolToMolBlock(molecule), removeHs=False)
+    assert Chem.MolToSmiles(recovered, canonical=False, isomericSmiles=True) == Chem.MolToSmiles(original, canonical=False, isomericSmiles=True)
+
+
 def test_hybrid_shard_round_trip_and_resume(tmp_path):
     policies = _policies(tmp_path)
     writer = ShardWriter(

@@ -40,16 +40,46 @@ def topology_molecule(ligand_id: str, smiles: str, expected_atoms: int):
     if original is None or original.GetNumAtoms() != expected_atoms:
         raise StorageError(f"Cannot preserve topology atom order for {ligand_id}")
     identity = Chem.MolToSmiles(original, canonical=False, isomericSmiles=True)
+    # Unassigned stereo must stay unassigned: a 2D drawing must not introduce E/Z.
+    for bond in original.GetBonds():
+        if bond.GetBondType() == Chem.BondType.DOUBLE and bond.GetStereo() == Chem.BondStereo.STEREONONE:
+            bond.SetStereo(Chem.BondStereo.STEREOANY)
+
+    def matches(molecule):
+        with rdBase.BlockLogs():
+            recovered = Chem.MolFromMolBlock(Chem.MolToMolBlock(molecule), removeHs=False)
+        return recovered is not None and Chem.MolToSmiles(recovered, canonical=False, isomericSmiles=True) == identity
+
+    drawings = []
     for method in ("coordgen", "rdkit"):
         molecule = Chem.Mol(original)
         if method == "coordgen":
             rdCoordGen.AddCoords(molecule)
         else:
             rdDepictor.Compute2DCoords(molecule, useRingTemplates=True)
-        with rdBase.BlockLogs():
-            recovered = Chem.MolFromMolBlock(Chem.MolToMolBlock(molecule), removeHs=False)
-        if recovered is not None and Chem.MolToSmiles(recovered, canonical=False, isomericSmiles=True) == identity:
+        if matches(molecule):
             return molecule
+        drawings.append(molecule)
+    # Rare macrocycles are drawn with one reversed double bond. Reflect a
+    # reference neighbor in the topology-only drawing, accepting only an exact
+    # round trip of ALL stereo. This never touches generated 3D coordinates.
+    for molecule in drawings:
+        for bond in molecule.GetBonds():
+            if len(bond.GetStereoAtoms()) != 2 or bond.GetStereo() == Chem.BondStereo.STEREOANY:
+                continue
+            for neighbor in bond.GetStereoAtoms():
+                candidate = Chem.Mol(molecule)
+                conformer = candidate.GetConformer()
+                begin = np.asarray(conformer.GetAtomPosition(bond.GetBeginAtomIdx()))
+                end = np.asarray(conformer.GetAtomPosition(bond.GetEndAtomIdx()))
+                point = np.asarray(conformer.GetAtomPosition(neighbor))
+                axis = end - begin
+                if np.dot(axis, axis) == 0:
+                    continue
+                projection = begin + np.dot(point - begin, axis) / np.dot(axis, axis) * axis
+                conformer.SetAtomPosition(neighbor, tuple(2 * projection - point))
+                if matches(candidate):
+                    return candidate
     raise StorageError(f"Topology SDF drawing loses input stereo for {ligand_id}")
 
 
