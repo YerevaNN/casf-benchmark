@@ -20,7 +20,7 @@ def benchmark(config):
     native = gumbel._gumbel_sample_kernel
     identity = verify_source()
     vocab = int(json.loads((Path(config['model_path']) / 'config.json').read_text())['vocab_size'])
-    memory = DeviceMemory()
+    memory = DeviceMemory(config.get('memory_monitor_backend', 'cuda'))
     memory.start()
     checks, measurements = [], []
 

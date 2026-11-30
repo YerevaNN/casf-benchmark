@@ -30,7 +30,7 @@ def generate_full(config):
         decoder = OptimizedDecoder(config)
     else:
         decoder = OptimizedDecoder(config)
-    memory = DeviceMemory()
+    memory = DeviceMemory(config.get('memory_monitor_backend', 'cuda'))
     memory.start()
     if not config.get('defer_cuda_init', False):
         engine = VLLM(config, tokenizer)
@@ -111,6 +111,7 @@ def generate_full(config):
         'parse_seconds': sum(r['metrics']['parse_seconds'] for r in records),
         'started_at_unix': started_unix, 'finished_at_unix': time.time(),
         'minimum_free_vram_fraction': minimum_free,
+        'memory_monitor_backend': config.get('memory_monitor_backend', 'cuda'),
         'tf32_enabled': bool(torch.backends.cuda.matmul.allow_tf32),
         'engine_precision': engine.engine_precision,
         'engine_runtime': engine.engine_runtime,

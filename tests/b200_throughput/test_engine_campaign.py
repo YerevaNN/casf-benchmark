@@ -35,6 +35,13 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
                    if host_bundle else {'async_scheduling': False})}}]}
     if queue_size is not None:
         config['engine_variants'][0]['ligand_group_size'] = queue_size
+        # A newer queue trial may regress: inherit the faster qualified source.
+        alternate = tmp_path / 'alternate'
+        atomic_json(alternate / 'resolved/prior.json', {'active_sequences': 2048})
+        alternative = json.loads(json.dumps(prior))
+        alternative['experiments'][0]['wall_seconds'] = 600
+        atomic_json(alternate / 'OPTIMIZATION_REPORT.json', alternative)
+        config['previous_alternative_roots'] = [str(alternate)]
     atomic_json(root / 'config.json', config)
     monkeypatch.setenv('SLURM_JOB_ID', '123')
     monkeypatch.setattr(sys, 'argv', ['campaign', str(root / 'config.json')])
@@ -86,6 +93,8 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
         qualified = json.loads((root / 'qualified-full-config.json').read_text())
         assert qualified['minimum_full_experiments'] == 1
         experiment = qualified['full_experiments'][0]
+        selection = json.loads((root / 'results/previous_best.json').read_text())
+        assert selection['selected_root'] == str(alternate if queue_size else previous)
         assert experiment['decoder'] == 'batch256' and experiment['ligand_group_size'] == (queue_size or 2)
         assert experiment['settings']['active_sequences'] == 2048
         if metadata_cache:

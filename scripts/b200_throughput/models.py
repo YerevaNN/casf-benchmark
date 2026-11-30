@@ -34,7 +34,7 @@ class ThroughputWorkerExtension:
             from masked_gumbel import install
             self.throughput_sampler_identity = install()
         if os.environ.get('THROUGHPUT_MONITOR_ENGINE_MEMORY') == '1':
-            self.throughput_memory = DeviceMemory()
+            self.throughput_memory = DeviceMemory(os.environ.get('THROUGHPUT_MEMORY_MONITOR_BACKEND', 'cuda'))
             self.throughput_memory.start()
 
     def destroy_worker_extension(self):
@@ -56,6 +56,9 @@ class ThroughputWorkerExtension:
         import importlib._bootstrap_external as imports
         return {'lstat_cached': os.lstat.__module__ == 'immutable_import_cache',
                 'import_path_stat_cached': imports._path_stat.__module__ == 'immutable_import_cache'}
+
+    def throughput_memory_backend(self):
+        return self.throughput_memory.backend
 
     def throughput_finish_memory(self):
         value = self.throughput_memory.stop()
@@ -91,15 +94,45 @@ class ThroughputWorkerExtension:
 
 class DeviceMemory:
     """Device-wide free memory includes the separate vLLM worker allocation."""
-    def __init__(self):
+    def __init__(self, backend='cuda'):
+        self.backend, self.error, self.close = backend, None, lambda: None
+        if backend == 'cuda':
+            self.read = lambda: torch.cuda.mem_get_info(0)
+        elif backend == 'nvml':
+            from vllm.third_party import pynvml
+            pynvml.nvmlInit()
+            self.close = pynvml.nvmlShutdown
+            try:
+                uuid = canonical_gpu_uuid(str(torch.cuda.get_device_properties(0).uuid))
+                handle = pynvml.nvmlDeviceGetHandleByUUID('GPU-' + uuid)
+                if canonical_gpu_uuid(pynvml.nvmlDeviceGetUUID(handle)) != uuid:
+                    raise RuntimeError('NVML memory monitor resolved a different GPU')
+
+                def read():
+                    info = pynvml.nvmlDeviceGetMemoryInfo(handle)
+                    return info.free, info.total
+                self.read = read
+            except BaseException:
+                self.close()
+                raise
+        else:
+            raise ValueError('Unknown device-memory monitor backend: ' + backend)
         self.stop_event = threading.Event()
-        self.minimum_free, self.total = torch.cuda.mem_get_info(0)
+        try:
+            self.minimum_free, self.total = self.read()
+        except BaseException:
+            self.close()
+            raise
         self.thread = threading.Thread(target=self._sample, daemon=True)
 
     def _sample(self):
         while not self.stop_event.wait(.02):
-            free, _ = torch.cuda.mem_get_info(0)
-            self.minimum_free = min(self.minimum_free, free)
+            try:
+                free, _ = self.read()
+                self.minimum_free = min(self.minimum_free, free)
+            except Exception as exc:
+                self.error = exc
+                return
 
     def start(self):
         self.thread.start()
@@ -107,9 +140,14 @@ class DeviceMemory:
     def stop(self):
         self.stop_event.set()
         self.thread.join()
-        free, _ = torch.cuda.mem_get_info(0)
-        self.minimum_free = min(self.minimum_free, free)
-        return self.minimum_free / self.total
+        try:
+            if self.error is not None:
+                raise RuntimeError('Device-memory monitoring failed') from self.error
+            free, _ = self.read()
+            self.minimum_free = min(self.minimum_free, free)
+            return self.minimum_free / self.total
+        finally:
+            self.close()
 
 
 class HF:
@@ -146,6 +184,7 @@ class VLLM:
                 raise RuntimeError('Fork requires a separate engine and an uninitialized parent CUDA runtime')
             os.environ['VLLM_WORKER_MULTIPROC_METHOD'] = method
         os.environ['THROUGHPUT_MONITOR_ENGINE_MEMORY'] = '1' if config.get('defer_cuda_init') else '0'
+        os.environ['THROUGHPUT_MEMORY_MONITOR_BACKEND'] = config.get('memory_monitor_backend', 'cuda')
         os.environ['THROUGHPUT_SKIP_EMPTY_GUMBEL_TILES'] = '1' if config.get('skip_empty_gumbel_tiles') else '0'
         if config.get('skip_empty_gumbel_tiles') and not config.get('vllm_multiprocessing'):
             raise RuntimeError('Empty-tile sampler requires a separately verified engine worker')
@@ -177,6 +216,9 @@ class VLLM:
             self.engine_runtime = self.model.collective_rpc('throughput_runtime_state')
             if self.engine_runtime != [{'start_method': method, 'memory_monitor_active': True}]:
                 raise RuntimeError('Engine did not use the required fork method and startup memory monitor')
+        if config.get('memory_monitor_backend') == 'nvml':
+            if self.model.collective_rpc('throughput_memory_backend') != ['nvml']:
+                raise RuntimeError('Engine did not use the required NVML memory monitor')
         if config.get('skip_empty_gumbel_tiles'):
             from masked_gumbel import PINNED_SOURCE_SHA256
             self.engine_sampler = self.model.collective_rpc('throughput_sampler_info')

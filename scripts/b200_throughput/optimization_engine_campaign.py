@@ -13,27 +13,36 @@ from optimization_full_campaign import collect_budget, launch
 
 def main():
     config = json.loads(Path(sys.argv[1]).read_text())
-    root, previous = Path(config['optimization_root']), Path(config['previous_optimization_root'])
-    prior = json.loads((previous / 'OPTIMIZATION_REPORT.json').read_text())
-    if any(row.get('goal_reached') for row in prior['experiments']):
-        atomic_json(root / 'STATUS.json', {'state': 'skipped_existing_target', 'previous_root': str(previous)})
-        return
-    if prior['state'] != 'further_optimization_needed':
-        raise RuntimeError('Previous campaign did not reach a reviewed terminal state')
+    root = Path(config['optimization_root'])
+    eligible, histories = [], []
+    for previous in map(Path, [config['previous_optimization_root'], *config.get('previous_alternative_roots', [])]):
+        path = previous / 'OPTIMIZATION_REPORT.json'
+        if not path.exists():
+            histories.append({'root': str(previous), 'state': 'no_full_report'})
+            continue
+        prior = json.loads(path.read_text())
+        histories.append({'root': str(previous), 'state': prior['state'], 'report_sha256': sha256(path)})
+        if any(row.get('goal_reached') for row in prior['experiments']):
+            atomic_json(root / 'STATUS.json', {'state': 'skipped_existing_target', 'previous_root': str(previous)})
+            return
+        if prior['state'] != 'further_optimization_needed':
+            continue
+        eligible.extend((previous, prior, row) for row in prior['experiments'] if row.get('eligible'))
+    if not eligible:
+        raise ValueError('No eligible terminal previous full run to establish scheduler settings')
+    previous, prior, best = min(eligible, key=lambda item: item[2].get(
+        'wall_seconds_including_metadata_cache_preparation', item[2]['wall_seconds']))
     manifest = json.loads((root / config['source_manifest']).read_text())
     for name, digest in manifest.items():
         if sha256(root / name) != digest:
             raise ValueError('Frozen engine-trial payload changed: ' + name)
     verify_deployment(Path(config['source_root']), config['deployment_manifest'])
     atomic_json(root / ('VERIFIED-' + os.environ['SLURM_JOB_ID'] + '.json'), {'code': manifest})
-    eligible = [row for row in prior['experiments'] if row.get('eligible')]
-    if not eligible:
-        raise ValueError('No eligible previous full run to establish scheduler settings')
-    best = min(eligible, key=lambda row: row['wall_seconds'])
     if sha256(previous / 'resolved' / (best['name'] + '.json')) != best['resolved_config_sha256']:
         raise ValueError('Selected previous scheduler configuration changed')
     atomic_json(root / 'results/previous_best.json', {'report_sha256': sha256(previous / 'OPTIMIZATION_REPORT.json'),
-        'previous_attempts': prior['budget']['new_attempts_total'], 'selected': best})
+        'previous_attempts': prior['budget']['new_attempts_total'], 'selected_root': str(previous),
+        'considered_sources': histories, 'selected': best})
     if config.get('cache_package_distributions') or best['resolved_scheduler'].get('cache_package_distributions'):
         from package_distribution_cache import prepare
         cache = prepare(root / 'results/package-distributions.json')
@@ -45,7 +54,8 @@ def main():
     if len(panel) < 100 or not panel <= {row['topology_id'] for row in rows}:
         raise ValueError('Engine repeatability panel lost frozen ligand coverage')
     if config.get('sampler_micro_gate'):
-        resolved = {**config, **best['resolved_scheduler'], 'defer_cuda_init': False,
+        resolved = {**config, **best['resolved_scheduler'], **config['engine_variants'][0]['settings'],
+                    'defer_cuda_init': False,
                     'environment_tag': 'sampler-micro'}
         path = root / 'resolved/sampler-micro.json'
         atomic_json(path, resolved)

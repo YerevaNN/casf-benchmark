@@ -14,11 +14,14 @@ def main():
     parser.add_argument('--root', default='/mnt/fs2/casf-chembl34/experiments/qwen-throughput-optimization-v3')
     parser.add_argument('--reuse-allocation', action='store_true')
     parser.add_argument('--previous-root')
+    parser.add_argument('--previous-alternatives', nargs='+', default=[])
     parser.add_argument('--host-bundle', action='store_true')
     parser.add_argument('--masked-gumbel', action='store_true')
     parser.add_argument('--metadata-cache', action='store_true')
     parser.add_argument('--cpu-bundle', action='store_true',
                         help='Cache immutable import stats and use native request-owned shallow parameter clones')
+    parser.add_argument('--nvml-monitor', action='store_true',
+                        help='Keep 20ms device-wide memory checks without CUDA memory-query calls')
     parser.add_argument('--queue-sizes', type=int, nargs='+',
                         help='Ligands waiting per generation call; inherits the qualified active-request limit')
     parser.add_argument('--profile-engine-group', action='store_true')
@@ -30,14 +33,16 @@ def main():
         raise ValueError('Queue trials require distinct sizes in 1..250 and an already-qualified sampler/cache')
     if args.masked_gumbel and args.metadata_cache:
         raise ValueError('Metadata-only comparison must inherit an already-qualified sampler')
-    if args.masked_gumbel or args.metadata_cache or args.cpu_bundle:
+    if args.masked_gumbel or args.metadata_cache or args.cpu_bundle or args.nvml_monitor:
         args.host_bundle = True
     base, source = args.stage.parent, Path(__file__).parent
     config = json.loads((base / 'optimization-full-v2/config-full.json').read_text())
     template_root = config['optimization_root']
     previous = args.previous_root or template_root
     root = args.root
-    if not root.startswith('/mnt/fs2/casf-chembl34/experiments/') or root == previous:
+    if (not root.startswith('/mnt/fs2/casf-chembl34/experiments/') or root == previous
+            or any(not p.startswith('/mnt/fs2/casf-chembl34/experiments/') or p == root
+                   for p in args.previous_alternatives)):
         raise ValueError('Engine trials require a separate shared-project experiment root')
     variants = [{'name': 'full_mp_sync_admission', 'settings': {'vllm_multiprocessing': True,
         'pause_request_admission': True, 'async_scheduling': False}},
@@ -63,7 +68,14 @@ def main():
         variants[0].update(name='full_cpu_sampler_bundle' if args.masked_gumbel else 'full_cpu_bundle',
                            require_prior_token_match=True)
         variants[0]['settings'].update(cache_immutable_import_stats=True, sampling_params_skip_clone=True)
+    if args.nvml_monitor:
+        if args.queue_sizes:
+            raise ValueError('NVML trial must inherit a qualified queue')
+        variants[0].update(name='full_nvml_cpu_sampler_bundle' if args.cpu_bundle else 'full_nvml_monitor',
+                           require_prior_token_match=True)
+        variants[0]['settings']['memory_monitor_backend'] = 'nvml'
     config.update({'optimization_root': root, 'previous_optimization_root': previous,
+        'previous_alternative_roots': args.previous_alternatives,
         'allocation_time_limit': args.time_limit,
         'cache_package_distributions': args.metadata_cache,
         'profile_engine_group': args.profile_engine_group or

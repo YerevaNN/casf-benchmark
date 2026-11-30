@@ -46,6 +46,7 @@ def test_full_pipeline_commits_ordered_mixed_outcomes_and_never_false_complete(t
             return [p[0] for p in parsed], xyz, {'decode_seconds': .001}
 
     class Memory:
+        def __init__(self, backend): assert backend == 'cuda'
         def start(self): pass
         def stop(self): return .1
 
