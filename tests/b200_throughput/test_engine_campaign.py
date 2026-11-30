@@ -33,6 +33,8 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
                 **({'disable_engine_log_stats': True, 'compress_outputs': False,
                     'defer_cuda_init': True, 'vllm_multiprocessing_method': 'fork'}
                    if host_bundle else {'async_scheduling': False})}}]}
+    if metadata_cache:
+        config['metadata_cache_workers'] = 2 if host_bundle else 1
     if queue_size is not None:
         config['engine_variants'][0]['ligand_group_size'] = queue_size
         # A newer queue trial may regress: inherit the faster qualified source.
@@ -51,8 +53,8 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
     import package_distribution_cache
     prepared = []
 
-    def prepare(path):
-        prepared.append(path)
+    def prepare(path, workers=1):
+        prepared.append((path, workers))
         atomic_json(path, {'frozen': 'native package mapping'})
         return {'path': str(path), 'sha256': sha256(path)}
 
@@ -68,6 +70,7 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
         assert resolved['experiment']['ligand_group_size'] == (queue_size or 2)
         if metadata_cache:
             assert resolved['package_distribution_cache_sha256'] == sha256(Path(resolved['package_distribution_cache_path']))
+            assert resolved['metadata_cache_workers'] == (2 if host_bundle else 1)
         if host_bundle:
             assert resolved['vllm_multiprocessing_method'] == 'fork' and resolved['defer_cuda_init']
             assert resolved['disable_engine_log_stats'] and not resolved['compress_outputs']
@@ -104,6 +107,8 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
         if outcome == 'step_failure':
             assert json.loads((root / 'STATUS.json').read_text())['state'] == 'no_engine_variant_passed'
     assert len(prepared) == int(metadata_cache)
+    if metadata_cache:
+        assert prepared[0][1] == (2 if host_bundle else 1)
 
 
 @pytest.mark.parametrize('fault', [None, 'step_failure', 'numerical_failure', 'one_slow_gpu'])

@@ -28,18 +28,22 @@ def main():
                         help='Inherit a qualified engine, disable prefix caching and cap scheduled tokens at 4096')
     parser.add_argument('--fast-allocation', action='store_true',
                         help='Require a qualified uncached parent, then skip native allocation calls proven to be no-ops')
+    parser.add_argument('--metadata-workers', type=int,
+                        help='Inherit the qualified engine and build its identical metadata mapping with 2..16 threads')
     parser.add_argument('--queue-sizes', type=int, nargs='+',
                         help='Ligands waiting per generation call; inherits the qualified active-request limit')
     parser.add_argument('--profile-engine-group', action='store_true')
     parser.add_argument('--time-limit', default='01:00:00')
     args = parser.parse_args()
+    if args.metadata_workers is not None and not 2 <= args.metadata_workers <= 16:
+        raise ValueError('Parallel metadata preparation was validated for 2..16 workers')
     if args.queue_sizes and (any(n < 1 or n > 250 for n in args.queue_sizes)
                             or len(set(args.queue_sizes)) != len(args.queue_sizes)
                             or args.masked_gumbel or args.metadata_cache):
         raise ValueError('Queue trials require distinct sizes in 1..250 and an already-qualified sampler/cache')
     if args.masked_gumbel and args.metadata_cache:
         raise ValueError('Metadata-only comparison must inherit an already-qualified sampler')
-    if args.masked_gumbel or args.metadata_cache or args.cpu_bundle or args.nvml_monitor or args.backend_final_only or args.prefill_bundle or args.fast_allocation:
+    if args.masked_gumbel or args.metadata_cache or args.cpu_bundle or args.nvml_monitor or args.backend_final_only or args.prefill_bundle or args.fast_allocation or args.metadata_workers:
         args.host_bundle = True
     base, source = args.stage.parent, Path(__file__).parent
     config = json.loads((base / 'optimization-full-v2/config-full.json').read_text())
@@ -99,18 +103,26 @@ def main():
             raise ValueError('Fast allocation inherits a qualified uncached engine without other overrides')
         variants[0].update(name='full_fast_decode_allocation', require_prior_token_match=True)
         variants[0]['settings']['fast_decode_allocation'] = True
+    if args.metadata_workers:
+        if any((args.queue_sizes, args.cpu_bundle, args.masked_gumbel, args.metadata_cache,
+                args.nvml_monitor, args.backend_final_only, args.prefill_bundle, args.fast_allocation)):
+            raise ValueError('Parallel metadata preparation inherits an otherwise unchanged qualified engine')
+        variants[0].update(name=f'full_parallel_metadata_w{args.metadata_workers}', require_prior_token_match=True)
+        variants[0]['settings'] = {'metadata_cache_workers': args.metadata_workers}
     config.update({'optimization_root': root, 'previous_optimization_root': previous,
         'previous_alternative_roots': args.previous_alternatives,
         'allocation_time_limit': args.time_limit,
-        'cache_package_distributions': args.metadata_cache,
+        'cache_package_distributions': args.metadata_cache or args.metadata_workers is not None,
         'profile_engine_group': args.profile_engine_group or
-            (args.host_bundle and not (args.masked_gumbel or args.metadata_cache or args.queue_sizes)),
+            (args.host_bundle and not (args.masked_gumbel or args.metadata_cache or args.queue_sizes or args.metadata_workers)),
         'sampler_micro_gate': args.masked_gumbel,
         'reuse_allocation': args.reuse_allocation,
         'source_manifest': 'source-manifest-engine.json', 'engine_variants': variants,
         'optimization_worker_limits': {
             **{v['name']: 250000 for v in variants},
             **{v['name'] + '-gate-' + phase: 33000 for v in variants for phase in ['first', 'repeat']}}})
+    if args.metadata_workers:
+        config['metadata_cache_workers'] = args.metadata_workers
     target = args.stage / 'code-engine'
     target.mkdir(parents=True, exist_ok=True)
     for path in source.iterdir():

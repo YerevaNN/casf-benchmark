@@ -1,5 +1,7 @@
 """Cache one immutable environment scan during Transformers import only."""
 from contextlib import contextmanager
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 import importlib.metadata as metadata
 import json
 from pathlib import Path
@@ -8,15 +10,38 @@ import time
 
 from core import atomic_json, sha256
 
+PINNED_METADATA_SHA256 = '873ff461b8e216bc55ad9956d13dabfe35ff2ba13701ede97837884994dbc9fa'
 
-def prepare(path):
+
+def parallel_packages_distributions(workers):
+    if sha256(Path(metadata.__file__)) != PINNED_METADATA_SHA256:
+        raise RuntimeError('Native metadata helpers changed; re-review parallel cache preparation')
+
+    def entries(dist):
+        # Use the exact native inference and Name lookup. executor.map yields
+        # distributions in input order even when file reads finish out of order.
+        return [(pkg, dist.metadata['Name']) for pkg in
+                metadata._top_level_declared(dist) or metadata._top_level_inferred(dist)]
+
+    mapping = defaultdict(list)
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        for rows in executor.map(entries, metadata.distributions()):
+            for pkg, name in rows:
+                mapping[pkg].append(name)
+    return dict(mapping)
+
+
+def prepare(path, workers=1):
+    if type(workers) is not int or workers < 1:
+        raise ValueError('Metadata preparation requires a positive integer worker count')
     began = time.perf_counter()
-    mapping = metadata.packages_distributions()
+    mapping = metadata.packages_distributions() if workers == 1 else parallel_packages_distributions(workers)
     atomic_json(path, {'python_prefix': sys.prefix, 'python_version': sys.version,
                        'mapping': mapping, 'key_order': list(mapping)})
     return {'path': str(path), 'sha256': sha256(path),
             'native_scan_seconds': time.perf_counter() - began,
-            'top_level_modules': len(mapping)}
+            'top_level_modules': len(mapping), 'metadata_workers': workers,
+            'build_method': 'native_serial' if workers == 1 else 'native_helpers_ordered_parallel'}
 
 
 @contextmanager
