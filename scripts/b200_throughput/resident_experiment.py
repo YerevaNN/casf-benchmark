@@ -144,6 +144,17 @@ def run_round(config, root, tops, engine, decoder, parser, memory, stream, spec,
         if different:
             atomic_json(stage / 'V22_MISMATCH.json', result)
             raise ValueError('Resident V22 control changed the saved V22 gate tokens')
+    if spec.get('compare_previous_control'):
+        previous = (Path(config['historical_control_root']) / 'workers' /
+                    ('rank-' + os.environ['SLURM_PROCID']) /
+                    'sessions/v22_resident/results/cold_first')
+        comparisons = [compare_outputs(stage / (t.row['topology_id'] + '.npz'),
+                        previous / (t.row['topology_id'] + '.npz')) for t in tops]
+        result['previous_control_exact'] = all(
+            not c['different_token_streams'] and not c['status_mismatches']
+            and c['coordinates_bitwise_equal'] for c in comparisons)
+        if not result['previous_control_exact']:
+            raise ValueError('Recovery control differs from the preserved original control')
     atomic_json(stage / 'COMPLETE.json', result)
     print(json.dumps({'round': tag, 'seconds': elapsed, 'successes': result['successes'],
                       'comparison': result.get('comparison')}), flush=True)
@@ -210,6 +221,10 @@ def run(config):
     memory.assert_floor(config['minimum_free_vram_fraction'])
     engine.model.collective_rpc('throughput_assert_memory_floor', args=(config['minimum_free_vram_fraction'],))
     loaded = time.perf_counter() - cold
+    atomic_json(root / 'results/RESIDENT_STARTUP.json', {
+        'model_and_preflight_load_seconds': loaded,
+        'decoder_memory_preflight': preflight,
+        'gpu_uuid': engine.engine_precision[0]['gpu_uuid'], 'panel_ligands': len(tops)})
     limits = {r['name']: len(tops) * config['attempts_per_ligand'] for r in config['resident_rounds']}
     budget = Budget(root / 'generation_budget.json', limits)
     rounds = []

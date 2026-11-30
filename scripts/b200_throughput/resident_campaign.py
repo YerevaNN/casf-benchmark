@@ -3,6 +3,7 @@ from collections import Counter
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import time
@@ -68,6 +69,11 @@ def main():
         path = root / relative
         config = json.loads(path.read_text())
         tag = config['resident_session']
+        required = config['storage_floor_bytes'] + campaign.get('minimum_start_headroom_bytes', 0)
+        if shutil.disk_usage(root).free < required:
+            sessions.append({'session': tag, 'state': 'failed_before_sampling',
+                             'reason': 'Insufficient shared-storage headroom for the bounded session'})
+            break
         atomic_json(root / 'STATUS.json', {'state': 'running', 'session': tag,
                     'job_id': os.environ['SLURM_JOB_ID'], 'updated_at': time.time()})
         env = dict(os.environ)
