@@ -150,9 +150,44 @@ def run_replay(root: Path) -> dict:
     return report
 
 
+def verify_backup(root: Path) -> dict:
+    report = json.loads((root / "REPLAY_REPORT.json").read_text())
+    if report["state"] != "passed":
+        raise ValueError("Only a passed replay can be marked transferred")
+    staged = json.loads((root / "STAGED.json").read_text())
+    if sha256(root / "replay_manifest.json") != staged["manifest_sha256"]:
+        raise ValueError("Transferred replay manifest changed")
+    for name, digest in json.loads((root / "replay_manifest.json").read_text()).items():
+        if sha256(root / name) != digest:
+            raise ValueError(f"Transferred replay source changed: {name}")
+    config = json.loads((root / "resolved.json").read_text())
+    attempts = 0
+    ligands = set()
+    for rank in range(4):
+        directory = root / "workers" / f"rank-{rank}" / "results" / config["experiment"]["name"]
+        complete = json.loads((directory / "COMPLETE.json").read_text())
+        if len(complete["ordered_ligand_ids"]) != 250:
+            raise ValueError("Transferred worker coverage changed")
+        for ligand_id in complete["ordered_ligand_ids"]:
+            receipt = json.loads((directory / f"{ligand_id}.json").read_text())
+            if (ligand_id in ligands or receipt["attempts"] != 1000
+                    or sha256(directory / f"{ligand_id}.npz") != receipt["sha256"]):
+                raise ValueError(f"Transferred replay output changed: {ligand_id}")
+            ligands.add(ligand_id)
+            attempts += receipt["attempts"]
+    if len(ligands) != 1000 or attempts != 1_000_000:
+        raise ValueError("Transferred replay coverage changed")
+    receipt = {"state": "verified_at_destination", "destination": str(root),
+               "source": staged["root"], "ligands": len(ligands), "attempts": attempts,
+               "replay_report_sha256": sha256(root / "REPLAY_REPORT.json"),
+               "verified_at_unix": time.time()}
+    atomic_json(root / "TRANSFER_VERIFIED.json", receipt)
+    return receipt
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["prepare", "run"])
+    parser.add_argument("command", choices=["prepare", "run", "verify-backup"])
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--reference", type=Path)
     args = parser.parse_args()
@@ -161,8 +196,10 @@ def main() -> None:
             if args.reference is None:
                 parser.error("prepare requires --reference")
             report = prepare_replay(args.reference.resolve(), args.root.resolve())
-        else:
+        elif args.command == "run":
             report = run_replay(args.root.resolve())
+        else:
+            report = verify_backup(args.root.resolve())
         print(json.dumps({k: v for k, v in report.items() if k != "workers"}, indent=2), flush=True)
     except Exception as exc:
         if args.command == "run":
