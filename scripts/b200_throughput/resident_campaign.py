@@ -1,4 +1,4 @@
-"""Run two bounded four-GPU sessions and retain all outcomes and budget journals."""
+"""Run bounded four-GPU sessions and retain all outcomes and budget journals."""
 from collections import Counter
 import json
 import os
@@ -14,6 +14,29 @@ from campaign import verify_deployment
 from core import atomic_json, sha256
 from optimization_metrics import aggregate_loss
 from resident_experiment import compare_outputs
+
+
+def charged_attempts(root):
+    charged = Counter()
+    for journal in (Path(root) / 'workers').glob('rank-*/sessions/*/generation_budget.jsonl'):
+        keys = [tuple(json.loads(line)['key']) for line in journal.read_text().splitlines()]
+        if len(keys) != len(set(keys)):
+            raise ValueError('Resident budget has duplicate reservations')
+        for stage, ligand, begin, count in keys:
+            if count <= 0:
+                raise ValueError('Invalid generation reservation count')
+            charged[stage] += count
+    return charged
+
+
+def previous_attempts(campaign):
+    total = campaign.get('previously_charged_attempts', 0)
+    for job in campaign.get('previous_jobs', []):
+        actual = sum(charged_attempts(job['root']).values())
+        if actual > job['maximum_new_attempts']:
+            raise ValueError('Previous job exceeded its reserved generation budget')
+        total += actual
+    return total
 
 
 def collect(root, config):
@@ -51,18 +74,26 @@ def collect(root, config):
         'rounds': rounds, 'minimum_free_vram_fraction': min(w['minimum_free_vram_fraction'] for w in workers),
         'scalar_loss': aggregate_loss([w['scalar_audit']['loss'] for w in workers], distributions),
         'new_attempts': sum(w['total_new_attempts'] for w in workers),
-        'note': '112-ligand screening timings. No full1M timing or 3x production claim.'}
+        'note': f'{len(ids)}-ligand screening timings. No full1M timing or 3x production claim.'}
 
 
 def main():
     root = Path(sys.argv[1])
     campaign = json.loads((root / 'CAMPAIGN_CONFIG.json').read_text())
+    if len(campaign['sessions']) != 2:
+        raise ValueError('Expected a paired baseline and candidate resident session')
     manifest = json.loads((root / 'source-manifest.json').read_text())
     for name, digest in manifest.items():
         if sha256(root / name) != digest:
             raise ValueError('Frozen resident payload changed: ' + name)
     atomic_json(root / ('VERIFIED-' + os.environ['SLURM_JOB_ID'] + '.json'), {'code': manifest})
     base = json.loads((root / campaign['sessions'][0]).read_text())
+    prior = previous_attempts(campaign)
+    planned = sum(len(c['validation_topology_ids']) * c['attempts_per_ligand'] * len(c['resident_rounds'])
+                  for c in [json.loads((root / name).read_text()) for name in campaign['sessions']])
+    if (planned > campaign['maximum_new_attempts'] or
+            prior + planned > campaign.get('cumulative_attempts_ceiling', prior + planned)):
+        raise ValueError('Planned resident work exceeds the cumulative budget')
     verify_deployment(Path(base['source_root']), base['deployment_manifest'])
     sessions = []
     for relative in campaign['sessions']:
@@ -93,16 +124,10 @@ def main():
         report['allocation_step_seconds'] = time.perf_counter() - began
         sessions.append(report)
         atomic_json(root / 'SESSION_REPORTS.json', {'sessions': sessions})
-    charged = Counter()
-    for journal in (root / 'workers').glob('rank-*/sessions/*/generation_budget.jsonl'):
-        keys = [tuple(json.loads(line)['key']) for line in journal.read_text().splitlines()]
-        if len(keys) != len(set(keys)):
-            raise ValueError('Resident budget has duplicate reservations')
-        for key in keys:
-            charged[key[0]] += key[3]
+    charged = charged_attempts(root)
     if sum(charged.values()) > campaign['maximum_new_attempts']:
         raise ValueError('Resident campaign exceeded its bounded budget')
-    cumulative = campaign.get('previously_charged_attempts', 0) + sum(charged.values())
+    cumulative = prior + sum(charged.values())
     if cumulative > campaign.get('cumulative_attempts_ceiling', cumulative):
         raise ValueError('Resident recovery exceeded the original cumulative budget')
     complete = len(sessions) == len(campaign['sessions']) and all(s['state'] == 'complete' for s in sessions)
