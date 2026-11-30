@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 import pyarrow.parquet as pq
 import pytest
+from rdkit import Chem
 
 from casf_benchmark.final_generation.storage import (
     ShardWriter,
@@ -65,6 +66,43 @@ def test_hybrid_shard_round_trip_and_resume(tmp_path):
     assert attempts[0]["coordinate_offset"] == 0
     assert attempts[1]["coordinate_offset"] is None
     assert completed_ligands(policies, run_id="run-1", job_id=3, worker_rank=1) == {"lig-1"}
+
+
+def test_topology_sdf_preserves_connection_table_and_marks_2d_coordinates(tmp_path):
+    policies = _policies(tmp_path)
+    writer = ShardWriter(
+        run_id="run-topology",
+        job_id=0,
+        worker_rank=0,
+        spool_policies=policies,
+        target_shard_bytes=1_000_000,
+        maximum_shard_bytes=2_000_000,
+        concurrent_writer_reserve=2_000_000,
+        seed_base=11,
+    )
+    smiles = "C[C@H](O)C(=O)[O-]"
+    writer.add_ligand(
+        ligand_id="stereo-anion",
+        smiles=smiles,
+        strict_rotatable_bonds=1,
+        token_ids=[[1, 2, 3]],
+        statuses=["ok"],
+        coordinates=np.zeros((1, 6, 3), dtype=np.float32),
+    )
+    shard = Path(writer.close()[0]["path"])
+
+    supplier = Chem.SDMolSupplier(str(shard / "topologies.sdf"), removeHs=False)
+    molecule = supplier[0]
+    assert molecule is not None
+    assert molecule.GetNumAtoms() == 6
+    assert molecule.GetNumBonds() == 5
+    assert molecule.GetAtomWithIdx(5).GetFormalCharge() == -1
+    assert molecule.GetAtomWithIdx(1).GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED
+    assert Chem.MolToSmiles(molecule, isomericSmiles=True) == Chem.MolToSmiles(
+        Chem.MolFromSmiles(smiles), isomericSmiles=True
+    )
+    assert molecule.GetProp("LIGAND_ID") == "stereo-anion"
+    assert molecule.GetProp("COORDINATE_ROLE").startswith("topology-only 2D depiction")
 
 
 def test_offload_receipt_preserves_completion_after_local_reclaim(tmp_path):

@@ -473,6 +473,10 @@ class ShardWriter:
                 molecule.SetProp("CANONICAL_ISOMERIC_SMILES", smiles)
                 molecule.SetProp("GENERATOR", "qwen_1p7b_fsq_v22")
                 molecule.SetProp("ATOM_ORDER", "MolFromSmiles input atom order; removeHs=False")
+                molecule.SetProp(
+                    "COORDINATE_ROLE",
+                    "topology-only 2D depiction; generated 3D coordinates are in coordinates.zarr",
+                )
                 writer.write(molecule)
         finally:
             writer.close()

@@ -15,6 +15,24 @@ The source index is:
 SHA256 a6d1d3a0f17deb9709c69245e9f9722db9b845b2765ea3091cbba729f9e66227
 ```
 
+### Frozen scientific decisions
+
+- A budget means generation **attempts**, not accepted conformers. Failed decoding or
+  invalid/non-finite coordinates are recorded and are not replaced by top-up attempts.
+- The index is consumed exactly as supplied. The generation pipeline does not expand,
+  normalize, or select protonation states, tautomers, or stereoisomers.
+- The SMILES is parsed with `removeHs=False`, so an explicit hydrogen already present
+  in the input is retained. The pipeline never calls `AddHs` and does not invent new
+  hydrogen coordinates.
+- The generated coordinates are stored without geometry optimization, minimization,
+  hydrogen placement, or energy-based selection.
+- This campaign is Qwen-only. LOQI generation is outside its scope.
+
+The materialized campaign embeds the SMILES from the hashed source index in its job
+manifests. If the source index is replaced with a version containing more explicit
+stereoisomers, create a new versioned campaign and record its new index and campaign
+hashes; existing immutable manifests will not observe later index edits.
+
 The budget is based on the index's strict RDKit rotatable-bond count:
 
 | Strict rotatable bonds | Ligands | Qwen attempts per ligand | Total attempts |
@@ -102,6 +120,18 @@ atom rows with offsets in the attempt table. Each molecular graph appears once i
 `topologies.sdf`. Every failed token stream is kept; successful raw tokens use a
 deterministic 1-in-10,000 audit sample. Generator, attempt ID, seed, failure class,
 atom count, coordinate slice, strict rotor count, budget, job, and worker are retained.
+
+`topologies.sdf` is the connection table, not the generated-conformer store. For each
+ligand it retains atom identity and order, bond endpoints and bond orders (including
+the Kekule representation from which RDKit recovers aromaticity), formal charges,
+isotopes, and the stereochemical information represented by the input isomeric SMILES.
+It also carries `LIGAND_ID`, `CANONICAL_ISOMERIC_SMILES`, `GENERATOR`,
+`ATOM_ORDER`, and `COORDINATE_ROLE` SD properties. Any 2D coordinates written by RDKit
+are only a molecular depiction; `COORDINATE_ROLE` marks them as non-generated. The
+generated 3D geometry lives only in `coordinates.zarr` and is joined to the topology
+through `attempts.parquet` using `ligand_id`, `coordinate_offset`, and
+`coordinate_count`. Thus a conventional per-conformer SDF can be reconstructed later
+without duplicating the molecular graph billions of times in primary storage.
 
 Shards target 1 GB and cannot exceed 1.5 GB. A shard is visible to transfer only after
 all payloads are written, checksummed, validated, and atomically renamed. A crash can
