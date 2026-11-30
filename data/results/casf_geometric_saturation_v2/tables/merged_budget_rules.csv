@@ -1,0 +1,12 @@
+threshold_angstrom,rotatable_bond_range,ligands,budget_attempts,budget_interpretation,median_new_states_next_100,p75_new_states_next_100,ligands_at_most_5_new_states,fraction_ligands_at_most_5_new_states
+0.5,0-1,166,10,sustained_p75_at_most_5,1,2,148,0.89156626506024095
+0.5,2,177,125,sustained_p75_at_most_5,1,4,140,0.79096045197740117
+0.5,3+,701,1000,cap_not_saturated,17,42,205,0.29243937232524964
+0.75,0-2,343,10,sustained_p75_at_most_5,1,2,299,0.87172011661807580
+0.75,3,180,150,sustained_p75_at_most_5,1.5,5,143,0.79444444444444440
+0.75,4,148,800,sustained_p75_at_most_5,2,5,114,0.77027027027027027
+0.75,5+,373,1000,cap_not_saturated,12,27,118,0.31635388739946381
+1.0,0-3,523,20,sustained_p75_at_most_5,0,2,481,0.91969407265774379
+1.0,4,148,175,sustained_p75_at_most_5,2,5,114,0.77027027027027027
+1.0,5-6,232,700,sustained_p75_at_most_5,2,5,182,0.78448275862068961
+1.0,7+,141,1000,cap_not_saturated,9,25,59,0.41843971631205673

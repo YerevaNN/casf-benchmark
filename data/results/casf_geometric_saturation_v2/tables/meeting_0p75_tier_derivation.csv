@@ -1,0 +1,5 @@
+threshold_angstrom,rotatable_bond_range,ligands,exact_bond_evidence,budget_attempts,budget_interpretation,median_new_states_next_100,p75_new_states_next_100,ligands_at_most_5_new_states,fraction_ligands_at_most_5_new_states,percent_ligands_at_most_5_new_states
+0.75,0-2,343,0: 10; 1: 10; 2: 10,10,sustained_p75_at_most_5,1.0,2,299,0.8717201166180758,87.17201166180757
+0.75,3,180,3: 150,150,sustained_p75_at_most_5,1.5,5,143,0.7944444444444444,79.44444444444444
+0.75,4,148,4: 800,800,sustained_p75_at_most_5,2.0,5,114,0.7702702702702702,77.02702702702702
+0.75,5+,373,5-17: >1000,1000,cap_not_saturated,12.0,27,118,0.3163538873994638,31.63538873994638
