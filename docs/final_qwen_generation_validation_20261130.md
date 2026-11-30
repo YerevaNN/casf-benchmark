@@ -193,3 +193,26 @@ campaign. Regression tests cover missing unstarted jobs, mixed completed jobs, a
 invalid selections. The latest full suite has **516 passed, 1 skipped, and the same
 2 dashboard-asset failures**; all **49 final-generation tests pass**. These YSU-side
 audit changes are not pulled into the active pinned generation checkout.
+
+Read-only SSH concurrency probes were then run in both 4/8/16 and 16/8/4 order,
+using four-MiB slices of the staged model, compression disabled, and a 0.2-second
+connection-start stagger. Every stream completed with consistent slice digests:
+
+| Concurrent streams | Forward MiB/s | Reverse MiB/s |
+|---:|---:|---:|
+| 4 | 1.120 | 0.876 |
+| 8 | 1.563 | 1.979 |
+| 16 | 3.033 | 3.268 |
+
+The live final-run pull loop was selected to use 16 streams with a 64 GB destination
+floor, allowing for at most 24 GB in flight at the 1.5 GB shard maximum. The four-stream
+default remains available. These short, raw-SSH probes support the concurrency choice
+but are not a sustained rsync/zstd production-shard benchmark; measure that once
+production output appears. Full receipts/checksums remain mandatory before reclaim.
+No model weights or generated arrays were changed by the probe.
+
+Probe evidence is in `offload_concurrency_probe.json` and
+`offload_concurrency_probe_reverse.json` under the final-run YSU directory.
+`scripts/b200_final_generation/benchmark_offload.py` contains the reproducible
+read-only probe. Latest tests: **519 passed, 1 skipped, the same 2 dashboard-asset
+failures**; all **52 final-generation tests pass**.

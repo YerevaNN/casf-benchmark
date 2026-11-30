@@ -291,6 +291,22 @@ The destination defaults to
 `/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final`; override
 `CASF_OFFLOAD_DESTINATION` when the durable server path differs.
 
+The live final-run pull loop uses the measured override
+`CASF_OFFLOAD_PARALLEL_TRANSFERS=16` with
+`CASF_OFFLOAD_MINIMUM_FREE_BYTES=64000000000`. Short read-only SSH probes in both
+4/8/16 and 16/8/4 order completed every stream and measured 3.03–3.27 MiB/s with
+16 streams, versus 0.88–1.12 MiB/s with four. These are uncompressed model-slice
+transport probes, not sustained production-shard throughput measurements. Sixteen
+maximum-sized in-flight shards can consume 24 GB, so retain the larger 64 GB floor.
+The script's conservative defaults remain four streams and a 32 GB floor; export
+both overrides before restarting the production pull loop. Neither changes the
+pinned generation code or output representation.
+
+The probe is reproducible with `scripts/b200_final_generation/benchmark_offload.py`:
+pass `--host`, `--identity`, `--source` (the staged safetensors file), `--levels`,
+`--mebibytes 4`, and `--output`. It reads/discards slices, retains only byte counts,
+digests and timings, and never allocates a GPU or modifies the source.
+
 ## Optional eight-GPU hardware smoke test
 
 On Firebird:
