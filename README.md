@@ -44,6 +44,7 @@ Installs the package editable via `pip install -e ".[dev]"` (see `environment-an
 | [docs/casf_geometric_report_core_94_ligands.md](docs/casf_geometric_report_core_94_ligands.md) | Snapshot geometric report (core set) |
 | [docs/casf_geometric_report_ref_1219_ligands.md](docs/casf_geometric_report_ref_1219_ligands.md) | Snapshot geometric report (ref set) |
 | [docs/generation_pipeline_design.md](docs/generation_pipeline_design.md) | Original SMILES conformer generation design notes |
+| [docs/final_qwen_generation_runbook.md](docs/final_qwen_generation_runbook.md) | Tiered ChEMBL 34 Qwen V22 generation on eight B200s, storage, offload, and recovery |
 
 ## Common commands
 

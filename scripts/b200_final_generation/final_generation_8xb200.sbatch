@@ -64,13 +64,19 @@ trap 'finish 143' TERM
 trap 'finish $?' EXIT
 
 export CASF_SOURCE_COMMIT="$(git -C "${repo_root}" rev-parse HEAD)"
+worker_args=(
+  --deployment "${deployment}" --resolved-config "${resolved}"
+  --campaign-root "${campaign_root}" --run-id "${run_id}"
+  --job-id "${job_id}" --control-root "${control_root}"
+)
+if [[ -n "${CASF_MAX_LIGANDS_PER_WORKER:-}" ]]; then
+  worker_args+=(--max-ligands-per-worker "${CASF_MAX_LIGANDS_PER_WORKER}")
+fi
 env -u SLURM_TRES_PER_TASK \
   srun --ntasks=8 --gpus-per-task=1 --gpu-bind=single:1 \
   --distribution=block:block --cpu-bind=cores --cpus-per-task=16 --kill-on-bad-exit=1 \
   "${repo_root}/scripts/b200_final_generation/worker_slot.sh" \
-    --deployment "${deployment}" --resolved-config "${resolved}" \
-    --campaign-root "${campaign_root}" --run-id "${run_id}" \
-    --job-id "${job_id}" --control-root "${control_root}" &
+    "${worker_args[@]}" &
 worker_pid=$!
 wait "${worker_pid}"
 worker_pid=""

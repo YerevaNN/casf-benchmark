@@ -540,6 +540,26 @@ def validate_shard(path: Path) -> dict[str, Any]:
         raise StorageError(f"Invalid coordinate payload in {path}")
     if int(metadata["successes"]) + int(metadata["failures"]) != int(metadata["attempts"]):
         raise StorageError(f"Attempt totals disagree in {path}")
+    try:
+        import pyarrow.parquet as pq
+    except ImportError as exc:
+        raise StorageError("Shard validation requires pyarrow") from exc
+    attempt_rows = pq.ParquetFile(path / "attempts.parquet").metadata.num_rows
+    failure_rows = pq.ParquetFile(path / "failures.parquet").metadata.num_rows
+    ensemble_rows = pq.ParquetFile(path / "ensembles.parquet").metadata.num_rows
+    token_rows = pq.ParquetFile(path / "token_streams" / "index.parquet").metadata.num_rows
+    if (
+        attempt_rows != int(metadata["attempts"])
+        or failure_rows != int(metadata["failures"])
+        or ensemble_rows != int(metadata["ligands"])
+        or token_rows != int(metadata["selective_token_streams"])
+    ):
+        raise StorageError(f"Parquet row counts disagree in {path}")
+    with np.load(path / "token_streams" / "token_ids.npz", allow_pickle=False) as tokens:
+        offsets = tokens["offsets"]
+        values = tokens["ids"]
+        if len(offsets) != token_rows + 1 or offsets[0] != 0 or offsets[-1] != len(values):
+            raise StorageError(f"Selective token offsets disagree in {path}")
     return metadata
 
 

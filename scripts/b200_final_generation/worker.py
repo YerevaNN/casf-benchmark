@@ -144,6 +144,7 @@ def run_worker(
     run_id: str,
     job_id: int,
     control_root: Path,
+    max_ligands_per_worker: int | None = None,
 ) -> dict[str, Any]:
     deployment = _load_yaml(deployment_path)
     generation = deployment["generation"]
@@ -151,6 +152,14 @@ def run_worker(
     rank = int(os.environ["SLURM_PROCID"])
     identity = _hardware_identity(rank, world_size)
     job, rows = _load_job(campaign_root, job_id, rank)
+    if max_ligands_per_worker is not None:
+        if max_ligands_per_worker < 1:
+            raise ValueError("Pilot ligand limit must be positive")
+        selected_rows = rows[:max_ligands_per_worker]
+        pilot = True
+    else:
+        selected_rows = rows
+        pilot = False
     policies = _spool_policies(deployment)
     resolved = json.loads(resolved_config_path.read_text(encoding="utf-8"))
     if resolved.get("production_v22_source_commit") != deployment["v22"]["source_commit"]:
@@ -176,6 +185,7 @@ def run_worker(
             "decoder_sha256": deployment["v22"]["decoder_sha256"],
             "post_generation_processing": "none",
             "storage_format": "SDF topology + flat float32 Zarr + Parquet attempt tables",
+            "pilot_max_ligands_per_worker": max_ligands_per_worker,
         }
         for policy in policies:
             policy.validate()
@@ -186,11 +196,11 @@ def run_worker(
             else:
                 _atomic_json(manifest_path, run_manifest)
     finished = completed_ligands(policies, run_id=run_id, job_id=job_id, worker_rank=rank)
-    expected_ids = {row["topology_id"] for row in rows}
+    expected_ids = {row["topology_id"] for row in selected_rows}
     unexpected = finished - expected_ids
     if unexpected:
         raise ValueError(f"Completion receipts contain unexpected job ligands: {sorted(unexpected)[:3]}")
-    remaining_rows = [row for row in rows if row["topology_id"] not in finished]
+    remaining_rows = [row for row in selected_rows if row["topology_id"] not in finished]
     worker_root = control_root / run_id / f"job-{job_id:04d}" / f"rank-{rank:02d}"
     if not remaining_rows:
         report = {
@@ -198,11 +208,12 @@ def run_worker(
             "run_id": run_id,
             "job_id": job_id,
             "worker_rank": rank,
-            "ligands": len(rows),
-            "attempts": len(rows) * int(job["budget"]),
+            "ligands": len(selected_rows),
+            "attempts": len(selected_rows) * int(job["budget"]),
             "resumed_without_generation": True,
+            "pilot": pilot,
         }
-        _atomic_json(worker_root / "COMPLETE.json", report)
+        _atomic_json(worker_root / ("PILOT_COMPLETE.json" if pilot else "COMPLETE.json"), report)
         return report
 
     _wait_for_space(policies, deployment)
@@ -321,7 +332,7 @@ def run_worker(
                     "job_id": job_id,
                     "worker_rank": rank,
                     "committed_ligands": len(finished) + len(committed),
-                    "total_ligands": len(rows),
+                    "total_ligands": len(selected_rows),
                     "sealed_shards": len(receipts),
                 }
             ),
@@ -373,7 +384,7 @@ def run_worker(
 
     successes = status_counts.pop("ok", 0)
     report = {
-        "state": "complete",
+        "state": "pilot_complete" if pilot else "complete",
         "run_id": run_id,
         "job_id": job_id,
         "worker_rank": rank,
@@ -383,10 +394,10 @@ def run_worker(
         "campaign_job_sha256": job["sha256"],
         "budget": budget,
         "dynamic_ligand_group_size": group_size,
-        "ligands": len(rows),
+        "ligands": len(selected_rows),
         "previously_completed_ligands": len(finished),
         "new_ligands": len(committed),
-        "attempts": len(rows) * budget,
+        "attempts": len(selected_rows) * budget,
         "new_attempts": len(committed) * budget,
         "new_successes": successes,
         "new_failure_counts": dict(status_counts),
@@ -400,8 +411,10 @@ def run_worker(
         "decoder_preflight": preflight,
         "decode_allocation": allocation,
         "post_generation_processing": "none",
+        "pilot": pilot,
+        "pilot_max_ligands_per_worker": max_ligands_per_worker,
     }
-    _atomic_json(worker_root / "COMPLETE.json", report)
+    _atomic_json(worker_root / ("PILOT_COMPLETE.json" if pilot else "COMPLETE.json"), report)
     return report
 
 
@@ -413,6 +426,7 @@ def main() -> None:
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--job-id", type=int, required=True)
     parser.add_argument("--control-root", type=Path, required=True)
+    parser.add_argument("--max-ligands-per-worker", type=int)
     args = parser.parse_args()
     report = run_worker(
         deployment_path=args.deployment,
@@ -421,6 +435,7 @@ def main() -> None:
         run_id=args.run_id,
         job_id=args.job_id,
         control_root=args.control_root,
+        max_ligands_per_worker=args.max_ligands_per_worker,
     )
     print(json.dumps(report, indent=2, sort_keys=True), flush=True)
 

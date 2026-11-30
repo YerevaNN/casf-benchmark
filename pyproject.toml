@@ -43,6 +43,7 @@ casf-materialize-generation-sets = "casf_benchmark.cli.materialize_generation_se
 casf-plot-conformer-report = "casf_benchmark.cli.plot_conformer_report:main"
 casf-final-plan = "casf_benchmark.final_generation.campaign:main"
 casf-final-transfer = "casf_benchmark.final_generation.transfer:main"
+casf-final-audit = "casf_benchmark.final_generation.audit:main"
 
 [build-system]
 requires = ["setuptools>=61", "wheel"]
