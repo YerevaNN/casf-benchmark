@@ -86,6 +86,8 @@ def test_complex_rings_keep_stereo_when_default_rdkit_depiction_overlaps():
     "N#CC(C#N)=c1ccc(=C2NC[C@@H]3CCCN23)cc1",
     "N#CC(C#N)=C1c2ccccc2C(=NN)c2ccccc21",
     "C/C1=C\\CC/C(C)=C/[C@@H](O)[C@]2(C(C)C)CC/C(=C\\CC1)C(=O)O2",
+    "CCOC(=O)[C@@H]1[C@@H](O)[C@@]23C=CCN4CC[C@@]5(c6ccccc6N[C@]15CC2)[C@@H]43",
+    "O=C1[C@@H]2[C@H]3[C@H]4[C@@H](OCc5ccccc5)[C@H]2[C@H]2[C@@H]1[C@@H]3[C@H](OCc1ccccc1)[C@@H]42",
 ])
 def test_topology_drawing_preserves_assigned_and_unassigned_double_bonds(smiles):
     Chem.SetUseLegacyStereoPerception(False)

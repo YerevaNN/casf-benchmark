@@ -80,6 +80,21 @@ def topology_molecule(ligand_id: str, smiles: str, expected_atoms: int):
                 conformer.SetAtomPosition(neighbor, tuple(2 * projection - point))
                 if matches(candidate):
                     return candidate
+    # Degenerate overlapping neighbors in dense cages can still defeat both
+    # drawing engines. Tiny, deterministic 2D jitter removes those degeneracies;
+    # the exact stereo round-trip remains the only acceptance criterion.
+    seed = int.from_bytes(hashlib.sha256(ligand_id.encode()).digest()[:8], "little")
+    rng = np.random.default_rng(seed)
+    for molecule in drawings:
+        positions = molecule.GetConformer().GetPositions()
+        for _ in range(32):
+            candidate = Chem.Mol(molecule)
+            conformer = candidate.GetConformer()
+            shift = rng.normal(0.0, 0.01, (len(positions), 2))
+            for index, (x, y, _) in enumerate(positions):
+                conformer.SetAtomPosition(index, (x + shift[index, 0], y + shift[index, 1], 0.0))
+            if matches(candidate):
+                return candidate
     raise StorageError(f"Topology SDF drawing loses input stereo for {ligand_id}")
 
 
