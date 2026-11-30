@@ -98,6 +98,18 @@ def topology_molecule(ligand_id: str, smiles: str, expected_atoms: int):
     raise StorageError(f"Topology SDF drawing loses input stereo for {ligand_id}")
 
 
+def _topology_record(ligand_id: str, smiles: str, expected_atoms: int) -> str:
+    from rdkit import Chem
+
+    molecule = topology_molecule(ligand_id, smiles, expected_atoms)
+    molecule.SetProp("LIGAND_ID", ligand_id)
+    molecule.SetProp("CANONICAL_ISOMERIC_SMILES", smiles)
+    molecule.SetProp("GENERATOR", "qwen_1p7b_fsq_v22")
+    molecule.SetProp("ATOM_ORDER", "MolFromSmiles input atom order; removeHs=False")
+    molecule.SetProp("COORDINATE_ROLE", "topology-only 2D depiction; generated 3D coordinates are in coordinates.zarr")
+    return Chem.SDWriter.GetText(molecule)
+
+
 @dataclass(frozen=True)
 class SpoolPolicy:
     name: str
@@ -344,7 +356,7 @@ class ShardWriter:
     def _reset(self) -> None:
         self.attempt_rows: list[dict[str, Any]] = []
         self.ensemble_rows: list[dict[str, Any]] = []
-        self.topologies: list[tuple[str, str, int]] = []
+        self.topologies: list[str] = []
         self.coordinate_blocks: list[np.ndarray] = []
         self.coordinate_rows = 0
         self.token_rows: list[dict[str, Any]] = []
@@ -372,6 +384,7 @@ class ShardWriter:
         if attempts < 1 or len(statuses) != attempts or xyz.ndim != 3 or xyz.shape[0] != attempts or xyz.shape[2] != 3:
             raise StorageError(f"Incomplete outputs for {ligand_id}")
         atom_count = int(xyz.shape[1])
+        topology_record = _topology_record(ligand_id, smiles, atom_count)
         captured_token_bytes = sum(
             len(ids) * 4
             for attempt_id, (ids, status) in enumerate(zip(token_ids, statuses))
@@ -385,6 +398,7 @@ class ShardWriter:
         )
         estimated = int(
             attempts * 96 + captured_token_bytes + successful_coordinates * atom_count * 12
+            + len(topology_record.encode("utf-8"))
         )
         sealed = []
         if not self.empty and self.estimated_bytes + estimated > self.target:
@@ -454,7 +468,7 @@ class ShardWriter:
                 "decode_seconds": float((metrics or {}).get("decode_seconds", 0.0)),
             }
         )
-        self.topologies.append((ligand_id, smiles, atom_count))
+        self.topologies.append(topology_record)
         self.estimated_bytes += estimated
         return sealed
 
@@ -494,13 +508,16 @@ class ShardWriter:
                 "seal_seconds": time.time() - began,
             }
             _atomic_json(partial / "shard.json", metadata)
+            actual_bytes = tree_bytes(partial)
+            if actual_bytes > self.maximum:
+                raise StorageError(f"Shard exceeds actual on-disk maximum: {actual_bytes} > {self.maximum}")
             validate_shard(partial)
             os.replace(partial, final)
             receipt = dict(metadata)
             receipt.update(
                 {
                     "path": str(final),
-                    "tree_bytes": tree_bytes(final),
+                    "tree_bytes": actual_bytes,
                     "shard_json_sha256": file_sha256(final / "shard.json"),
                     "checksums_sha256": file_sha256(final / "checksums.sha256"),
                 }
@@ -519,7 +536,6 @@ class ShardWriter:
         try:
             import pyarrow as pa
             import pyarrow.parquet as pq
-            from rdkit import Chem
         except ImportError as exc:
             raise StorageError("Production storage requires pyarrow and rdkit") from exc
         # Inference makes all-success failure categories (and all-failure offsets)
@@ -552,23 +568,8 @@ class ShardWriter:
             else np.empty((0, 3), dtype=np.float32)
         )
         _write_zarr_v2(root / "coordinates.zarr", coordinates)
-        writer = Chem.SDWriter(str(root / "topologies.sdf"))
-        if writer is None:
-            raise StorageError("Cannot create topology SDF")
-        try:
-            for ligand_id, smiles, expected_atoms in self.topologies:
-                molecule = topology_molecule(ligand_id, smiles, expected_atoms)
-                molecule.SetProp("LIGAND_ID", ligand_id)
-                molecule.SetProp("CANONICAL_ISOMERIC_SMILES", smiles)
-                molecule.SetProp("GENERATOR", "qwen_1p7b_fsq_v22")
-                molecule.SetProp("ATOM_ORDER", "MolFromSmiles input atom order; removeHs=False")
-                molecule.SetProp(
-                    "COORDINATE_ROLE",
-                    "topology-only 2D depiction; generated 3D coordinates are in coordinates.zarr",
-                )
-                writer.write(molecule)
-        finally:
-            writer.close()
+        with (root / "topologies.sdf").open("w", encoding="utf-8") as handle:
+            handle.writelines(self.topologies)
         tokens = root / "token_streams"
         tokens.mkdir()
         np.savez(

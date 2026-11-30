@@ -74,6 +74,16 @@ def test_success_and_failure_only_shards_share_readable_parquet_schemas(tmp_path
         assert ds.dataset(paths, format="parquet").to_table().num_rows == (1 if table == "failures.parquet" else 2)
 
 
+def test_shard_estimate_includes_topology_records(tmp_path):
+    writer = ShardWriter(run_id="topology-bytes", job_id=0, worker_rank=0,
+                         spool_policies=_policies(tmp_path), target_shard_bytes=1_000_000,
+                         maximum_shard_bytes=2_000_000, concurrent_writer_reserve=2_000_000,
+                         seed_base=1, token_audit_modulus=0)
+    writer.add_ligand(ligand_id="lig", smiles="C", strict_rotatable_bonds=0,
+                      token_ids=[[1]], statuses=["ok"], coordinates=np.zeros((1, 1, 3), np.float32))
+    assert writer.estimated_bytes == 96 + 12 + len(writer.topologies[0].encode("utf-8"))
+
+
 def test_complex_rings_keep_stereo_when_default_rdkit_depiction_overlaps():
     smiles = "COC(=O)N1c2c(OC)cccc2[C@@]23CCN4CC[C@H](O)[C@@]5(CC[C@]12[C@](O)(C(=O)OC)[C@H]5O)[C@H]43"
     original = Chem.MolFromSmiles(smiles)
