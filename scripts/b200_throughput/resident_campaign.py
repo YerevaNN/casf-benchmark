@@ -12,6 +12,7 @@ import numpy as np
 from campaign import verify_deployment
 from core import atomic_json, sha256
 from optimization_metrics import aggregate_loss
+from resident_experiment import compare_outputs
 
 
 def collect(root, config):
@@ -96,9 +97,34 @@ def main():
     if sum(charged.values()) > campaign['maximum_new_attempts']:
         raise ValueError('Resident campaign exceeded its bounded budget')
     complete = len(sessions) == len(campaign['sessions']) and all(s['state'] == 'complete' for s in sessions)
+    schedule_comparison = None
+    if complete:
+        baseline, candidate = sessions
+        comparisons = []
+        for rank in range(4):
+            directory = root / f'workers/rank-{rank}/sessions'
+            control = directory / baseline['session'] / 'results' / baseline['rounds'][0]['name']
+            changed = directory / candidate['session'] / 'results' / candidate['rounds'][0]['name']
+            for path in control.glob('*.npz'):
+                comparisons.append(compare_outputs(changed / path.name, path))
+        control_fraction = baseline['rounds'][0]['successes'] / baseline['rounds'][0]['attempts']
+        changed_fraction = candidate['rounds'][0]['successes'] / candidate['rounds'][0]['attempts']
+        schedule_comparison = {
+            'ligands_compared': len(comparisons),
+            'different_token_streams': sum(c['different_token_streams'] for c in comparisons),
+            'status_mismatches': sum(c['status_mismatches'] for c in comparisons),
+            'v22_panel_valid_fraction': control_fraction,
+            'larger_batch_panel_valid_fraction': changed_fraction,
+            'valid_fraction_drop': control_fraction - changed_fraction,
+            'valid_fraction_drop_limit': base['valid_fraction_drop_limit'],
+            'valid_fraction_guard_passed': control_fraction - changed_fraction <= base['valid_fraction_drop_limit'],
+            'note': 'Changed batching may change sampled tokens. Each session separately passed exact native/repeat comparison and its own paired scalar audit.'}
+        if len(comparisons) != len(base['validation_topology_ids']):
+            raise ValueError('Cross-schedule comparison lost ligand coverage')
     report = {'state': 'complete' if complete else 'failed',
         'job_id': os.environ['SLURM_JOB_ID'], 'sessions': sessions,
         'new_attempts_by_round': dict(charged), 'charged_new_attempts': sum(charged.values()),
+        'cross_schedule_comparison': schedule_comparison,
         'target': campaign['target'], 'updated_at': time.time(),
         'azure_publication': 'preserve for outbox; no destination/authentication configured'}
     atomic_json(root / 'SMALL_EXPERIMENT_REPORT.json', report)

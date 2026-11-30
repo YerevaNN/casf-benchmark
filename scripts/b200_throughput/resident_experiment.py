@@ -114,6 +114,8 @@ def run_round(config, root, tops, engine, decoder, parser, memory, stream, spec,
         'execution_state': engine.model.collective_rpc('throughput_execution_state'),
         'minimum_free_vram_fraction': memory.assert_floor(config['minimum_free_vram_fraction']),
         'note': 'Round timing includes processing/storage, mode setup and cleanup; comparison and scalar audit are separate.'}
+    if spec.get('execution_tuning') and not result['execution_state'][0]['fast_stop_calls']:
+        raise ValueError('Execution experiment did not exercise its certified stopping path')
     if spec.get('reference_round'):
         reference = root / 'results' / spec['reference_round']
         comparisons = [compare_outputs(stage / (t.row['topology_id'] + '.npz'),
@@ -216,6 +218,7 @@ def run(config):
         rounds.append(result)
         atomic_json(root / 'results/RESIDENT_PROGRESS.json', {'rounds': rounds})
     engine.model.collective_rpc('throughput_execution_mode', args=(False,))
+    allocation = engine.allocation_info(require_exercised=True)
     # Audit one representative round. Exact token/status/coordinate equality above
     # makes this scalar comparison applicable to each other round in this session.
     audit = scalar_audit(config, root, tops, decoder, parser, config['resident_rounds'][0]['name'], memory)
@@ -224,6 +227,7 @@ def run(config):
         'panel_ligands': len(tops), 'model_and_preflight_load_seconds': loaded,
         'decoder_memory_preflight': preflight, 'rounds': rounds, 'scalar_audit': audit,
         'minimum_free_vram_fraction': minimum,
+        'decode_allocation': allocation,
         'total_new_attempts': sum(r['attempts'] for r in rounds),
         'worker_total_seconds': time.perf_counter() - cold,
         'scope': 'Small repeated panel, not a measured full-million run.'}
