@@ -20,7 +20,7 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
         'experiments': [{'name': 'prior', 'eligible': True, 'wall_seconds': 800,
             'resolved_config_sha256': sha256(previous / 'resolved/prior.json'),
             'resolved_scheduler': {'active_sequences': 2048, 'async_scheduling': True},
-            'decoder': {'name': 'batch256'}, 'experiment': {'ligand_group_size': 2}}]}
+            'decoder': {'name': 'batch256', 'chunk': 256, 'graph': metadata_cache}, 'experiment': {'ligand_group_size': 2}}]}
     atomic_json(previous / 'OPTIMIZATION_REPORT.json', prior)
     atomic_json(root / 'manifest.json', {})
     config = {'optimization_root': str(root), 'previous_optimization_root': str(previous),
@@ -38,7 +38,8 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
     native_control = host_bundle and metadata_cache and queue_size is None
     if native_control:
         config['same_engine_native_allocation'] = True
-        config['engine_variants'][0]['settings'].update(fast_decode_allocation=True, enable_prefix_caching=False)
+        config['engine_variants'][0]['settings'].update(fast_decode_allocation=True, enable_prefix_caching=False,
+                                                      preflight_decoder_memory=True)
     if queue_size is not None:
         config['engine_variants'][0]['ligand_group_size'] = queue_size
         # A newer queue trial may regress: inherit the faster qualified source.
@@ -72,6 +73,8 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
         assert resolved['pause_request_admission'] and resolved['async_scheduling'] == host_bundle
         assert resolved['experiment']['overlap'] == host_bundle
         assert resolved['experiment']['ligand_group_size'] == (queue_size or 2)
+        if native_control:
+            assert resolved['preflight_decoder_chunk'] == 256 and resolved['preflight_decoder_graph'] is metadata_cache
         if metadata_cache:
             assert resolved['package_distribution_cache_sha256'] == sha256(Path(resolved['package_distribution_cache_path']))
             assert resolved['metadata_cache_workers'] == (2 if host_bundle else 1)

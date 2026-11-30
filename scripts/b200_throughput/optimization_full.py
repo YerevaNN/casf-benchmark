@@ -43,7 +43,7 @@ def generate_full(config):
         # Warm the actual decoder stream: warming a different stream can leave
         # a second allocator cache resident rather than reusing these blocks.
         with torch.cuda.stream(stream if stream is not None else torch.cuda.current_stream()):
-            preflight = decoder.memory_preflight(tops, config['decoder_chunk'])
+            preflight = decoder.memory_preflight(tops, config['decoder_chunk'], config['decoder_graph'])
         preflight['minimum_free_vram_fraction'] = memory.assert_floor(config['minimum_free_vram_fraction'])
         child_minimum = engine.model.collective_rpc('throughput_assert_memory_floor', args=(config['minimum_free_vram_fraction'],))
         if len(child_minimum) != 1: raise RuntimeError('Missing joint-memory preflight coverage')

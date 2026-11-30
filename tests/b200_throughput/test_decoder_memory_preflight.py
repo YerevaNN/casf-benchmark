@@ -2,9 +2,11 @@ import importlib.util
 from pathlib import Path
 import sys
 from types import SimpleNamespace
+import pytest
 
 
-def test_memory_preflight_exercises_largest_atom_count_at_every_actual_width(monkeypatch):
+@pytest.mark.parametrize('graph', [False, True])
+def test_memory_preflight_exercises_largest_atom_count_at_every_actual_width(monkeypatch, graph):
     monkeypatch.setitem(sys.modules, 'torch', SimpleNamespace())
     monkeypatch.setitem(sys.modules, 'models', SimpleNamespace(Decoder=object))
     def stream(tokens, positions, codes, register):
@@ -19,12 +21,13 @@ def test_memory_preflight_exercises_largest_atom_count_at_every_actual_width(mon
             for width, atoms in [(9,2),(10,3),(17,1)]]
     calls = []
     decoder.decode = lambda top, parsed, chunk, graph: calls.append((top, parsed, chunk, graph))
-    result = decoder.memory_preflight(tops, 256)
+    result = decoder.memory_preflight(tops, 256, graph)
     assert [c[0] for c in calls] == [tops[1], tops[2]]
     assert result['shapes'] == 2 and result['synthetic_decodes'] == 512
     assert result['new_qwen_attempts'] == 0
-    for top, parsed, chunk, graph in calls:
-        assert chunk == 256 and graph is False and len(parsed) == 256
+    assert result['cuda_graph'] is graph
+    for top, parsed, chunk, used_graph in calls:
+        assert chunk == 256 and used_graph is graph and len(parsed) == 256
         assert all(status == 'ok' and s.graph_tokens == top.tokens
                    and s.atom_positions == top.positions and s.atom_codes == (0,) * len(top.positions)
                    and s.molecular_code == 0 for status, s in parsed)

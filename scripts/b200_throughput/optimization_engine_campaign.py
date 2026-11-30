@@ -97,9 +97,8 @@ def main():
         resolved = {**config, **settings, 'gate_name': name + '-gate',
                     'environment_tag': name + '-gate', 'experiment': experiment}
         if resolved.get('preflight_decoder_memory'):
-            if best['decoder']['graph']:
-                raise ValueError('Joint memory recovery preflight requires the buffered eager decoder')
             resolved['preflight_decoder_chunk'] = best['decoder']['chunk']
+            resolved['preflight_decoder_graph'] = best['decoder']['graph']
         if variant.get('require_prior_token_match'):
             phase = best['name'] + '-gate-first'
             prior_gate = json.loads((previous / 'ENGINE_GATE_REPORT.json').read_text())

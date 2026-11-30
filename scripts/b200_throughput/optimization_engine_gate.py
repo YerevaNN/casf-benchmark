@@ -33,12 +33,13 @@ def validate(config):
     if config.get('preflight_decoder_memory'):
         from optimized_decoder import OptimizedDecoder
         import torch
-        decoder_config = {**config, 'decoder_chunk': config['preflight_decoder_chunk'], 'decoder_graph': False}
+        graph = config['preflight_decoder_graph']
+        decoder_config = {**config, 'decoder_chunk': config['preflight_decoder_chunk'], 'decoder_graph': graph}
         decoder = OptimizedDecoder(decoder_config)
-        decoder.prepare(all_tops, config['preflight_decoder_chunk'], False)
+        decoder.prepare(all_tops, config['preflight_decoder_chunk'], graph)
         decoder_stream = torch.cuda.Stream() if config['experiment']['overlap'] else torch.cuda.current_stream()
         with torch.cuda.stream(decoder_stream):
-            memory_preflight = decoder.memory_preflight(all_tops, config['preflight_decoder_chunk'])
+            memory_preflight = decoder.memory_preflight(all_tops, config['preflight_decoder_chunk'], graph)
         minimum = engine.model.collective_rpc(
             'throughput_assert_memory_floor', args=(config['minimum_free_vram_fraction'],))
         if len(minimum) != 1: raise RuntimeError('Missing joint-memory preflight coverage')

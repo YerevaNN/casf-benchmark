@@ -12,7 +12,8 @@ import pytest
 @pytest.mark.parametrize('overlap', [False, True])
 @pytest.mark.parametrize('deferred', [False, True])
 @pytest.mark.parametrize('failure', ['none', 'write', 'space', 'vram'])
-def test_full_pipeline_commits_ordered_mixed_outcomes_and_never_false_complete(tmp_path, monkeypatch, overlap, deferred, failure):
+@pytest.mark.parametrize('graph', [False, True])
+def test_full_pipeline_commits_ordered_mixed_outcomes_and_never_false_complete(tmp_path, monkeypatch, overlap, deferred, failure, graph):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts/b200_throughput'))
     from core import Topology, sha256
     tops = [Topology({'topology_id': str(i), 'generator_prompt_smiles': 'C'}, ('[C]',), (0,), ('[C]',), '') for i in range(5)]
@@ -41,8 +42,8 @@ def test_full_pipeline_commits_ordered_mixed_outcomes_and_never_false_complete(t
     class Decoder:
         def __init__(self, *args): initialization.append('decoder')
         def prepare(self, *args): pass
-        def memory_preflight(self, all_tops, chunk):
-            assert all_tops is tops and chunk == 4
+        def memory_preflight(self, all_tops, chunk, used_graph):
+            assert all_tops is tops and chunk == 4 and used_graph is graph
             preflight_streams.append(active_stream[0])
             return {'shapes': 1, 'new_qwen_attempts': 0}
         def batched(self, top, parsed):
@@ -80,7 +81,7 @@ def test_full_pipeline_commits_ordered_mixed_outcomes_and_never_false_complete(t
     monkeypatch.setattr(module, 'Parser', Parser)
     config = {'experiment': {'name': 'trial', 'ligand_group_size': 2, 'overlap': overlap},
         'defer_cuda_init': deferred, 'compress_outputs': not deferred,
-        'optimization_worker_limits': {'trial': 15}, 'decoder_chunk': 4, 'decoder_graph': False,
+        'optimization_worker_limits': {'trial': 15}, 'decoder_chunk': 4, 'decoder_graph': graph,
         'minimum_free_vram_fraction': .05, 'attempts_per_ligand': 3, 'seed_base': 123,
         'storage_floor_bytes': 1, 'fail_fast_vram': True}
     if deferred and failure == 'none': config['preflight_decoder_memory'] = True
