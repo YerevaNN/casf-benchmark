@@ -134,6 +134,7 @@ def _write_zarr_v2(path: Path, coordinates: np.ndarray, chunk_rows: int = 65_536
     values = np.ascontiguousarray(coordinates, dtype="<f4")
     if values.ndim != 2 or values.shape[1] != 3:
         raise StorageError(f"Coordinate array must have shape (atom_rows, 3), got {values.shape}")
+    chunk_rows = max(1, min(chunk_rows, len(values)))
     path.mkdir()
     metadata = {
         "zarr_format": 2,
@@ -151,7 +152,11 @@ def _write_zarr_v2(path: Path, coordinates: np.ndarray, chunk_rows: int = 65_536
         encoding="utf-8",
     )
     for index, begin in enumerate(range(0, len(values), chunk_rows)):
-        (path / f"{index}.0").write_bytes(values[begin : begin + chunk_rows].tobytes(order="C"))
+        # Zarr v2 encodes the full chunk shape, including the out-of-array edge.
+        block = np.zeros((chunk_rows, 3), dtype="<f4")
+        rows = min(chunk_rows, len(values) - begin)
+        block[:rows] = values[begin : begin + rows]
+        (path / f"{index}.0").write_bytes(block.tobytes(order="C"))
 
 
 def read_zarr_v2(path: Path) -> np.ndarray:
@@ -166,10 +171,10 @@ def read_zarr_v2(path: Path) -> np.ndarray:
     for index, begin in enumerate(range(0, shape[0], chunks[0])):
         raw = (path / f"{index}.0").read_bytes()
         rows = min(chunks[0], shape[0] - begin)
-        expected = rows * 3 * np.dtype("<f4").itemsize
+        expected = chunks[0] * 3 * np.dtype("<f4").itemsize
         if len(raw) != expected:
             raise StorageError(f"Truncated coordinate chunk {index} in {path}")
-        result[begin : begin + rows] = np.frombuffer(raw, dtype="<f4").reshape(rows, 3)
+        result[begin : begin + rows] = np.frombuffer(raw, dtype="<f4").reshape(chunks[0], 3)[:rows]
     return result
 
 
@@ -189,13 +194,12 @@ def validate_zarr_v2(path: Path) -> int:
     ):
         raise StorageError(f"Unexpected coordinate store layout in {path}")
     expected_chunks = math.ceil(shape[0] / chunks[0]) if shape[0] else 0
-    observed = sorted(child.name for child in path.glob("*.0"))
-    if observed != [f"{index}.0" for index in range(expected_chunks)]:
+    observed = {child.name for child in path.glob("*.0")}
+    if observed != {f"{index}.0" for index in range(expected_chunks)}:
         raise StorageError(f"Coordinate chunk inventory mismatch in {path}")
     for index, begin in enumerate(range(0, shape[0], chunks[0])):
         raw = (path / f"{index}.0").read_bytes()
-        rows = min(chunks[0], shape[0] - begin)
-        if len(raw) != rows * 3 * np.dtype("<f4").itemsize:
+        if len(raw) != chunks[0] * 3 * np.dtype("<f4").itemsize:
             raise StorageError(f"Truncated coordinate chunk {index} in {path}")
         if not np.isfinite(np.frombuffer(raw, dtype="<f4")).all():
             raise StorageError(f"Non-finite coordinate chunk {index} in {path}")
@@ -509,7 +513,12 @@ class ShardWriter:
                 "coordinates_dtype": "float32",
                 "coordinate_units": "angstrom",
                 "post_generation_processing": "none",
-                "successful_tokens": "deterministic 1-in-10000 audit sample",
+                "successful_tokens": (
+                    "all" if self.token_audit_modulus == 1
+                    else f"deterministic 1-in-{self.token_audit_modulus} audit sample"
+                    if self.token_audit_modulus > 1 else "none"
+                ),
+                "token_audit_modulus": self.token_audit_modulus,
                 "failed_tokens": "all",
             },
         )

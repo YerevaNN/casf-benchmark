@@ -14,6 +14,8 @@ from casf_benchmark.final_generation.storage import (
     read_zarr_v2,
     select_spool,
     validate_shard,
+    _write_zarr_v2,
+    validate_zarr_v2,
 )
 from casf_benchmark.final_generation.transfer import reclaim_verified
 
@@ -31,6 +33,24 @@ def test_spool_preference_fallback_and_backpressure(tmp_path):
     assert select_spool(policies, reserve_bytes=30, free_bytes={"fs1": 40, "fs2": 100}).name == "fs2"
     with pytest.raises(StorageBackpressure):
         select_spool(policies, reserve_bytes=30, free_bytes={"fs1": 40, "fs2": 39})
+
+
+def test_zarr_edge_chunk_is_padded_for_standard_readers(tmp_path):
+    values = np.arange(15, dtype=np.float32).reshape(5, 3)
+    path = tmp_path / "coordinates.zarr"
+    _write_zarr_v2(path, values, chunk_rows=4)
+    assert (path / "1.0").stat().st_size == 4 * 3 * 4
+    assert validate_zarr_v2(path) == 5
+    np.testing.assert_array_equal(read_zarr_v2(path), values)
+    zarr = pytest.importorskip("zarr")
+    np.testing.assert_array_equal(zarr.open_array(str(path), mode="r")[:], values)
+
+
+def test_zarr_chunk_inventory_handles_double_digit_indices(tmp_path):
+    values = np.zeros((45, 3), dtype=np.float32)
+    path = tmp_path / "coordinates.zarr"
+    _write_zarr_v2(path, values, chunk_rows=4)
+    assert validate_zarr_v2(path) == 45
 
 
 def test_hybrid_shard_round_trip_and_resume(tmp_path):
