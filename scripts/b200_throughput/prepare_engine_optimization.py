@@ -59,7 +59,7 @@ def main():
         'allocation_time_limit': args.time_limit,
         'cache_package_distributions': args.metadata_cache,
         'profile_engine_group': args.profile_engine_group or
-            (args.host_bundle and not (args.masked_gumbel or args.metadata_cache)),
+            (args.host_bundle and not (args.masked_gumbel or args.metadata_cache or args.queue_sizes)),
         'sampler_micro_gate': args.masked_gumbel,
         'reuse_allocation': args.reuse_allocation,
         'source_manifest': 'source-manifest-engine.json', 'engine_variants': variants,
