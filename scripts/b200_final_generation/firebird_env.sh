@@ -27,7 +27,7 @@ cuda_root="${CASF_CUDA_TOOLCHAIN_ROOT:-${project_root}/node-runtime/b200-4c/tool
 [[ -x "${toolchain_root}/usr/bin/gcc-13" ]] || { echo "locked GCC 13 toolchain is missing" >&2; exit 2; }
 [[ -x "${cuda_root}/bin/nvcc" ]] || { echo "locked CUDA 13 toolchain is missing" >&2; exit 2; }
 
-cache_root="${CASF_LIBRARY_CACHE_ROOT:-${project_root}/node-runtime/b200-4c/runtime-cache}"
+cache_root="${CASF_LIBRARY_CACHE_ROOT:-${project_root}/experiments/qwen-paper-throughput-v1/cache}"
 overlay_root="${CASF_FINAL_OVERLAY_ROOT:-${project_root}/final-generation/python-overlay}"
 mkdir -p \
   "${runtime_root}/tmp" \
@@ -37,6 +37,8 @@ mkdir -p \
   "${cache_root}/huggingface" \
   "${cache_root}/torch" \
   "${cache_root}/cuda" \
+  "${cache_root}/flashinfer" \
+  "${cache_root}/torch-extensions" \
   "${cache_root}/triton" \
   "${cache_root}/torchinductor" \
   "${cache_root}/vllm"
@@ -54,6 +56,8 @@ export XDG_DATA_HOME="${runtime_root}/xdg-data"
 export HF_HOME="${cache_root}/huggingface"
 export TORCH_HOME="${cache_root}/torch"
 export CUDA_CACHE_PATH="${cache_root}/cuda"
+export FLASHINFER_WORKSPACE_BASE="${cache_root}/flashinfer"
+export TORCH_EXTENSIONS_DIR="${cache_root}/torch-extensions"
 export TRITON_CACHE_DIR="${cache_root}/triton"
 export TORCHINDUCTOR_CACHE_DIR="${cache_root}/torchinductor"
 export VLLM_CACHE_ROOT="${cache_root}/vllm"

@@ -1,5 +1,7 @@
 import importlib.util
+import os
 from pathlib import Path
+import subprocess
 
 
 MODULE = Path(__file__).parents[2] / "scripts" / "b200_final_generation" / "prepare.py"
@@ -53,3 +55,31 @@ def test_stage_exports_exact_documented_v22_sources(tmp_path):
     assert manifest["source_commit"] == prepare.V22_COMMIT
     assert manifest["files"]["core.py"] == "d8b816a677ca68a1616dbc8a31edcc38e9585d755fb471f24d66e10c29718654"
     assert manifest["files"]["models.py"] == "16bf0e9bcb284b4e36fa2d9ef7af5aa77fef16c598a305c8193401e2464d17c6"
+
+
+def test_firebird_environment_routes_native_caches_to_qualified_shared_tree(tmp_path):
+    repo = Path(__file__).parents[2]
+    project = tmp_path / "project"
+    checkout = project / "repo"
+    checkout.mkdir(parents=True)
+    toolchain = project / "toolchain"
+    for relative in ("usr/bin/gcc-13", "usr/bin/g++-13", "bin/nvcc"):
+        path = toolchain / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.symlink_to("/usr/bin/true")
+    mock_bin = tmp_path / "bin"
+    mock_bin.mkdir()
+    findmnt = mock_bin / "findmnt"
+    findmnt.write_text('#!/bin/bash\nprintf "%s\\n" "$5"\n')
+    findmnt.chmod(0o755)
+    env = {**os.environ, "CASF_PROJECT_ROOT": str(project), "CASF_REPO_ROOT": str(checkout),
+           "CASF_TOOLCHAIN_ROOT": str(toolchain), "CASF_CUDA_TOOLCHAIN_ROOT": str(toolchain),
+           "PATH": f"{mock_bin}:{os.environ['PATH']}"}
+    for name in ("CASF_LIBRARY_CACHE_ROOT", "CASF_V22_STAGE_ROOT"):
+        env.pop(name, None)
+    output = subprocess.check_output([
+        "bash", "-c", 'source "$1"; printf "%s\\n" "$FLASHINFER_WORKSPACE_BASE" "$TORCH_EXTENSIONS_DIR"',
+        "bash", str(repo / "scripts/b200_final_generation/firebird_env.sh"),
+    ], env=env, text=True)
+    cache = project / "experiments/qwen-paper-throughput-v1/cache"
+    assert output.splitlines() == [str(cache / "flashinfer"), str(cache / "torch-extensions")]
