@@ -17,9 +17,15 @@ def main():
     parser.add_argument('--host-bundle', action='store_true')
     parser.add_argument('--masked-gumbel', action='store_true')
     parser.add_argument('--metadata-cache', action='store_true')
+    parser.add_argument('--queue-sizes', type=int, nargs='+',
+                        help='Ligands waiting per generation call; inherits the qualified active-request limit')
     parser.add_argument('--profile-engine-group', action='store_true')
     parser.add_argument('--time-limit', default='01:00:00')
     args = parser.parse_args()
+    if args.queue_sizes and (any(n < 1 or n > 250 for n in args.queue_sizes)
+                            or len(set(args.queue_sizes)) != len(args.queue_sizes)
+                            or args.masked_gumbel or args.metadata_cache):
+        raise ValueError('Queue trials require distinct sizes in 1..250 and an already-qualified sampler/cache')
     if args.masked_gumbel and args.metadata_cache:
         raise ValueError('Metadata-only comparison must inherit an already-qualified sampler')
     if args.masked_gumbel or args.metadata_cache:
@@ -46,6 +52,9 @@ def main():
     if args.metadata_cache:
         variants[0].update(name='full_metadata_cache', require_prior_token_match=True)
         variants[0]['settings']['cache_package_distributions'] = True
+    if args.queue_sizes:
+        variants = [{'name': f'full_queue{size}', 'ligand_group_size': size,
+                     'overlap': True, 'settings': {}} for size in args.queue_sizes]
     config.update({'optimization_root': root, 'previous_optimization_root': previous,
         'allocation_time_limit': args.time_limit,
         'cache_package_distributions': args.metadata_cache,

@@ -77,7 +77,7 @@ def main():
         name = variant['name']
         settings = {**best['resolved_scheduler'], **variant['settings']}
         experiment = {'name': name, 'decoder': best['decoder']['name'],
-            'ligand_group_size': best['experiment']['ligand_group_size'],
+            'ligand_group_size': variant.get('ligand_group_size', best['experiment']['ligand_group_size']),
             'overlap': variant.get('overlap', False),
             'settings': settings}
         resolved = {**config, **settings, 'gate_name': name + '-gate',

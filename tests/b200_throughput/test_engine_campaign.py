@@ -10,7 +10,8 @@ from core import atomic_json, sha256
 @pytest.mark.parametrize('outcome', ['pass', 'step_failure', 'incomplete_coverage'])
 @pytest.mark.parametrize('host_bundle', [False, True])
 @pytest.mark.parametrize('metadata_cache', [False, True])
-def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeypatch, outcome, host_bundle, metadata_cache):
+@pytest.mark.parametrize('queue_size', [None, 32])
+def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeypatch, outcome, host_bundle, metadata_cache, queue_size):
     import optimization_engine_campaign as campaign
     root, previous = tmp_path / 'new', tmp_path / 'previous'
     rows = [{'topology_id': str(i)} for i in range(100)]
@@ -32,6 +33,8 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
                 **({'disable_engine_log_stats': True, 'compress_outputs': False,
                     'defer_cuda_init': True, 'vllm_multiprocessing_method': 'fork'}
                    if host_bundle else {'async_scheduling': False})}}]}
+    if queue_size is not None:
+        config['engine_variants'][0]['ligand_group_size'] = queue_size
     atomic_json(root / 'config.json', config)
     monkeypatch.setenv('SLURM_JOB_ID', '123')
     monkeypatch.setattr(sys, 'argv', ['campaign', str(root / 'config.json')])
@@ -55,6 +58,7 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
         assert resolved['active_sequences'] == 2048
         assert resolved['pause_request_admission'] and resolved['async_scheduling'] == host_bundle
         assert resolved['experiment']['overlap'] == host_bundle
+        assert resolved['experiment']['ligand_group_size'] == (queue_size or 2)
         if metadata_cache:
             assert resolved['package_distribution_cache_sha256'] == sha256(Path(resolved['package_distribution_cache_path']))
         if host_bundle:
@@ -82,7 +86,7 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
         qualified = json.loads((root / 'qualified-full-config.json').read_text())
         assert qualified['minimum_full_experiments'] == 1
         experiment = qualified['full_experiments'][0]
-        assert experiment['decoder'] == 'batch256' and experiment['ligand_group_size'] == 2
+        assert experiment['decoder'] == 'batch256' and experiment['ligand_group_size'] == (queue_size or 2)
         assert experiment['settings']['active_sequences'] == 2048
         if metadata_cache:
             assert qualified['package_distribution_cache_path'] == str(root / 'results/package-distributions.json')
