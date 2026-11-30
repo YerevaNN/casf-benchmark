@@ -356,9 +356,10 @@ Do not reuse the pilot run ID for production.
 
 ## Launch and recover the full run
 
-For the current live run, job 0 is already queued as **10576_0**. Follow the handoff's
-continuation command (`--jobs 1-65`) once it passes; do not submit another copy of
-job 0 or run the all-jobs command below as a duplicate submission. The all-jobs
+For the current live run, job 0 **10576_0 passed** and jobs **1–65 are already
+submitted as array 10615** (`1-65%1`). Continue monitoring that array. Do not submit
+another copy of job 0, repeat the handoff's already-executed continuation command,
+or run the all-jobs command below as a duplicate submission. The all-jobs
 command is for a genuinely new campaign run.
 
 Start the YSU pull loop with the full run ID, then on Firebird:

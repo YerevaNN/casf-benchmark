@@ -405,12 +405,12 @@ The user will start the main campaign.
 
 ## Phase 5: agent-owned eight-GPU production continuation
 
-Production job 0 is already queued as described above. Monitor its startup when an
-administrator makes an eight-B200 node available. Check GPU mapping and that both
-mounts are the expected shared filesystems visible from the controller; do not use a
-four-GPU node for an eight-rank campaign or repartition the frozen campaign.
+Production job 0 passed and the remaining array **10615** is already submitted.
+Continue monitoring that array, transfers and storage; do not repeat the submission
+below. Check GPU mapping and both shared mounts on each newly used node. Do not use
+a four-GPU node for this eight-rank campaign or repartition the frozen campaign.
 
-Before submission, verify again:
+Before any recovery submission, verify again:
 
 - branch commit and clean checkout;
 - production campaign hash and all 66 job-file hashes;
@@ -425,8 +425,11 @@ Before submission, verify again:
 - the existing production run's identity and completion evidence match, rather than
   choosing a new run ID for an ordinary retry.
 
-Once job 0 passes, follow `docs/final_qwen_generation_runbook.md` and submit the rest
-from the **pinned** Firebird checkout, without a `git pull`:
+The following command **has already been executed**, creating array 10615. It is
+retained as submission provenance, not an instruction to submit it again. Any
+necessary recovery must select only failed/incomplete job IDs and must not overlap
+the original array's eight-GPU allocation. Use the **pinned** Firebird checkout,
+without a `git pull`:
 
 ```bash
 cd /mnt/fs2/casf-chembl34/repos/casf-benchmark
