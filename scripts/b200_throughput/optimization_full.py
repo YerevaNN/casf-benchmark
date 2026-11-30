@@ -132,6 +132,7 @@ def generate_full(config):
         'engine_runtime': engine.engine_runtime,
         'engine_sampler': engine.engine_sampler,
         'vllm_environment_cache_enabled': getattr(engine, 'environment_cache_enabled', False),
+        'vllm_metadata_cache_hits': getattr(engine, 'vllm_metadata_cache_hits', None),
         'decoder_memory_preflight': preflight,
         'decode_allocation': allocation_info,
         'immutable_import_stat_cache': getattr(engine, 'import_stat_cache', None),

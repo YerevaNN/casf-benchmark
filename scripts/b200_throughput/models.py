@@ -217,8 +217,11 @@ class VLLM:
         if config.get('skip_empty_gumbel_tiles') and not config.get('vllm_multiprocessing'):
             raise RuntimeError('Empty-tile sampler requires a separately verified engine worker')
         from immutable_import_cache import during_engine_import
-        with during_engine_import(config):
+        from package_distribution_cache import during_tokenizer_import
+        metadata_config = {**config, 'cache_package_distributions': config.get('cache_vllm_import_metadata', False)}
+        with during_tokenizer_import(metadata_config), during_engine_import(config):
             from vllm import LLM, SamplingParams
+        self.vllm_metadata_cache_hits = {'import': metadata_config.get('package_distribution_cache_hits', 0)}
         self.import_stat_cache = config.get('immutable_import_stat_cache')
         if config.get('cache_immutable_import_stats') and not self.import_stat_cache['hits']:
             raise RuntimeError('Immutable-environment import cache was not exercised')
@@ -237,8 +240,9 @@ class VLLM:
             options['worker_extension_cls'] = 'models.ThroughputWorkerExtension'
         # The forked engine inherits the cache for this immutable environment;
         # generated compiler/cache files live outside that prefix and bypass it.
-        with during_engine_import(config):
+        with during_tokenizer_import(metadata_config), during_engine_import(config):
             self.model = LLM(model=config['model_path'], skip_tokenizer_init=True, dtype='bfloat16', tensor_parallel_size=1, enable_prefix_caching=config.get('enable_prefix_caching', True), max_num_seqs=config['active_sequences'], max_model_len=config['max_model_len'], gpu_memory_utilization=config['gpu_memory_utilization'], generation_config='vllm', disable_log_stats=config.get('disable_engine_log_stats', False), **options)
+        self.vllm_metadata_cache_hits['initialization'] = metadata_config.get('package_distribution_cache_hits', 0)
         self.engine_import_stat_cache = config.get('immutable_import_stat_cache')
         if config.get('cache_immutable_import_stats'):
             state = self.model.collective_rpc('throughput_import_cache_state')

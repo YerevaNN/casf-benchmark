@@ -168,6 +168,16 @@ def test_separate_engine_must_report_assigned_gpu_and_required_precision(monkeyp
                              device_count=lambda: 1))
     observed = {}
 
+    metadata_contexts = []
+    from contextlib import contextmanager
+    import package_distribution_cache
+    @contextmanager
+    def metadata_context(config):
+        metadata_contexts.append(config['cache_package_distributions'])
+        config['package_distribution_cache_hits'] = int(config['cache_package_distributions'])
+        yield
+    monkeypatch.setattr(package_distribution_cache, 'during_tokenizer_import', metadata_context)
+
     def collective_rpc(method):
         assert method == 'throughput_precision_state'
         state = module.ThroughputWorkerExtension().throughput_precision_state()
@@ -193,7 +203,8 @@ def test_separate_engine_must_report_assigned_gpu_and_required_precision(monkeyp
         'enable_prefix_caching': prefix_caching, 'max_num_batched_tokens': 4096,
         'precision': {'float32_matmul_precision': 'high'}, 'model_path': 'frozen-model',
         'active_sequences': 4096, 'max_model_len': 2048, 'gpu_memory_utilization': .7,
-        'cache_vllm_environment': environment_cache}
+        'cache_vllm_environment': environment_cache,
+        'cache_vllm_import_metadata': environment_cache}
     if fault:
         with pytest.raises(RuntimeError, match='GPU or FP32/TF32'):
             module.VLLM(config, None)
@@ -201,6 +212,8 @@ def test_separate_engine_must_report_assigned_gpu_and_required_precision(monkeyp
         engine = module.VLLM(config, None)
         assert engine.engine_precision[0]['gpu_uuid'] == 'GPU-owned'
         assert engine.environment_cache_enabled is environment_cache
+        assert engine.vllm_metadata_cache_hits == {'import': int(environment_cache), 'initialization': int(environment_cache)}
+    assert metadata_contexts == [environment_cache, environment_cache]
     assert len(cache_calls) == int(environment_cache and fault is None)
     assert observed['async_scheduling'] is False
     assert observed['enable_prefix_caching'] is prefix_caching

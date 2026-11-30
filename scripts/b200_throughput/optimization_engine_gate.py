@@ -123,6 +123,7 @@ def validate(config):
         'engine_precision': engine.engine_precision, 'captures': captures,
         'engine_sampler': getattr(engine, 'engine_sampler', None),
         'vllm_environment_cache_enabled': getattr(engine, 'environment_cache_enabled', False),
+        'vllm_metadata_cache_hits': getattr(engine, 'vllm_metadata_cache_hits', None),
         'decode_allocation': engine.allocation_info(require_exercised=True) if config.get('fast_decode_allocation') else None,
         'immutable_import_stat_cache': getattr(engine, 'import_stat_cache', None),
         'engine_import_stat_cache': getattr(engine, 'engine_import_stat_cache', None),

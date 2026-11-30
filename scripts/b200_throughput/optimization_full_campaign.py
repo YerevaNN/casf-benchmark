@@ -22,7 +22,7 @@ SCHEDULER_KEYS = ['active_sequences', 'max_num_batched_tokens', 'max_model_len',
                   'cache_immutable_import_stats', 'sampling_params_skip_clone', 'memory_monitor_backend',
                   'scheduler_cls', 'backend_final_only', 'enable_prefix_caching', 'fast_decode_allocation',
                   'metadata_cache_workers', 'fail_fast_vram', 'preflight_decoder_memory',
-                  'cache_vllm_environment']
+                  'cache_vllm_environment', 'cache_vllm_import_metadata']
 
 
 def launch(root, config_path, name, phase):
