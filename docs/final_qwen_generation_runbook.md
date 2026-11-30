@@ -99,9 +99,10 @@ backpressure make 4–6 elapsed days a safer operational expectation.
 Before using the production commands in this runbook, complete the staged four-B200
 V22 replay and production-wrapper qualification in
 [`final_qwen_generation_agent_handoff.md`](final_qwen_generation_agent_handoff.md).
-That handoff is the current execution order and requires a user approval gate before
-the full campaign. The eight-B200 checks below remain the final hardware smoke test;
-they are not a substitute for reproducing the frozen 1,000-ligand V22 result.
+That handoff assigns the full eight-GPU launch to the user. Completed four-GPU
+qualification and its evidence are recorded in
+[`final_qwen_generation_validation_20261130.md`](final_qwen_generation_validation_20261130.md).
+The optional eight-B200 check below verifies the new node's hardware mapping.
 
 The measured V22 run admitted two 1,000-attempt ligands together. Production retains
 that 2,000-request shape while adapting to the tiered budgets:
@@ -114,9 +115,9 @@ that 2,000-request shape while adapting to the tiered budgets:
 | 1,000 | 2 | 2,000 |
 
 The 200- and 20-ligand grouping is a production extension, not part of the original
-million-attempt timing. Qualify it on the actual eight-B200 node before the full run.
-Use 200 ligands per GPU from one job in each tier so every intended grouping is
-exercised. The representative job IDs are 0, 1, 3, and 14.
+million-attempt timing. Both were qualified on four B200s with the actual v4 inputs;
+see the validation report. Eight-GPU production adds independent replicas with the
+same per-GPU settings.
 
 ## Storage and disk safety
 
@@ -155,7 +156,16 @@ through `attempts.parquet` using `ligand_id`, `coordinate_offset`, and
 `coordinate_count`. Thus a conventional per-conformer SDF can be reconstructed later
 without duplicating the molecular graph billions of times in primary storage.
 
-Shards target 1 GB and cannot exceed 1.5 GB. A shard is visible to transfer only after
+The writer checks each topology drawing by reading it back with modern RDKit stereo
+perception and requiring the exact input atom order and isomeric structure. Unassigned
+double-bond stereo stays unassigned. Deterministic drawing fallbacks handle macrocycle
+and cage layouts; these affect only the topology's 2D depiction. Generated 3D arrays
+never enter these drawing routines. `preflight_topologies.py` can check the complete
+frozen index before GPU generation.
+
+Shards target 1 GB, accounting for serialized topology records as well as attempts,
+tokens and coordinates, and have an enforced actual on-disk maximum of 1.5 GB.
+A shard is visible to transfer only after
 all payloads are written, checksummed, validated, and atomically renamed. A crash can
 lose at most the active unsealed shard and current request group; deterministic seeds
 allow those ligands to be regenerated. `.partial` directories are never completion
@@ -181,6 +191,10 @@ complete checksum manifest, atomically commits the destination shard, and sends 
 receipt back to the source spool. Firebird reclaims a local shard only when that
 receipt matches its `shard.json`, checksum-manifest hash, and ligand inventory. The
 receipt remains the durable restart checkpoint after the local copy is deleted.
+Transfers use four parallel streams and lossless zstd wire compression; the stored
+Zarr arrays remain uncompressed FP32. Set `CASF_OFFLOAD_PARALLEL_TRANSFERS` to change
+the stream limit. Verify link throughput and destination free space before the main
+run, since Firebird generation can outpace a congested SSH connection.
 
 ## Prepare the campaign
 
@@ -236,6 +250,20 @@ cd ../..
 scripts/b200_final_generation/bootstrap_firebird.sh
 ```
 
+The launcher reuses the qualified native caches under
+`/mnt/fs2/casf-chembl34/experiments/qwen-paper-throughput-v1/cache`, including
+FlashInfer and Torch extensions. Keep these caches on shared project storage.
+To record a fresh verification of all 66 campaign files, runtime, model and mounts:
+
+```bash
+"$CASF_QWEN_PYTHON" scripts/b200_final_generation/preflight.py \
+  --campaign-root /mnt/fs2/casf-chembl34/final-generation/campaign \
+  --output /mnt/fs2/casf-chembl34/final-generation/STAGING_RECEIPT.json
+```
+
+Set `CASF_QWEN_PYTHON` to the measured Python path above when it is not already
+exported in the current shell.
+
 If weights are absent, rsync or download them before bootstrap and set
 `CASF_MODEL_PATH` and `CASF_DECODER_PATH`. Bootstrap will reject the wrong checkpoint;
 in particular, it will not accept the older step-28320 model.
@@ -256,28 +284,29 @@ The destination defaults to
 `/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final`; override
 `CASF_OFFLOAD_DESTINATION` when the durable server path differs.
 
-## Run and accept the pilot
+## Optional eight-GPU hardware smoke test
 
 On Firebird:
 
 ```bash
 cd /mnt/fs2/casf-chembl34/repos/casf-benchmark
-export CASF_MAX_LIGANDS_PER_WORKER=200
+export CASF_MAX_LIGANDS_PER_WORKER=2
 python scripts/b200_final_generation/submit.py \
   --repo "$PWD" \
   --campaign-root /mnt/fs2/casf-chembl34/final-generation/campaign \
   --run-id chembl34-qwen-v22-v4-pilot \
-  --jobs '0,1,3,14'
+  --jobs 14
 ```
 
-The Slurm array concurrency is `%1`, so only one eight-GPU allocation writes at a
-time. Before the full run, require:
+This smoke test generates 16,000 attempts and verifies the new eight-GPU node. The
+four-tier scientific/storage qualification has already passed on four B200s. If the
+smoke test is used, require:
 
-1. `PILOT_COMPLETE.json` from all eight ranks for all four jobs;
+1. `PILOT_COMPLETE.json` from all eight ranks;
 2. no model/decoder/source hash or native vLLM guard failure;
 3. no missing/duplicate terminal attempts and approximately the expected V22
    parse/graph acceptance (reference 99.2301%, interpreted with pilot uncertainty);
-4. the intended group sizes 200/20/2/2 in worker reports;
+4. two ligands and 2,000 attempts per worker, with group size 2;
 5. GPU memory above the 5% floor and no out-of-memory recovery;
 6. at least one shard copied, verified, receipted, and reclaimed from each spool used;
 7. measured output bytes/attempt and transfer rate compatible with the destination.

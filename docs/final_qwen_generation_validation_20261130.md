@@ -1,0 +1,151 @@
+# Qwen final-generation qualification — 2026-11-30
+
+Status: **four_gpu_validation_passed**. Code, model, decoder, runtime and the frozen
+66-job campaign are staged on Firebird. The user will launch the eight-GPU main run.
+The eight-B200 nodes still reported DOWN/not responding at the last check, and the
+durable destination needs its capacity reserve restored before production.
+
+## Results
+
+| Gate | Slurm job | Work | Result |
+|---|---:|---|---|
+| Exact historical V22 reproduction | 10546 | Same 1,000 ligands × 1,000 attempts, same four physical B200s | Passed: all 1,000,000 token streams/statuses and all 992,301 accepted coordinate arrays identical |
+| Tiered production-path validation | 10554 | 896 structures, 30,400 attempts | Passed: 30,281 successes, 119 recorded failures; all SDF/Zarr/Parquet/token joins audited |
+| Receipt-based restart | 10559 | Resubmit all four tier jobs after source reclaim | Passed: all 16 workers resumed without generation; zero new attempts |
+| Largest-molecule/fs2 validation | 10563 | 8 structures from production job 65, 8,000 attempts | Passed: 7,652 successes, 348 recorded failures; all four fs2 shards verified at YSU and reclaimed |
+| Complete largest-job decoder memory check | 10565 | Actual 7,404 structures from ranks 0–3 of job 65 | Passed: 8–9 decoder widths per GPU; zero sampled attempts |
+| Complete-index topology preservation | CPU | All 1,763,929 supplied structures, RDKit 2026.09.2 | Passed: zero SDF round-trip failures, zero new Qwen attempts |
+
+Success retains V22's parser/graph/finite-coordinate definition. No physical-geometry,
+energy, or conformer-uniqueness filter was applied. Failed attempts were recorded and
+were not topped up. All four-GPU outputs are qualification artifacts, separate from
+the final dataset.
+
+The V22 generation Slurm step took **468.424 seconds**, versus **466.419 seconds** for
+the original V22 step: approximately 0.43% slower, with exactly repeated results.
+These are matching timing scopes. The original 471.814-second complete cold wall
+also includes controller receipt verification, and its 486.391-second total includes
+metadata-cache preparation. The initial replay report's legacy cold-wall/ratio fields
+mixed those scopes; use the matched Slurm-step numbers here. Future replay reports
+explicitly record the step scope and matching reference.
+
+The intended request grouping worked on every tier:
+
+| Budget | Ligands/group | Attempts checked | Successes | Minimum free GPU memory |
+|---:|---:|---:|---:|---:|
+| 10 | 200 | 8,000 | 7,899 | 24.53% |
+| 100 | 20 | 8,000 | 7,992 | 28.47% |
+| 800 | 2 | 6,400 | 6,394 | 36.53% |
+| 1,000 | 2 | 8,000 | 7,996 | 33.90% |
+
+The separate largest-molecule panel reached 10.02% minimum free GPU memory; the
+complete job-65 decoder preflight reached 29.30%. Both exceed the 5% floor. The
+largest panel's 95.65% parser/graph success rate is lower than the historical random
+panel's 99.23%; it contains only eight extreme-size molecules and is not a new global
+acceptance estimate. Its failures were graph mismatches (304) and parse failures (44).
+
+A second comparison of the repeated tier runs (10549 versus 10554) found all 30,400
+seeds, token streams, statuses, and saved coordinate byte strings identical. Those
+repetitions are paired controls, not independent samples.
+
+## Problems caught and fixed
+
+- Zarr edge chunks were truncated rather than padded to the standard chunk shape;
+  standard Zarr readers now work. Chunk inventory validation also handles indices
+  `10.0` and above correctly.
+- All-success or all-failure Parquet shards could infer incompatible null column
+  types. Explicit schemas now allow combined dataset reads.
+- A launcher used fresh native caches and allowed FlashInfer to write to the default
+  account-home cache. Job 10547 was stopped during initialization, before sampling.
+  The launcher now reuses the qualified shared V22 cache tree, including FlashInfer
+  and Torch extensions.
+- Automatic topology drawings lost stereo on four pilot structures. CoordGen plus
+  exact stereo/atom-order round-trip checks fixed these. A full-index check of the
+  basic drawing strategy then found 219 additional edge cases: accidental assignment
+  of unspecified double bonds, macrocycle drawing reversals, and degenerate cage
+  layouts. Deterministic depiction fallbacks resolved all 219. The corrected complete
+  check passed all 1,763,929 structures in 570.443 seconds on eight CPU workers.
+  These operations affect topology-only 2D depictions, never generated 3D arrays.
+- Shard size estimates omitted SDF topology bytes. Estimates now include serialized
+  topology records, and sealing enforces the actual 1.5 GB on-disk maximum.
+- Slow SSH transfers exposed heavy TCP retransmission. Offload now uses four bounded
+  parallel rsync transfers with lossless zstd wire compression, while retaining
+  checksum verification, atomic publication, and returned receipts. Stored Zarr
+  arrays remain uncompressed FP32.
+
+The index, budgets, model weights, decoder, and pinned V22 generation implementation
+were not changed. No structures or stereo assignments were removed to make SDF
+writing succeed. The complete frozen index remains covered.
+
+## Staged resources and evidence
+
+Firebird checkout:
+
+```text
+/mnt/fs2/casf-chembl34/repos/casf-benchmark
+branch: codex/final-generation
+campaign: /mnt/fs2/casf-chembl34/final-generation/campaign
+runtime: /mnt/fs2/casf-chembl34/final-generation/runtime-v22
+staging receipt: /mnt/fs2/casf-chembl34/final-generation/STAGING_RECEIPT.json
+```
+
+The production campaign still contains 1,763,929 structures and 1,272,210,150 attempts,
+with `campaign.json` SHA256
+`abdd7f7e039db0896a474090c7f42e57b75c87184754c7a20cd1f4cb3fb90630`.
+The original model/decoder paths and full hashes remain in
+`deployment/final_generation/qwen_v22_8xb200.yaml`.
+
+Durable evidence root on YSU:
+
+```text
+/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final-qualification
+  v22-replay-20261130-a/REPLAY_REPORT.json
+  v22-replay-20261130-a/COMPARISON.json
+  v22-replay-20261130-a/TRANSFER_VERIFIED.json
+  chembl34-qwen-v22-qualification-20261130-c/qualification_audit.json
+  chembl34-qwen-v22-tail-20261130-a/qualification_audit.json
+  topology_preflight_all_v4.json
+  topology_preflight_all_v4_corrected.json
+  worker-reports-c-original/
+  worker-reports-c-resume/
+  worker-reports-tail/
+  worker-reports-memory65/
+```
+
+The historical replay backup was independently checked against every per-ligand NPZ
+checksum at YSU: 1,000 ligands and 1,000,000 attempts verified. The corrected tier run
+and tail run contain 20 sealed shards and 32,282,217 bytes in total. Their Firebird
+source copies were reclaimed only after verified YSU publication; durable payloads
+and receipts remain at the paths above. Earlier failed qualification artifacts are
+retained separately for diagnosis.
+
+Tests: **507 passed, 1 skipped, 2 known failures**. The two failures concern absent
+bundled dashboard SQLite assets and their tables, not generation. All 40 focused
+final-generation tests passed, including standard-Zarr reading, mixed Parquet shards,
+parallel transfer, stereo edge cases, frozen contracts, and source staging.
+
+## User's eight-GPU launch
+
+Use [the production runbook](final_qwen_generation_runbook.md). Before submission,
+restore a healthy eight-B200 node, ensure a reserved durable destination with at least
+1 TB free, and start its YSU pull loop. The most recent snapshot had approximately
+210 GiB free on fs1 and 490 GiB on fs2, but only 741 GiB on Weka. The SSH link was
+congested: single-stream 4 MiB probes took 43–57 seconds. Parallel compressed shard
+offload works, but should be monitored throughout generation and until fully drained.
+
+On Firebird, after starting the final-run pull loop on YSU:
+
+```bash
+cd /mnt/fs2/casf-chembl34/repos/casf-benchmark
+git pull --ff-only origin codex/final-generation
+unset CASF_MAX_LIGANDS_PER_WORKER CASF_PREFLIGHT_ONLY
+python3 scripts/b200_final_generation/submit.py \
+  --repo "$PWD" \
+  --campaign-root /mnt/fs2/casf-chembl34/final-generation/campaign \
+  --run-id chembl34-qwen-v22-v4-final
+```
+
+This is the user's launch command; it was not executed during qualification. It
+requests the unchanged eight-GPU production deployment and submits the 66-job array
+at `%1` concurrency. Reuse its run ID only for recovery, and finish with the runbook's
+complete coverage audit.

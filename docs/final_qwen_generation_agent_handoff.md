@@ -12,8 +12,9 @@ is part of the final dataset.
 You are authorized to stage files, add the minimal replay/qualification code, submit
 short four-B200 jobs, transfer their outputs, diagnose failures, and make and test
 local fixes. **Do not submit the 1.272-billion-attempt production campaign.** Stop
-after the qualification report and obtain explicit user approval before the main
-phase. Do not interfere with another Slurm job or bring a down node back into service.
+after the qualification report and hand the final launch procedure to the user, who
+will start the eight-GPU main phase. Do not interfere with another Slurm job or bring
+a down node back into service.
 
 The order is mandatory:
 
@@ -22,7 +23,7 @@ The order is mandatory:
 3. compare the complete replay with the frozen V22 result;
 4. run only the short tests needed to qualify the new campaign/storage/offload path;
 5. write a gate report and stop for user review;
-6. only after approval, perform a tiny eight-B200 smoke test and start production.
+6. hand over the eight-B200 smoke-test and production commands for the user to run.
 
 ## Source-control discipline
 
@@ -361,15 +362,15 @@ under durable YSU storage and commit only the small summary/pointers. Include:
 - tests run and exact pass/fail/skip counts;
 - every deviation, unresolved warning, and estimated production disk/runtime.
 
-The readiness decision is binary: `ready_for_user_approval` or `not_ready`, with
-reasons. Then stop and ask the user whether to launch production. A successful four-
-B200 replay is not authorization to start the main campaign.
+Report `four_gpu_validation_passed` or `not_ready`, with reasons and remaining
+eight-GPU hardware/storage prerequisites. Then hand the launch commands to the user.
+The user will start the main campaign.
 
-## Phase 5: production only after explicit approval
+## Phase 5: user's eight-GPU production launch
 
-After approval, wait until an eight-B200 node is healthy and idle. First run a tiny
-eight-rank smoke test through the unchanged production deployment to confirm task/GPU
-mapping and shared mounts. Do not use a four-GPU node for an eight-rank campaign and
+The user starts this phase when an eight-B200 node is healthy and idle. An optional
+tiny eight-rank smoke test through the unchanged production deployment can confirm
+task/GPU mapping and shared mounts. Do not use a four-GPU node for an eight-rank campaign and
 do not repartition the frozen production campaign.
 
 Before submission, verify again:
