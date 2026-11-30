@@ -452,11 +452,30 @@ class ShardWriter:
             from rdkit import Chem
         except ImportError as exc:
             raise StorageError("Production storage requires pyarrow and rdkit") from exc
-        attempts = pa.Table.from_pylist(self.attempt_rows)
+        # Inference makes all-success failure categories (and all-failure offsets)
+        # Arrow null columns, which cannot be combined with other shards later.
+        attempt_schema = pa.schema([
+            ("ligand_id", pa.string()), ("generator", pa.string()),
+            ("attempt_id", pa.uint16()), ("seed", pa.int64()),
+            ("status", pa.string()), ("failure_category", pa.string()),
+            ("expected_atom_count", pa.int32()), ("coordinate_offset", pa.int64()),
+            ("coordinate_count", pa.int32()), ("strict_rotatable_bonds", pa.int32()),
+            ("generation_budget", pa.int32()), ("job_id", pa.int32()), ("worker_rank", pa.int16()),
+        ])
+        ensemble_schema = pa.schema([
+            ("ligand_id", pa.string()), ("generator", pa.string()),
+            ("scheduled_attempts", pa.int32()), ("valid_conformers", pa.int32()),
+            ("invalid_conformers", pa.int32()), ("coordinate_start", pa.int64()),
+            ("coordinate_atom_rows", pa.int64()), ("expected_atom_count", pa.int32()),
+            ("strict_rotatable_bonds", pa.int32()), ("generation_budget", pa.int32()),
+            ("job_id", pa.int32()), ("worker_rank", pa.int16()),
+            ("generation_group_seconds", pa.float64()), ("decode_seconds", pa.float64()),
+        ])
+        attempts = pa.Table.from_pylist(self.attempt_rows, schema=attempt_schema)
         pq.write_table(attempts, root / "attempts.parquet", compression="zstd")
         failures = [row for row in self.attempt_rows if row["status"] == "failure"]
         pq.write_table(pa.Table.from_pylist(failures, schema=attempts.schema), root / "failures.parquet", compression="zstd")
-        pq.write_table(pa.Table.from_pylist(self.ensemble_rows), root / "ensembles.parquet", compression="zstd")
+        pq.write_table(pa.Table.from_pylist(self.ensemble_rows, schema=ensemble_schema), root / "ensembles.parquet", compression="zstd")
         coordinates = (
             np.concatenate(self.coordinate_blocks, axis=0)
             if self.coordinate_blocks

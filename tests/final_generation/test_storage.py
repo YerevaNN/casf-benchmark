@@ -53,6 +53,26 @@ def test_zarr_chunk_inventory_handles_double_digit_indices(tmp_path):
     assert validate_zarr_v2(path) == 45
 
 
+def test_success_and_failure_only_shards_share_readable_parquet_schemas(tmp_path):
+    import pyarrow.dataset as ds
+
+    shards = []
+    for index, status in enumerate(("ok", "parse_error")):
+        writer = ShardWriter(
+            run_id="schema-test", job_id=index, worker_rank=0,
+            spool_policies=_policies(tmp_path), target_shard_bytes=1_000_000,
+            maximum_shard_bytes=2_000_000, concurrent_writer_reserve=2_000_000, seed_base=1,
+        )
+        writer.add_ligand(ligand_id=f"lig-{index}", smiles="C", strict_rotatable_bonds=0,
+                          token_ids=[[1]], statuses=[status],
+                          coordinates=np.full((1, 1, 3), 0 if status == "ok" else np.nan, dtype=np.float32))
+        shards.append(Path(writer.close()[0]["path"]))
+    for table in ("attempts.parquet", "ensembles.parquet", "failures.parquet"):
+        paths = [str(shard / table) for shard in shards]
+        assert pq.read_schema(paths[0]) == pq.read_schema(paths[1])
+        assert ds.dataset(paths, format="parquet").to_table().num_rows == (1 if table == "failures.parquet" else 2)
+
+
 def test_hybrid_shard_round_trip_and_resume(tmp_path):
     policies = _policies(tmp_path)
     writer = ShardWriter(
