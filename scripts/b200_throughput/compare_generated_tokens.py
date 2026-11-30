@@ -18,18 +18,34 @@ def equal_sequences(left, right):
                               right['offsets'][:-1], right['offsets'][1:])])
 
 
-def load_checked(path):
+def load_checked(path, include_coordinates=False):
     receipt = json.loads(path.with_suffix('.json').read_text())
     if sha256(path) != receipt['sha256'] or receipt['attempts'] != 1000:
         raise ValueError('Saved attempt checksum/coverage changed: ' + str(path))
     with np.load(path, allow_pickle=False) as data:
-        arrays = {key: data[key].copy() for key in ['ids', 'offsets', 'status', 'attempt_index', 'seeds']}
+        keys = ['ids', 'offsets', 'status', 'attempt_index', 'seeds']
+        arrays = {key: data[key].copy() for key in keys + (['coordinates'] if include_coordinates else [])}
     if (arrays['attempt_index'].tolist() != list(range(1000))
             or len(arrays['offsets']) != 1001 or len(arrays['status']) != 1000
             or arrays['offsets'][0] != 0 or arrays['offsets'][-1] != len(arrays['ids'])
             or np.any(np.diff(arrays['offsets']) < 0)):
         raise ValueError('Saved attempt layout changed: ' + str(path))
     return arrays
+
+
+def coordinate_comparison(left, right, same_tokens):
+    a, b = left['coordinates'], right['coordinates']
+    if (a.shape != b.shape or a.ndim != 3 or a.shape[-1] != 3
+            or a.shape[0] != len(same_tokens) or a.dtype != np.float32 or b.dtype != np.float32):
+        raise ValueError('Paired coordinate shape changed')
+    valid = same_tokens & (left['status'] == 'ok') & (right['status'] == 'ok')
+    a, b = a[valid], b[valid]
+    if not np.isfinite(a).all() or not np.isfinite(b).all():
+        raise ValueError('Saved valid conformer contains nonfinite coordinates')
+    exact = np.all(a.view(np.uint32) == b.view(np.uint32), axis=(1, 2))
+    return {'paired_valid_identical_token_streams': int(valid.sum()),
+            'bitwise_equal_coordinate_streams': int(exact.sum()),
+            'max_coordinate_difference_on_identical_tokens': float(np.abs(a - b).max(initial=0.))}
 
 
 def main():
@@ -44,7 +60,7 @@ def main():
 
     def checked(path):
         nonlocal read_bytes
-        arrays = load_checked(path)
+        arrays = load_checked(path, include_coordinates=config.get('compare_coordinates_on_identical_tokens', False))
         # Checksum plus NPZ reads are bounded by two complete file reads.
         read_bytes += 2 * path.stat().st_size
         if read_limit:
@@ -54,6 +70,8 @@ def main():
         totals = {'attempts': 0, 'identical_token_sequences': 0, 'different_token_sequences': 0,
                   'status_mismatches': 0, 'status_mismatches_with_identical_tokens': 0}
         examples = []
+        coordinates = {'paired_valid_identical_token_streams': 0, 'bitwise_equal_coordinate_streams': 0,
+                       'max_coordinate_difference_on_identical_tokens': 0.}
         for rank in range(4):
             for row in rows[rank::4]:
                 ligand = row['topology_id']
@@ -71,12 +89,20 @@ def main():
                 totals['different_token_sequences'] += int((~same).sum())
                 totals['status_mismatches'] += int(status_changed.sum())
                 totals['status_mismatches_with_identical_tokens'] += int((status_changed & same).sum())
+                if config.get('compare_coordinates_on_identical_tokens', False):
+                    paired = coordinate_comparison(left, right, same)
+                    for key in ['paired_valid_identical_token_streams', 'bitwise_equal_coordinate_streams']:
+                        coordinates[key] += paired[key]
+                    key = 'max_coordinate_difference_on_identical_tokens'
+                    coordinates[key] = max(coordinates[key], paired[key])
                 if len(examples) < 10 and not same.all():
                     examples.append({'topology_id': ligand,
                         'first_different_attempts': np.flatnonzero(~same)[:10].tolist()})
         if totals['attempts'] != 1000000:
             raise ValueError('Token comparison lost attempt coverage')
-        results.append({'candidate': candidate, **totals, 'examples': examples})
+        results.append({'candidate': candidate, **totals, 'examples': examples,
+                        **({'coordinates_on_identical_tokens': coordinates}
+                           if config.get('compare_coordinates_on_identical_tokens', False) else {})})
         atomic_json(Path(config['output']), {'reference': reference, 'comparisons': results,
             'state': 'running', 'new_qwen_attempts': 0,
             'note': 'Changed schedules may change sampled tokens. Decoder loss must compare the same codes.'})
