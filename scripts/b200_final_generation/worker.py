@@ -178,6 +178,7 @@ def run_worker(
     job_id: int,
     control_root: Path,
     max_ligands_per_worker: int | None = None,
+    preflight_only: bool = False,
 ) -> dict[str, Any]:
     deployment = _load_yaml(deployment_path)
     generation = deployment["generation"]
@@ -197,7 +198,7 @@ def run_worker(
     resolved = json.loads(resolved_config_path.read_text(encoding="utf-8"))
     if resolved.get("production_v22_source_commit") != deployment["v22"]["source_commit"]:
         raise ValueError("Resolved runtime does not identify the pinned V22 source")
-    if rank == 0:
+    if rank == 0 and not preflight_only:
         run_manifest = {
             "format_version": 1,
             "run_id": run_id,
@@ -295,6 +296,12 @@ def run_worker(
     decoder = OptimizedDecoder(resolved)
     memory = DeviceMemory(resolved.get("memory_monitor_backend", "nvml"))
     memory.start()
+    if preflight_only:
+        _atomic_json(worker_root / "PREFLIGHT_INPUT.json", {
+            "run_id": run_id, "job_id": job_id, "worker_rank": rank, "hardware": identity,
+            "source_commit": os.environ.get("CASF_SOURCE_COMMIT"), "new_qwen_attempts": 0,
+            "decoder_width_counts": dict(Counter((len(top.tokens) + 7) // 8 * 8 for top in tops)),
+        })
     decoder.prepare(tops, int(resolved["decoder_chunk"]), bool(resolved["decoder_graph"]))
     stream = torch.cuda.Stream()
     with torch.cuda.stream(stream):
@@ -310,6 +317,17 @@ def run_worker(
         raise RuntimeError("Missing V22 engine memory coverage")
     preflight["minimum_free_vram_fraction"] = min(minimum, child_minimum[0])
     engine.reset_prefix_cache()
+
+    if preflight_only:
+        minimum_free = min(memory.stop(), *engine.model.collective_rpc("throughput_finish_memory"))
+        if minimum_free < float(resolved["minimum_free_vram_fraction"]):
+            raise RuntimeError("Decoder memory preflight crossed the free-VRAM floor")
+        report = {"state": "preflight_complete", "run_id": run_id, "job_id": job_id,
+                  "worker_rank": rank, "hardware": identity, "ligands": len(tops),
+                  "new_qwen_attempts": 0, "minimum_free_vram_fraction": minimum_free,
+                  "decoder_preflight": preflight}
+        _atomic_json(worker_root / "PREFLIGHT_COMPLETE.json", report)
+        return report
 
     storage = deployment["storage"]
     writer = ShardWriter(
@@ -469,6 +487,7 @@ def main() -> None:
     parser.add_argument("--job-id", type=int, required=True)
     parser.add_argument("--control-root", type=Path, required=True)
     parser.add_argument("--max-ligands-per-worker", type=int)
+    parser.add_argument("--preflight-only", action="store_true")
     args = parser.parse_args()
     report = run_worker(
         deployment_path=args.deployment,
@@ -478,6 +497,7 @@ def main() -> None:
         job_id=args.job_id,
         control_root=args.control_root,
         max_ligands_per_worker=args.max_ligands_per_worker,
+        preflight_only=args.preflight_only,
     )
     print(json.dumps(report, indent=2, sort_keys=True), flush=True)
 

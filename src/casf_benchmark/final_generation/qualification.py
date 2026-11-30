@@ -56,7 +56,7 @@ def validate_rows(rows: list[dict[str, str]]) -> None:
 
 
 def derive(parent_root: Path, production_config: Path, output: Path, *, fs2_first: bool = False,
-           tail_panel: bool = False) -> dict:
+           tail_panel: bool = False, full_job: int | None = None) -> dict:
     if file_sha256(parent_root / "campaign.json") != PARENT_SHA256:
         raise ValueError("Wrong frozen parent campaign")
     if output.exists() and any(output.iterdir()):
@@ -67,7 +67,9 @@ def derive(parent_root: Path, production_config: Path, output: Path, *, fs2_firs
         raise ValueError("Expected unchanged eight-B200 production configuration")
     (output / "jobs").mkdir(parents=True)
     summaries = []
-    panel = ((65, 2),) if tail_panel else PANEL
+    if tail_panel and full_job is not None:
+        raise ValueError("Choose either a tail panel or one complete job")
+    panel = ((full_job, None),) if full_job is not None else ((65, 2),) if tail_panel else PANEL
     for new_job, (source_job, per_rank) in enumerate(panel):
         source = parent["jobs"][source_job]
         source_path = parent_root / source["path"]
@@ -81,7 +83,8 @@ def derive(parent_root: Path, production_config: Path, output: Path, *, fs2_firs
         for rank in range(4):
             candidates = sorted((r for r in source_rows if int(r["worker_rank"]) == rank), key=lambda r: int(r["rank_sequence"]))
             # Cover the size range rather than only the smallest ligand prefix.
-            indices = [i * (len(candidates) - 1) // (per_rank - 1) for i in range(per_rank)]
+            indices = (range(len(candidates)) if per_rank is None else
+                       [i * (len(candidates) - 1) // (per_rank - 1) for i in range(per_rank)])
             for sequence, index in enumerate(indices):
                 original = candidates[index]
                 selected.append({**original,
@@ -126,9 +129,10 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--fs2-first", action="store_true")
     parser.add_argument("--tail-panel", action="store_true", help="Eight ligands spanning the largest 1,000-attempt production job")
+    parser.add_argument("--full-job", type=int, help="Copy ranks 0..3 of one whole job for a zero-generation decoder memory preflight")
     args = parser.parse_args()
     print(json.dumps(derive(args.parent_root.resolve(), args.production_config.resolve(), args.output.resolve(),
-                           fs2_first=args.fs2_first, tail_panel=args.tail_panel), indent=2))
+                           fs2_first=args.fs2_first, tail_panel=args.tail_panel, full_job=args.full_job), indent=2))
 
 
 if __name__ == "__main__":

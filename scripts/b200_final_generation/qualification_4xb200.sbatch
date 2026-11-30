@@ -19,6 +19,10 @@ campaign_root="${CASF_CAMPAIGN_ROOT:?set CASF_CAMPAIGN_ROOT}"
 export CASF_QWEN_PYTHON=/mnt/fs2/casf-chembl34/node-runtime/b200-4c/envs/qwen-vllm/bin/python
 export CASF_SOURCE_COMMIT="$(git -C "${repo_root}" rev-parse HEAD)"
 source "${repo_root}/scripts/b200_final_generation/firebird_env.sh"
+extra_args=()
+if [[ "${CASF_PREFLIGHT_ONLY:-0}" == 1 ]]; then
+  extra_args+=(--preflight-only)
+fi
 env -u SLURM_TRES_PER_TASK \
   srun --ntasks=4 --gpus-per-task=1 --gpu-bind=single:1 \
     --distribution=block:block --cpu-bind=cores --cpus-per-task=16 --kill-on-bad-exit=1 \
@@ -27,4 +31,4 @@ env -u SLURM_TRES_PER_TASK \
     --resolved-config /mnt/fs2/casf-chembl34/final-generation/runtime-v22/resolved-production.json \
     --campaign-root "${campaign_root}" --run-id "${CASF_RUN_ID:?set CASF_RUN_ID}" \
     --job-id "${SLURM_ARRAY_TASK_ID}" \
-    --control-root /mnt/fs2/casf-chembl34/final-generation/control
+    --control-root /mnt/fs2/casf-chembl34/final-generation/control "${extra_args[@]}"
