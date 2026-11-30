@@ -211,9 +211,8 @@ class VLLM:
         os.environ['THROUGHPUT_MEMORY_MONITOR_BACKEND'] = config.get('memory_monitor_backend', 'cuda')
         os.environ['THROUGHPUT_SKIP_EMPTY_GUMBEL_TILES'] = '1' if config.get('skip_empty_gumbel_tiles') else '0'
         os.environ['THROUGHPUT_FAST_DECODE_ALLOCATION'] = '1' if config.get('fast_decode_allocation') else '0'
-        if config.get('fast_decode_allocation') and (
-                not config.get('vllm_multiprocessing') or config.get('enable_prefix_caching', True)):
-            raise ValueError('Fast allocation requires a separate engine with prefix caching disabled')
+        if config.get('fast_decode_allocation') and not config.get('vllm_multiprocessing'):
+            raise ValueError('Fast allocation requires a separately verified engine worker')
         if config.get('skip_empty_gumbel_tiles') and not config.get('vllm_multiprocessing'):
             raise RuntimeError('Empty-tile sampler requires a separately verified engine worker')
         from immutable_import_cache import during_engine_import

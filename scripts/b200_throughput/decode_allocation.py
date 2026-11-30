@@ -16,25 +16,42 @@ _counts = {'fast_calls': 0, 'native_calls': 0, 'managers': 0}
 
 def configure(manager):
     from vllm.v1.core.kv_cache_manager import KVCacheManager
-    from vllm.v1.core.kv_cache_coordinator import KVCacheCoordinatorNoPrefixCache
+    from vllm.v1.core.kv_cache_coordinator import KVCacheCoordinatorNoPrefixCache, UnitaryKVCacheCoordinator
     from vllm.v1.core.single_type_kv_cache_manager import FullAttentionManager
     from vllm.v1.kv_cache_interface import FullAttentionSpec
     parts = manager.coordinator.single_type_managers
     if (type(manager) is not KVCacheManager
-            or manager.enable_caching or manager.use_eagle or manager.enable_kv_cache_events
+            or manager.use_eagle or manager.enable_kv_cache_events
             or manager.log_stats or manager.metrics_collector is not None
             or manager.retained_hit_group_ids or len(parts) != 1
-            or type(manager.coordinator) is not KVCacheCoordinatorNoPrefixCache
+            or type(manager.coordinator) is not (UnitaryKVCacheCoordinator if manager.enable_caching else KVCacheCoordinatorNoPrefixCache)
             or type(parts[0]) is not FullAttentionManager
             or type(parts[0].kv_cache_spec) is not FullAttentionSpec
             or parts[0].kv_cache_spec.sliding_window is not None
             or parts[0].kv_cache_spec.attention_chunk_size is not None
             or parts[0].dcp_world_size != 1 or parts[0].pcp_world_size != 1
-            or parts[0].enable_caching or parts[0]._partial_hit_reqs):
-        raise ValueError('Fast allocation requires one uncached, non-sharded full-attention group')
+            or parts[0].enable_caching != manager.enable_caching
+            or (manager.enable_caching and parts[0].block_size != manager.block_pool.hash_block_size)
+            or parts[0]._partial_hit_reqs):
+        raise ValueError('Prototype requires one non-sharded full-attention group and whole-block prefix hashes')
     manager._throughput_full_attention = parts[0]
     _counts['managers'] += 1
     return parts[0]
+
+
+
+def prefix_state_unchanged(manager, request, part, computed, count):
+    if not manager.enable_caching:
+        return True
+    block_size = part.block_size
+    end = computed + count - 1
+    # Keep cache publication and all boundary/partial-hit work native.
+    if (computed // block_size != end // block_size
+            or request.request_id in part._partial_hit_reqs
+            or part.num_cached_block.get(request.request_id, 0) < min(
+                computed + count, request.num_tokens) // block_size):
+        return False
+    return part.req_to_blocks[request.request_id][end // block_size].ref_cnt == 1
 
 
 def allocate_slots(self, request, num_new_tokens, num_new_computed_tokens=0,
@@ -62,9 +79,10 @@ def allocate_slots(self, request, num_new_tokens, num_new_computed_tokens=0,
             and new_computed_blocks is None
             and computed + num_new_tokens <= self.max_model_len
             and computed + num_new_tokens <= part.block_size * len(
-                part.req_to_blocks.get(request.request_id, ()))):
+                part.req_to_blocks.get(request.request_id, ()))
+            and prefix_state_unchanged(self, request, part, computed, num_new_tokens)):
         # Exact FullAttentionSpec never evicts sliding-window blocks. With
-        # prefix caching off and sufficient owned slots, native allocation
+        # guarded whole-block prefix state and sufficient owned slots, native allocation
         # changes neither blocks, refcounts, hashes nor any request state.
         _counts['fast_calls'] += 1
         return self.empty_kv_cache_blocks

@@ -88,8 +88,6 @@ def main():
     for variant in config['engine_variants']:
         name = variant['name']
         settings = {**best['resolved_scheduler'], **variant['settings']}
-        if settings.get('fast_decode_allocation') and settings.get('enable_prefix_caching', True):
-            raise ValueError('Fast allocation requires prefix caching disabled')
         experiment = {'name': name, 'decoder': best['decoder']['name'],
             'ligand_group_size': variant.get('ligand_group_size', best['experiment']['ligand_group_size']),
             'overlap': variant.get('overlap', False),

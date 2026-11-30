@@ -38,7 +38,7 @@ def test_only_complete_repeatability_gates_can_start_full_runs(tmp_path, monkeyp
     native_control = host_bundle and metadata_cache and queue_size is None
     if native_control:
         config['same_engine_native_allocation'] = True
-        config['engine_variants'][0]['settings'].update(fast_decode_allocation=True, enable_prefix_caching=False,
+        config['engine_variants'][0]['settings'].update(fast_decode_allocation=True, enable_prefix_caching=True,
                                                       preflight_decoder_memory=True)
     if queue_size is not None:
         config['engine_variants'][0]['ligand_group_size'] = queue_size

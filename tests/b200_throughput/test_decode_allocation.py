@@ -29,7 +29,7 @@ def test_only_owned_ordinary_decode_slots_can_bypass_native_allocation(monkeypat
     blocks = [object(), object()]
     part = SimpleNamespace(block_size=16, req_to_blocks={'r': blocks})
     empty = object()
-    manager = SimpleNamespace(_throughput_full_attention=part, max_model_len=64,
+    manager = SimpleNamespace(enable_caching=False, _throughput_full_attention=part, max_model_len=64,
                               empty_kv_cache_blocks=empty)
     request = SimpleNamespace(request_id='r', status='running',
                               num_computed_tokens=20, num_prompt_tokens=8)
@@ -79,3 +79,37 @@ def test_only_owned_ordinary_decode_slots_can_bypass_native_allocation(monkeypat
                  'full_sequence_must_fit', 'reserved_blocks', 'has_scheduled_reqs', 'skip_zeroing_group_ids']
         assert args[3:] == tuple(kwargs.get(name, default) for name, default in zip(names, defaults))
         assert decode_allocation.info()['native_calls'] == 1
+
+
+@pytest.mark.parametrize('case', ['owned', 'shared', 'publication', 'partial_hit',
+                                  'multi_block', 'boundary_owned', 'boundary_publication'])
+def test_prefix_cache_publication_and_shared_writes_use_native_allocation(monkeypatch, case):
+    blocks = [SimpleNamespace(ref_cnt=1), SimpleNamespace(ref_cnt=1)]
+    part = SimpleNamespace(block_size=16, req_to_blocks={'r': blocks},
+                           num_cached_block={'r': 1}, _partial_hit_reqs={})
+    empty, native_result = object(), object()
+    manager = SimpleNamespace(enable_caching=True, _throughput_full_attention=part,
+                              max_model_len=64, empty_kv_cache_blocks=empty)
+    request = SimpleNamespace(request_id='r', status='running', num_tokens=21,
+                              num_computed_tokens=20, num_prompt_tokens=8)
+    count = 1
+    if case == 'shared': blocks[1].ref_cnt = 2
+    if case == 'publication': part.num_cached_block['r'] = 0
+    if case == 'partial_hit': part._partial_hit_reqs['r'] = True
+    if case in ['multi_block', 'boundary_owned', 'boundary_publication']:
+        request.num_computed_tokens = 31
+        request.num_tokens = 33
+        part.num_cached_block['r'] = 2
+    if case == 'multi_block': count = 2
+    if case == 'boundary_publication': part.num_cached_block['r'] = 1
+    observed = []
+    monkeypatch.setattr(decode_allocation, '_running', 'running')
+    monkeypatch.setattr(decode_allocation, '_enabled', True)
+    monkeypatch.setattr(decode_allocation, '_counts', {'fast_calls': 0, 'native_calls': 0, 'managers': 1})
+    monkeypatch.setattr(decode_allocation, '_native_allocate', lambda *args: (observed.append(args), native_result)[1])
+    result = decode_allocation.allocate_slots(manager, request, count)
+    if case in ['owned', 'boundary_owned']:
+        assert result is empty and not observed
+    else:
+        assert result is native_result and len(observed) == 1
+    assert part.req_to_blocks['r'] is blocks
