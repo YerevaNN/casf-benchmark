@@ -83,6 +83,18 @@ def test_offload_receipt_preserves_completion_after_local_reclaim(tmp_path):
     )
     assert completed_ligands(policies, run_id="run-1", job_id=2, worker_rank=0) == {"a", "b"}
 
+    writer = ShardWriter(
+        run_id="run-1",
+        job_id=2,
+        worker_rank=0,
+        spool_policies=policies,
+        target_shard_bytes=1_000,
+        maximum_shard_bytes=2_000,
+        concurrent_writer_reserve=2_000,
+        seed_base=1,
+    )
+    assert writer.sequence == 1
+
 
 def test_reclaim_requires_matching_verified_receipt(tmp_path):
     policies = _policies(tmp_path)

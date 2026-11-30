@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
+import re
 import shutil
 import tempfile
 import time
@@ -31,12 +33,22 @@ class SpoolPolicy:
     name: str
     path: Path
     minimum_free_bytes: int
+    mount_point: Path | None = None
 
     def validate(self) -> None:
         if not self.name or self.minimum_free_bytes < 0:
             raise StorageError("Spool name and minimum free bytes must be valid")
         if not self.path.is_absolute():
             raise StorageError(f"Spool path must be absolute: {self.path}")
+        if self.mount_point is not None:
+            if not self.mount_point.is_absolute() or not os.path.ismount(self.mount_point):
+                raise StorageError(f"Required spool mount is unavailable: {self.mount_point}")
+            try:
+                self.path.relative_to(self.mount_point)
+            except ValueError as exc:
+                raise StorageError(
+                    f"Spool path {self.path} is outside required mount {self.mount_point}"
+                ) from exc
 
 
 def file_sha256(path: Path) -> str:
@@ -161,6 +173,35 @@ def read_zarr_v2(path: Path) -> np.ndarray:
     return result
 
 
+def validate_zarr_v2(path: Path) -> int:
+    """Validate coordinate chunks without allocating the complete shard."""
+    metadata = json.loads((path / ".zarray").read_text(encoding="utf-8"))
+    shape = tuple(int(value) for value in metadata.get("shape", ()))
+    chunks = tuple(int(value) for value in metadata.get("chunks", ()))
+    if (
+        metadata.get("zarr_format") != 2
+        or metadata.get("dtype") != "<f4"
+        or metadata.get("compressor") is not None
+        or len(shape) != 2
+        or shape[1] != 3
+        or len(chunks) != 2
+        or chunks[1] != 3
+    ):
+        raise StorageError(f"Unexpected coordinate store layout in {path}")
+    expected_chunks = math.ceil(shape[0] / chunks[0]) if shape[0] else 0
+    observed = sorted(child.name for child in path.glob("*.0"))
+    if observed != [f"{index}.0" for index in range(expected_chunks)]:
+        raise StorageError(f"Coordinate chunk inventory mismatch in {path}")
+    for index, begin in enumerate(range(0, shape[0], chunks[0])):
+        raw = (path / f"{index}.0").read_bytes()
+        rows = min(chunks[0], shape[0] - begin)
+        if len(raw) != rows * 3 * np.dtype("<f4").itemsize:
+            raise StorageError(f"Truncated coordinate chunk {index} in {path}")
+        if not np.isfinite(np.frombuffer(raw, dtype="<f4")).all():
+            raise StorageError(f"Non-finite coordinate chunk {index} in {path}")
+    return shape[0]
+
+
 def _token_audit_selected(ligand_id: str, attempt_id: int, modulus: int) -> bool:
     if modulus < 1:
         return False
@@ -207,17 +248,23 @@ class ShardWriter:
 
     def _next_sequence(self) -> int:
         prefix = f"shard_j{self.job_id:04d}_r{self.worker_rank:02d}_"
+        pattern = re.compile(rf"^\.?{re.escape(prefix)}(\d+)(?:\.partial)?(?:\.reclaiming)?$")
         values = []
         for policy in self.policies:
-            root = self._run_root(policy) / "shards"
-            if root.is_dir():
-                for path in root.glob(prefix + "*"):
-                    if path.name.endswith(".partial"):
-                        continue
-                    try:
-                        values.append(int(path.name.rsplit("_", 1)[1]))
-                    except ValueError:
-                        continue
+            dataset = self._run_root(policy)
+            shards = dataset / "shards"
+            if shards.is_dir():
+                for path in shards.iterdir():
+                    match = pattern.match(path.name)
+                    if match:
+                        values.append(int(match.group(1)))
+            for evidence_root in (dataset / "offload_receipts", dataset / "reclaimed"):
+                if not evidence_root.is_dir():
+                    continue
+                for path in evidence_root.glob(prefix + "*.json"):
+                    match = re.match(rf"^{re.escape(prefix)}(\d+)\.json$", path.name)
+                    if match:
+                        values.append(int(match.group(1)))
         return max(values, default=-1) + 1
 
     def _reset(self) -> None:
@@ -251,7 +298,20 @@ class ShardWriter:
         if attempts < 1 or len(statuses) != attempts or xyz.ndim != 3 or xyz.shape[0] != attempts or xyz.shape[2] != 3:
             raise StorageError(f"Incomplete outputs for {ligand_id}")
         atom_count = int(xyz.shape[1])
-        estimated = attempts * 96 + sum(len(row) * 4 for row in token_ids if row) + xyz.nbytes
+        captured_token_bytes = sum(
+            len(ids) * 4
+            for attempt_id, (ids, status) in enumerate(zip(token_ids, statuses))
+            if status != "ok"
+            or not np.isfinite(xyz[attempt_id]).all()
+            or _token_audit_selected(ligand_id, attempt_id, self.token_audit_modulus)
+        )
+        successful_coordinates = sum(
+            int(status == "ok" and np.isfinite(xyz[attempt_id]).all())
+            for attempt_id, status in enumerate(statuses)
+        )
+        estimated = int(
+            attempts * 96 + captured_token_bytes + successful_coordinates * atom_count * 12
+        )
         sealed = []
         if not self.empty and self.estimated_bytes + estimated > self.target:
             sealed.append(self.seal())
@@ -423,7 +483,18 @@ class ShardWriter:
             ids=np.asarray(self.token_values, dtype=np.int32),
             offsets=np.asarray(self.token_offsets, dtype=np.int64),
         )
-        pq.write_table(pa.Table.from_pylist(self.token_rows), tokens / "index.parquet", compression="zstd")
+        token_schema = pa.schema(
+            [
+                ("ligand_id", pa.string()),
+                ("attempt_id", pa.uint16()),
+                ("reason", pa.string()),
+            ]
+        )
+        pq.write_table(
+            pa.Table.from_pylist(self.token_rows, schema=token_schema),
+            tokens / "index.parquet",
+            compression="zstd",
+        )
         _atomic_json(
             root / "production_layout.json",
             {
@@ -464,8 +535,8 @@ def validate_shard(path: Path) -> dict[str, Any]:
     metadata = json.loads((path / "shard.json").read_text(encoding="utf-8"))
     if metadata.get("state") != "sealed" or int(metadata.get("format_version", 0)) != FORMAT_VERSION:
         raise StorageError(f"Invalid shard state in {path}")
-    coordinates = read_zarr_v2(path / "coordinates.zarr")
-    if len(coordinates) != int(metadata["coordinate_atom_rows"]) or not np.isfinite(coordinates).all():
+    coordinate_rows = validate_zarr_v2(path / "coordinates.zarr")
+    if coordinate_rows != int(metadata["coordinate_atom_rows"]):
         raise StorageError(f"Invalid coordinate payload in {path}")
     if int(metadata["successes"]) + int(metadata["failures"]) != int(metadata["attempts"]):
         raise StorageError(f"Attempt totals disagree in {path}")

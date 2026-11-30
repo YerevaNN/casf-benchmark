@@ -113,6 +113,39 @@ def _publish_remote_receipt(
     )
 
 
+def _pull_run_manifest(
+    *,
+    host: str,
+    remote_run_root: Path,
+    dataset: Path,
+    identity_file: Path,
+) -> None:
+    remote = remote_run_root / "generated_dataset" / "run_manifest.json"
+    exists = subprocess.run(
+        [*_ssh_base(identity_file), host, f"test -f {shlex.quote(str(remote))}"],
+        check=False,
+    )
+    if exists.returncode != 0:
+        return
+    temporary = dataset / ".run_manifest.json.partial"
+    subprocess.run(
+        [
+            "rsync",
+            "-a",
+            "--partial",
+            "-e",
+            _rsync_shell(identity_file),
+            f"{host}:{remote}",
+            str(temporary),
+        ],
+        check=True,
+    )
+    final = dataset / "run_manifest.json"
+    if final.is_file() and file_sha256(final) != file_sha256(temporary):
+        raise TransferError("Run manifests differ between Firebird spools or transfer passes")
+    os.replace(temporary, final)
+
+
 def pull_once(
     *,
     host: str,
@@ -136,6 +169,12 @@ def pull_once(
     copied_bytes = 0
     for remote_spool in remote_spools:
         remote_run_root = Path(remote_spool) / run_id
+        _pull_run_manifest(
+            host=host,
+            remote_run_root=remote_run_root,
+            dataset=dataset,
+            identity_file=identity_file,
+        )
         for remote in _remote_shards(
             host=host,
             remote_spool=remote_spool,

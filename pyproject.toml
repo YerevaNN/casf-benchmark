@@ -15,13 +15,16 @@ dependencies = [
 dashboard = [
     "streamlit>=1.42.0",
 ]
+production = [
+    "pyarrow>=25.0.0",
+]
 analysis = [
     "casf-benchmark[dashboard]",
     "posebusters>=0.4.0",
     "matplotlib>=3.8.0",
 ]
 dev = [
-    "casf-benchmark[analysis]",
+    "casf-benchmark[analysis,production]",
     "pytest>=8.0.0",
 ]
 
