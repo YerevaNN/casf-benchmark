@@ -18,6 +18,7 @@ while [[ ! -e "${log_root}/STOP_PULL" ]]; do
     --remote-spool /mnt/fs2/casf-chembl34/final-generation/spool \
     --run-id "${run_id}" --destination-root "${destination}" \
     --parallel-transfers "${CASF_OFFLOAD_PARALLEL_TRANSFERS:-4}" \
+    --minimum-destination-free-bytes "${CASF_OFFLOAD_MINIMUM_FREE_BYTES:-32000000000}" \
     --identity-file "${identity_file}" >>"${log_root}/pull.log" 2>&1; then
     sleep 60
   else

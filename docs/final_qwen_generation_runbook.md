@@ -196,6 +196,13 @@ Zarr arrays remain uncompressed FP32. Set `CASF_OFFLOAD_PARALLEL_TRANSFERS` to c
 the stream limit. Verify link throughput and destination free space before the main
 run, since Firebird generation can outpace a congested SSH connection.
 
+The pull command also checks destination headroom before each transfer pass and
+before each new shard. `CASF_OFFLOAD_MINIMUM_FREE_BYTES` defaults to 32 GB, which
+includes headroom for four concurrent shards of at most 1.5 GB each. When below this
+floor, copying is deferred and the loop retries; no source receipt or deletion is
+authorized for an unverified shard. This last-resort floor is not the campaign's 1 TB
+capacity reserve. Other users can still consume shared space after a check.
+
 ## Prepare the campaign
 
 The published campaign above is already complete. To reproduce it, use the pinned

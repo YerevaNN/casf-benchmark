@@ -155,12 +155,15 @@ def pull_once(
     destination_root: Path,
     identity_file: Path,
     parallel_transfers: int = 4,
+    minimum_destination_free_bytes: int = 0,
 ) -> dict[str, Any]:
     """Copy every currently sealed shard and return durable source receipts."""
     if not host or not run_id or not remote_spools:
         raise TransferError("Host, run ID, and at least one remote spool are required")
     if parallel_transfers < 1:
         raise TransferError("Parallel transfer count must be positive")
+    if minimum_destination_free_bytes < 0:
+        raise TransferError("Destination free-space floor must be nonnegative")
     if not identity_file.is_file():
         raise TransferError(f"SSH identity is missing: {identity_file}")
     destination_root = Path(destination_root).resolve()
@@ -169,6 +172,16 @@ def pull_once(
     local_receipts = dataset / "offload_receipts"
     shards_root.mkdir(parents=True, exist_ok=True)
     local_receipts.mkdir(parents=True, exist_ok=True)
+
+    def check_destination_space() -> None:
+        free = shutil.disk_usage(dataset).free
+        if free < minimum_destination_free_bytes:
+            raise TransferError(
+                f"Destination has {free} free bytes; requires "
+                f"{minimum_destination_free_bytes}. Copy deferred; source shards retained."
+            )
+
+    check_destination_space()
     began = time.monotonic()
     pending = []
     for remote_spool in remote_spools:
@@ -196,6 +209,10 @@ def pull_once(
         partial = shards_root / f".{shard_id}.partial"
         copied = not final.exists()
         if copied:
+            # Recheck between shards: other users can fill the shared destination
+            # during a long transfer pass. The configured floor must also cover
+            # all concurrent in-flight shards (at most 1.5 GB each in production).
+            check_destination_space()
             partial.mkdir(exist_ok=True)
             subprocess.run(
                 ["rsync", "-a", "--compress", "--compress-choice=zstd",
@@ -241,6 +258,8 @@ def pull_once(
         "wall_seconds": time.monotonic() - began,
         "parallel_transfers": parallel_transfers,
         "wire_compression": "zstd",
+        "minimum_destination_free_bytes": minimum_destination_free_bytes,
+        "destination_free_bytes": shutil.disk_usage(dataset).free,
     }
 
 
@@ -300,6 +319,7 @@ def main() -> None:
     pull.add_argument("--destination-root", type=Path, required=True)
     pull.add_argument("--identity-file", type=Path, required=True)
     pull.add_argument("--parallel-transfers", type=int, default=4)
+    pull.add_argument("--minimum-destination-free-bytes", type=int, default=32_000_000_000)
     reclaim = subparsers.add_parser("reclaim")
     reclaim.add_argument("--run-id", required=True)
     reclaim.add_argument("--spool", action="append", required=True, help="NAME:ABSOLUTE_PATH")
@@ -312,6 +332,7 @@ def main() -> None:
             destination_root=args.destination_root,
             identity_file=args.identity_file,
             parallel_transfers=args.parallel_transfers,
+            minimum_destination_free_bytes=args.minimum_destination_free_bytes,
         )
     else:
         policies = []

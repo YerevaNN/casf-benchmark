@@ -171,3 +171,16 @@ The latest destination snapshot during this launch had only about 673 GiB free o
 YSU, and was decreasing because of other filesystem users. This first, 10-attempt
 tier is bounded and fits; restore the runbook's 1 TB destination reserve before
 queuing the remaining campaign. No production output existed at submission.
+
+The user subsequently delegated submission of the remaining 65 jobs, continuous
+monitoring, failure recovery, and final completion to the agent after job 0 passes.
+Completion still means all scheduled attempts are terminal and durably recorded;
+model/parser failures are retained, not topped up. Infrastructure failures are
+recovered with the same frozen manifests and deterministic seeds.
+
+As destination space continued to shrink, a YSU-side transfer guard was added without
+changing the pinned generation checkout: the CLI/pull loop defaults to a 32 GB free
+space floor, rechecks before each new shard, and defers copying below the floor.
+The loop retries while source shards remain intact. Regression tests cover initial
+exhaustion and exhaustion between shard discovery and copying. After this change,
+the full suite has **510 passed, 1 skipped, and the same 2 dashboard-asset failures**.
