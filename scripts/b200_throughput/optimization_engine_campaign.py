@@ -7,7 +7,7 @@ import sys
 import time
 
 from campaign import verify_deployment
-from core import atomic_json, read_manifest, sha256
+from core import atomic_json, read_manifest, sha256, shard_rows
 from optimization_full_campaign import collect_budget, launch
 
 
@@ -119,7 +119,7 @@ def main():
         if code == 0:
             workers = []
             for rank in range(4):
-                expected = [r['topology_id'] for r in rows[rank::4] if r['topology_id'] in panel]
+                expected = [r['topology_id'] for r in shard_rows(rows, rank, resolved.get('ligand_order', 'manifest')) if r['topology_id'] in panel]
                 worker = json.loads((root / 'workers' / f'rank-{rank}' / 'results' /
                                      (resolved['gate_name'] + '.json')).read_text())
                 native_allocation = resolved.get('same_engine_native_allocation', False)

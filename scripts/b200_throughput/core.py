@@ -37,6 +37,24 @@ def atomic_json(path, value):
     os.replace(tmp, path)
 
 
+def shard_rows(rows, rank, order='manifest'):
+    """Keep fixed rank ownership while optionally grouping similar atom counts."""
+    if order not in ['manifest', 'atom_count']:
+        raise ValueError('Unknown ligand order: ' + order)
+    shard = rows[rank::4]
+    if order == 'manifest':
+        return shard
+    from rdkit import Chem
+
+    def atoms(row):
+        mol = Chem.MolFromSmiles(row['generator_prompt_smiles'])
+        if mol is None:
+            raise ValueError('Cannot order an invalid frozen ligand: ' + row['topology_id'])
+        return mol.GetNumAtoms()
+
+    return sorted(shard, key=atoms)
+
+
 def read_manifest(path, expected_hash):
     if sha256(path) != expected_hash:
         raise ValueError('Frozen manifest hash mismatch')

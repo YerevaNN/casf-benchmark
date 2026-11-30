@@ -11,7 +11,7 @@ import traceback
 import numpy as np
 import torch
 
-from core import Parser, atomic_json, canonical_gpu_uuid, read_manifest, sha256, store_ligand, topology, unpack_ids
+from core import Parser, atomic_json, canonical_gpu_uuid, read_manifest, sha256, shard_rows, store_ligand, topology, unpack_ids
 from models import precision_setup
 from optimized_decoder import OptimizedDecoder
 from optimization_metrics import aggregate_loss, geometry_indices, paired_loss
@@ -55,7 +55,7 @@ def load(config):
     rows = read_manifest(source / 'inputs/primary_1k.csv', config['primary_hash'])
     if len(rows) != 1000 or int(os.environ['SLURM_NTASKS']) != 4:
         raise ValueError('Frozen four-GPU workload changed')
-    tops = [topology(r) for r in rows[rank::4]]
+    tops = [topology(r) for r in shard_rows(rows, rank, config.get('ligand_order', 'manifest'))]
     tokenizer = AutoTokenizer.from_pretrained(config['model_path'], local_files_only=True, padding_side='left')
     tokenizer.pad_token = tokenizer.eos_token
     worker = root / 'workers' / f'rank-{rank}'

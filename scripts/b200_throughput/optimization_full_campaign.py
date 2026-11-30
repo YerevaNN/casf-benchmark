@@ -10,7 +10,7 @@ import time
 import numpy as np
 
 from campaign import verify_deployment
-from core import atomic_json, read_manifest, sha256
+from core import atomic_json, read_manifest, sha256, shard_rows
 from optimization_metrics import aggregate_loss
 
 SCHEDULER_KEYS = ['active_sequences', 'max_num_batched_tokens', 'max_model_len',
@@ -22,7 +22,7 @@ SCHEDULER_KEYS = ['active_sequences', 'max_num_batched_tokens', 'max_model_len',
                   'cache_immutable_import_stats', 'sampling_params_skip_clone', 'memory_monitor_backend',
                   'scheduler_cls', 'backend_final_only', 'enable_prefix_caching', 'fast_decode_allocation',
                   'metadata_cache_workers', 'fail_fast_vram', 'preflight_decoder_memory',
-                  'cache_vllm_environment', 'cache_vllm_import_metadata']
+                  'cache_vllm_environment', 'cache_vllm_import_metadata', 'ligand_order']
 
 
 def launch(root, config_path, name, phase):
@@ -49,7 +49,7 @@ def full_receipts(root, config):
         base = root / 'workers' / f'rank-{rank}'
         directory = base / 'results' / name
         worker = json.loads((directory / 'COMPLETE.json').read_text())
-        expected = [r['topology_id'] for r in rows[rank::4]]
+        expected = [r['topology_id'] for r in shard_rows(rows, rank, config.get('ligand_order', 'manifest'))]
         if worker['ordered_ligand_ids'] != expected or worker['attempts'] != 250000:
             raise ValueError('Full-run attempt coverage changed')
         attempts = successes = 0
