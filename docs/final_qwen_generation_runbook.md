@@ -96,6 +96,13 @@ backpressure make 4–6 elapsed days a safer operational expectation.
 
 ## Throughput grouping and the required pilot
 
+Before using the production commands in this runbook, complete the staged four-B200
+V22 replay and production-wrapper qualification in
+[`final_qwen_generation_agent_handoff.md`](final_qwen_generation_agent_handoff.md).
+That handoff is the current execution order and requires a user approval gate before
+the full campaign. The eight-B200 checks below remain the final hardware smoke test;
+they are not a substitute for reproducing the frozen 1,000-ligand V22 result.
+
 The measured V22 run admitted two 1,000-attempt ligands together. Production retains
 that 2,000-request shape while adapting to the tiered budgets:
 
