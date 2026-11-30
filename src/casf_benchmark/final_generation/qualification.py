@@ -55,7 +55,8 @@ def validate_rows(rows: list[dict[str, str]]) -> None:
             raise ValueError(f"Qualification source row changed: {row['topology_id']}")
 
 
-def derive(parent_root: Path, production_config: Path, output: Path, *, fs2_first: bool = False) -> dict:
+def derive(parent_root: Path, production_config: Path, output: Path, *, fs2_first: bool = False,
+           tail_panel: bool = False) -> dict:
     if file_sha256(parent_root / "campaign.json") != PARENT_SHA256:
         raise ValueError("Wrong frozen parent campaign")
     if output.exists() and any(output.iterdir()):
@@ -66,7 +67,8 @@ def derive(parent_root: Path, production_config: Path, output: Path, *, fs2_firs
         raise ValueError("Expected unchanged eight-B200 production configuration")
     (output / "jobs").mkdir(parents=True)
     summaries = []
-    for new_job, (source_job, per_rank) in enumerate(PANEL):
+    panel = ((65, 2),) if tail_panel else PANEL
+    for new_job, (source_job, per_rank) in enumerate(panel):
         source = parent["jobs"][source_job]
         source_path = parent_root / source["path"]
         if file_sha256(source_path) != source["sha256"]:
@@ -123,8 +125,10 @@ def main() -> None:
     parser.add_argument("--production-config", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--fs2-first", action="store_true")
+    parser.add_argument("--tail-panel", action="store_true", help="Eight ligands spanning the largest 1,000-attempt production job")
     args = parser.parse_args()
-    print(json.dumps(derive(args.parent_root.resolve(), args.production_config.resolve(), args.output.resolve(), fs2_first=args.fs2_first), indent=2))
+    print(json.dumps(derive(args.parent_root.resolve(), args.production_config.resolve(), args.output.resolve(),
+                           fs2_first=args.fs2_first, tail_panel=args.tail_panel), indent=2))
 
 
 if __name__ == "__main__":
