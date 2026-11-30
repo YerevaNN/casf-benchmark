@@ -327,3 +327,33 @@ No production infrastructure failure or generation-code change has been needed.
 Weka free space had fallen to approximately 167 GiB; the live transfer floor stays
 at 64 GB, both source spools retain their floors, and alternate `/data` destination
 use is still awaiting the user's answer.
+
+### Jobs 0–2 durable; 800-attempt tier started
+
+All eight job-1 shards passed transfer verification: **6,075,124,775 bytes** in
+**587.791 seconds**, about 9.86 MiB/s logical payload with the configured 16-stream
+cap. Standard Zarr 3.2.1 reads checked all **20,000,000** attempt coordinate joins
+and all stored float32 coordinates for finiteness. No storage or generation defect
+was found.
+
+Task **10615_2** completed with exit code **0:0** in **10 minutes 49 seconds**:
+**18,893 structures**, **1,889,300 attempts**, **1,872,570 accepted geometries**,
+**15,720 graph mismatches** and **1,010 parse errors**. Minimum free VRAM was
+**15.7111%**. Its eight shards (**873,639,774 bytes**) passed verified transfer and
+all-attempt standard-Zarr coordinate checks. Their acknowledged source copies were
+reclaimed by the next job's daemon.
+
+Cumulative scoped coverage `--jobs 0 1 2` passed: **462,778 unique structures**,
+**24,328,150 terminal attempts**, **24,155,817 accepted geometries**, **172,333
+retained failures**, **567,088,299 coordinate atom rows**, and **24 verified shards**
+totaling **8,133,723,626 bytes**. This is still a partial campaign, not a full-run
+completion claim. Durable evidence is `jobs-0000-0002-completion_audit.json` and
+`jobs-0000-0002-production_checkpoint.json` under the final-run YSU directory.
+
+Task **10615_3** started at **23:31:55 UTC on 2026-11-30** on the same node, with
+numeric allocation ID **10638**. This begins the 800-attempt tier: 25,000 structures
+and 20,000,000 attempts in this job. Resolve numeric IDs using `scontrol show job
+ARRAY_TASK` before overlapping diagnostics; they are allocated lazily and are not
+necessarily consecutive with earlier tasks. Sampling settings and the pinned
+generation checkout remain unchanged. Destination capacity is still the outstanding
+operational concern; no production infrastructure retry has been necessary.

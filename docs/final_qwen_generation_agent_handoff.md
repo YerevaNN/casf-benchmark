@@ -29,9 +29,15 @@ down node back into service; the user is arranging administrator activation.
 - Jobs **1–65 were submitted as Slurm array 10615**, with `%1` concurrency and the
   same run ID. Task **10615_1** completed successfully in 48:03: all eight reports
   cover 200,000 structures and 20,000,000 attempts, with 19,866,756 accepted
-  geometries and 133,244 retained failures. Its eight shards are transferring;
-  durable coverage is not yet confirmed. Task **10615_2** started on `b200-8d` at
-  23:20:50 UTC on 2026-11-30. Inspect live state, do not submit the array again.
+  geometries and 133,244 retained failures. Its eight shards passed verified transfer,
+  coverage and all-attempt coordinate checks. Task **10615_2** also passed in 10:49:
+  18,893 structures, 1,889,300 attempts, 1,872,570 accepted geometries, minimum free
+  VRAM 15.7111%; its eight shards passed the same durable checks.
+  Jobs 0–2 are durable: **462,778 structures, 24,328,150 attempts, 24 shards,
+  8,133,723,626 bytes**. See `jobs-0000-0002-production_checkpoint.json` and the
+  cumulative coverage audit in the final-run YSU directory.
+  Task **10615_3** started the 800-attempt tier on `b200-8d` at 23:31:55 UTC on
+  2026-11-30 (numeric allocation ID 10638). Inspect live state, do not submit again.
   Retry only failed/incomplete
   campaign jobs; completed ligands are recovered from sealed shards and verified
   receipts. Continuous monitoring and final completion remain the agent's task.
@@ -409,8 +415,8 @@ The user will start the main campaign.
 
 ## Phase 5: agent-owned eight-GPU production continuation
 
-Production job 0 passed, job 1 passed generation (transfer pending), and the
-remaining array **10615** is already submitted.
+Production jobs 0–2 passed generation, verified transfer and scoped coverage;
+the remaining array **10615** is already submitted and job 3 is running.
 Continue monitoring that array, transfers and storage; do not repeat the submission
 below. Check GPU mapping and both shared mounts on each newly used node. Do not use
 a four-GPU node for this eight-rank campaign or repartition the frozen campaign.
