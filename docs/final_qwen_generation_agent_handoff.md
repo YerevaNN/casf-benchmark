@@ -27,6 +27,10 @@ down node back into service; the user is arranging administrator activation.
 - Jobs **1–65 have not been submitted**. Submit them once job 0 passes, using the
   same run ID and `%1` concurrency. Retry only failed/incomplete campaign jobs;
   completed ligands are recovered from sealed shards and verified receipts.
+- Keep only **one eight-GPU allocation across all submissions**. `%1` limits an
+  individual array, not the whole campaign. Serialize retry arrays with the original
+  array: wait for it to finish, or hold its pending tasks and wait for its running
+  task to stop before launching a retry. Do not accidentally allocate 16 GPUs.
 - The active Firebird checkout is
   `/mnt/fs2/casf-chembl34/repos/casf-benchmark`, pinned at
   `64c7a1e4bb0bc4071349e239d8ed4aa0559e1677`. **Do not pull newer documentation or

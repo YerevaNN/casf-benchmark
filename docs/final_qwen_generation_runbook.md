@@ -356,6 +356,11 @@ Do not reuse the pilot run ID for production.
 
 ## Launch and recover the full run
 
+For the current live run, job 0 is already queued as **10576_0**. Follow the handoff's
+continuation command (`--jobs 1-65`) once it passes; do not submit another copy of
+job 0 or run the all-jobs command below as a duplicate submission. The all-jobs
+command is for a genuinely new campaign run.
+
 Start the YSU pull loop with the full run ID, then on Firebird:
 
 ```bash
@@ -368,7 +373,10 @@ python scripts/b200_final_generation/submit.py \
 
 This submits one Slurm array covering jobs 0–65 with a `%1` concurrency limit. A job
 contains at most 20 million attempts. If task 27 fails, rerun only that task with the
-same run ID:
+same run ID, **after serializing it with any original array still active**. `%1` is
+per array; a second retry array can otherwise run on another node and double GPU use.
+Wait for the original array to finish, or hold its pending work and wait until no
+original task is running before launching a retry:
 
 ```bash
 python scripts/b200_final_generation/submit.py \
