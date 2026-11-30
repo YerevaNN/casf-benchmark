@@ -102,6 +102,9 @@ def main():
             charged[key[0]] += key[3]
     if sum(charged.values()) > campaign['maximum_new_attempts']:
         raise ValueError('Resident campaign exceeded its bounded budget')
+    cumulative = campaign.get('previously_charged_attempts', 0) + sum(charged.values())
+    if cumulative > campaign.get('cumulative_attempts_ceiling', cumulative):
+        raise ValueError('Resident recovery exceeded the original cumulative budget')
     complete = len(sessions) == len(campaign['sessions']) and all(s['state'] == 'complete' for s in sessions)
     schedule_comparison = None
     if complete:
@@ -130,6 +133,7 @@ def main():
     report = {'state': 'complete' if complete else 'failed',
         'job_id': os.environ['SLURM_JOB_ID'], 'sessions': sessions,
         'new_attempts_by_round': dict(charged), 'charged_new_attempts': sum(charged.values()),
+        'charged_attempts_cumulative': cumulative,
         'cross_schedule_comparison': schedule_comparison,
         'target': campaign['target'], 'updated_at': time.time(),
         'azure_publication': 'preserve for outbox; no destination/authentication configured'}
