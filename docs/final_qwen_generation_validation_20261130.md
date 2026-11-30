@@ -310,3 +310,20 @@ counts (30,486 for ranks 0–4; 30,485 for ranks 5–7), using **zero new Qwen a
 `job-0000-post-reclaim-recovery.json` in the final-run YSU directory records this
 additional production-receipt check. This was a read-only recovery-path check, not
 a second production submission.
+
+### First 20-million-attempt job completed
+
+Task **10615_1** completed with exit code **0:0** in **48 minutes 3 seconds** on
+`b200-8d`. Its eight completion reports passed count, unique-GPU and memory-floor
+checks: **200,000 structures**, **20,000,000 attempts**, **19,866,756 accepted
+geometries**, **128,203 graph mismatches** and **5,041 parse errors**. Minimum free
+VRAM was **33.5526%**; eight shards were sealed. Reports are copied to the final-run
+YSU `control/job-0001` directory. At this checkpoint, transfer and durable coverage
+audits for job 1 are still pending; do not count its in-flight copies as verified.
+
+The serialized array advanced automatically to **10615_2** at **23:20:50 UTC on
+2026-11-30**, retaining the same run ID, checkout and eight-GPU allocation policy.
+No production infrastructure failure or generation-code change has been needed.
+Weka free space had fallen to approximately 167 GiB; the live transfer floor stays
+at 64 GB, both source spools retain their floors, and alternate `/data` destination
+use is still awaiting the user's answer.

@@ -27,8 +27,12 @@ down node back into service; the user is arranging administrator activation.
   all-attempt coordinate-offset/finite-float32 checks passed. Verified remote copies
   were reclaimed. See `job-0000-completion_audit.json` in the final-run YSU directory.
 - Jobs **1–65 were submitted as Slurm array 10615**, with `%1` concurrency and the
-  same run ID. Task **10615_1** started on `b200-8d` at 22:32:39 UTC on 2026-11-30;
-  inspect live state, do not submit the array again. Retry only failed/incomplete
+  same run ID. Task **10615_1** completed successfully in 48:03: all eight reports
+  cover 200,000 structures and 20,000,000 attempts, with 19,866,756 accepted
+  geometries and 133,244 retained failures. Its eight shards are transferring;
+  durable coverage is not yet confirmed. Task **10615_2** started on `b200-8d` at
+  23:20:50 UTC on 2026-11-30. Inspect live state, do not submit the array again.
+  Retry only failed/incomplete
   campaign jobs; completed ligands are recovered from sealed shards and verified
   receipts. Continuous monitoring and final completion remain the agent's task.
 - Keep only **one eight-GPU allocation across all submissions**. `%1` limits an
@@ -405,7 +409,8 @@ The user will start the main campaign.
 
 ## Phase 5: agent-owned eight-GPU production continuation
 
-Production job 0 passed and the remaining array **10615** is already submitted.
+Production job 0 passed, job 1 passed generation (transfer pending), and the
+remaining array **10615** is already submitted.
 Continue monitoring that array, transfers and storage; do not repeat the submission
 below. Check GPU mapping and both shared mounts on each newly used node. Do not use
 a four-GPU node for this eight-rank campaign or repartition the frozen campaign.
