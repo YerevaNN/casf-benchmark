@@ -1,0 +1,112 @@
+"""Run two bounded four-GPU sessions and retain all outcomes and budget journals."""
+from collections import Counter
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+import numpy as np
+
+from campaign import verify_deployment
+from core import atomic_json, sha256
+from optimization_metrics import aggregate_loss
+
+
+def collect(root, config):
+    session = config['resident_session']
+    workers = [json.loads((root / f'workers/rank-{i}/sessions/{session}/results/RESIDENT_REPORT.json').read_text())
+               for i in range(4)]
+    if any(w['state'] != 'complete' for w in workers) or len({w['gpu_uuid'] for w in workers}) != 4:
+        raise ValueError('Resident session lost distinct four-GPU coverage')
+    expected = set(config['validation_topology_ids'])
+    ids = [ligand for w in workers for ligand in w['rounds'][0]['ordered_ligand_ids']]
+    if len(ids) != len(expected) or set(ids) != expected:
+        raise ValueError('Resident panel ligand coverage changed')
+    rounds = []
+    for index, specification in enumerate(config['resident_rounds']):
+        parts = [w['rounds'][index] for w in workers]
+        if any(p['name'] != specification['name'] for p in parts):
+            raise ValueError('Resident round identities changed')
+        rounds.append({'name': specification['name'], 'settings': specification,
+            'attempts': sum(p['attempts'] for p in parts),
+            'successes': sum(p['successes'] for p in parts),
+            'max_worker_seconds': max(p['wall_seconds'] for p in parts),
+            'four_gpu_window_seconds': max(p['finished_at_unix'] for p in parts) - min(p['started_at_unix'] for p in parts),
+            'max_generation_call_seconds': max(p['generation_call_seconds'] for p in parts),
+            'comparison': [p.get('comparison') for p in parts]})
+    distributions = []
+    for worker in workers:
+        audit = worker['scalar_audit']
+        path = Path(audit['distributions_path'])
+        if sha256(path) != audit['distributions_sha256']:
+            raise ValueError('Resident scalar distributions changed')
+        with np.load(path) as data:
+            distributions.append({k: data[k].copy() for k in data.files})
+    return {'state': 'complete', 'session': session, 'ligands': len(ids),
+        'max_model_and_preflight_load_seconds': max(w['model_and_preflight_load_seconds'] for w in workers),
+        'rounds': rounds, 'minimum_free_vram_fraction': min(w['minimum_free_vram_fraction'] for w in workers),
+        'scalar_loss': aggregate_loss([w['scalar_audit']['loss'] for w in workers], distributions),
+        'new_attempts': sum(w['total_new_attempts'] for w in workers),
+        'note': '112-ligand screening timings. No full1M timing or 3x production claim.'}
+
+
+def main():
+    root = Path(sys.argv[1])
+    campaign = json.loads((root / 'CAMPAIGN_CONFIG.json').read_text())
+    manifest = json.loads((root / 'source-manifest.json').read_text())
+    for name, digest in manifest.items():
+        if sha256(root / name) != digest:
+            raise ValueError('Frozen resident payload changed: ' + name)
+    atomic_json(root / ('VERIFIED-' + os.environ['SLURM_JOB_ID'] + '.json'), {'code': manifest})
+    base = json.loads((root / campaign['sessions'][0]).read_text())
+    verify_deployment(Path(base['source_root']), base['deployment_manifest'])
+    sessions = []
+    for relative in campaign['sessions']:
+        path = root / relative
+        config = json.loads(path.read_text())
+        tag = config['resident_session']
+        atomic_json(root / 'STATUS.json', {'state': 'running', 'session': tag,
+                    'job_id': os.environ['SLURM_JOB_ID'], 'updated_at': time.time()})
+        env = dict(os.environ)
+        env.pop('SLURM_TRES_PER_TASK', None)
+        began = time.perf_counter()
+        command = ['srun', '--ntasks=4', '--gpus-per-task=1', '--gpu-bind=single:1',
+                   '--distribution=block:block', '--cpu-bind=cores', '--cpus-per-task=16',
+                   '--kill-on-bad-exit=1', f'--output={root}/slurm/{tag}-%j-%t.out',
+                   f'--error={root}/slurm/{tag}-%j-%t.err',
+                   'bash', str(root / 'resident_slot.sh'), str(path)]
+        result = subprocess.run(command, env=env)
+        if result.returncode:
+            sessions.append({'session': tag, 'state': 'failed', 'returncode': result.returncode,
+                             'allocation_step_seconds': time.perf_counter() - began})
+            break
+        report = collect(root, config)
+        report['allocation_step_seconds'] = time.perf_counter() - began
+        sessions.append(report)
+        atomic_json(root / 'SESSION_REPORTS.json', {'sessions': sessions})
+    charged = Counter()
+    for journal in (root / 'workers').glob('rank-*/sessions/*/generation_budget.jsonl'):
+        keys = [tuple(json.loads(line)['key']) for line in journal.read_text().splitlines()]
+        if len(keys) != len(set(keys)):
+            raise ValueError('Resident budget has duplicate reservations')
+        for key in keys:
+            charged[key[0]] += key[3]
+    if sum(charged.values()) > campaign['maximum_new_attempts']:
+        raise ValueError('Resident campaign exceeded its bounded budget')
+    complete = len(sessions) == len(campaign['sessions']) and all(s['state'] == 'complete' for s in sessions)
+    report = {'state': 'complete' if complete else 'failed',
+        'job_id': os.environ['SLURM_JOB_ID'], 'sessions': sessions,
+        'new_attempts_by_round': dict(charged), 'charged_new_attempts': sum(charged.values()),
+        'target': campaign['target'], 'updated_at': time.time(),
+        'azure_publication': 'preserve for outbox; no destination/authentication configured'}
+    atomic_json(root / 'SMALL_EXPERIMENT_REPORT.json', report)
+    atomic_json(root / 'STATUS.json', {k: report[k] for k in ['state', 'job_id', 'updated_at']})
+    print(json.dumps(report), flush=True)
+    if not complete:
+        raise SystemExit(1)
+
+
+if __name__ == '__main__':
+    main()

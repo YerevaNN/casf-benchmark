@@ -71,6 +71,18 @@ class ThroughputWorkerExtension:
         from decode_allocation import set_enabled
         return set_enabled(enabled)
 
+    def throughput_execution_mode(self, enabled):
+        from execution_overhead import configure
+        return configure(enabled)
+
+    def throughput_group_cleanup(self):
+        from execution_overhead import after_group
+        return after_group()
+
+    def throughput_execution_state(self):
+        from execution_overhead import info
+        return info()
+
     def throughput_assert_memory_floor(self, fraction):
         return self.throughput_memory.assert_floor(fraction)
 
