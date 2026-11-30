@@ -302,6 +302,13 @@ The script's conservative defaults remain four streams and a 32 GB floor; export
 both overrides before restarting the production pull loop. Neither changes the
 pinned generation code or output representation.
 
+Before changing the pull-loop shell script itself, create its run directory's
+`STOP_PULL` marker and wait for that loop to exit. Bash can read later parts of a
+script lazily, so editing an active launcher can cause a parse error at shutdown.
+Check the updated file with `bash -n`, remove the stop marker, then restart it with
+the intended environment. Python transfer-module changes take effect on the next
+pull process; do not start a second concurrent loop for the same run.
+
 The probe is reproducible with `scripts/b200_final_generation/benchmark_offload.py`:
 pass `--host`, `--identity`, `--source` (the staged safetensors file), `--levels`,
 `--mebibytes 4`, and `--output`. It reads/discards slices, retains only byte counts,

@@ -216,3 +216,10 @@ Probe evidence is in `offload_concurrency_probe.json` and
 `scripts/b200_final_generation/benchmark_offload.py` contains the reproducible
 read-only probe. Latest tests: **519 passed, 1 skipped, the same 2 dashboard-asset
 failures**; all **52 final-generation tests pass**.
+
+The previous four-stream loop reported a shell parse error when stopped, because
+its launcher had been edited while Bash was running it. The current launcher passed
+`bash -n`; a single fresh loop was started with the 16-stream/64-GB overrides, and
+its first pull pass succeeded and recorded both settings in `pull.log`. No production
+output existed during this restart, and the pinned generation checkout was not
+changed. Stop the loop before any future shell-launcher edits.
