@@ -1,0 +1,172 @@
+{
+  "azure": {
+    "note": "Durable outboxes do not establish successful upload.",
+    "original_report_status": "awaiting_connection",
+    "publication_confirmed": false
+  },
+  "documentation_date": "2026-11-30",
+  "evidence": {
+    "engine_gates": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/verified-backups/qwen-throughput-optimization-v22/ENGINE_GATE_REPORT.json",
+      "sha256": "bbe68c017fb7759e12b27e0a7330abd97dee625a23f1c3c9b192ad5da02565cf"
+    },
+    "full_quality_comparison": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/full-quality-v22/COMPARISON.json",
+      "sha256": "67f74beaebac0d868b920c3cfde95eeec7e6eea5c53070c6f42a3ae4a408784d"
+    },
+    "full_quality_provenance": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/full-quality-v22/PROVENANCE.json",
+      "sha256": "945bb5f02b55f16344c029a12bfe1c0d5b3568daebc1d04f08dc540344fe5ceb"
+    },
+    "full_quality_report": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/full-quality-v22/FULL_QUALITY_REPORT.txt",
+      "sha256": "41444dd4d21edbe5071474f3205287e96fd799b91be4d5710c4e51d004517733"
+    },
+    "full_run": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/verified-backups/qwen-throughput-optimization-v22/OPTIMIZATION_REPORT.json",
+      "sha256": "a1a95458c5866e7ade5a48dd80c6cd2916e50b593ddc2a9e055fe1fa536c26fc"
+    },
+    "submission": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/verified-backups/qwen-throughput-optimization-v22/SUBMITTED_ENGINE.json",
+      "sha256": "5b2bf0a97ce990c45a77a18b7524aac009beb681208c649ef7daf15a339e5f55"
+    },
+    "transfer_receipt": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/verified-backups/qwen-throughput-optimization-v22/results/provenance/TRANSFER_VERIFIED.json",
+      "sha256": "0ef71dddd15ca0022e3f6e18ad444e23b0a89fdf2b3bb365b0d63704cb215ae4"
+    }
+  },
+  "experiment": "full_s2048_import_cache",
+  "frozen_payload": {
+    "file_sha256": {
+      "code-engine/azure_tables.py": "83cfb5f56b6268a803ca9847d64431551ee785736e28e636de7c1863122861f8",
+      "code-engine/campaign.py": "fdee25ccb1ac19bd0b797695664665bbacc4148c39e3744c41b4697b2171f33b",
+      "code-engine/compare_generated_tokens.py": "4b95569903ea9857b3f7cd17b10830bca9b4d482f3ed4447147bc778318722d4",
+      "code-engine/core.py": "d8b816a677ca68a1616dbc8a31edcc38e9585d755fb471f24d66e10c29718654",
+      "code-engine/decode_allocation.py": "c6e216eb1ef77cf6cb081cb4ebd46ef75ed3cf07173999880f911006d6e5a1f0",
+      "code-engine/final_only_scheduler.py": "91ee990ad2c72510cec440456494097f4dce2bba4a1669d26d3ec07a0055ebc3",
+      "code-engine/immutable_import_cache.py": "17aaa3c70e26a2587b16c2da6c6f549b38e2183f88e6f56e8085513411faf14e",
+      "code-engine/launch.sbatch": "023db8e395f645a955633d64a2b3a797694609156a47c753c34c29bd03676cc1",
+      "code-engine/masked_gumbel.py": "42e38d75c46c1ae1f153d8fc75aad77527637e4cd8502bf68d390630faaaccfb",
+      "code-engine/models.py": "16bf0e9bcb284b4e36fa2d9ef7af5aa77fef16c598a305c8193401e2464d17c6",
+      "code-engine/numerics.py": "e209e625880c499b2863d9799071655271018b335e0a03424461159bf7418099",
+      "code-engine/optimization_campaign.py": "48b59f31cdfb9c9c306ada87cd4d1103b69c96806cf52dc55dbb430e448185c8",
+      "code-engine/optimization_engine_campaign.py": "9d68fbaa5f137268e513279f7f0b043ac395707c0fa5eea29d1c3bff898070ed",
+      "code-engine/optimization_engine_gate.py": "f541abf1c38768f2324da8a4277268254d5c71a638612ce0363ba69548a86b6f",
+      "code-engine/optimization_engine_launch.sbatch": "39176dbd02e2775da2ae3e5e2244067a21aa4f83d67b9302020c6aebcfcd5f67",
+      "code-engine/optimization_full.py": "60e4b967ba24dd615fda4b36c04fffb5d37114c58bb205bdfd734e2df5475bd1",
+      "code-engine/optimization_full_campaign.py": "70949ad6b88573cb6d49704da9a9caa6509c0e24444dc6f7ddd9bcf3b6483b94",
+      "code-engine/optimization_full_slot.sh": "2e07c8d5dcd333cace1af5bf0881144c467a8143af8efb95e70e7272d2db7629",
+      "code-engine/optimization_metrics.py": "7cb03006f638cb3e09fe4573fa3a077da637ea321612ac5495c7a7fd02ab3a11",
+      "code-engine/optimization_worker.py": "b1a8060422eee2fb3e120e2d7a972ab077b4d322fc8caa1708a0c77fa9410277",
+      "code-engine/optimized_decoder.py": "f8915acad21e2f5e43d95c54be49db6226c75d428904f6e7d02b80a2bdba79ab",
+      "code-engine/orchestration.py": "246f93f69ca2939d6b9724b705e7a6a9f8c454911ac319a58c946c8ca799686a",
+      "code-engine/package_distribution_cache.py": "fc39fb23194abc44fd7d9dbf76a0943b4ab7b4f27adf83dc6f404f5789009e50",
+      "code-engine/prepare.py": "77df7e76176ac41319c1aa756935fd491542a2fc9d728bd5d0ece43bd2024416",
+      "code-engine/prepare_continuation.py": "895101b61c5983372722fe8a3fab76bdb6a21e167d71d4130ec14862f842c2a5",
+      "code-engine/prepare_engine_optimization.py": "26e0b24191ac1507b4e46ea3bd6987d8d085705f23763eddb9f3c1b96f47a46b",
+      "code-engine/prepare_full_optimization.py": "8bdd95926dca8ecddff0ac9bae92b3016d30c9520ab389f0e3eec65c2296447e",
+      "code-engine/prepare_optimization.py": "a68bd762436fe1198aa990ba76880684ef4a7170b108877ba559aa5bd6ca4137",
+      "code-engine/recover_engine_allocation.py": "57e430dd6d40ad26accaa657ee7a807f92e9e32679cb68b6fb238945a8633ac8",
+      "code-engine/run.py": "7ad84f296d24023f5dde99ceca09a96711f9caf5636a7fa95dedae1d8a45b438",
+      "code-engine/sampler_microbenchmark.py": "abaa8aabed564ed490c947d7e5a0f1c4c4adf539caa3053600c859672a43a9c4",
+      "code-engine/shared_storage_env.sh": "aced3b557f37c315aa0053e400581385babba389e71576d4e8041698d4976369",
+      "code-engine/slot.sh": "bb73135845da1c581c10550cc81ad3cf883de84547d43d08a36c242da69fc878",
+      "code-engine/toolchain_env.sh": "d8dc603c53f62add1e7b867d8a1982ef2641c649f2b422466c3d4efd60f4a732",
+      "code-engine/validate_campaign.py": "4e462c10c172372e07079fa159cb5e3f3ea7c88b1b24d2f564eafe551ecfb1eb",
+      "code-engine/validate_cpu.py": "aef6623701a20ff1ff37eba93a9c73eb39984ea77a980e05ad3fecef2dc5abe5",
+      "code-engine/validate_pipeline.py": "b35da16f6e6115c2ac94007704bd314dae6c1628f142c04a360438261b074f17",
+      "code-engine/validation.py": "2e6211c1271b32c65a2d174d05e3ad1b8518b2b69dc925e9edcd88797bf33c04",
+      "config-engine.json": "47d4fd255b653fdb35d9d87740e3d26d021fb0b9dee47fdc8011fc6cd8c0afb0",
+      "diagnostics/native-allocation-probe.py": "9d3b4f31183b99d7fe8c233dfb78bee6c447603de130049a39788490b0ba8ccc",
+      "diagnostics/native-allocation-tested-module.py": "c6e216eb1ef77cf6cb081cb4ebd46ef75ed3cf07173999880f911006d6e5a1f0",
+      "diagnostics/native-environment-probe.py": "245be3ddc12fd92f38ce3c30a2227f9deb2dbe56bff169656437d45dd2b56bc8",
+      "diagnostics/native-metadata-probe.py": "8d4228983a4d4286dc8bc7ebd45d051eb6188eb40c46691b6529168b562ebac7",
+      "diagnostics/native-metadata-tested-module.py": "fc39fb23194abc44fd7d9dbf76a0943b4ab7b4f27adf83dc6f404f5789009e50",
+      "results/decoder_selection.json": "128e876a20a3d3f35feb189f11a365caf91b8adf0858e58cee264320a9029cdb",
+      "results/native-allocation-cpu-proof.json": "8268e5d4e020b7886e4fa1e478c487c7ed35fcbe00b3a95c2cfb9510972408df",
+      "results/native-environment-cpu-proof.json": "b03b414046db91134e188dd89f13f95d56ccf56d8bcacc2a0f1bb6063965ad85",
+      "results/native-metadata-cpu-proof.json": "7e9a242b23f6232934f10f89cc7f87710a920032d49d1a55319acd75c8d4e512",
+      "results/recovery_configuration.json": "2315a0ea98bdbd2d03d6c511cf319da4b916011a33076e955e5eaea34e5946f7",
+      "source-identity-engine.json": "c2da68a40fda927e210c1d78de92f194f6817d3fe7634aa5f3095477dc554662"
+    },
+    "source_manifest_path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/verified-backups/qwen-throughput-optimization-v22/source-manifest-engine.json",
+    "source_manifest_sha256": "f4e3110629e3c62732edf0d3e80bc21846aabd81c34a8c0774c70a17f212bba4"
+  },
+  "implementation": {
+    "branch": "codex/b200-paper-throughput",
+    "complete_frozen_code_bundle": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/verified-backups/qwen-throughput-optimization-v22/code-engine",
+    "qualified_git_commit": "b83a5137c8769c7d250f616da323a4f8fc3282f2",
+    "repository_relative_directory": "scripts/b200_throughput",
+    "staged_files_absent_from_qualified_git_tree": [
+      "optimization_engine_launch.sbatch",
+      "optimization_full_slot.sh",
+      "shared_storage_env.sh",
+      "toolchain_env.sh"
+    ],
+    "warning": "Branch HEAD contains later experiments; the qualified commit and frozen bundle identify V22.",
+    "worktree": "/mnt/weka/mbedrosian/code/casf-benchmark-b200-throughput"
+  },
+  "input": {
+    "attempts_per_ligand": 1000,
+    "charged_ligands": 11,
+    "ligands": 1000,
+    "neutral_ligands": 989,
+    "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/deployment/inputs/primary_1k.csv",
+    "prompt_column": "generator_prompt_smiles",
+    "sha256": "71539306ee3b158abaa0441854a7de6c91b7156590c6c17bdd15aa94ed2a1c78",
+    "sharding": "original_manifest_rows[rank::4]"
+  },
+  "measured_result": {
+    "attempts": 1000000,
+    "audit_wall_seconds": 222.171318911016,
+    "eligible": true,
+    "failure_counts": {
+      "graph_mismatch": 7281,
+      "parse_error": 418
+    },
+    "hf_baseline_seconds": 6607.735832598992,
+    "hf_speedup_including_metadata_preparation": 13.585244880981472,
+    "metadata_cache_preparation_seconds": 14.576675746997353,
+    "name": "full_s2048_import_cache",
+    "permissive_bound_passed": true,
+    "preferred_bound_passed": false,
+    "qualification_gate_attempts": 224000,
+    "scalar_audit_new_qwen_attempts": 0,
+    "successes": 992301,
+    "timing_scope": "generation cold wall including terminal verification plus metadata preparation; excludes queue, gates, scalar audit and later physical-quality analysis",
+    "total_original_job_new_attempts": 1224000,
+    "wall_seconds": 471.8139554479858,
+    "wall_seconds_including_metadata_cache_preparation": 486.39063119498314
+  },
+  "new_gpu_jobs_submitted_by_documentation": 0,
+  "quality": {
+    "full_saved_output_comparison": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/full-quality-v22/COMPARISON.json",
+    "full_saved_output_report": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/full-quality-v22/FULL_QUALITY_REPORT.txt",
+    "warning": "Parser/graph acceptance is not physical validity. Exact graph stereo labels do not establish requested coordinate handedness. Full quality review observed similar HF/V22 quality on this set."
+  },
+  "resolved_config": {
+    "copy_policy": "byte-for-byte historical snapshot; original paths identify a completed run",
+    "original_path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/verified-backups/qwen-throughput-optimization-v22/resolved/full_s2048_import_cache.json",
+    "repository_relative_path": "docs/b200_v22/resolved-config.json",
+    "sha256": "fce9cb60848622443c51e87bfe4c09434e777fec08b38cfb677a6f4e3348a493",
+    "worker_added_fields": [
+      "preflight_gpu_uuid",
+      "package_distribution_cache_hits"
+    ]
+  },
+  "runtime": {
+    "additional_pythonpath": "/mnt/fs2/casf-chembl34/experiments/qwen-paper-throughput-v1/runtime",
+    "observed_torch_version": "2.14.0+cu130",
+    "observed_vllm_version": "0.34.0",
+    "python": "/mnt/fs2/casf-chembl34/node-runtime/b200-4c/envs/qwen-vllm/bin/python",
+    "requirements_note": "Use frozen launch/toolchain helpers and native source-hash guards; this is not a portable environment lock."
+  },
+  "slurm_job_id": 10498,
+  "storage": {
+    "authoritative_saved_output_backup": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/verified-backups/qwen-throughput-optimization-v22",
+    "original_firebird_root": "/mnt/fs2/casf-chembl34/experiments/qwen-throughput-optimization-v22",
+    "scientific_output_path_under_backup": "workers/rank-N/results/full_s2048_import_cache/TOPOLOGY_ID.npz",
+    "warning": "Many original scientific NPZ files were offloaded from Firebird after verified Weka backup."
+  },
+  "version": "v22"
+}

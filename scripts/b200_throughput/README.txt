@@ -1,5 +1,9 @@
 Paper-pair four-B200 throughput pilot
 
+For the qualified V22 implementation, resolved settings, results and agent
+handoff, start with ../../docs/b200_v22/README.txt. The sections below describe
+the earlier pilot and its original thresholds; they are not the V22 specification.
+
 Use all four GPUs on Firebird b200-4c. Each GPU has one independent Qwen +
 CoordToken replica. Both full implementations use the same four GPUs and 16 CPU
 cores per GPU. Global manifest positions rank::4 assign 250 of the frozen 1,000
