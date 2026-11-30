@@ -269,3 +269,36 @@ queries used `--overlap --gres=gpu:b200:8 --gpu-bind=none` and saw all eight dev
 This diagnostic can leave a nonzero **DerivedExitCode** on the allocation; assess
 the main worker step, batch exit code and eight completion reports separately.
 Do not mistake that diagnostic exit code for a production sampling failure.
+
+### Job 0 passed; remaining production submitted
+
+The first production allocation completed with main/batch exit code **0:0** in
+**804 seconds**. All eight workers completed on distinct B200s, with unchanged V22
+and resolved-config hashes:
+
+- structures: **243,885**; terminal attempts: **2,438,850**;
+- accepted geometries: **2,416,491** (99.0832%);
+- retained failures: **21,394 graph mismatches** and **965 parse errors**;
+- minimum observed free VRAM: **21.8247%**, above the 5% floor;
+- sealed/verified shards: **8**, totaling **1,184,959,077 bytes**;
+- stored coordinate atom rows: **50,366,157**.
+
+The YSU pull completed in **129.239 seconds** using the configured 16-stream cap
+(eight shards were available). This is about 8.74 MiB/s of logical payload, not a
+measurement of compressed wire bytes. Every shard passed checksum validation and
+received its durable destination receipt. The scoped completion audit `--jobs 0`
+passed, and an independent standard Zarr 3.2.1 read checked all coordinate rows for
+finite float32 values and all 2,438,850 attempt coordinate offsets/counts for exact
+consistency. Only then were all eight verified source copies reclaimed; YSU retains
+the complete payload. Completion reports and `job-0000-completion_audit.json` are in
+the final-run YSU directory.
+
+After these gates passed, jobs **1–65** were submitted under the same immutable run
+ID as Slurm array **10615**, expression **`1-65%1`**. Task **10615_1** started on
+`b200-8d` at **22:32:39 UTC on 2026-11-30**. Do not submit this array again.
+The generation checkout remains pinned at `64c7a1e4b`; no scientific setting,
+campaign row, index or generation code changed after qualification. The YSU pull
+loop remains active with the 64 GB destination floor. Continuous monitoring,
+same-run-ID infrastructure recovery and the final full-campaign audit remain to
+be completed. The small-tier storage result is not a full-campaign size forecast;
+destination capacity is still below the recommended reserve and must be monitored.

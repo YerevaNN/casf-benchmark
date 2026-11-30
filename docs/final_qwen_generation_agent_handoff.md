@@ -20,16 +20,17 @@ down node back into service; the user is arranging administrator activation.
 
 - Production run ID: `chembl34-qwen-v22-v4-final`.
 - Slurm **10576_0** started on `b200-8d` at 22:14:53 UTC on 2026-11-30 after
-  administrator activation. All eight engines initialized and generation is progressing;
-  inspect its live state rather than submitting a duplicate. The eight distinct GPU
-  UUIDs, x86 runtime, shared-mount identities and pinned checkout were verified on
-  the new node. No worker completion or durable-transfer gate has passed yet.
-- Job 0 covers 243,885 structures and 2,438,850 attempts. Require eight complete
-  workers, correct counts, unique GPU assignments, memory-floor compliance, sealed
-  shard validation and verified transfer. Use the scoped coverage audit `--jobs 0`.
-- Jobs **1–65 have not been submitted**. Submit them once job 0 passes, using the
-  same run ID and `%1` concurrency. Retry only failed/incomplete campaign jobs;
-  completed ligands are recovered from sealed shards and verified receipts.
+  administrator activation and **passed** in 13 minutes 24 seconds. All eight workers
+  completed: 243,885 structures, 2,438,850 attempts, 2,416,491 accepted geometries,
+  21,394 graph mismatches and 965 parse errors. Minimum free VRAM was 21.8247%.
+  All eight shards (1,184,959,077 bytes) were verified on YSU; scoped coverage and
+  all-attempt coordinate-offset/finite-float32 checks passed. Verified remote copies
+  were reclaimed. See `job-0000-completion_audit.json` in the final-run YSU directory.
+- Jobs **1–65 were submitted as Slurm array 10615**, with `%1` concurrency and the
+  same run ID. Task **10615_1** started on `b200-8d` at 22:32:39 UTC on 2026-11-30;
+  inspect live state, do not submit the array again. Retry only failed/incomplete
+  campaign jobs; completed ligands are recovered from sealed shards and verified
+  receipts. Continuous monitoring and final completion remain the agent's task.
 - Keep only **one eight-GPU allocation across all submissions**. `%1` limits an
   individual array, not the whole campaign. Serialize retry arrays with the original
   array: wait for it to finish, or hold its pending tasks and wait for its running
@@ -45,8 +46,8 @@ down node back into service; the user is arranging administrator activation.
   and do not start duplicates. The runbook explains safe restart/launcher updates.
 - The complete index passed both SDF stereo preservation and exact frozen V22
   `core.topology(row)` checks: 1,763,929 inputs, zero failures, zero new Qwen attempts.
-  Global decoder width is at most 144; job 0 has 17–18 cached widths per GPU, versus
-  10–11 in the short panel. Actual GPU memory still must pass with sampling active.
+  Global decoder width is at most 144; job 0 exercised 17–18 cached widths per GPU,
+  versus 10–11 in the short panel, and passed the actual sampling memory floor.
 - Weka free space was decreasing and below the full-dataset estimate. Check live
   capacity. An alternate durable share at `/data/mbedrosian` had about 374 GiB free,
   but overflow use is **awaiting the user's answer**. Do not assume permission from
