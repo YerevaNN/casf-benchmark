@@ -1,436 +1,315 @@
-# Deriving rotatable-bond-dependent conformer-generation budgets
+# Choosing conformer-generation budgets for a 90:10 Qwen–LoQI mixture
 
 ## Internal analysis report
 
-### Executive summary
+### The decision
 
-After selecting a 75:25 Qwen–LoQI generator mixture, we asked a practical
-production question: **how many conformers should be generated for each ligand
-before additional generation becomes mostly geometrically redundant?**
+The production mixture is **90% Qwen and 10% LoQI**. This choice incorporates
+the separate generation-time result while keeping LoQI represented in the
+ensemble. The timing measurements themselves are not recalculated in this
+report; this report asks the next question: once the 90:10 mixture is chosen,
+how many total conformers should be attempted for ligands of different
+flexibilities?
 
-The analysis used all 1,044 selected CASF reference ligands. Rather than asking
-only whether one generated conformer recovered a known structure, it measured
-how many genuinely new geometric states continued to appear as the generation
-budget increased.
+The central operational rule is:
 
-At the central 0.75 Å definition of a distinct geometric state, the updated
-operational rule is:
+> At a 0.75 Å definition of a distinct geometric state, select the smallest
+> tested budget for which at least 75% of ligands add no more than five new
+> states in the next 100 generation attempts, and require that at least 75%
+> continue to pass at every larger tested budget.
 
-| Strict rotatable bonds | Generation budget | Interpretation |
-| ---: | ---: | :--- |
-| 0–2 | 10 | Stopping criterion met |
-| 3 | 100 | Stopping criterion met for exactly 75% of ligands |
-| 4 | 800 | Stopping criterion met |
-| 5+ | 1,000 | Computational cap; saturation not demonstrated |
+Applied independently to every exact strict rotatable-bond count, this gives
+the following production tiers for the 90:10 mixture:
 
-Applied to the CASF cohort, this rule requires **512,830 generation attempts**
-instead of **1,044,000**, a reduction of **531,170 attempts, or 50.88%**.
+| Strict rotatable bonds | Total attempts | Approximate source allocation | What the result means |
+| ---: | ---: | :--- | :--- |
+| 0–2 | 10 | 9 Qwen + 1 LoQI | The rule already passes at the smallest tested budget |
+| 3 | 125 | 112–113 Qwen + 12–13 LoQI | The rule first passes and remains passed |
+| 4 | 900 | 810 Qwen + 90 LoQI | The rule first passes and remains passed |
+| 5+ | 1,000 | 900 Qwen + 100 LoQI | Production cap; saturation was not demonstrated |
 
-The original calculation used an interpolated 75th percentile and returned 150
-for the three-bond group. A follow-up sensitivity analysis showed that exactly
-135 of 180 three-bond ligands already pass at 100 attempts. The updated rule
-therefore states the intended population requirement directly: at least 75% of
-ligands must add no more than five states in the next 100 attempts. This removes
-the interpolation artifact and changes the three-bond recommendation from 150
-to 100.
+The 125-attempt tier cannot have an exactly integer 90:10 split. The analyzed
+stream was exact in blocks of ten, with the source order shuffled within each
+block, so a 125-attempt prefix contains either 112 Qwen and 13 LoQI attempts or
+113 Qwen and 12 LoQI attempts.
 
-The important limitation is that 1,000 is only a cap for ligands with five or
-more rotatable bonds. The experiment does not show that those ligands are
-saturated at 1,000.
-
----
-
-## 1. Why recovery alone does not answer the budget question
-
-Recovery measures whether at least one generated conformer is sufficiently
-close to a known experimental structure. That is important, but it does not
-measure whether the full generated ensemble contains many different geometries
-or mostly repeats the same geometry.
-
-For the final dataset-generation decision, the relevant question is therefore
-not only:
-
-> Did we recover a known structure?
-
-It is also:
-
-> If we generate another 100 conformers, how many previously unseen geometric
-> states do we obtain?
-
-This second quantity directly measures the marginal geometric value of
-continued generation.
+Across the 1,044 CASF ligands, these tiers require **532,130 total generation
+attempts** rather than 1,044,000. That is **511,870 fewer attempts, a 49.03%
+reduction**. The saving comes from rigid ligands; all ligands with five or more
+rotatable bonds remain at the 1,000-attempt cap.
 
 ---
 
-## 2. How the conformer budget was calculated
+## 1. What “a new state” means
 
-![How a conformer budget was selected](figures/meeting_00_budget_method.png)
+This analysis is not a recovery calculation. Recovery asks whether at least
+one generated structure is close to the known experimental conformer. Here we
+instead ask whether continued generation is still adding geometries that were
+not already present in the generated ensemble.
 
-**Figure 1. Budget-selection procedure.** The calculation was performed
-separately for every exact strict rotatable-bond count before any counts were
-merged into ranges.
+For one ligand, conformers are processed in generation order:
 
-For each ligand:
+1. The first valid conformer becomes the first geometric state.
+2. Each later valid conformer is aligned to every previously accepted state
+   using symmetry-aware heavy-atom RMSD.
+3. If it is less than 0.75 Å from any accepted state, it is counted as a
+   geometric repeat.
+4. If it is at least 0.75 Å from every accepted state, it is one new state and
+   becomes a representative for later comparisons.
 
-1. A deterministic 75:25 stream of Qwen and LoQI attempts was constructed.
-2. Valid conformers were processed in stream order.
-3. A conformer was counted as a new geometric state when its symmetry-aware
-   heavy-atom RMSD was at least the selected threshold from every earlier greedy
-   cluster representative.
-4. After a budget of `K` attempts, the analysis counted the new states found in
-   attempts `K + 1` through `K + 100`.
+For example, suppose a ligand has accumulated 73 states after 500 attempts. If
+the next 100 attempts contain five conformers that are at least 0.75 Å from all
+states accepted before them, the state count grows from 73 to 78. Its marginal
+novelty at budget 500 is therefore five new states per next 100 attempts.
 
-In concrete terms, the first valid conformer is the first state. Each later
-valid conformer is aligned to every previously accepted state. If it is less
-than the selected RMSD threshold from any accepted state, it is a geometric
-repeat. If it is at least the threshold from every accepted state, it is one new
-state and becomes a comparison state for later conformers. For example, if a
-ligand has 73 states after `K` attempts and five conformers in the next 100 are
-at least 0.75 Å from all states accepted before them, the state count grows from
-73 to 78 and the marginal novelty is five new states per 100 attempts.
+This is a reproducible proxy for saturation of the **generator-accessible
+geometric space**. It does not prove that all physically possible or
+thermodynamically accessible conformations have been found, and a state is not
+being claimed as a distinct energy basin.
 
-This is a reproducible, order-dependent geometric coverage proxy. It does not
-claim that each state is a separate physical energy basin. Energy and recovery
-of the experimental reference are not used to decide whether a state is new.
+PoseBusters-rejected or invalid source records remain empty attempted slots.
+The analysis therefore measures useful geometric novelty per generation
+attempt, rather than duplicate rate only among successful conformers.
+
+---
+
+## 2. Why Qwen, LoQI, and the mixture were calculated separately
+
+The same 1,044 selected CASF ligands were analyzed under three generation
+policies:
+
+- **Qwen only**
+- **LoQI only**
+- **90% Qwen + 10% LoQI**
+
+This separation matters because “reaches saturation earlier” can have two very
+different explanations. A generator may efficiently cover the relevant space,
+or it may simply generate fewer distinct states. The stopping budget alone
+cannot distinguish these explanations, so the report shows both marginal
+novelty and the total number of accepted states.
+
+For Qwen-only and LoQI-only, a budget of 900 is the largest testable point: the
+calculation needs source attempts 901–1,000 as the next-100 look-ahead block.
+The 90:10 stream can be tested at budget 1,000 because its 1,100 attempted
+slots, including look-ahead, require 990 Qwen and 110 LoQI source attempts.
 
 The tested budgets were:
 
 `10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 125, 150, 175, 200, 250, 300, 350, 400, 450, 500, 600, 700, 800, 900, 1,000`.
 
-The calculation was repeated at RMSD thresholds of 0.50, 0.75, and 1.00 Å.
-
-### Operational stopping rule
-
-The updated primary rule is:
-
-> Select the smallest tested budget for which at least 75% of ligands add no
-> more than five new states in the next 100 attempts, and for which at least 75%
-> continue to pass at every larger tested budget.
-
-In plain language, for at least three quarters of the ligands in an exact
-rotatable-bond class, another 100 generation attempts add no more than five new
-geometric states.
-
-The second requirement—remaining below the cutoff at larger tested budgets—keeps
-one unusually quiet 100-attempt block from being interpreted as saturation.
-
-The choices are intentionally transparent:
-
-- **Five new states per 100 attempts** is a 5% marginal-novelty cutoff.
-- **75% ligand coverage** is a stated operating target between a median-only
-  rule and a tail-dominated 90–95% rule. It is a policy choice, not a constant
-  discovered by the data.
-- **0.75 Å** is used as the central geometric resolution, while 0.50 and 1.00 Å
-  show how sensitive the conclusion is to the state definition.
+The same fixed seed (`20261125`), source pools, attempted-slot construction,
+and state definition were used for all three policies.
 
 ---
 
-## 3. Exact rotatable-bond results at 0.75 Å
+## 3. The three-way result
 
-![Exact 0.75 Å budget derivation](figures/meeting_02_0p75_budget_derivation.png)
+![Stopping budgets for Qwen, LoQI, and the 90:10 mixture](../casf_geometric_saturation_source_policies_v1/figures/source_policy_stopping_budgets.png)
 
-**Figure 2. Original interpolated-percentile derivation of the 0.75 Å budgets.**
-Each cell is the interpolated 75th-percentile number of new geometric states
-found in the next 100 attempts. This figure is retained to make the original
-150-attempt result traceable. The direct-coverage update below changes only the
-three-bond result, from 150 to 100.
+**Figure 1. Smallest tested sustained stopping budget at 0.75 Å.** Gray cells
+did not satisfy the direct 75% coverage rule within the available test range.
+`>900` and `>1,000` mean “not demonstrated by that budget,” not that the next
+integer budget would necessarily pass.
 
-The values were first calculated independently for every strict rotatable-bond
-count:
-
-| Exact strict rotatable bonds | Ligands | Original interpolated percentile | Updated direct 75% coverage |
-| ---: | ---: | ---: | ---: |
-| 0 | 55 | 10 | 10 |
-| 1 | 111 | 10 | 10 |
-| 2 | 177 | 10 | 10 |
-| 3 | 180 | 150 | 100 |
-| 4 | 148 | 800 | 800 |
-| 5 | 131 | >1,000 | >1,000 |
-| 6 | 101 | >1,000 | >1,000 |
-| 7 | 54 | >1,000 | >1,000 |
-| 8 | 41 | >1,000 | >1,000 |
-| 9 | 16 | >1,000 | >1,000 |
-| 10 | 11 | >1,000 | >1,000 |
-| 11 | 8 | >1,000 | >1,000 |
-| 12 | 5 | >1,000 | >1,000 |
-| 13 | 4 | >1,000 | >1,000 |
-| 14 | 1 | >1,000 | >1,000 |
-| 17 | 1 | >1,000 | >1,000 |
-
-The pattern is clear without fitting or smoothing:
-
-- Counts 0, 1, and 2 all pass at the smallest tested budget of 10.
-- Count 3 requires 100 attempts under direct 75% coverage.
-- Count 4 requires 800 attempts.
-- No exact count from 5 upward reaches the criterion within 1,000 attempts.
-
-A value of 10 means that 10 already passed the test. Because 10 was the
-smallest tested budget, it should not be presented as the mathematically exact
-minimum.
-
-Similarly, `>1,000` means the stopping rule was not demonstrated within the
-available pool. It does not mean the true stopping budget is exactly 1,000.
-
----
-
-## 4. Sensitivity to the RMSD definition of a geometric state
-
-![Exact stopping budgets across thresholds](figures/meeting_01_exact_stopping_budgets.png)
-
-**Figure 3. Exact stopping budgets across geometric resolutions.** Gray cells
-did not satisfy the stopping rule by 1,000 attempts.
-
-The RMSD threshold changes what is considered geometrically new:
-
-- At **0.50 Å**, small coordinate changes count as new states. Novelty therefore
-  persists much longer.
-- At **1.00 Å**, more conformers are grouped into the same state. Apparent
-  saturation therefore occurs earlier.
-- **0.75 Å** provides a central operating point between these two definitions.
-
-| Exact strict rotatable bonds | Ligands | 0.50 Å | 0.75 Å | 1.00 Å |
+| Exact strict rotatable bonds | Ligands | Qwen only | LoQI only | 90% Qwen + 10% LoQI |
 | ---: | ---: | ---: | ---: | ---: |
 | 0 | 55 | 10 | 10 | 10 |
 | 1 | 111 | 10 | 10 | 10 |
-| 2 | 177 | 125 | 10 | 10 |
-| 3 | 180 | >1,000 | 150 | 20 |
-| 4 | 148 | >1,000 | 800 | 175 |
-| 5 | 131 | >1,000 | >1,000 | 500 |
-| 6 | 101 | >1,000 | >1,000 | 700 |
-| 7 | 54 | >1,000 | >1,000 | >1,000 |
-| 8 | 41 | >1,000 | >1,000 | >1,000 |
-| 9 | 16 | >1,000 | >1,000 | >1,000 |
-| 10 | 11 | >1,000 | >1,000 | >1,000 |
-| 11 | 8 | >1,000 | >1,000 | >1,000 |
-| 12 | 5 | >1,000 | >1,000 | >1,000 |
-| 13 | 4 | >1,000 | >1,000 | >1,000 |
-| 14 | 1 | >1,000 | >1,000 | >1,000 |
-| 17 | 1 | >1,000 | >1,000 | >1,000 |
+| 2 | 177 | 10 | 10 | 10 |
+| 3 | 180 | 150 | 10 | 125 |
+| 4 | 148 | >900 | 50 | 900 |
+| 5 | 131 | >900 | 150 | >1,000 |
+| 6 | 101 | >900 | 450 | >1,000 |
+| 7 | 54 | >900 | 800 | >1,000 |
+| 8 | 41 | >900 | >900 | >1,000 |
+| 9 | 16 | >900 | >900 | >1,000 |
+| 10 | 11 | >900 | >900 | >1,000 |
+| 11 | 8 | >900 | >900 | >1,000 |
+| 12 | 5 | >900 | >900 | >1,000 |
+| 13 | 4 | >900 | >900 | >1,000 |
+| 14 | 1 | >900 | >900 | >1,000 |
+| 17 | 1 | >900 | >900 | >1,000 |
 
-This threshold analysis prevents the final tiers from being presented as a
-universal physical truth. They are an operational rule under an explicitly
-defined geometric resolution.
+The exact-count results were calculated before the ranges were formed. Counts
+0, 1, and 2 were merged only because all three return the same 10-attempt
+result. Count 3 and count 4 remain separate because they require 125 and 900
+attempts. Counts 5 and above are grouped only as an unresolved high-flexibility
+tail at the common production cap.
+
+![Fraction of ligands passing across tested budgets](../casf_geometric_saturation_source_policies_v1/figures/source_policy_passing_curves.png)
+
+**Figure 2. Fraction of ligands adding no more than five states in the next 100
+attempts.** The dashed line is the 75% population requirement. The central
+budget is the first tested point that is at or above the line and stays at or
+above it at every later tested point.
 
 ---
 
-## 5. Sensitivity to the stopping-rule choices
+## 4. Why LoQI’s smaller stopping budgets do not mean better coverage
 
-The stopping rule also contains three heuristic choices: the number of new
-states considered small, the size of the future block, and the fraction of
-ligands that must pass. All three were varied rather than treating 5, 100, and
-75% as uniquely correct.
+LoQI reaches the marginal-novelty cutoff much earlier than Qwen. If the only
+quantity shown were the stopping budget, this could be misread as LoQI covering
+the space more efficiently. The state counts show that the main reason is that
+LoQI generates a substantially smaller set of distinct geometries.
 
-![Sensitivity to novelty cutoff and look-ahead window](../casf_geometric_saturation_parameter_sensitivity_v1/figures/parameter_sensitivity_heatmap.png)
+![Accepted geometric states at a common budget of 900](../casf_geometric_saturation_source_policies_v1/figures/source_policy_state_yield_at_900.png)
 
-**Figure 4. Sensitivity to the novelty cutoff and look-ahead window.** Gray cells
-did not satisfy the rule by 1,000. The allowed state count is normalized per 100
-attempts, so a 5% rate means 2.5 states over 50 attempts, 5 over 100, or 10 over
-200. The 100-attempt window is not uniquely favorable; it produces results
-between the 50- and 200-attempt alternatives. The novelty cutoff has the larger
-effect.
+**Figure 3. Median number of accepted geometric states after 900 total
+attempts.** Qwen and the 90:10 mixture are nearly overlapping. LoQI has far
+fewer states for flexible ligands, which explains why its marginal novelty
+drops below the stopping cutoff earlier.
 
-With the cutoff fixed at five new states per 100 attempts:
+| Exact bonds | Ligands | Qwen median states | LoQI median states | 90:10 median states |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 55 | 1 | 1 | 1 |
+| 1 | 111 | 2 | 2 | 2 |
+| 2 | 177 | 6 | 3 | 6 |
+| 3 | 180 | 20.5 | 7 | 20 |
+| 4 | 148 | 66 | 15 | 63.5 |
+| 5 | 131 | 115 | 23 | 116 |
+| 6 | 101 | 226 | 45 | 214 |
+| 7 | 54 | 278.5 | 70.5 | 269.5 |
+| 8 | 41 | 442 | 94 | 408 |
+| 9 | 16 | 627 | 168 | 625.5 |
 
-| Exact bonds | 50-attempt window | 100-attempt window | 200-attempt window |
-| ---: | ---: | ---: | ---: |
-| 0 | 10 | 10 | 10 |
-| 1 | 10 | 10 | 10 |
-| 2 | 30 | 10 | 10 |
-| 3 | 200 | 150 | 80 |
-| 4 | 900 | 800 | 800 |
-| 5+ | >1,000 | >1,000 | >1,000 |
+Across all 1,044 ligands at the common 900-attempt budget:
 
-These values use the original interpolated 75th percentile so that only the
-window changes. At a fixed 100-attempt window, changing the allowable novelty
-from 2.5 to 5 to 10 new states per 100 changes the three-bond budget from 400 to
-150 to 40 and the four-bond budget from >1,000 to 800 to 400. Thus the novelty
-cutoff is the larger judgment call.
+- the 90:10 mixture retains a median **99.08%** of the Qwen-only state count;
+- the middle 50% of mix-to-Qwen ratios is **95.24% to 100.00%**;
+- the mixture has more states than Qwen for 184 ligands, the same number for
+  319, and fewer for 541;
+- LoQI retains a median **37.45%** of the Qwen-only state count.
 
-![Sensitivity to ligand coverage and percentile interpolation](../casf_geometric_saturation_parameter_sensitivity_v1/figures/coverage_sensitivity_heatmap.png)
+Therefore, LoQI’s early stopping values should be described as **lower ongoing
+novelty together with lower total diversity**, not as proof of superior space
+coverage. Conversely, the 90:10 mixture preserves almost all of the Qwen state
+yield at the same total attempt budget while including a LoQI contribution.
 
-**Figure 5. Sensitivity to the required fraction of ligands.** The right panel
-implements the claim directly as the fraction of ligands with no more than five
-new states in the next 100 attempts. The left panel shows the interpolated
-percentile calculation. They differ at three bonds and 75%: exactly 135 of 180
-ligands pass at budget 100, but percentile interpolation gives 5.25 states and
-therefore delays the original result to 150.
+This analysis does not by itself prove that LoQI contributes complementary
+states: the mixture has slightly fewer states than Qwen for more ligands than
+it has more. Its justification is the combined decision across generation
+time, recovery/diversity evidence elsewhere in the benchmark, and the present
+finding that a 10% LoQI allocation does not materially collapse state yield.
 
-The direct-coverage results are:
+---
+
+## 5. Why 75% is a policy choice, and what changes if it is moved
+
+The 75% population requirement is not discovered by an optimization procedure.
+It is an explicit operating choice: stronger than a median-ligand rule, but
+less tail-dominated than requiring 90% or 95% of ligands to pass. The result was
+therefore recalculated at 50%, 75%, 80%, 90%, and 95% direct ligand coverage.
+
+For the chosen 90:10 mixture:
 
 | Exact bonds | 50% pass | 75% pass | 80% pass | 90% pass | 95% pass |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0 | 10 | 10 | 10 | 10 | 10 |
-| 1 | 10 | 10 | 10 | 10 | 20 |
-| 2 | 10 | 10 | 10 | 40 | 125 |
-| 3 | 20 | 100 | 175 | 450 | >1,000 |
-| 4 | 250 | 800 | >1,000 | >1,000 | >1,000 |
-| 5 | 600 | >1,000 | >1,000 | >1,000 | >1,000 |
+| 1 | 10 | 10 | 10 | 10 | 30 |
+| 2 | 10 | 10 | 20 | 40 | 125 |
+| 3 | 30 | 125 | 200 | 600 | 1,000 |
+| 4 | 250 | 900 | >1,000 | >1,000 | >1,000 |
+| 5 | 900 | >1,000 | >1,000 | >1,000 | >1,000 |
 | 6+ | >1,000 | >1,000 | >1,000 | >1,000 | >1,000 |
 
-This table makes the policy trade-off explicit. A 50% target permits the rule
-to fail for half the ligands. At 90–95%, the tail controls the result and most
-flexible groups remain unresolved. The selected 75% target is a transparent
-middle operating point. It is not claimed to be the uniquely correct target. A
-more conservative 80% policy would use 175 for three bonds and would leave four
-bonds unresolved by 1,000.
+The practical conclusion is not that 75% is uniquely correct. It is that the
+rigid 0–2 group is stable across reasonable choices, while the recommendations
+for three and four rotatable bonds depend strongly on how much of the ligand
+population must satisfy the rule. A 90% target would raise the three-bond tier
+from 125 to 600 and would leave four bonds unresolved.
+
+The complete exact-count values for all three source policies and all five
+population targets are stored in
+[`source_policy_coverage_rules.csv`](../casf_geometric_saturation_source_policies_v1/tables/source_policy_coverage_rules.csv).
 
 ---
 
-## 6. How the exact counts were merged into production tiers
+## 6. Production cost under the same central rule
 
-The ranges were created only after the exact-count calculation:
+For unresolved groups, the workload calculation uses the 1,000-attempt
+production cap. This is a production accounting convention, not evidence that
+the group saturates at 1,000.
 
-1. Counts 0, 1, and 2 were merged because all three passed at 10 attempts.
-2. Count 3 remained separate because its budget increased to 100.
-3. Count 4 remained separate because its budget increased again to 800.
-4. Counts 5 and above were grouped as an unresolved high-flexibility tail. They
-   were not merged because they showed identical behavior; they were merged
-   because none established a finite stopping budget within the available pool.
+| Policy | Total attempts across 1,044 ligands | Reduction from 1,044,000 |
+| :--- | ---: | ---: |
+| Qwen only | 551,430 | 47.18% |
+| LoQI only | 207,930 | 80.08% |
+| 90% Qwen + 10% LoQI | 532,130 | 49.03% |
 
-The complete grouped result is:
-
-| Strict rotatable bonds | Ligands | Exact-count evidence | Tier budget | Median new states in next 100 | 75th percentile | Ligands with ≤5 new states | Interpretation |
-| ---: | ---: | :--- | ---: | ---: | ---: | ---: | :--- |
-| 0–2 | 343 | 0: 10; 1: 10; 2: 10 | 10 | 1 | 2 | 299/343 | Criterion met |
-| 3 | 180 | 3: 100 | 100 | 2 | 5.25 | 135/180 | Direct 75% criterion met |
-| 4 | 148 | 4: 800 | 800 | 2 | 5 | 114/148 | Criterion met |
-| 5+ | 373 | 5–17: >1,000 | 1,000 | 12 | 27 | 118/373 | Cap; not saturated |
-
-The last row is qualitatively different from the first three. Its 75th
-percentile is 27 new states per next 100 attempts, well above the cutoff of 5.
-The 1,000 value is therefore a practical maximum, not a saturation estimate.
+The LoQI-only workload is smallest because its geometric-state yield is also
+smallest. It should not be selected from this table alone. For the selected
+90:10 mixture, the adaptive tiers nearly halve total attempted generation while
+retaining the 1,000 cap for every ligand class in which ongoing novelty remains
+substantial.
 
 ---
 
-## 7. Generation-cost impact
+## 7. Recommended statement for the paper
 
-| Policy | Total attempts | Attempts avoided | Reduction |
-| :--- | ---: | ---: | ---: |
-| 1,000 for every ligand | 1,044,000 | 0 | 0% |
-| Updated 0.75 Å direct-75%-coverage rule | 512,830 | 531,170 | 50.88% |
-
-The 0.75 Å rule reduces generation by approximately half while preserving a
-fine definition of geometric difference. The savings come primarily from
-avoiding redundant generation for rigid ligands; the unresolved 5+ group
-remains at the full cap. The original interpolated-percentile implementation
-required 521,830 attempts, so replacing it with direct 75% coverage saves an
-additional 9,000 attempts entirely through the three-bond change from 150 to
-100.
-
----
-
-## 8. Recommended internal-meeting narrative
-
-The result can be presented in five steps:
-
-### Step 1: State the practical problem
-
-> We already selected the 75:25 generator mixture. Now we need to decide how
-> many conformers to generate for each ligand. Using 1,000 for everything is
-> simple, but it is clearly wasteful for rigid molecules.
-
-### Step 2: Define what “enough” means
-
-> After generating K attempts, we examine the next 100. If those 100 attempts
-> produce almost no new geometric states, continued generation has low marginal
-> value. We stop when at least 75% of ligands in that exact bond-count group add
-> no more than five new states, and we require that result to persist at larger
-> tested budgets.
-
-### Step 3: Show exact bond counts before ranges
-
-> We did not assume the bond ranges in advance. At 0.75 Å, exact counts zero,
-> one, and two all pass at 10; count three passes at 100; count four passes at
-> 800; and counts five and above do not pass by 1,000.
-
-### Step 4: Derive the tiers transparently
-
-> Because zero through two behave the same, they can be merged. Three and four
-> remain separate because their budgets are clearly different. Five and above
-> remain at the 1,000 cap because the data do not demonstrate saturation.
-
-### Step 5: End with the practical impact
-
-> This adaptive rule cuts the generation workload by 50.88% for the CASF
-> composition, without pretending that highly flexible ligands are saturated.
+> To determine a practical conformer-generation budget, we measured marginal
+> geometric novelty in 1,044 CASF reference ligands. A generated conformer was
+> counted as a new state when its symmetry-aware heavy-atom RMSD was at least
+> 0.75 Å from every previously accepted state. For each exact strict
+> rotatable-bond count, we selected the smallest tested budget at which at
+> least 75% of ligands added no more than five new states in the next 100
+> attempts, provided this criterion remained satisfied at all larger tested
+> budgets. For a 90% Qwen and 10% LoQI generation mixture, the resulting
+> budgets were 10 attempts for ligands with zero to two rotatable bonds, 125
+> for three bonds, and 900 for four bonds. Ligands with five or more rotatable
+> bonds did not satisfy the stopping criterion within 1,000 attempts and were
+> therefore retained at a 1,000-attempt computational cap. These adaptive
+> budgets reduce the total attempted generation on the CASF composition by
+> 49.03% relative to making 1,000 generation attempts for every ligand. At a
+> common budget of 900 attempts, the mixed policy retained a median 99.08% of the
+> Qwen-only geometric-state count, whereas LoQI alone retained 37.45%, showing
+> that early marginal saturation must be interpreted together with total
+> state yield.
 
 ---
 
-## 9. Interpretation and limitations
+## 8. Claims this experiment supports—and does not support
 
-This experiment supports a practical, generator-specific rule of thumb. It does
-not prove complete sampling of physical conformational space.
+The experiment supports these statements:
 
-The main limitations are:
+- a fixed 1,000-attempt budget is strongly redundant for rigid CASF ligands;
+- the generation budget should increase sharply with rotatable-bond count;
+- a 90:10 Qwen–LoQI mixture retains nearly the Qwen-only geometric-state yield
+  at a common total attempt budget;
+- the proposed adaptive rule cuts attempted generation by about half on this
+  CASF cohort.
 
-- Results are conditional on the selected Qwen and LoQI generators and their
-  75:25 allocation.
-- Geometric states are defined using greedy, symmetry-aware heavy-atom RMSD
-  clustering and therefore depend on stream order.
-- The current calculation uses one deterministic stream order. A stronger
-  manuscript analysis should add order replicates or bootstrap uncertainty.
-- Five new states, 100 future attempts, and 75% ligand coverage are transparent
-  operating choices rather than uniquely data-determined constants. Their
-  sensitivity is reported explicitly.
-- PoseBusters-rejected structures were represented as empty attempt slots. The
-  rule therefore measures useful geometric novelty per generation attempt, not
-  only duplicate rate among valid conformers.
-- The high-flexibility tail is sparse: only 16 ligands have 9 rotatable bonds,
-  11 have 10, and fewer than 10 ligands occur at every higher exact count.
-- The analysis measures generator-accessible novelty, not complete
-  thermodynamic conformational space.
+It does **not** establish that:
 
-### Claims to avoid
+- all physically possible conformational space has been covered;
+- 1,000 attempts are sufficient for ligands with five or more rotatable bonds;
+- LoQI’s smaller stopping budgets mean that LoQI covers more space;
+- 0.75 Å, five new states, a 100-attempt look-ahead, or 75% ligand coverage is
+  a universal physical constant;
+- the same tiers will transfer unchanged to a dataset with a substantially
+  different ligand-size or flexibility distribution.
 
-- Do not claim that the complete conformational space was covered.
-- Do not claim that 1,000 is sufficient for ligands with five or more rotatable
-  bonds.
-- Do not describe the bond ranges as predefined.
-- Do not present 0.75 Å as uniquely correct; show 0.50 and 1.00 Å as resolution
-  sensitivity.
-- Do not present 75% ligand coverage as uniquely correct; show the 50–95%
-  sensitivity and state the efficiency-versus-coverage trade-off.
+Counts above nine rotatable bonds are sparse, and the greedy online state count
+depends on stream order. The present run uses one declared deterministic seed.
+Order replicates or bootstrap uncertainty would be appropriate before turning
+the high-flexibility tail into a stronger manuscript claim.
 
 ---
 
-## 10. Final conclusion
+## Reproducibility files
 
-The experiment supports an adaptive conformer-generation policy rather than a
-universal count. Rigid ligands rapidly exhaust the geometries accessible to the
-selected generators, whereas flexible ligands continue to produce new states at
-much larger budgets.
-
-At a 0.75 Å definition of a distinct geometric state, the data support budgets
-of **10, 100, and 800 attempts** for ligands with **0–2, 3, and 4 strict
-rotatable bonds**, respectively. Ligands with **five or more rotatable bonds**
-should retain a **1,000-attempt computational cap**, explicitly described as a
-cap rather than evidence of saturation.
-
----
-
-## Reproducibility and source data
-
-- Complete per-ligand measurements:
-  `tables/per_ligand_novelty.csv`
-- Exact rotatable-bond summaries:
-  `tables/novelty_by_rotatable_bond.csv`
-- Complete stopping-rule sensitivity table:
-  `tables/budget_rules_by_rotatable_bond.csv`
-- Meeting exact-budget table:
-  `tables/meeting_exact_stopping_budgets.csv`
-- Meeting tier-derivation table:
-  `tables/meeting_0p75_tier_derivation.csv`
 - Analysis script:
-  `../../../scripts/analyze_casf_geometric_saturation.py`
-- Figure-generation script:
-  `../../../scripts/build_casf_saturation_meeting_figures.py`
-- Complete follow-up sensitivity report:
-  `../casf_geometric_saturation_parameter_sensitivity_v1/REPORT.md`
-- Window and novelty-cutoff sensitivity:
-  `../casf_geometric_saturation_parameter_sensitivity_v1/tables/parameter_sensitivity_rules.csv`
-- Direct ligand-coverage sensitivity:
-  `../casf_geometric_saturation_parameter_sensitivity_v1/tables/coverage_sensitivity_rules.csv`
-- Parameter-sensitivity analysis script:
-  `../../../scripts/analyze_casf_saturation_parameter_sensitivity.py`
-- Coverage-sensitivity analysis script:
-  `../../../scripts/analyze_casf_saturation_coverage_sensitivity.py`
+  [`scripts/analyze_casf_saturation_source_policies.py`](../../../scripts/analyze_casf_saturation_source_policies.py)
+- Per-ligand results:
+  [`per_ligand_source_policy.csv`](../casf_geometric_saturation_source_policies_v1/tables/per_ligand_source_policy.csv)
+- Full policy-by-budget summaries:
+  [`source_policy_summary.csv`](../casf_geometric_saturation_source_policies_v1/tables/source_policy_summary.csv)
+- All direct-coverage rules:
+  [`source_policy_coverage_rules.csv`](../casf_geometric_saturation_source_policies_v1/tables/source_policy_coverage_rules.csv)
+- State-yield comparison at 900:
+  [`source_policy_state_yield_at_900.csv`](../casf_geometric_saturation_source_policies_v1/tables/source_policy_state_yield_at_900.csv)
+- Mix-to-Qwen and LoQI-to-Qwen retention:
+  [`source_policy_retention_at_900.csv`](../casf_geometric_saturation_source_policies_v1/tables/source_policy_retention_at_900.csv)
+- Workload calculation:
+  [`source_policy_workload.csv`](../casf_geometric_saturation_source_policies_v1/tables/source_policy_workload.csv)
+- Run metadata:
+  [`metadata.json`](../casf_geometric_saturation_source_policies_v1/metadata.json)

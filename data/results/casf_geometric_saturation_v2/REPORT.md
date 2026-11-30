@@ -1,5 +1,11 @@
 # CASF geometric-novelty saturation proxy, v2
 
+> **Superseded production mixture.** This file records the earlier 75:25
+> Qwen–LoQI analysis. The current 90:10 source-separated analysis and production
+> recommendation are in
+> [`INTERNAL_MEETING_REPORT.md`](INTERNAL_MEETING_REPORT.md). Do not use the
+> 75:25 tiers below as the current recommendation.
+
 ## Question
 
 How many conformers should be attempted for a ligand before another batch is
