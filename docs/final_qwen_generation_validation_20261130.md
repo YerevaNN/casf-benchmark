@@ -223,3 +223,27 @@ its launcher had been edited while Bash was running it. The current launcher pas
 its first pull pass succeeded and recorded both settings in `pull.log`. No production
 output existed during this restart, and the pinned generation checkout was not
 changed. Stop the loop before any future shell-launcher edits.
+
+The exact staged V22 input encoder was subsequently checked on the complete campaign
+without loading a generative model or allocating a GPU. `core.topology(row)` from
+commit `b83a5137c8769c7d250f616da323a4f8fc3282f2` was called for every row, under
+RDKit 2026.09.2 with modern stereo perception. This performs the actual vocabulary
+check and graph/stereo/charge/explicit-H/atom-order round trip used by the worker.
+Each gzip job file was checked against its frozen SHA256 before reading it.
+
+All **1,763,929 inputs across 66 jobs passed with zero failures and zero new Qwen
+attempts**. Job 0 took 147.511 seconds; the remaining jobs took 1,051.775 seconds,
+using a single CPU process on the controller. No input row or scientific setting
+was changed. To reproduce this CPU check, stream each hashed campaign CSV and call
+the staged `core.topology(row)` under the same `firebird_env.sh` environment with
+`CUDA_VISIBLE_DEVICES=''`; aggregate `(len(top.tokens) + 7) // 8 * 8` per job/rank.
+
+The global maximum padded decoder width is **144**, with at most **18 cached widths**
+on a worker. Job 0 ranks 2–3 have all 18 widths and its other ranks have 17, versus
+10–11 in the small tier-0 qualification panel. The earlier full job-65 memory check
+covered 8–9 widths and the same global maximum width of 144. The first eight-GPU
+production job must still measure actual memory with all its cached shapes and
+sampling active; this CPU audit is not a substitute for that GPU gate.
+
+Durable reports are under the final-run YSU directory:
+`decoder_width_coverage_job0.json` and `encoder_preflight_campaign.json`.

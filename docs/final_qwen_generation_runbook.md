@@ -119,6 +119,16 @@ million-attempt timing. Both were qualified on four B200s with the actual v4 inp
 see the validation report. Eight-GPU production adds independent replicas with the
 same per-GPU settings.
 
+Additional CPU-only preflight checked every frozen campaign row with the exact
+staged V22 `core.topology(row)` function, modern RDKit stereo and explicit-H
+preservation. All 1,763,929 inputs passed; this checks vocabulary support and exact
+graph/stereo/charge/H/atom-order round trips, not generated-conformer quality.
+It found a global maximum padded decoder width of 144 and at most 18 cached widths
+per worker. Job 0 ranks 2–3 cover all 18 widths; its other ranks cover 17. The smaller
+four-GPU tier-0 panel covered only 10–11 widths. Do not interpret the CPU shape
+inventory as a GPU-memory qualification: every worker still runs the native model
+and decoder memory preflight and enforces the free-VRAM floor before/during sampling.
+
 ## Storage and disk safety
 
 The canonical output is not one SDF or NPZ per conformer. Every sealed shard contains:
