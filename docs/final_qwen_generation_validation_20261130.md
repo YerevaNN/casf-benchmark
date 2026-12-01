@@ -1562,3 +1562,33 @@ shard has now sealed and can be copied as the job continues. All eight ranks are
 healthy, source buffers are ample, and Weka has approximately 1.18 TiB free. No
 numerical, index or storage-policy change, generation retry, alternate placement
 or duplicate submission was required.
+
+### Fifteenth 1,000-attempt-tier job passed
+
+Task **10615_28** completed with exit code **0:0** at **20:48:34 UTC on 2026-12-01**
+in **50 minutes 15 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,877,368 accepted geometries**, **119,329 graph mismatches**, **3,302 parse
+errors** and **one no-span output**. All eight reports passed frozen configuration,
+source, per-rank count, group-size, no-postprocessing and distinct-GPU checks.
+Minimum free VRAM was **32.0353%**. Reports are copied to YSU `control/job-0028`;
+evidence is `job-0028-generation_gate.json`.
+
+Its **16 sealed shards**, **6,684,103,105 bytes**, independently passed native
+checksums and exact frozen CSV ligand/rank coverage. Counts reconcile with all
+worker reports; evidence is `job-0028-source_validation.json`. Verified offload
+and standard-reader destination coordinate checks remain pending.
+
+Generation is complete through job 28: **1,029,123 structures**, **537,404,150
+attempts**, **532,660,414 accepted geometries**, **4,743,736 recorded failures**,
+**304 shards** and **162,980,467,488 bytes**. The remaining **734,806 structures**
+all have 1,000-attempt budgets. Jobs **0–27 remain fully durable**; only completed
+source job 28 awaits verified offload and destination audits.
+
+Task **10615_29** started at **20:49:03 UTC** on `b200-8d`, numeric allocation
+**11585**, with the same **20,000-structure/20,000,000-attempt** budget. The existing
+pull loop first discovered one early job-28 shard, which is copying without a
+stall; later sealed files will enter its next inventory pass. The eight-stream
+limit is a cap, not a guarantee that eight eligible files are present in every
+snapshot. Source buffers remain ample, with approximately 1.17 TiB free on Weka.
+No numerical, index or storage-policy change, generation retry, alternate
+placement or duplicate submission was required.
