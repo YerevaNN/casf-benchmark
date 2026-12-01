@@ -686,3 +686,11 @@ existing eight-stream loop remains active; no alternate placement, file deletion
 this operator, generation retry, source change or floor adjustment was required.
 Job 11 was healthy at **13,652 processed structures**. This is a live capacity
 snapshot, not a reservation against other users or proof of full-campaign completion.
+
+By **06:47 UTC**, Weka headroom had increased to approximately **2,291 GiB**, above
+the recommended full-run reserve. The original approved destination is currently
+adequate for the storage estimate; alternate placement is not currently needed.
+Job 11 was healthy at **15,906 processed structures**, with all eight workers
+reporting and no runtime errors or sealed-shard backlog. Keep monitoring because
+shared free space is not reserved. No alternate volume, generation setting, native
+source or safety floor was changed.

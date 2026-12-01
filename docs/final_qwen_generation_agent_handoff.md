@@ -165,6 +165,10 @@ down node back into service; the user is arranging administrator activation.
   Weka.** The original-destination loop remains active, no alternate share has been
   used, and generation is healthy. This improves headroom materially but does not
   reserve capacity against other users or satisfy the recommended 1 TB reserve.
+  **By 06:47 UTC, Weka had about 2,291 GiB free**, exceeding the recommended
+  full-run reserve. The original approved destination is currently sufficient for
+  the planning estimate; alternate storage is not currently needed. This remains
+  shared free space, not a reservation: keep all guards and live capacity checks.
   Inspect live capacity: it remains below the full-run estimate and can fluctuate.
   An alternate durable share at `/data/mbedrosian` had about **362 GiB** free,
   but overflow use is **awaiting the user's answer**. Do not assume permission from

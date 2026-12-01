@@ -201,9 +201,12 @@ at V22's 99.2301% parse/graph acceptance. Plan roughly 0.55–0.85 TB for the fi
 hybrid dataset, with a recommended 1 TB reserve at the durable destination. These
 80/40 GB figures are the original planning snapshot, not current capacities: always
 inspect live `df` output. The authorized live campaign started with the destination
-reserve unmet and bounded source spooling available. Keep all hard transfer/source
-floors enforced; additional approved capacity is still needed before claiming the
-whole dataset durably offloaded.
+reserve unmet and bounded source spooling available. External filesystem activity
+subsequently restored about 2,291 GiB free on Weka by 06:47 UTC on 2026-12-01,
+exceeding the full-run planning reserve on the original approved destination. This
+is a live snapshot, not a reservation against other users. Keep all hard transfer/
+source floors enforced and continue capacity checks; full durable completion still
+requires all expected payloads, receipts and final audits, not merely enough space.
 
 YSU pulls sealed shards from both spools every minute with rsync. It validates the
 complete checksum manifest, atomically commits the destination shard, and sends a
