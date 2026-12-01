@@ -113,7 +113,20 @@ down node back into service; the user is arranging administrator activation.
   Bulk SSH is progressing slowly, with zero verified job-11 destination receipts
   at the 07:40 UTC check. This job is not yet part of the YSU durable checkpoint.
   Task **10615_12** started at 07:09:27 UTC on 2026-12-01 on the same node (numeric
-  allocation ID 11172). Inspect live state, do not submit again.
+  allocation ID 11172) and passed generation in 1:06:23: 25,000 structures,
+  20,000,000 attempts, 19,908,172 accepted geometries, 91,828 retained failures,
+  minimum free VRAM 31.1485%. All sixteen retained source shards passed independent
+  native checksum and frozen ligand/rank-coverage checks: 8,013,358,447 bytes.
+  See `job-0012-generation_gate.json` and `job-0012-source_validation.json` on YSU.
+  Generation is complete through job 12 (712,778 structures, 224,328,150 attempts),
+  but the full-job YSU checkpoint remains 0–10. Jobs 11/12 have 32 source-retained
+  shards totaling 15,440,903,152 bytes while bulk SSH progresses slowly.
+  Task **10615_13** started at 08:15:57 UTC on 2026-12-01 on the same node (numeric
+  allocation ID 11217). It is the final 800-attempt tail: **16,345 ligands and
+  13,076,000 attempts**, not a full 25,000-ligand/20-million-attempt job. Rank 0 has
+  2,044 ligands; ranks 1–7 have 2,043 each. Derive expected counts from the frozen
+  manifest rather than assuming every job has equal size. Inspect live state, do not
+  submit again.
   Retry only failed/incomplete
   campaign jobs; completed ligands are recovered from sealed shards and verified
   receipts. Continuous monitoring and final completion remain the agent's task.

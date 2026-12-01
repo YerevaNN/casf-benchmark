@@ -741,3 +741,36 @@ while full-job YSU coverage remains jobs 0–10 (**662,778 structures**,
 **184,328,150 attempts**). Weka still has over 2 TiB free; source buffers remain
 ample. No generation retry, numerical source change or safety-floor adjustment
 has been needed.
+
+### Tenth full 800-attempt job completed; smaller tail started
+
+Task **10615_12** completed with exit code **0:0** in **1 hour 6 minutes 23 seconds**:
+**25,000 structures**, **20,000,000 attempts**, **19,908,172 accepted geometries**,
+**84,173 graph mismatches** and **7,655 parse errors**. Eight completion reports
+passed frozen per-rank budget, identity, group-size and distinct-GPU checks; minimum
+free VRAM was **31.1485%**. Reports are copied to YSU `control/job-0012`, and the
+generation-only snapshot is `job-0012-generation_gate.json`.
+
+All **16 retained source shards**, **8,013,358,447 bytes**, passed an independent
+native checksum and frozen CSV ligand/rank-coverage check. Payload attempt and
+success/failure totals reconciled with the reports. Evidence is
+`job-0012-source_validation.json`. This is source validation, not YSU offload or a
+standard-reader destination coordinate audit. No generation was repeated.
+
+Generation has completed jobs 0–12: **712,778 structures**, **224,328,150 terminal
+attempts**, **222,784,285 accepted geometries** and **1,543,865 recorded failures**.
+The full-job YSU checkpoint remains jobs 0–10: **662,778 structures** and
+**184,328,150 attempts**. Jobs 11/12 retain **32 source shards**, totaling
+**15,440,903,152 bytes**. Bulk SSH is still progressing slowly; source buffers remain
+ample and Weka has over 2 TiB free. Do not conflate generated-at-source and durable
+destination coverage.
+
+Task **10615_13** started at **08:15:57 UTC on 2026-12-01** on the same node,
+numeric allocation ID **11217**. This is the final 800-attempt tail: **16,345
+structures and 13,076,000 attempts**, with 2,044 ligands on rank 0 and 2,043 on each
+other rank. All eight workers have begun generation without runtime errors. A fresh
+overlapping GPU diagnostic showed approximately **34–38 GiB free per B200** during
+the larger-width workload; keep watching the enforced floor and final per-worker
+minimum-memory reports. The native checkout remains pinned at
+`64c7a1e4bb0bc4071349e239d8ed4aa0559e1677`; no scientific setting or safety floor
+was changed. After this tail, jobs 14–65 cover the 1,000-attempt tier.
