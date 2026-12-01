@@ -18,11 +18,11 @@ down node back into service; the user is arranging administrator activation.
 
 ## Live continuation state
 
-Latest gate: generation has passed jobs **0–24**, with **949,123 structures** and
-**457,404,150 terminal attempts**. Jobs **0–21 are fully durable/audited on YSU**:
+Latest gate: generation has passed jobs **0–25**, with **969,123 structures** and
+**477,404,150 terminal attempts**. Jobs **0–21 are fully durable/audited on YSU**:
 **889,123 structures**, **397,404,150 attempts**, **216 shards**, **118,596,737,874
-bytes**. Task **10615_25**, numeric allocation **11555**, started at **17:24:49 UTC
-on 2026-12-01** on `b200-8d`; jobs 25–65 are already queued. Inspect live state;
+bytes**. Task **10615_26**, numeric allocation **11564**, started at **18:14:49 UTC
+on 2026-12-01** on `b200-8d`; jobs 26–65 are already queued. Inspect live state;
 do not submit them again. The timeline below preserves earlier checkpoints.
 
 - Production run ID: `chembl34-qwen-v22-v4-final`.

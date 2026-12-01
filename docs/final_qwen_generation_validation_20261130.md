@@ -1346,3 +1346,30 @@ The next eight-stream offload pass has started copying jobs 22–24. Job 25 rema
 healthy on the only eight-GPU allocation, source buffers remain ample, and Weka
 has over 2 TiB free. No numerical, index or storage-policy change, generation
 retry, alternate placement or duplicate submission was required.
+
+### Twelfth 1,000-attempt-tier job passed
+
+Task **10615_25** completed with exit code **0:0** at **18:14:39 UTC on 2026-12-01**
+in **49 minutes 50 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,858,073 accepted geometries**, **134,559 graph mismatches** and **7,368 parse
+errors**. All eight reports passed frozen configuration, source, per-rank count,
+group-size, no-postprocessing and distinct-GPU checks. Minimum free VRAM was
+**28.5732%**. Reports are copied to YSU `control/job-0025`; evidence is
+`job-0025-generation_gate.json`.
+
+Its **16 sealed shards**, **6,379,399,660 bytes**, independently passed native
+checksums and exact frozen CSV ligand/rank coverage. The size-based writer split
+each rank into two shards; all attempts and complete per-ligand budgets reconcile.
+Eight worker reports are not assumed to mean eight shards. Evidence is
+`job-0025-source_validation.json`; destination coordinate checks remain pending.
+
+Generation is complete through job 25: **969,123 structures**, **477,404,150
+attempts**, **473,184,131 accepted geometries**, **4,220,019 recorded failures**,
+**256 shards** and **143,378,928,088 bytes**. Jobs **0–21 remain fully durable**;
+source jobs 22–25 await completion of verified offload and standard-reader audits.
+
+Task **10615_26** started at **18:14:49 UTC**, numeric allocation **11564**, on
+`b200-8d` with the same **20,000-structure/20,000,000-attempt** budget. The only
+eight-stream pull loop continues copying jobs 22–24. Source buffers remain ample
+and Weka has about 2 TiB free. No numerical, index or storage-policy change,
+generation retry, alternate placement or duplicate submission was required.
