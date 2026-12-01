@@ -160,6 +160,12 @@ down node back into service; the user is arranging administrator activation.
   settings. See `job-0011-transport_diagnosis.json`. The local near-limit memory
   observation was not supported by active pressure/drop counters; no cache or memory
   change was made.
+  A further staggered read-only probe at 08:44 UTC completed all eight streams
+  (0.528 MiB/s of probe payload), but sixteen streams completed only 14/16 before
+  their deadlines (0.444 MiB/s of completed probe payload). These overlapped live
+  transfers and are not a sustained production benchmark. Do not raise concurrency
+  from this result; the live cap remains eight. See
+  `job11-lossy-path-concurrency-probe.json` on YSU.
 - Verify subsequent completed jobs on YSU with
   `python -m casf_benchmark.final_generation.coordinate_audit`, selecting `--jobs N`
   for a partial gate. It pairs frozen coverage with standard-Zarr/checksum checks,

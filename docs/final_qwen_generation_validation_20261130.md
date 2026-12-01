@@ -774,3 +774,15 @@ the larger-width workload; keep watching the enforced floor and final per-worker
 minimum-memory reports. The native checkout remains pinned at
 `64c7a1e4bb0bc4071349e239d8ed4aa0559e1677`; no scientific setting or safety floor
 was changed. After this tail, jobs 14–65 cover the 1,000-attempt tier.
+
+At approximately **08:44 UTC**, a bounded read-only source-file concurrency probe
+ran alongside production transfers, using 1 MiB per stream and 0.5-second start
+staggering. Eight streams completed **8/8**, with **0.528 MiB/s** of probe payload;
+sixteen completed **14/16**, with two 30-second timeouts and **0.444 MiB/s** of
+completed probe payload. Timed-out streams may have received partial bytes, which
+the probe does not count as completed. These short, overlapping measurements do
+not establish pure link capacity, but provide no basis to raise the production
+cap. Keep eight streams; no persistent transport setting changed. The full report
+is `job11-lossy-path-concurrency-probe.json`. Generation remains healthy, and the
+seven first large job-11 copies have now completed verified transfer/reclaim;
+remaining source data is preserved.
