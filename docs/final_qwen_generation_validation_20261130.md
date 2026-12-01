@@ -769,7 +769,7 @@ Task **10615_13** started at **08:15:57 UTC on 2026-12-01** on the same node,
 numeric allocation ID **11217**. This is the final 800-attempt tail: **16,345
 structures and 13,076,000 attempts**, with 2,044 ligands on rank 0 and 2,043 on each
 other rank. All eight workers have begun generation without runtime errors. A fresh
-overlapping GPU diagnostic showed approximately **34–38 GiB free per B200** during
+overlapping GPU diagnostic showed approximately **33–37 GiB free per B200** during
 the larger-width workload; keep watching the enforced floor and final per-worker
 minimum-memory reports. The native checkout remains pinned at
 `64c7a1e4bb0bc4071349e239d8ed4aa0559e1677`; no scientific setting or safety floor
