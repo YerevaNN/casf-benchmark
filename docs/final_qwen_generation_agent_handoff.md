@@ -18,11 +18,11 @@ down node back into service; the user is arranging administrator activation.
 
 ## Live continuation state
 
-Latest gate: generation has passed jobs **0–22**, with **909,123 structures** and
-**417,404,150 terminal attempts**. Jobs **0–18 are fully durable/audited on YSU**:
+Latest gate: generation has passed jobs **0–23**, with **929,123 structures** and
+**437,404,150 terminal attempts**. Jobs **0–18 are fully durable/audited on YSU**:
 **829,123 structures**, **337,404,150 attempts**, **192 shards**, **101,139,765,103
-bytes**. Task **10615_23**, numeric allocation **11531**, started at **15:46:18 UTC
-on 2026-12-01** on `b200-8d`; jobs 23–65 are already queued. Inspect live state;
+bytes**. Task **10615_24**, numeric allocation **11542**, started at **16:34:19 UTC
+on 2026-12-01** on `b200-8d`; jobs 24–65 are already queued. Inspect live state;
 do not submit them again. The timeline below preserves earlier checkpoints.
 
 - Production run ID: `chembl34-qwen-v22-v4-final`.
@@ -161,8 +161,8 @@ do not submit them again. The timeline below preserves earlier checkpoints.
   **76,297,951,834 bytes**. This completes all 10/100/800-attempt cohorts. Evidence
   is `job-0013-coordinate_audit.json`, `jobs-0000-0013-completion_audit.json` and
   `jobs-0000-0013-production_checkpoint.json`.
-  Generation has completed jobs **0–22**: **909,123 structures**, **417,404,150
-  terminal attempts**, **413,724,852 accepted geometries** and **3,679,298 recorded
+  Generation has completed jobs **0–23**: **929,123 structures**, **437,404,150
+  terminal attempts**, **433,552,552 accepted geometries** and **3,851,598 recorded
   model-output failures**. The durable full-job checkpoint is now **0–18**.
   Task **10615_14** started at **09:10:21 UTC on 2026-12-01** on `b200-8d`, numeric
   allocation **11403**. This begins the 1,000-attempt tier: **20,000 structures and
@@ -273,7 +273,15 @@ do not submit them again. The timeline below preserves earlier checkpoints.
   `job-0022-source_validation.json`; verified offload and YSU coordinate checks
   remain pending. Task **10615_23** started at **15:46:18 UTC on 2026-12-01** on
   `b200-8d`, numeric allocation **11531**, with the same **20,000-structure and
-  20,000,000-attempt** budget. Jobs 23–65 are already queued. Inspect live state;
+  20,000,000-attempt** budget. It **passed** at **16:33:58 UTC**, exit **0:0**, in
+  **47:40**: 19,827,700 accepted geometries, 169,295 graph mismatches and 3,005
+  parse errors. Minimum free VRAM was **32.2949%**. All eight retained source shards
+  independently passed checksums and frozen CSV ligand/rank coverage:
+  **6,196,882,647 bytes**. Evidence is `job-0023-generation_gate.json` and
+  `job-0023-source_validation.json`; verified offload and YSU coordinate checks
+  remain pending. Task **10615_24** started at **16:34:19 UTC on 2026-12-01** on
+  `b200-8d`, numeric allocation **11542**, with the same **20,000-structure and
+  20,000,000-attempt** budget. Jobs 24–65 are already queued. Inspect live state;
   do not submit again.
   Retry only failed/incomplete
   campaign jobs; completed ligands are recovered from sealed shards and verified

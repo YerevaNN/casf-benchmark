@@ -1212,6 +1212,34 @@ jobs are already queued with one eight-GPU allocation at a time. No numerical,
 index or storage-policy change, generation retry, alternate placement or duplicate
 submission was required.
 
+### Tenth 1,000-attempt-tier job passed
+
+Task **10615_23** completed with exit code **0:0** at **16:33:58 UTC on 2026-12-01**
+in **47 minutes 40 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,827,700 accepted geometries**, **169,295 graph mismatches** and **3,005 parse
+errors**. All eight reports passed frozen configuration, source, per-rank count,
+group-size, no-postprocessing and distinct-GPU checks. Minimum free VRAM was
+**32.2949%**. Reports are copied to YSU `control/job-0023` and summarized in
+`job-0023-generation_gate.json`.
+
+All eight retained source shards, **6,196,882,647 bytes**, independently passed
+native checksums and exact frozen CSV ligand/rank coverage. Counts reconcile with
+the reports; evidence is `job-0023-source_validation.json`. Verified offload and
+standard-reader destination coordinate checks remain pending. Generation is
+complete through job 23: **929,123 structures**, **437,404,150 attempts**,
+**433,552,552 accepted geometries**, **3,851,598 recorded failures**,
+**130,792,982,854 bytes** and **232 sealed shards**. The remaining **834,806
+structures** all have 1,000-attempt budgets. The durable checkpoint remains jobs
+0–18 (**101,139,765,103 bytes**, **192 shards**), with later payloads protected.
+
+Task **10615_24** started at **16:34:19 UTC** on `b200-8d`, numeric allocation
+**11542**, with the same **20,000-structure/20,000,000-attempt** budget. All remaining
+jobs are already queued with one eight-GPU allocation at a time. The native
+checkout was rechecked clean at exactly `64c7a1e4bb0bc4071349e239d8ed4aa0559e1677`.
+Source buffers remain ample and Weka has over 2 TiB free. No numerical, index or
+storage-policy change, generation retry, alternate placement or duplicate
+submission was required.
+
 ### Job 18 durably verified; over 100 GB of sealed payloads on YSU
 
 By approximately **16:15 UTC**, all eight job-18 shards had completed verified
