@@ -135,13 +135,22 @@ down node back into service; the user is arranging administrator activation.
   All eight passed native checksums and frozen CSV ligand/rank coverage:
   **6,191,380,055 bytes**. See `job-0013-generation_gate.json` and
   `job-0013-source_validation.json` on YSU.
-  Generation has completed jobs **0–13**: **729,123 structures**, **237,404,150
-  terminal attempts**, **235,710,086 accepted geometries** and **1,694,064 recorded
+  Generation has completed jobs **0–14**: **749,123 structures**, **257,404,150
+  terminal attempts**, **255,442,982 accepted geometries** and **1,961,168 recorded
   model-output failures**. The durable full-job checkpoint remains **0–10**.
   Task **10615_14** started at **09:10:21 UTC on 2026-12-01** on `b200-8d`, numeric
   allocation **11403**. This begins the 1,000-attempt tier: **20,000 structures and
-  20,000,000 attempts**, 2,500 structures per rank. Jobs 14–65 are already queued.
-  Inspect live state; do not submit again.
+  20,000,000 attempts**, 2,500 structures per rank. It **passed** at **09:46:02 UTC**
+  with exit **0:0** in **35:41**: 19,732,896 accepted geometries, 256,421 graph
+  mismatches and 10,683 parse errors. Minimum free VRAM was **36.8445%**. All eight
+  sealed source shards passed native checksums and frozen CSV ligand/rank coverage:
+  **4,054,723,525 bytes**. See `job-0014-generation_gate.json` and
+  `job-0014-source_validation.json`; verified offload and YSU coordinate checks are
+  still pending, so the durable checkpoint remains jobs 0–10.
+  Task **10615_15** started at **09:46:17 UTC on 2026-12-01** on `b200-8d`, numeric
+  allocation **11408**, with **20,000 structures and 20,000,000 attempts**, 2,500
+  structures per rank. Jobs 15–65 are already queued. Inspect live state; do not
+  submit again.
   Retry only failed/incomplete
   campaign jobs; completed ligands are recovered from sealed shards and verified
   receipts. Continuous monitoring and final completion remain the agent's task.

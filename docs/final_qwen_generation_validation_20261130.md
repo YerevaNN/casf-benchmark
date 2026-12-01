@@ -818,3 +818,31 @@ Task **10615_14** started at **09:10:21 UTC** on `b200-8d`, numeric allocation
 attempts**, 2,500 structures per rank. The existing array already contains jobs
 14–65 with one eight-GPU allocation at a time. No generation retry, numerical code
 change, index alteration, storage-floor relaxation or alternate placement was needed.
+
+### First 1,000-attempt-tier job passed
+
+Task **10615_14** completed with exit code **0:0** at **09:46:02 UTC on 2026-12-01**
+in **35 minutes 41 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,732,896 accepted geometries**, **256,421 graph mismatches** and **10,683 parse
+errors**. All eight completion reports passed frozen configuration/source hashes,
+per-rank budgets, no-postprocessing, group-size and distinct-GPU checks. Minimum
+free VRAM was **36.8445%**. Reports are copied to YSU `control/job-0014` and
+summarized in `job-0014-generation_gate.json`.
+
+All **eight retained source shards**, **4,054,723,525 bytes**, independently passed
+native checksums and exact frozen CSV ligand/rank coverage. Their attempts and
+success/failure counts reconcile with the reports. Evidence is
+`job-0014-source_validation.json`. They are awaiting verified offload and a
+standard-reader YSU coordinate audit; source validation is not destination durability.
+
+Generation is complete through job 14: **749,123 structures**, **257,404,150 terminal
+attempts**, **255,442,982 accepted geometries** and **1,961,168 recorded failures**.
+The full-job YSU checkpoint remains jobs 0–10 (**662,778 structures**,
+**184,328,150 attempts**). Network transfers remain slow but active, with source
+data and resumable partial copies preserved. Weka has over 2 TiB free and source
+buffers remain ample; all floors and the eight-stream cap remain unchanged.
+
+Task **10615_15** started at **09:46:17 UTC** on `b200-8d`, numeric allocation
+**11408**, with the same **20,000-structure/20,000,000-attempt** budget. Jobs 15–65
+are already queued with only one eight-GPU allocation at a time. No generation
+retry, numerical code change, index modification or alternate placement was needed.
