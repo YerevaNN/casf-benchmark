@@ -846,3 +846,43 @@ Task **10615_15** started at **09:46:17 UTC** on `b200-8d`, numeric allocation
 **11408**, with the same **20,000-structure/20,000,000-attempt** budget. Jobs 15–65
 are already queued with only one eight-GPU allocation at a time. No generation
 retry, numerical code change, index modification or alternate placement was needed.
+
+### Job 11 is durable; second 1,000-attempt-tier job passed
+
+By approximately **10:24 UTC**, all sixteen job-11 shards had completed verified
+offload: **7,427,544,705 bytes**. Their acknowledged source copies were reclaimed;
+an independent source inventory found none remaining. The standard-reader
+`job-0011-coordinate_audit.json` passed checksums, all **20,000,000** attempt joins,
+per-ligand identities/summaries and finite float32 coordinates. Its **597,149,108
+coordinate atom rows** reconcile with cumulative coverage.
+
+The cumulative jobs 0–11 completion audit passed: **687,778 structures**,
+**204,328,150 attempts**, **202,876,113 accepted geometries**, **1,452,037 recorded
+failures**, **4,878,278,051 coordinate atom rows**, **128 shards** and
+**62,093,213,332 bytes**. Evidence is `job-0011-coordinate_audit.json`,
+`jobs-0000-0011-completion_audit.json` and `jobs-0000-0011-production_checkpoint.json`.
+This is a partial gate; **1,067,882,000** scheduled attempts remain beyond it.
+
+Task **10615_15** completed with exit code **0:0** at **10:26:03 UTC on 2026-12-01**
+in **39 minutes 46 seconds**: **20,000 structures**, **20,000,000 attempts**,
+**19,771,564 accepted geometries**, **222,373 graph mismatches**, **6,062 parse
+errors** and **one no-span output**. All eight reports passed frozen configuration,
+source, budget, no-postprocessing, group-size and distinct-GPU checks. Minimum free
+VRAM was **31.9906%**. Reports are copied to YSU `control/job-0015` and summarized
+in `job-0015-generation_gate.json`.
+
+All eight retained source shards, **4,808,811,295 bytes**, independently passed
+native checksums and exact frozen CSV ligand/rank coverage, with counts matching
+the completion reports. Evidence is `job-0015-source_validation.json`. Source
+validation does not replace verified offload or destination coordinate checks.
+Generation is now complete through job 15: **769,123 structures**, **277,404,150
+terminal attempts**, **275,214,546 accepted geometries** and **2,189,604 recorded
+failures**. The durable full-job YSU checkpoint is jobs **0–11**.
+
+Task **10615_16** started at **10:26:17 UTC** on `b200-8d`, numeric allocation
+**11421**, with the same **20,000-structure/20,000,000-attempt** budget. Jobs 16–65
+remain queued with one eight-GPU allocation at a time. The native checkout was
+rechecked clean at exactly `64c7a1e4bb0bc4071349e239d8ed4aa0559e1677`. Slow network
+transfers continue with source protection intact; no generation retry, numerical
+source change, index alteration, storage-floor relaxation or alternate placement
+was required. Weka still had over 2 TiB free at this checkpoint.

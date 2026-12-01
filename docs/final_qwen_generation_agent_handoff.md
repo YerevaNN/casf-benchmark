@@ -18,6 +18,13 @@ down node back into service; the user is arranging administrator activation.
 
 ## Live continuation state
 
+Latest gate: generation has passed jobs **0–15**, with **769,123 structures** and
+**277,404,150 terminal attempts**. Jobs **0–11 are fully durable/audited on YSU**:
+**687,778 structures**, **204,328,150 attempts**, **128 shards**, **62,093,213,332
+bytes**. Task **10615_16**, numeric allocation **11421**, started at **10:26:17 UTC
+on 2026-12-01** on `b200-8d`; jobs 16–65 are already queued. Inspect live state;
+do not submit them again. The timeline below preserves earlier checkpoints.
+
 - Production run ID: `chembl34-qwen-v22-v4-final`.
 - Slurm **10576_0** started on `b200-8d` at 22:14:53 UTC on 2026-11-30 after
   administrator activation and **passed** in 13 minutes 24 seconds. All eight workers
@@ -112,6 +119,12 @@ down node back into service; the user is arranging administrator activation.
   See `job-0011-generation_gate.json` and `job-0011-source_validation.json` on YSU.
   Bulk SSH is progressing slowly, with zero verified job-11 destination receipts
   at the 07:40 UTC check. This job is not yet part of the YSU durable checkpoint.
+  **Update: by 10:24 UTC all sixteen were verified/reclaimed, and both destination
+  audits passed.** Jobs **0–11 are now durable**: **687,778 structures**, **204,328,150
+  attempts**, **202,876,113 accepted geometries**, **1,452,037 recorded failures**,
+  **4,878,278,051 coordinate atom rows**, **128 shards** and **62,093,213,332 bytes**.
+  Latest evidence is `job-0011-coordinate_audit.json`,
+  `jobs-0000-0011-completion_audit.json` and `jobs-0000-0011-production_checkpoint.json`.
   Task **10615_12** started at 07:09:27 UTC on 2026-12-01 on the same node (numeric
   allocation ID 11172) and passed generation in 1:06:23: 25,000 structures,
   20,000,000 attempts, 19,908,172 accepted geometries, 91,828 retained failures,
@@ -135,9 +148,9 @@ down node back into service; the user is arranging administrator activation.
   All eight passed native checksums and frozen CSV ligand/rank coverage:
   **6,191,380,055 bytes**. See `job-0013-generation_gate.json` and
   `job-0013-source_validation.json` on YSU.
-  Generation has completed jobs **0–14**: **749,123 structures**, **257,404,150
-  terminal attempts**, **255,442,982 accepted geometries** and **1,961,168 recorded
-  model-output failures**. The durable full-job checkpoint remains **0–10**.
+  Generation has completed jobs **0–15**: **769,123 structures**, **277,404,150
+  terminal attempts**, **275,214,546 accepted geometries** and **2,189,604 recorded
+  model-output failures**. The durable full-job checkpoint is now **0–11**.
   Task **10615_14** started at **09:10:21 UTC on 2026-12-01** on `b200-8d`, numeric
   allocation **11403**. This begins the 1,000-attempt tier: **20,000 structures and
   20,000,000 attempts**, 2,500 structures per rank. It **passed** at **09:46:02 UTC**
@@ -149,8 +162,16 @@ down node back into service; the user is arranging administrator activation.
   still pending, so the durable checkpoint remains jobs 0–10.
   Task **10615_15** started at **09:46:17 UTC on 2026-12-01** on `b200-8d`, numeric
   allocation **11408**, with **20,000 structures and 20,000,000 attempts**, 2,500
-  structures per rank. Jobs 15–65 are already queued. Inspect live state; do not
-  submit again.
+  structures per rank. It **passed** at **10:26:03 UTC**, exit **0:0**, in **39:46**:
+  19,771,564 accepted geometries, 222,373 graph mismatches, 6,062 parse errors and
+  one no-span output. Minimum free VRAM was **31.9906%**. All eight retained source
+  shards independently passed checksums and frozen CSV ligand/rank coverage:
+  **4,808,811,295 bytes**. See `job-0015-generation_gate.json` and
+  `job-0015-source_validation.json`; verified offload and YSU coordinate checks
+  remain pending. Task **10615_16** started at **10:26:17 UTC on 2026-12-01** on
+  `b200-8d`, numeric allocation **11421**, with the same **20,000-structure and
+  20,000,000-attempt** budget. Jobs 16–65 are already queued. Inspect live state;
+  do not submit again.
   Retry only failed/incomplete
   campaign jobs; completed ligands are recovered from sealed shards and verified
   receipts. Continuous monitoring and final completion remain the agent's task.
