@@ -458,3 +458,19 @@ failures**, **1,728,895,975 coordinate atom rows**, and **48 verified shards** t
 `jobs-0000-0005-production_checkpoint.json`. This is still partial coverage;
 **1,187,882,000 scheduled attempts** remain beyond the durable checkpoint, including
 active job 6. No production infrastructure retry has been needed.
+
+### Destination capacity guard reached
+
+At approximately **02:23 UTC on 2026-12-01**, the YSU pull correctly deferred new
+copies: its log reported **63,910,174,720 free bytes**, below the configured
+**64,000,000,000-byte** threshold. The loop remains alive and retries; no unverified
+source shard is deleted. This is expected capacity backpressure, not a generation
+code failure. Job 6 remained healthy, with approximately **209 GiB on fs1** and
+**498 GiB on fs2** available for bounded source spooling.
+
+A fresh read-only check found **366 GiB** free at the writable `/data/mbedrosian`
+share. Overflow placement remains unapproved; the user's choice was requested again
+as Weka approached its threshold. No alternate volume, ephemeral root filesystem,
+or nearly-full home directory has been used for generated payloads. Keep all hard
+floors unchanged. Full durable offload cannot be claimed without approved capacity
+or sufficient space returning on Weka.

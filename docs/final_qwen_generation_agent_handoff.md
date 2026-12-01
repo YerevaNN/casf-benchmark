@@ -87,7 +87,11 @@ down node back into service; the user is arranging administrator activation.
   Global decoder width is at most 144; job 0 exercised 17–18 cached widths per GPU,
   versus 10–11 in the short panel, and passed the actual sampling memory floor.
 - Weka free space was decreasing and below the full-dataset estimate. Check live
-  capacity. An alternate durable share at `/data/mbedrosian` had about 374 GiB free,
+  capacity. At **02:23 UTC on 2026-12-01**, it fell below the live 64 GB transfer
+  threshold; the pull loop is correctly deferring copies and retrying, not deleting
+  source shards. Generation continues within the protected source buffers (about
+  209/498 GiB free on fs1/fs2 at that checkpoint). Do not lower any floor.
+  An alternate durable share at `/data/mbedrosian` had about **366 GiB** free,
   but overflow use is **awaiting the user's answer**. Do not assume permission from
   a preselected question option. Do not use container-root or nearly-full home storage.
 
