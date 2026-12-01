@@ -586,3 +586,32 @@ while the full-job durable checkpoint remains jobs 0–7 (**587,778 structures**
 The writable `/data/mbedrosian` share had about **362 GiB** free, but remains unused
 pending the user's explicit placement choice. Protected source spooling and
 monitoring continue while the original destination waits for capacity.
+
+### Seventh 800-attempt job completed; retained source coverage verified
+
+Task **10615_9** completed with exit code **0:0** in **55 minutes 34 seconds**:
+**25,000 structures**, **20,000,000 attempts**, **19,884,269 accepted geometries**,
+**109,072 graph mismatches** and **6,659 parse errors**. Eight reports passed the
+same identity, frozen per-rank budget, distinct-GPU and group-size checks. Minimum
+free VRAM was **32.5381%**. Reports are copied to YSU `control/job-0009`.
+
+An independent CPU-only check in the pinned native environment validated all
+**16 sealed source shards** and checksums: **6,638,792,184 bytes**. It verified the
+frozen campaign and job-file hashes, matched the complete ligand-ID set and each
+ligand's assigned rank to the original CSV, required exactly 800 terminal attempts
+per ligand, and reconciled payload success/failure counts with the worker reports.
+Evidence is `job-0009-source_validation.json` and `job-0009-generation_gate.json`.
+This is source validation, not verified YSU offload or a standard-reader destination
+coordinate audit. All sixteen copies remain intact, without destination receipts.
+
+Task **10615_10** started at **05:10:21 UTC on 2026-12-01** on the same node,
+numeric allocation ID **11075**. The generation checkout remains pinned at
+`64c7a1e4bb0bc4071349e239d8ed4aa0559e1677`; no generation retry or numerical change
+has been needed. Generation has completed jobs 0–9 (**637,778 structures**,
+**164,328,150 terminal attempts**). Full-job YSU coverage remains jobs 0–7
+(**587,778 structures**, **124,328,150 attempts**), plus thirteen individually
+verified job-8 shards. The nineteen still-held job-8/job-9 shards total
+**7,444,915,027 bytes**. Source buffers had about **202/486 GiB** free, while Weka
+had about **24 GiB**. The single eight-stream loop remains alive and correctly
+defers new copies below the unchanged 64 GB floor. Alternate placement remains
+unapproved; source spooling and failure monitoring continue.

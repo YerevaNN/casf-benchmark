@@ -86,7 +86,14 @@ down node back into service; the user is arranging administrator activation.
   validation (806,122,843 bytes) and are retained pending destination headroom.
   Job 8 is not yet part of the full-job durable coverage checkpoint.
   Task **10615_9** started at 04:14:21 UTC on 2026-12-01 on the same node (numeric
-  allocation ID 11028). Inspect live state, do not submit again.
+  allocation ID 11028) and passed generation in 55:34: 25,000 structures,
+  20,000,000 attempts, 19,884,269 accepted geometries, 115,731 retained failures,
+  minimum free VRAM 32.5381%. All sixteen retained source shards passed independent
+  native checksum and frozen ligand/rank-coverage checks: 6,638,792,184 bytes.
+  See `job-0009-generation_gate.json` and `job-0009-source_validation.json` on YSU.
+  No job-9 payload is yet verified on YSU; full-job durable coverage remains 0–7.
+  Task **10615_10** started at 05:10:21 UTC on 2026-12-01 on the same node (numeric
+  allocation ID 11075). Inspect live state, do not submit again.
   Retry only failed/incomplete
   campaign jobs; completed ligands are recovered from sealed shards and verified
   receipts. Continuous monitoring and final completion remain the agent's task.
@@ -131,6 +138,10 @@ down node back into service; the user is arranging administrator activation.
   replacement correctly defers new copies; three source-validated job-8 shards remain
   held. Generation continues within protected source buffers (about 208/490 GiB free
   on fs1/fs2), without repeating any attempts.
+  At **05:12 UTC**, 19 sealed shards remain held (three from job 8 and sixteen from
+  job 9), totaling 7,444,915,027 bytes. Source buffers still had about 202/486 GiB
+  free; Weka had about 24 GiB. Generation is complete through job 9, while the
+  full-job YSU coverage checkpoint remains 0–7. Do not conflate these states.
   Inspect live capacity: it remains below the full-run estimate and can fluctuate.
   An alternate durable share at `/data/mbedrosian` had about **362 GiB** free,
   but overflow use is **awaiting the user's answer**. Do not assume permission from
