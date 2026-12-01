@@ -402,3 +402,27 @@ ID **10795** on the same node. A fresh controller check confirmed the generation
 checkout is still exactly `64c7a1e4bb0bc4071349e239d8ed4aa0559e1677`. No infrastructure
 retry has been needed. Weka had approximately 103 GiB free; configured floors remain
 enforced and alternate-destination approval is still pending.
+
+Job 4's eight shards subsequently passed verified offload: **5,039,099,106 bytes**.
+The reusable YSU-only `coordinate_audit` command then passed jobs **0–4** together:
+**512,778 unique structures**, **64,328,150 terminal attempts**, **63,717,353 accepted
+geometries**, **610,797 retained failures**, **1,296,277,891 coordinate atom rows**,
+and **40 verified shards** totaling **17,368,421,096 bytes**. Evidence is
+`jobs-0000-0004-coordinate_audit.json` (with paired `-coverage.json`) and
+`jobs-0000-0004-production_checkpoint.json`. Job 5 remains active; **1,207,882,000
+scheduled attempts** remain beyond this durable checkpoint.
+
+The new verifier makes the prior independent checks reproducible and strengthens
+them with every attempt's ligand ID/order, per-ligand attempt IDs, atom counts,
+success/failure summaries and coordinate starts. It uses standard Zarr 3.2.1,
+processes bounded shards, verifies payload checksums, and records its source-file
+SHA256. Regression tests caught an initially incorrect verifier assumption that
+zero-success ensemble starts were zero; they are correctly **null** in the existing
+storage contract. The verifier was corrected, not the generated data, and the
+complete production snapshot passed the corrected command.
+
+Latest validation: **533 passed, 1 skipped, and the same 2 dashboard-asset/table
+failures** in the full suite; all **66 final-generation tests pass**. Fourteen new
+cases cover selected scopes, empty/all-failure stores, mixed ligand boundaries, and
+transport-valid but inconsistent IDs, statuses, offsets, counts or ensemble fields.
+No numerical generation code, frozen input or active Firebird checkout was changed.

@@ -154,6 +154,9 @@ atom rows with offsets in the attempt table. Each molecular graph appears once i
 `topologies.sdf`. Every failed token stream is kept; successful raw tokens use a
 deterministic 1-in-10,000 audit sample. Generator, attempt ID, seed, failure class,
 atom count, coordinate slice, strict rotor count, budget, job, and worker are retained.
+Failed attempts have null coordinate offsets/counts. An ensemble with zero accepted
+conformers has `coordinate_start = null` and `coordinate_atom_rows = 0`; this is a
+terminal recorded budget, not a request to regenerate or top up the ligand.
 
 `topologies.sdf` is the connection table, not the generated-conformer store. For each
 ligand it retains atom identity and order, bond endpoints and bond orders (including
@@ -195,14 +198,19 @@ space, the safe combined transient output window is about 58 GB. The v4 Qwen coh
 has 28.27 explicit input atoms per molecule on average; after weighting by generation
 budget it has 30.48 atoms per attempt. Coordinates alone are approximately 461.7 GB
 at V22's 99.2301% parse/graph acceptance. Plan roughly 0.55–0.85 TB for the final
-hybrid dataset and verify at least 1 TB free at the durable destination before starting.
+hybrid dataset, with a recommended 1 TB reserve at the durable destination. These
+80/40 GB figures are the original planning snapshot, not current capacities: always
+inspect live `df` output. The authorized live campaign started with the destination
+reserve unmet and bounded source spooling available. Keep all hard transfer/source
+floors enforced; additional approved capacity is still needed before claiming the
+whole dataset durably offloaded.
 
 YSU pulls sealed shards from both spools every minute with rsync. It validates the
 complete checksum manifest, atomically commits the destination shard, and sends a
 receipt back to the source spool. Firebird reclaims a local shard only when that
 receipt matches its `shard.json`, checksum-manifest hash, and ligand inventory. The
 receipt remains the durable restart checkpoint after the local copy is deleted.
-Transfers use four parallel streams and lossless zstd wire compression; the stored
+Transfers default to four parallel streams and lossless zstd wire compression; the stored
 Zarr arrays remain uncompressed FP32. Set `CASF_OFFLOAD_PARALLEL_TRANSFERS` to change
 the stream limit. Verify link throughput and destination free space before the main
 run, since Firebird generation can outpace a congested SSH connection.
@@ -419,3 +427,27 @@ The audit uses compact ensemble tables to require every campaign ligand exactly 
 the correct budget/job/rank assignment, terminal success+failure counts equal to its
 budget, exactly 1,272,210,150 total attempts, and a matching verified transfer receipt
 for every shard.
+
+For the standard-reader payload check as well as coverage, use the YSU-only command
+below. It reuses the same frozen-campaign/receipt checks, verifies every payload
+checksum, reads one bounded shard at a time through standard Zarr, and checks finite
+float32 coordinates, exact ligand/attempt ordering, atom counts, success/failure
+null masks, per-ligand success/failure summaries, and contiguous coordinate offsets/counts.
+It does not modify data or
+require successful-token capture. Zarr is an optional verification dependency, not
+a dependency of the production generator's raw writer; the qualified YSU environment
+uses Zarr 3.2.1 (`uv pip install --python .venv/bin/python zarr==3.2.1` if absent).
+
+```bash
+PYTHONPATH=src python -m casf_benchmark.final_generation.coordinate_audit \
+  --campaign-root /mnt/weka/mbedrosian/data/chembl_34/final_generation_qwen_v22_campaign_v4_explicit_encodable_stereo \
+  --destination-root /mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final \
+  --run-id chembl34-qwen-v22-v4-final \
+  --output /mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/coordinate_audit.json
+```
+
+Use `--jobs` only for partial gates; omit it for final full-campaign verification.
+The paired coverage report is written alongside the coordinate report with a
+`-coverage.json` suffix. A failed payload check never writes a passing coordinate
+report. Keep the live generation checkout pinned; run this newer verification code
+only from the YSU checkout.
