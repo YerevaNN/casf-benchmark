@@ -1460,3 +1460,24 @@ network setting was changed to obtain the observed improvement.
 Job 27 remains healthy on the only eight-GPU allocation, with source buffers
 ample and approximately 1.37 TiB free on Weka. No numerical, index or storage-policy
 change, generation retry, alternate placement or duplicate submission was required.
+
+### Job 25 durably verified
+
+By approximately **19:56 UTC**, job 25's **16 shards**, **6,379,399,660 bytes**, had
+completed verified offload and acknowledged source reclamation. Its standard
+reader audit passed checksums, all **20,000,000** attempt joins and finite float32
+coordinates. Its **511,211,349 coordinate atom rows** reconcile with cumulative
+coverage.
+
+Jobs **0–25** passed the cumulative completion audit: **969,123 structures**,
+**477,404,150 attempts**, **473,184,131 accepted geometries**, **4,220,019 recorded
+failures**, **11,357,151,283 coordinate atom rows**, **256 shards** and
+**143,378,928,088 bytes**. Evidence is `job-0025-coordinate_audit.json`,
+`jobs-0000-0025-completion_audit.json` and `jobs-0000-0025-production_checkpoint.json`.
+This partial durable gate leaves **794,806,000 scheduled attempts** beyond it,
+including already-generated source job 26.
+
+The existing eight-stream loop is copying job 26. Job 27 is nearing completion on
+the only eight-GPU allocation, with all ranks healthy and approximately 1.30 TiB
+free on Weka. No numerical, index or storage-policy change, generation retry,
+alternate placement or duplicate submission was required.
