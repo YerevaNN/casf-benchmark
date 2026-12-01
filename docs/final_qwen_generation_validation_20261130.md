@@ -1617,3 +1617,32 @@ unverified source data were never reclaimed.
 Job 29 remains healthy on the only eight-GPU allocation, source buffers are ample,
 and Weka has approximately 1.10 TiB free. No numerical, index or storage-policy
 change, generation retry, alternate placement or duplicate submission was required.
+
+### Sixteenth 1,000-attempt-tier job passed
+
+Task **10615_29** completed with exit code **0:0** at **21:41:34 UTC on 2026-12-01**
+in **52 minutes 31 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,804,936 accepted geometries**, **189,492 graph mismatches**, **5,571 parse
+errors** and **one no-span output**. All eight reports passed frozen configuration,
+source, per-rank count, group-size, no-postprocessing and distinct-GPU checks.
+Minimum free VRAM was **30.4483%**. Reports are copied to YSU `control/job-0029`;
+evidence is `job-0029-generation_gate.json`.
+
+Its **16 sealed shards**, **6,694,484,868 bytes**, independently passed native
+checksums and exact frozen CSV ligand/rank coverage. Counts reconcile with all
+worker reports; evidence is `job-0029-source_validation.json`. Verified offload
+and standard-reader destination coordinate checks remain pending.
+
+Generation is complete through job 29: **1,049,123 structures**, **557,404,150
+attempts**, **552,465,350 accepted geometries**, **4,938,800 recorded failures**,
+**320 shards** and **169,674,952,356 bytes**. The remaining **714,806 structures**
+all have 1,000-attempt budgets. Jobs **0–28 remain fully durable**; only completed
+source job 29 awaits verified offload and destination audits.
+
+Task **10615_30** started at **21:41:51 UTC** on `b200-8d`, numeric allocation
+**11594**, with the same **20,000-structure/20,000,000-attempt** budget. The existing
+eight-stream loop is copying job 29, with source buffers ample and approximately
+1.07 TiB free on Weka. The native checkout was rechecked clean at exactly
+`64c7a1e4bb0bc4071349e239d8ed4aa0559e1677` at approximately **21:26 UTC**. No
+numerical, index or storage-policy change, generation retry, alternate placement
+or duplicate submission was required.
