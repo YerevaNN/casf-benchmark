@@ -96,7 +96,16 @@ down node back into service; the user is arranging administrator activation.
   Latest evidence is `jobs-0008-0009-coordinate_audit.json`,
   `jobs-0000-0009-completion_audit.json` and `jobs-0000-0009-production_checkpoint.json`.
   Task **10615_10** started at 05:10:21 UTC on 2026-12-01 on the same node (numeric
-  allocation ID 11075). Inspect live state, do not submit again.
+  allocation ID 11075) and passed generation in 57:27: 25,000 structures,
+  20,000,000 attempts, 19,912,186 accepted geometries, 87,814 retained failures,
+  minimum free VRAM 33.3769%. Its sixteen shards passed verified offload and the
+  standard-reader coordinate/identity audit; acknowledged source copies were
+  reclaimed. Jobs **0–10 are durable**: **662,778 structures, 184,328,150 attempts,
+  112 shards and 54,665,668,627 bytes**. Latest evidence is
+  `job-0010-coordinate_audit.json`, `jobs-0000-0010-completion_audit.json` and
+  `jobs-0000-0010-production_checkpoint.json`.
+  Task **10615_11** started at 06:07:56 UTC on 2026-12-01 on the same node (numeric
+  allocation ID 11125). Inspect live state, do not submit again.
   Retry only failed/incomplete
   campaign jobs; completed ligands are recovered from sealed shards and verified
   receipts. Continuous monitoring and final completion remain the agent's task.

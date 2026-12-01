@@ -646,3 +646,36 @@ already queued. **1,107,882,000 scheduled attempts** remain beyond this durable
 checkpoint, including that active job. Weka had approximately **84 GiB** free near
 05:58 UTC, below the full-dataset reserve. No numerical source, scientific policy,
 index or storage floor changed; alternate placement remains unused/unapproved.
+
+### Eighth 800-attempt job completed and durably verified
+
+Task **10615_10** completed with exit code **0:0** in **57 minutes 27 seconds**:
+**25,000 structures**, **20,000,000 attempts**, **19,912,186 accepted geometries**,
+**82,564 graph mismatches**, **5,249 parse errors** and **1 no-span output**.
+Eight reports passed frozen per-rank budget, identity, group-size and distinct-GPU
+checks; minimum free VRAM was **33.3769%**. The no-span result is a recorded terminal
+model output failure, not an infrastructure failure or a reason to top up attempts.
+Reports are copied to YSU `control/job-0010`; the generation-only snapshot is
+`job-0010-generation_gate.json`.
+
+All **16 shards** subsequently passed verified offload (**7,022,818,989 bytes**)
+and `job-0010-coordinate_audit.json`, including all 20,000,000 attempt identities,
+per-ligand summaries, coordinate offsets/counts and finite float32 values. The
+eight-stream loop completed both the eight large shards and eight tails successfully;
+acknowledged source copies were reclaimed. Neither source-floor nor destination-floor
+checks were relaxed.
+
+Cumulative `--jobs 0 1 2 3 4 5 6 7 8 9 10` coverage passed: **662,778 structures**,
+**184,328,150 terminal attempts**, **182,977,651 accepted geometries**, **1,350,499
+recorded failures**, **4,281,128,943 coordinate atom rows**, and **112 verified shards**
+totaling **54,665,668,627 bytes**. Evidence is the job-10 coordinate audit,
+`jobs-0000-0010-completion_audit.json` and
+`jobs-0000-0010-production_checkpoint.json`. **1,087,882,000 scheduled attempts**
+remain beyond this partial checkpoint.
+
+Task **10615_11** started at **06:07:56 UTC on 2026-12-01** on the same node,
+numeric allocation ID **11125**, and has begun generating without runtime errors.
+The active native checkout remains exactly `64c7a1e4bb0bc4071349e239d8ed4aa0559e1677`.
+No generation retry or numerical change has been needed. Weka had approximately
+**73 GiB** free near 06:12 UTC; the full-run reserve remains unmet, and alternate
+placement remains unused/unapproved. Continue watching live capacity and all jobs.
