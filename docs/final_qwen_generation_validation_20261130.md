@@ -694,3 +694,50 @@ Job 11 was healthy at **15,906 processed structures**, with all eight workers
 reporting and no runtime errors or sealed-shard backlog. Keep monitoring because
 shared free space is not reserved. No alternate volume, generation setting, native
 source or safety floor was changed.
+
+### Ninth 800-attempt job completed; slow bulk transport investigated
+
+Task **10615_11** completed with exit code **0:0** in **1 hour 1 minute 28 seconds**:
+**25,000 structures**, **20,000,000 attempts**, **19,898,462 accepted geometries**,
+**94,979 graph mismatches** and **6,559 parse errors**. Eight completion reports
+passed the same frozen identity, per-rank budget, distinct-GPU and group-size checks.
+Minimum free VRAM was **31.7146%**. Reports are copied to YSU `control/job-0011`;
+the generation-only snapshot is `job-0011-generation_gate.json`.
+
+All **16 retained source shards**, **7,427,544,705 bytes**, passed an independent
+native checksum and frozen CSV ligand/rank-coverage check. Payload attempt,
+success/failure and worker-report totals reconciled exactly. The report is
+`job-0011-source_validation.json`. This is source validation, not a passing YSU
+offload or standard-reader destination coordinate audit.
+
+The eight-stream transfer process remained alive, but bulk throughput fell sharply.
+Seven partial copies advanced **114,294,784 bytes over 103.096 seconds**, roughly
+1 MiB/s aggregate. Source-local reads of 4 MiB took **4–5 ms** on both spools.
+An SSH read/discard probe from fs1 did not finish 4 MiB within 30 seconds; the fs2
+probe completed 4 MiB in **27.786 seconds** (**0.144 MiB/s**). Neither probe wrote
+payloads to Weka. Sender TCP observations showed **2–3-segment congestion windows**
+and approximately **15–16% retransmitted bytes**, with no source-interface qdisc
+drops. These observations locate degradation in the network/SSH path, but do not
+establish its underlying cause.
+
+Local session memory was near a 65 GiB cgroup limit, mostly reclaimable file cache
+and slab. However, current memory-pressure averages and TCP memory/drop counters
+were zero, and the memory-max event counter did not rise during inspection. That
+did not establish memory pressure as the cause. No cache eviction, memory-limit,
+global TCP or SSH-daemon change was made. A client-only `IPQoS=none` probe also
+did not improve throughput (1 MiB in **16.445 seconds**) and was not persisted.
+Diagnostic interpretation used the
+[Linux cgroup-v2 documentation](https://docs.kernel.org/admin-guide/cgroup-v2.html).
+
+Evidence is saved in `job-0011-transport_diagnosis.json` and the bounded fs1/fs2
+read-only probe reports. The administrator path check was requested through the
+user. Preserve resumable partial copies and all unacknowledged source payloads;
+do not repeat generation or change the scientific/storage contract to hide slow I/O.
+
+Task **10615_12** started at **07:09:27 UTC on 2026-12-01** on the same node,
+numeric allocation ID **11172**, and is generating normally on all eight GPUs.
+Generation has completed jobs 0–11 (**687,778 structures**, **204,328,150 attempts**),
+while full-job YSU coverage remains jobs 0–10 (**662,778 structures**,
+**184,328,150 attempts**). Weka still has over 2 TiB free; source buffers remain
+ample. No generation retry, numerical source change or safety-floor adjustment
+has been needed.

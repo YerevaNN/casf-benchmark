@@ -105,7 +105,15 @@ down node back into service; the user is arranging administrator activation.
   `job-0010-coordinate_audit.json`, `jobs-0000-0010-completion_audit.json` and
   `jobs-0000-0010-production_checkpoint.json`.
   Task **10615_11** started at 06:07:56 UTC on 2026-12-01 on the same node (numeric
-  allocation ID 11125). Inspect live state, do not submit again.
+  allocation ID 11125) and passed generation in 1:01:28: 25,000 structures,
+  20,000,000 attempts, 19,898,462 accepted geometries, 101,538 retained failures,
+  minimum free VRAM 31.7146%. All sixteen retained source shards passed independent
+  native checksum and frozen ligand/rank-coverage checks: 7,427,544,705 bytes.
+  See `job-0011-generation_gate.json` and `job-0011-source_validation.json` on YSU.
+  Bulk SSH is progressing slowly, with zero verified job-11 destination receipts
+  at the 07:40 UTC check. This job is not yet part of the YSU durable checkpoint.
+  Task **10615_12** started at 07:09:27 UTC on 2026-12-01 on the same node (numeric
+  allocation ID 11172). Inspect live state, do not submit again.
   Retry only failed/incomplete
   campaign jobs; completed ligands are recovered from sealed shards and verified
   receipts. Continuous monitoring and final completion remain the agent's task.
@@ -128,6 +136,17 @@ down node back into service; the user is arranging administrator activation.
   `eight_stream_recovery_report.json`; keep this cap and the same 64 GB floor.
   It is separate from qualification loops. Confirm one live loop, inspect `pull.log`,
   and do not start duplicates. The runbook explains safe restart/launcher updates.
+- Job 11's transfer exposed a separate bulk-network slowdown, not new SSH admission
+  resets or a GPU failure. Seven active partial copies advanced roughly 114 MB in
+  103 seconds. Source-local 4 MiB reads took 4–5 ms, while a no-destination-write SSH
+  probe took 27.8 seconds. Sender TCP showed heavy retransmission and 2–3-segment
+  congestion windows. A client-only QoS probe did not help; no setting was persisted.
+  Root cause is not established. An administrator path check was requested through
+  the user; generation and resumable transfers continue. Preserve source and partial
+  copies, do not rerun completed generation, and do not change global network/memory
+  settings. See `job-0011-transport_diagnosis.json`. The local near-limit memory
+  observation was not supported by active pressure/drop counters; no cache or memory
+  change was made.
 - Verify subsequent completed jobs on YSU with
   `python -m casf_benchmark.final_generation.coordinate_audit`, selecting `--jobs N`
   for a partial gate. It pairs frozen coverage with standard-Zarr/checksum checks,
