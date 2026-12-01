@@ -357,3 +357,18 @@ ARRAY_TASK` before overlapping diagnostics; they are allocated lazily and are no
 necessarily consecutive with earlier tasks. Sampling settings and the pinned
 generation checkout remain unchanged. Destination capacity is still the outstanding
 operational concern; no production infrastructure retry has been necessary.
+
+### First 800-attempt job completed
+
+Task **10615_3** completed with exit code **0:0** in **38 minutes 12 seconds**.
+All eight reports passed counts, unique-GPU and memory checks: **25,000 structures**,
+**20,000,000 attempts**, **19,746,386 accepted geometries**, **246,367 graph
+mismatches** and **7,247 parse errors**. Each rank used the intended two-ligand group
+size. Minimum free VRAM was **37.5665%**, and eight shards were sealed. Completion
+reports are copied to YSU `control/job-0003`; transfer and durable coverage checks
+are still pending at this checkpoint.
+
+Task **10615_4** started at **00:10:22 UTC on 2026-12-01**, on the same node with
+numeric allocation ID **10721**. The pinned source and scientific settings remain
+unchanged. Weka had approximately 127 GiB free; the transfer and source free-space
+floors remain enforced, and alternative destination approval is still pending.
