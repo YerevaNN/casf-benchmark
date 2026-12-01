@@ -1004,3 +1004,31 @@ are already queued with one eight-GPU allocation at a time. All remaining
 **934,806 structures** have 1,000-attempt budgets. Weka still has over 2 TiB free;
 source buffers remain ample. No generation retry, numerical source/index change,
 storage-floor adjustment or alternate placement was needed.
+
+### Sixth 1,000-attempt-tier job passed
+
+Task **10615_19** completed with exit code **0:0** at **13:22:59 UTC on 2026-12-01**
+in **44 minutes 41 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,824,279 accepted geometries**, **172,826 graph mismatches** and **2,895 parse
+errors**. All eight reports passed frozen configuration, source, per-rank count,
+group-size, no-postprocessing and distinct-GPU checks. Minimum free VRAM was
+**32.9439%**. Reports are copied to YSU `control/job-0019` and summarized in
+`job-0019-generation_gate.json`.
+
+All eight retained source shards, **5,713,737,116 bytes**, independently passed
+native checksums and exact frozen CSV ligand/rank coverage. Counts reconcile with
+the reports; evidence is `job-0019-source_validation.json`. Verified offload and
+standard-reader YSU coordinate checks remain pending. Generation is complete
+through job 19: **849,123 structures**, **357,404,150 attempts**, **354,306,514
+accepted geometries** and **3,097,636 recorded failures**, with **106,853,502,219
+bytes** in **200 sealed shards**. The durable full-job checkpoint remains jobs
+0–12 (**70,106,571,779 bytes**, **144 shards**); later source payloads remain
+protected while copying. No generation retry was required.
+
+Task **10615_20** started at **13:23:18 UTC** on `b200-8d`, numeric allocation
+**11477**, with the same **20,000-structure/20,000,000-attempt** budget. Jobs 20–65
+are already queued with one eight-GPU allocation at a time. All remaining
+**914,806 structures** have 1,000-attempt budgets. The native checkout was
+rechecked clean at exactly `64c7a1e4bb0bc4071349e239d8ed4aa0559e1677` near 13:25 UTC.
+Source buffers remain ample; Weka has approximately 2 TiB free. No numerical,
+index or storage-policy change, alternate placement or duplicate submission occurred.
