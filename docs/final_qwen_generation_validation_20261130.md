@@ -1646,3 +1646,25 @@ eight-stream loop is copying job 29, with source buffers ample and approximately
 `64c7a1e4bb0bc4071349e239d8ed4aa0559e1677` at approximately **21:26 UTC**. No
 numerical, index or storage-policy change, generation retry, alternate placement
 or duplicate submission was required.
+
+### Job 29 durably verified
+
+By approximately **22:19 UTC**, job 29's **16 shards**, **6,694,484,868 bytes**, had
+completed verified offload and acknowledged source reclamation. Its standard
+reader audit passed checksums, all **20,000,000** attempt joins and finite float32
+coordinates. Its **534,733,272 coordinate atom rows** reconcile with cumulative
+coverage. The CPU audit completed normally without a retry.
+
+Jobs **0–29** passed the cumulative completion audit: **1,049,123 structures**,
+**557,404,150 attempts**, **552,465,350 accepted geometries**, **4,938,800 recorded
+failures**, **13,459,603,247 coordinate atom rows**, **320 shards** and
+**169,674,952,356 bytes**. Evidence is `job-0029-coordinate_audit.json`,
+`jobs-0000-0029-completion_audit.json` and `jobs-0000-0029-production_checkpoint.json`.
+This partial durable gate leaves **714,806,000 scheduled attempts** beyond it.
+
+The retained sealed-source backlog reached **zero** by **22:13 UTC**. The existing
+eight-stream loop remains running and will discover job-30 shards as they seal;
+it was not restarted. Job 30 remains healthy on the only eight-GPU allocation,
+with source buffers ample and approximately 1.02 TiB free on Weka. No numerical,
+index or storage-policy change, generation retry, alternate placement or duplicate
+submission was required.
