@@ -916,3 +916,62 @@ Task **10615_17** started at **11:08:17 UTC** on `b200-8d`, numeric allocation
 **11437**, with the same **20,000-structure/20,000,000-attempt** budget. Jobs 17–65
 are already queued with only one eight-GPU allocation at a time. Weka still has
 over 2 TiB free and source buffers remain ample. No alternate placement was used.
+
+### Fourth 1,000-attempt-tier job passed
+
+Task **10615_17** completed with exit code **0:0** at **11:51:51 UTC on 2026-12-01**
+in **43 minutes 34 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,754,733 accepted geometries**, **236,671 graph mismatches**, **8,595 parse
+errors** and **one no-span output**. All eight reports passed frozen configuration,
+source, per-rank count, group-size, no-postprocessing and distinct-GPU checks.
+Minimum free VRAM was **32.1204%**. Reports are copied to YSU `control/job-0017`
+and summarized in `job-0017-generation_gate.json`.
+
+All eight retained source shards, **5,357,306,771 bytes**, independently passed
+native checksums and exact frozen CSV ligand/rank coverage. Counts reconcile with
+the reports; evidence is `job-0017-source_validation.json`. Verified offload and
+standard-reader YSU coordinate checks remain pending. Generation is complete
+through job 17: **809,123 structures**, **317,404,150 attempts**, **314,736,503
+accepted geometries** and **2,667,647 recorded failures**. The durable full-job YSU
+checkpoint remains jobs 0–11; fifteen of job 12's sixteen shards are verified, with
+its last copy still advancing. There has been no generation retry or numerical,
+index or storage-policy change.
+
+Task **10615_18** started at **11:52:18 UTC** on `b200-8d`, numeric allocation
+**11451**, with the same **20,000-structure/20,000,000-attempt** budget. Jobs 18–65
+are already queued with one eight-GPU allocation at a time. All remaining
+**954,806 structures** have 1,000-attempt budgets. Weka still has over 2 TiB free
+and source buffers remain ample; no alternate placement was used.
+
+### Job 12 durably verified; slow offload pass completed
+
+At approximately **12:04 UTC**, the last job-12 shard completed verified transfer.
+All **sixteen shards**, **8,013,358,447 bytes**, are now on YSU and acknowledged
+source copies were reclaimed. `job-0012-coordinate_audit.json` passed checksums,
+all **20,000,000** attempt joins, per-ligand identities/summaries and finite
+float32 coordinates. Its **646,105,696 coordinate atom rows** reconcile with
+cumulative coverage.
+
+Jobs **0–12** passed the cumulative completion audit: **712,778 structures**,
+**224,328,150 attempts**, **222,784,285 accepted geometries**, **1,543,865 recorded
+failures**, **5,524,383,747 coordinate atom rows**, **144 shards** and
+**70,106,571,779 bytes**. Evidence is `job-0012-coordinate_audit.json`,
+`jobs-0000-0012-completion_audit.json` and `jobs-0000-0012-production_checkpoint.json`.
+This partial durable gate leaves **1,047,882,000 scheduled attempts** beyond it,
+including already-generated but not-yet-offloaded jobs 13–17.
+
+The eight-stream pass completed all **25** remaining job-11/job-12 shards:
+**9,805,144,099 bytes** in **12,005.270 seconds**, or **0.779 MiB/s logical payload**
+including checks and acknowledgments, without a new reset error. This is not a
+compressed-wire rate or a pure capacity benchmark. The original report is saved
+as `job11-job12-network_degraded_transfer_pass.json`. Offload remains substantially
+degraded compared with the earlier successful recovery pass, creating a risk to
+final delivery time. The administrator path question remains unanswered; no global
+network/memory setting, concurrency cap or safety floor changed.
+
+The next pass is copying jobs 13–17 with all eight streams. Generation is complete
+through job 17 (**809,123 structures**, **317,404,150 attempts**), while job 18 is
+healthy on the only eight-GPU allocation. Source buffers remain ample and external
+filesystem activity has again increased Weka headroom above 2 TiB. No generation
+retry or alternate destination was required. Continue monitoring; no duplicate
+submission is needed.
