@@ -81,17 +81,20 @@ down node back into service; the user is arranging administrator activation.
   allocation ID 10987) and passed generation in 52:53: 25,000 structures,
   20,000,000 attempts, 19,882,086 accepted geometries, 117,914 retained failures,
   minimum free VRAM 33.5362%. Its eight completion reports are copied to YSU
-  `control/job-0008`; they name **16 shards**, not eight. Thirteen are verified on
-  YSU (5,539,969,990 bytes); the remaining three passed native source checksum
-  validation (806,122,843 bytes) and are retained pending destination headroom.
-  Job 8 is not yet part of the full-job durable coverage checkpoint.
+  `control/job-0008`; they name **16 shards**, not eight. All sixteen are now verified
+  on YSU (6,346,092,833 bytes), passed the standard-reader coordinate/identity audit,
+  and their acknowledged source copies were reclaimed after headroom returned.
   Task **10615_9** started at 04:14:21 UTC on 2026-12-01 on the same node (numeric
   allocation ID 11028) and passed generation in 55:34: 25,000 structures,
   20,000,000 attempts, 19,884,269 accepted geometries, 115,731 retained failures,
   minimum free VRAM 32.5381%. All sixteen retained source shards passed independent
   native checksum and frozen ligand/rank-coverage checks: 6,638,792,184 bytes.
   See `job-0009-generation_gate.json` and `job-0009-source_validation.json` on YSU.
-  No job-9 payload is yet verified on YSU; full-job durable coverage remains 0–7.
+  All sixteen subsequently passed verified offload and the standard-reader audit;
+  acknowledged source copies were reclaimed. Jobs **0–9 are durable**:
+  **637,778 structures, 164,328,150 attempts, 96 shards and 47,642,849,638 bytes**.
+  Latest evidence is `jobs-0008-0009-coordinate_audit.json`,
+  `jobs-0000-0009-completion_audit.json` and `jobs-0000-0009-production_checkpoint.json`.
   Task **10615_10** started at 05:10:21 UTC on 2026-12-01 on the same node (numeric
   allocation ID 11075). Inspect live state, do not submit again.
   Retry only failed/incomplete
@@ -110,8 +113,10 @@ down node back into service; the user is arranging administrator activation.
 - The final-run YSU pull loop now uses **8 streams and a 64 GB destination floor**.
   A 16-shard job-8 burst exposed SSH connection resets at the former 16-stream cap.
   The old loop exited cleanly before the single replacement started at 04:20 UTC.
-  No native generation code or SSH daemon setting changed. The lower cap still
-  needs sustained confirmation when destination headroom returns.
+  No native generation code or SSH daemon setting changed. After headroom returned,
+  one eight-stream pass successfully copied all 19 held shards (7,444,915,027 bytes)
+  in 491.122 seconds, with no new SSH-reset errors. See
+  `eight_stream_recovery_report.json`; keep this cap and the same 64 GB floor.
   It is separate from qualification loops. Confirm one live loop, inspect `pull.log`,
   and do not start duplicates. The runbook explains safe restart/launcher updates.
 - Verify subsequent completed jobs on YSU with
@@ -142,6 +147,11 @@ down node back into service; the user is arranging administrator activation.
   job 9), totaling 7,444,915,027 bytes. Source buffers still had about 202/486 GiB
   free; Weka had about 24 GiB. Generation is complete through job 9, while the
   full-job YSU coverage checkpoint remains 0–7. Do not conflate these states.
+  Weka subsequently approached full, then external filesystem activity restored
+  headroom above the transfer floor at **05:45 UTC**. By **05:55 UTC**, the same
+  loop had transferred and acknowledged all nineteen held shards; source copies
+  were reclaimed and jobs 0–9 passed durable checks. Weka had about 84 GiB free
+  near 05:58 UTC. The full-dataset reserve remains unmet; continue checking capacity.
   Inspect live capacity: it remains below the full-run estimate and can fluctuate.
   An alternate durable share at `/data/mbedrosian` had about **362 GiB** free,
   but overflow use is **awaiting the user's answer**. Do not assume permission from

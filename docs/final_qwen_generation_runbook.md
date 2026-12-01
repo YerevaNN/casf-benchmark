@@ -316,8 +316,11 @@ The live final-run pull loop now uses
 reduced after job 8's first 16-shard production burst encountered SSH connection
 resets. Connection-admission saturation is suspected; the effective server limit
 was not established and no SSH daemon setting was changed. The single replacement
-loop started at 04:20 UTC on 2026-12-01 after its predecessor exited cleanly. Confirm
-sustained recovery when destination headroom permits transfers again.
+loop started at 04:20 UTC on 2026-12-01 after its predecessor exited cleanly. Once
+headroom returned, a complete 19-shard production pass copied 7,444,915,027 bytes
+in 491.122 seconds (14.46 MiB/s average logical payload rate, including validation
+and acknowledgments), without new SSH-reset errors. This is recorded in the final
+run's `eight_stream_recovery_report.json`; it confirms the lower cap on real data.
 
 Earlier short read-only SSH probes in both
 4/8/16 and 16/8/4 order completed every stream and measured 3.03–3.27 MiB/s with

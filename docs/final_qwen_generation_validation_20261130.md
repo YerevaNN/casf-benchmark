@@ -615,3 +615,34 @@ verified job-8 shards. The nineteen still-held job-8/job-9 shards total
 had about **24 GiB**. The single eight-stream loop remains alive and correctly
 defers new copies below the unchanged 64 GB floor. Alternate placement remains
 unapproved; source spooling and failure monitoring continue.
+
+### Second automatic capacity recovery; eight-stream transport confirmed
+
+Weka approached full at approximately **05:40 UTC**, while the source guards kept
+all unacknowledged payloads intact and GPU generation continued. External filesystem
+activity subsequently restored destination headroom above the unchanged 64 GB floor
+at approximately **05:45 UTC**. The existing eight-stream loop resumed on the
+original Weka destination; no alternate share was used and no generation repeated.
+
+A single complete pass transferred all **19 held shards**, **7,444,915,027 bytes**,
+in **491.122 seconds**: an average **14.46 MiB/s logical payload rate**, including
+verification and acknowledgments, not a measurement of compressed wire traffic.
+There were no new SSH-reset/rsync errors after recovery. Its original transfer
+report and incident check are saved as `eight_stream_recovery_report.json`.
+Acknowledged source copies were reclaimed by approximately **05:55 UTC**. This
+provides sustained production confirmation for the reduced eight-stream cap.
+
+`jobs-0008-0009-coordinate_audit.json` then passed all **40,000,000 attempts** across
+both jobs and 32 shards, including exact identities, summaries, coordinate joins and
+finite float32 values. Cumulative `--jobs 0 1 2 3 4 5 6 7 8 9` coverage passed:
+**637,778 structures**, **164,328,150 terminal attempts**, **163,065,465 accepted
+geometries**, **1,262,685 recorded failures**, **3,716,588,090 coordinate atom rows**,
+and **96 verified shards** totaling **47,642,849,638 bytes**. Evidence is the combined
+coordinate audit, `jobs-0000-0009-completion_audit.json` and
+`jobs-0000-0009-production_checkpoint.json`.
+
+Job 10 continues on eight B200s without runtime errors; all remaining jobs are
+already queued. **1,107,882,000 scheduled attempts** remain beyond this durable
+checkpoint, including that active job. Weka had approximately **84 GiB** free near
+05:58 UTC, below the full-dataset reserve. No numerical source, scientific policy,
+index or storage floor changed; alternate placement remains unused/unapproved.
