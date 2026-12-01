@@ -1668,3 +1668,32 @@ it was not restarted. Job 30 remains healthy on the only eight-GPU allocation,
 with source buffers ample and approximately 1.02 TiB free on Weka. No numerical,
 index or storage-policy change, generation retry, alternate placement or duplicate
 submission was required.
+
+### Seventeenth 1,000-attempt-tier job passed
+
+Task **10615_30** completed with exit code **0:0** at **22:35:49 UTC on 2026-12-01**
+in **53 minutes 58 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,830,866 accepted geometries**, **161,283 graph mismatches**, **7,850 parse
+errors** and **one no-span output**. All eight reports passed frozen configuration,
+source, per-rank count, group-size, no-postprocessing and distinct-GPU checks.
+Minimum free VRAM was **28.0202%**. Reports are copied to YSU `control/job-0030`;
+evidence is `job-0030-generation_gate.json`.
+
+Its **16 sealed shards**, **6,777,018,677 bytes**, independently passed native
+checksums and exact frozen CSV ligand/rank coverage. Counts reconcile with all
+worker reports; evidence is `job-0030-source_validation.json`. Verified offload
+and standard-reader destination coordinate checks remain pending.
+
+Generation is complete through job 30: **1,069,123 structures**, **577,404,150
+attempts**, **572,296,216 accepted geometries**, **5,107,934 recorded failures**,
+**336 shards** and **176,451,971,033 bytes**. The remaining **694,806 structures**
+all have 1,000-attempt budgets. Jobs **0–29 remain fully durable**; only completed
+source job 30 awaits verified offload and destination audits.
+
+Task **10615_31** started at **22:35:59 UTC** on `b200-8d`, numeric allocation
+**11638**, with the same **20,000-structure/20,000,000-attempt** budget. The existing
+pull loop discovered two early job-30 shards and is copying them without a stall;
+the remaining sealed files will be discovered in its next inventory pass. Source
+buffers remain ample, with approximately 0.97 TiB free on Weka. No numerical,
+index or storage-policy change, generation retry, alternate placement or duplicate
+submission was required.
