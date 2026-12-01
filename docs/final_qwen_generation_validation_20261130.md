@@ -426,3 +426,20 @@ failures** in the full suite; all **66 final-generation tests pass**. Fourteen n
 cases cover selected scopes, empty/all-failure stores, mixed ligand boundaries, and
 transport-valid but inconsistent IDs, statuses, offsets, counts or ensemble fields.
 No numerical generation code, frozen input or active Firebird checkout was changed.
+
+### Third 800-attempt job completed
+
+Task **10615_5** completed with exit code **0:0** in **46 minutes 57 seconds**:
+**25,000 structures**, **20,000,000 attempts**, **19,830,279 accepted geometries**,
+**164,382 graph mismatches**, **5,337 parse errors** and **2 no-span outputs**.
+All eight reports passed identity, count and two-ligand grouping checks. Minimum
+free VRAM was **34.3183%**. Eight shards were sealed and are transferring; original
+reports are copied to YSU `control/job-0005`. `no_span` is a recorded terminal model
+output failure, not an infrastructure failure or a reason to top up attempts.
+
+Task **10615_6** started at **01:41:56 UTC on 2026-12-01**, on the same node with
+numeric allocation ID **10873**. The source checkout, frozen campaign and scientific
+settings remain unchanged. Weka had about 75 GiB free during this transition; its
+64 GB transfer floor and both source-spool floors remain enforced. Overflow storage
+approval is still pending; the large source buffers allow bounded generation to
+continue if the destination floor later defers transfers.
