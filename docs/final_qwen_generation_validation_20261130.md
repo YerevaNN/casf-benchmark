@@ -1481,3 +1481,30 @@ The existing eight-stream loop is copying job 26. Job 27 is nearing completion o
 the only eight-GPU allocation, with all ranks healthy and approximately 1.30 TiB
 free on Weka. No numerical, index or storage-policy change, generation retry,
 alternate placement or duplicate submission was required.
+
+### Fourteenth 1,000-attempt-tier job passed; one million structures exceeded
+
+Task **10615_27** completed with exit code **0:0** at **19:58:13 UTC on 2026-12-01**
+in **52 minutes 54 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,791,832 accepted geometries**, **199,361 graph mismatches**, **8,805 parse
+errors** and **two no-span outputs**. All eight reports passed frozen configuration,
+source, per-rank count, group-size, no-postprocessing and distinct-GPU checks.
+Minimum free VRAM was **28.7260%**. Reports are copied to YSU `control/job-0027`;
+evidence is `job-0027-generation_gate.json`.
+
+Its **16 sealed shards**, **6,469,967,750 bytes**, independently passed native
+checksums and exact frozen CSV ligand/rank coverage. Counts reconcile with all
+worker reports; evidence is `job-0027-source_validation.json`. Verified offload
+and standard-reader destination coordinate checks remain pending.
+
+Generation is complete through job 27: **1,009,123 structures**, **517,404,150
+attempts**, **512,783,046 accepted geometries**, **4,621,104 recorded failures**,
+**288 shards** and **156,296,364,383 bytes**. The remaining **754,806 structures**
+all have 1,000-attempt budgets. Jobs **0–25 remain fully durable**; source jobs
+26–27 await verified offload and destination audits.
+
+Task **10615_28** started at **19:58:19 UTC** on `b200-8d`, numeric allocation
+**11583**, with the same **20,000-structure/20,000,000-attempt** budget. The only
+eight-stream pull loop continues copying job 26, source buffers remain ample,
+and Weka has about 1.29 TiB free. No numerical, index or storage-policy change,
+generation retry, alternate placement or duplicate submission was required.
