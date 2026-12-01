@@ -1211,3 +1211,28 @@ Task **10615_23** started at **15:46:18 UTC** on `b200-8d`, numeric allocation
 jobs are already queued with one eight-GPU allocation at a time. No numerical,
 index or storage-policy change, generation retry, alternate placement or duplicate
 submission was required.
+
+### Job 18 durably verified; over 100 GB of sealed payloads on YSU
+
+By approximately **16:15 UTC**, all eight job-18 shards had completed verified
+offload and acknowledged source reclamation: **5,494,834,321 bytes**. Destination
+receipts preceded completion of the source acknowledgment step briefly; no source
+copy was removed manually or before verification. `job-0018-coordinate_audit.json`
+passed checksums, all **20,000,000** attempt joins, per-ligand identities/summaries
+and finite float32 coordinates. Its **435,667,315 coordinate atom rows** reconcile
+with cumulative coverage.
+
+Jobs **0–18** passed the cumulative completion audit: **829,123 structures**,
+**337,404,150 attempts**, **334,482,235 accepted geometries**, **2,921,915 recorded
+failures**, **7,984,016,784 coordinate atom rows**, **192 shards** and
+**101,139,765,103 bytes**. Evidence is `job-0018-coordinate_audit.json`,
+`jobs-0000-0018-completion_audit.json` and `jobs-0000-0018-production_checkpoint.json`.
+This partial durable gate leaves **934,806,000 scheduled attempts** beyond it,
+including already-generated source jobs 19–22.
+
+Generation is complete through job 22 (**909,123 structures**, **417,404,150
+attempts**), while job 23 is healthy on the only eight-GPU allocation. The live
+eight-stream loop continues copying later completed jobs, with all safety floors
+unchanged. Source buffers remain ample; Weka has over 2 TiB free. No numerical,
+index or storage-policy change, generation retry, alternate placement or duplicate
+submission was required.
