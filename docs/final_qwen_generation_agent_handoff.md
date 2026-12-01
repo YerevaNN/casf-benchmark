@@ -43,7 +43,11 @@ down node back into service; the user is arranging administrator activation.
   12,329,321,990 bytes. Latest evidence is
   `jobs-0000-0003-production_checkpoint.json` and its cumulative completion audit.
   Task **10615_4** started on `b200-8d` at 00:10:22 UTC on 2026-12-01 (numeric
-  allocation ID 10721). Inspect live state, do not submit again.
+  allocation ID 10721) and passed generation in 44:06: 25,000 structures,
+  20,000,000 attempts, 19,815,150 accepted geometries, 184,850 retained failures,
+  minimum free VRAM 35.0305%. Its eight shards are transferring.
+  Task **10615_5** started at 00:54:56 UTC on 2026-12-01 on the same node (numeric
+  allocation ID 10795). Inspect live state, do not submit again.
   Retry only failed/incomplete
   campaign jobs; completed ligands are recovered from sealed shards and verified
   receipts. Continuous monitoring and final completion remain the agent's task.
@@ -422,7 +426,8 @@ The user will start the main campaign.
 ## Phase 5: agent-owned eight-GPU production continuation
 
 Production jobs 0–3 passed generation, verified transfer and scoped coverage;
-job 4 is running in array **10615**. All remaining jobs are already submitted.
+job 4 passed generation (transfer pending), and job 5 is running in array **10615**.
+All remaining jobs are already submitted.
 Continue monitoring that array, transfers and storage; do not repeat the submission
 below. Check GPU mapping and both shared mounts on each newly used node. Do not use
 a four-GPU node for this eight-rank campaign or repartition the frozen campaign.

@@ -386,3 +386,19 @@ failures**, **896,561,903 coordinate atom rows**, and **32 verified shards** tot
 `jobs-0000-0003-production_checkpoint.json`. This remains a partial campaign;
 **1,227,882,000 scheduled attempts are still outstanding**, including active job 4.
 No infrastructure retry or numerical-generation change has been necessary.
+
+### Second 800-attempt job completed
+
+Task **10615_4** completed with exit code **0:0** in **44 minutes 6 seconds**.
+Eight reports passed counts, unique-GPU, intended group size and memory checks:
+**25,000 structures**, **20,000,000 attempts**, **19,815,150 accepted geometries**,
+**180,032 graph mismatches**, **4,818 parse errors**, and minimum free VRAM
+**35.0305%**. Eight shards were sealed and are transferring. The original reports
+are copied to YSU `control/job-0004` and the generation-only gate is recorded as
+`job-0004-generation_gate.json`; durable coverage for job 4 is still pending.
+
+Task **10615_5** started at **00:54:56 UTC on 2026-12-01**, with numeric allocation
+ID **10795** on the same node. A fresh controller check confirmed the generation
+checkout is still exactly `64c7a1e4bb0bc4071349e239d8ed4aa0559e1677`. No infrastructure
+retry has been needed. Weka had approximately 103 GiB free; configured floors remain
+enforced and alternate-destination approval is still pending.
