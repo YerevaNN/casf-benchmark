@@ -1127,3 +1127,42 @@ Generation remains complete through job 20 (**869,123 structures**, **377,404,15
 attempts**), while job 21 is healthy on the only eight-GPU allocation. All remaining
 jobs are already queued. No numerical/index/storage-policy change, generation
 retry, alternate placement or duplicate submission was required.
+
+### Eighth 1,000-attempt-tier job passed; job 16 durable
+
+Task **10615_21** completed with exit code **0:0** at **14:57:15 UTC on 2026-12-01**
+in **46 minutes 27 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,818,635 accepted geometries**, **177,797 graph mismatches**, **3,567 parse
+errors** and **one no-span output**. All eight reports passed frozen configuration,
+source, per-rank count, group-size, no-postprocessing and distinct-GPU checks.
+Minimum free VRAM was **31.9753%**. Reports are copied to YSU `control/job-0021`
+and summarized in `job-0021-generation_gate.json`.
+
+All eight retained source shards, **5,950,972,213 bytes**, independently passed
+native checksums and exact frozen CSV ligand/rank coverage. Counts reconcile with
+the reports; evidence is `job-0021-source_validation.json`. Verified offload and
+standard-reader destination coordinate checks remain pending. Generation is
+complete through job 21: **889,123 structures**, **397,404,150 attempts**,
+**393,940,461 accepted geometries**, **3,463,689 recorded failures**,
+**118,596,737,874 bytes** and **216 sealed shards**. More than half the input
+structures have been generated, but the remaining **874,806 structures** all
+have 1,000-attempt budgets; this is not a halfway-compute claim.
+
+By approximately **15:07 UTC**, all eight job-16 shards (**5,126,137,357 bytes**)
+had completed verified offload and acknowledged source reclamation. Its
+standard-reader audit passed all **20,000,000** attempt joins and finite float32
+coordinates, with **406,428,194 coordinate atom rows** reconciling with cumulative
+coverage. Jobs **0–16** passed the cumulative completion audit: **789,123
+structures**, **297,404,150 attempts**, **294,981,770 accepted geometries**,
+**2,422,380 recorded failures**, **7,123,633,062 coordinate atom rows**, **176 shards**
+and **90,287,624,011 bytes**. Evidence is `job-0016-coordinate_audit.json`,
+`jobs-0000-0016-completion_audit.json` and `jobs-0000-0016-production_checkpoint.json`.
+This partial durable gate leaves **974,806,000 scheduled attempts** beyond it,
+including already-generated source jobs 17–21.
+
+Task **10615_22** started at **14:57:18 UTC** on `b200-8d`, numeric allocation
+**11519**, with the same **20,000-structure/20,000,000-attempt** budget. All remaining
+jobs are already queued with one eight-GPU allocation at a time. Offload continues
+with job-17 shards; source buffers remain ample and Weka has over 2 TiB free.
+No numerical/index/storage-policy change, generation retry, alternate placement
+or duplicate submission was required.
