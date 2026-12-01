@@ -975,3 +975,32 @@ healthy on the only eight-GPU allocation. Source buffers remain ample and extern
 filesystem activity has again increased Weka headroom above 2 TiB. No generation
 retry or alternate destination was required. Continue monitoring; no duplicate
 submission is needed.
+
+### Fifth 1,000-attempt-tier job passed
+
+Task **10615_18** completed with exit code **0:0** at **12:37:51 UTC on 2026-12-01**
+in **45 minutes 33 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,745,732 accepted geometries**, **245,364 graph mismatches**, **8,903 parse
+errors** and **one no-span output**. All eight reports passed frozen configuration,
+source, per-rank count, group-size, no-postprocessing and distinct-GPU checks.
+Minimum free VRAM was **31.8673%**. Reports are copied to YSU `control/job-0018`
+and summarized in `job-0018-generation_gate.json`.
+
+All eight retained source shards, **5,494,834,321 bytes**, independently passed
+native checksums and exact frozen CSV ligand/rank coverage. Counts reconcile with
+the reports; evidence is `job-0018-source_validation.json`. Verified offload and
+standard-reader YSU coordinate checks remain pending. Generation is complete
+through job 18: **829,123 structures**, **337,404,150 attempts**, **334,482,235
+accepted geometries** and **2,921,915 recorded failures**. Generated payloads now
+total **101,139,765,103 bytes** in **192 sealed shards**, but only jobs 0–12 are
+fully durable/audited on YSU (**70,106,571,779 bytes**, **144 shards**). The later
+**48** source-validated shards are protected while copying; do not conflate these
+states. The single live pull loop was rechecked, and all eight active copies are
+growing without a detected stall.
+
+Task **10615_19** started at **12:38:18 UTC** on `b200-8d`, numeric allocation
+**11464**, with the same **20,000-structure/20,000,000-attempt** budget. Jobs 19–65
+are already queued with one eight-GPU allocation at a time. All remaining
+**934,806 structures** have 1,000-attempt budgets. Weka still has over 2 TiB free;
+source buffers remain ample. No generation retry, numerical source/index change,
+storage-floor adjustment or alternate placement was needed.
