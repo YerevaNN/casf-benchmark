@@ -549,3 +549,40 @@ totaling **34,657,964,621 bytes**. Evidence is `job-0007-coordinate_audit.json`,
 This remains partial coverage: **1,147,882,000 scheduled attempts** remain beyond
 the durable checkpoint, including active job 8. No numerical settings, index,
 storage floors or native generation source were changed.
+
+### Sixth 800-attempt job completed; transfer burst recovery
+
+Task **10615_8** completed with exit code **0:0** in **52 minutes 53 seconds**:
+**25,000 structures**, **20,000,000 attempts**, **19,882,086 accepted geometries**,
+**113,225 graph mismatches** and **4,689 parse errors**. All eight reports passed
+the same identity, budget, group-size and distinct-GPU checks; minimum free VRAM
+was **33.5362%**. Original reports are copied to YSU `control/job-0008`, and the
+generation-only gate is `job-0008-generation_gate.json`.
+
+The writer's size target split each worker's output, producing **16 shards**, not
+eight. The former 16-stream pull encountered three SSH/rsync exit-255 connection
+resets during this larger burst. Thirteen shards still completed verified transfer
+(**5,539,969,990 bytes**) and their acknowledged source copies were reclaimed.
+The other three remained at source and passed an independent native checksum check:
+**806,122,843 bytes**. Its report is `job-0008-retained_source_validation.json`.
+All 16 payloads are accounted for (**6,346,092,833 bytes**), but this is not yet
+full verified YSU coverage or a passing standard-reader job-8 coordinate audit.
+
+At **04:17 UTC**, Weka fell below the unchanged **64,000,000,000-byte** transfer
+floor again. The operator requested a clean stop through `STOP_PULL`, let the active
+pass finish and the old loop exit, checked the existing launcher with `bash -n`,
+removed the stop marker, and started exactly one replacement at **04:20 UTC** with
+**eight streams** and the same floor. Its first pass correctly deferred copying at
+**58,197,086,208 free bytes**. SSH admission saturation is suspected from the burst
+resets; effective server limits were not established or changed. The reduced cap
+still needs sustained confirmation once destination headroom returns. No generation
+was repeated, no native source changed, and no incomplete source data was deleted.
+
+Task **10615_9** started at **04:14:21 UTC on 2026-12-01** on the same node,
+numeric allocation ID **11028**, and is generating without runtime errors.
+Generation has completed jobs 0–8 (**612,778 structures**, **144,328,150 attempts**),
+while the full-job durable checkpoint remains jobs 0–7 (**587,778 structures**,
+**124,328,150 attempts**). Source buffers had approximately **208/490 GiB** free.
+The writable `/data/mbedrosian` share had about **362 GiB** free, but remains unused
+pending the user's explicit placement choice. Protected source spooling and
+monitoring continue while the original destination waits for capacity.

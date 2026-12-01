@@ -78,7 +78,15 @@ down node back into service; the user is arranging administrator activation.
   34,657,964,621 bytes. Latest evidence is `job-0007-coordinate_audit.json`,
   `jobs-0000-0007-completion_audit.json` and `jobs-0000-0007-production_checkpoint.json`.
   Task **10615_8** started at 03:21:21 UTC on 2026-12-01 on the same node (numeric
-  allocation ID 10987). Inspect live state, do not submit again.
+  allocation ID 10987) and passed generation in 52:53: 25,000 structures,
+  20,000,000 attempts, 19,882,086 accepted geometries, 117,914 retained failures,
+  minimum free VRAM 33.5362%. Its eight completion reports are copied to YSU
+  `control/job-0008`; they name **16 shards**, not eight. Thirteen are verified on
+  YSU (5,539,969,990 bytes); the remaining three passed native source checksum
+  validation (806,122,843 bytes) and are retained pending destination headroom.
+  Job 8 is not yet part of the full-job durable coverage checkpoint.
+  Task **10615_9** started at 04:14:21 UTC on 2026-12-01 on the same node (numeric
+  allocation ID 11028). Inspect live state, do not submit again.
   Retry only failed/incomplete
   campaign jobs; completed ligands are recovered from sealed shards and verified
   receipts. Continuous monitoring and final completion remain the agent's task.
@@ -92,7 +100,11 @@ down node back into service; the user is arranging administrator activation.
   YSU-only tooling into this checkout.** The immutable run manifest includes its
   source commit. Investigate any required generation-code change with an explicit
   provenance/recovery plan rather than bypassing that guard.
-- The final-run YSU pull loop uses **16 streams and a 64 GB destination floor**.
+- The final-run YSU pull loop now uses **8 streams and a 64 GB destination floor**.
+  A 16-shard job-8 burst exposed SSH connection resets at the former 16-stream cap.
+  The old loop exited cleanly before the single replacement started at 04:20 UTC.
+  No native generation code or SSH daemon setting changed. The lower cap still
+  needs sustained confirmation when destination headroom returns.
   It is separate from qualification loops. Confirm one live loop, inspect `pull.log`,
   and do not start duplicates. The runbook explains safe restart/launcher updates.
 - Verify subsequent completed jobs on YSU with
@@ -101,6 +113,9 @@ down node back into service; the user is arranging administrator activation.
   exact attempt/ligand identity and per-ligand summary/coordinate joins. Zarr 3.2.1
   is installed on YSU; the runbook includes the full command. The final audit must
   omit `--jobs`. Do not pull this YSU-only verifier into the pinned generation clone.
+- Require eight worker reports, but derive the expected shard inventory from their
+  `sealed_shards` lists. Larger jobs can create multiple bounded shards per worker;
+  neither transfer nor coverage completion means merely finding eight receipts.
 - The complete index passed both SDF stereo preservation and exact frozen V22
   `core.topology(row)` checks: 1,763,929 inputs, zero failures, zero new Qwen attempts.
   Global decoder width is at most 144; job 0 exercised 17–18 cached widths per GPU,
@@ -112,8 +127,12 @@ down node back into service; the user is arranging administrator activation.
   209/498 GiB free on fs1/fs2 at that checkpoint). Do not lower any floor.
   **At 02:51 UTC, external filesystem activity restored roughly 125 GiB free.** The
   same loop resumed automatically on Weka and job 6 is now verified/offloaded.
+  **At 04:17 UTC, Weka fell below the same threshold again.** The eight-stream
+  replacement correctly defers new copies; three source-validated job-8 shards remain
+  held. Generation continues within protected source buffers (about 208/490 GiB free
+  on fs1/fs2), without repeating any attempts.
   Inspect live capacity: it remains below the full-run estimate and can fluctuate.
-  An alternate durable share at `/data/mbedrosian` had about **366 GiB** free,
+  An alternate durable share at `/data/mbedrosian` had about **362 GiB** free,
   but overflow use is **awaiting the user's answer**. Do not assume permission from
   a preselected question option. Do not use container-root or nearly-full home storage.
 
