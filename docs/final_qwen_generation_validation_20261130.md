@@ -1325,3 +1325,24 @@ jobs are already queued with one eight-GPU allocation at a time. Offload continu
 with job-21 shards, source buffers remain ample, and Weka still has over 2 TiB
 free. No numerical, index or storage-policy change, generation retry, alternate
 placement or duplicate submission was required.
+
+### Job 21 durably verified
+
+By approximately **17:53 UTC**, all eight job-21 shards had completed verified
+offload and acknowledged source reclamation: **5,950,972,213 bytes**. Its standard
+reader audit passed payload checksums, all **20,000,000** attempt joins and finite
+float32 coordinates. The **475,647,240 coordinate atom rows** reconcile with
+cumulative coverage.
+
+Jobs **0–21** passed the cumulative completion audit: **889,123 structures**,
+**397,404,150 attempts**, **393,940,461 accepted geometries**, **3,463,689 recorded
+failures**, **9,377,658,375 coordinate atom rows**, **216 shards** and
+**118,596,737,874 bytes**. Evidence is `job-0021-coordinate_audit.json`,
+`jobs-0000-0021-completion_audit.json` and `jobs-0000-0021-production_checkpoint.json`.
+This partial durable gate leaves **874,806,000 scheduled attempts** beyond it,
+including already-generated source jobs 22–24.
+
+The next eight-stream offload pass has started copying jobs 22–24. Job 25 remains
+healthy on the only eight-GPU allocation, source buffers remain ample, and Weka
+has over 2 TiB free. No numerical, index or storage-policy change, generation
+retry, alternate placement or duplicate submission was required.
