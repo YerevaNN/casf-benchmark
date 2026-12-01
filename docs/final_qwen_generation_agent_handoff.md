@@ -53,7 +53,11 @@ down node back into service; the user is arranging administrator activation.
   Task **10615_5** started at 00:54:56 UTC on 2026-12-01 on the same node (numeric
   allocation ID 10795) and passed generation in 46:57: 25,000 structures,
   20,000,000 attempts, 19,830,279 accepted geometries, 169,721 retained failures,
-  minimum free VRAM 34.3183%. Its eight shards are transferring.
+  minimum free VRAM 34.3183%. Its eight shards passed verified transfer and the
+  standard-reader coordinate/identity audit.
+  Jobs **0–5 are durable**: 537,778 structures, 84,328,150 attempts, 48 shards and
+  22,808,168,417 bytes. Latest evidence is `job-0005-coordinate_audit.json`,
+  `jobs-0000-0005-completion_audit.json` and `jobs-0000-0005-production_checkpoint.json`.
   Task **10615_6** started at 01:41:56 UTC on 2026-12-01 on the same node (numeric
   allocation ID 10873). Inspect live state, do not submit again.
   Retry only failed/incomplete
@@ -439,8 +443,8 @@ The user will start the main campaign.
 
 ## Phase 5: agent-owned eight-GPU production continuation
 
-Production jobs 0–4 passed generation, verified transfer and scoped coverage;
-job 5 passed generation (transfer pending), and job 6 is running in array **10615**.
+Production jobs 0–5 passed generation, verified transfer and scoped coverage;
+job 6 is running in array **10615**.
 All remaining jobs are already submitted.
 Continue monitoring that array, transfers and storage; do not repeat the submission
 below. Check GPU mapping and both shared mounts on each newly used node. Do not use

@@ -443,3 +443,18 @@ settings remain unchanged. Weka had about 75 GiB free during this transition; it
 64 GB transfer floor and both source-spool floors remain enforced. Overflow storage
 approval is still pending; the large source buffers allow bounded generation to
 continue if the destination floor later defers transfers.
+
+Job 5's eight shards subsequently passed verified transfer (**5,439,747,321 bytes**)
+and the standard-reader audit, including all 20,000,000 attempt identities,
+per-ligand summaries, coordinate joins and finite float32 values. Its raw no-span
+failure records remain intact; no attempts were topped up. Acknowledged source
+copies were reclaimed.
+
+Cumulative `--jobs 0 1 2 3 4 5` coverage passed: **537,778 structures**, **84,328,150
+terminal attempts**, **83,547,632 accepted geometries**, **780,518 recorded
+failures**, **1,728,895,975 coordinate atom rows**, and **48 verified shards** totaling
+**22,808,168,417 bytes**. Evidence is `job-0005-coordinate_audit.json`,
+`jobs-0000-0005-completion_audit.json` and
+`jobs-0000-0005-production_checkpoint.json`. This is still partial coverage;
+**1,187,882,000 scheduled attempts** remain beyond the durable checkpoint, including
+active job 6. No production infrastructure retry has been needed.
