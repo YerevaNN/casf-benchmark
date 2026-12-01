@@ -1264,3 +1264,26 @@ checkout was rechecked clean at exactly `64c7a1e4bb0bc4071349e239d8ed4aa0559e167
 Source buffers remain ample and Weka has over 2 TiB free. No numerical, index or
 storage-policy change, generation retry, alternate placement or duplicate
 submission was required.
+
+### Job 19 durably verified
+
+By approximately **16:49 UTC**, all eight job-19 shards had completed verified
+offload and acknowledged source reclamation: **5,713,737,116 bytes**.
+`job-0019-coordinate_audit.json` passed checksums, all **20,000,000** attempt joins,
+per-ligand identities/summaries and finite float32 coordinates. Its **455,958,417
+coordinate atom rows** reconcile with cumulative coverage.
+
+Jobs **0–19** passed the cumulative completion audit: **849,123 structures**,
+**357,404,150 attempts**, **354,306,514 accepted geometries**, **3,097,636 recorded
+failures**, **8,439,975,201 coordinate atom rows**, **200 shards** and
+**106,853,502,219 bytes**. Evidence is `job-0019-coordinate_audit.json`,
+`jobs-0000-0019-completion_audit.json` and `jobs-0000-0019-production_checkpoint.json`.
+This partial durable gate leaves **914,806,000 scheduled attempts** beyond it,
+including already-generated source jobs 20–23.
+
+Generation remains complete through job 23 (**929,123 structures**, **437,404,150
+attempts**), while job 24 is healthy on the only eight-GPU allocation. The live
+eight-stream loop continues copying later completed jobs with all guards enabled.
+Source buffers remain ample; Weka has over 2 TiB free. No numerical, index or
+storage-policy change, generation retry, alternate placement or duplicate
+submission was required.
