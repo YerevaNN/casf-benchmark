@@ -515,3 +515,22 @@ totaling **28,594,387,966 bytes**. Evidence is the job-6 coordinate audit,
 scheduled attempts** remain beyond the durable checkpoint, including active job 7.
 All data stayed in the original approved storage paths, and no floor or scientific
 setting was changed. Additional full-campaign capacity remains an outstanding concern.
+
+### Fifth 800-attempt job completed
+
+Task **10615_7** completed with exit code **0:0** in **50 minutes 39 seconds**:
+**25,000 structures**, **20,000,000 attempts**, **19,880,795 accepted geometries**,
+**114,807 graph mismatches** and **4,398 parse errors**. All eight completion reports
+passed identity, budget, group-size and distinct-GPU checks; minimum free VRAM was
+**33.9561%**. The original reports are copied to YSU `control/job-0007`, and the
+generation-only gate is `job-0007-generation_gate.json`. Eight sealed shards are
+transferring; destination coordinate/identity checks and durable coverage remain
+pending for this job.
+
+Task **10615_8** started at **03:21:21 UTC on 2026-12-01**, on the same node with
+numeric allocation ID **10987**. The active native checkout remains exactly
+`64c7a1e4bb0bc4071349e239d8ed4aa0559e1677`. Generation has completed jobs 0–7
+(587,778 structures and 124,328,150 attempts), while the durable YSU checkpoint is
+still jobs 0–6 (562,778 structures and 104,328,150 attempts). Weka had approximately
+105 GiB free at the transition and the existing pull loop is active. All storage
+floors and scientific settings remain unchanged; no infrastructure retry is needed.

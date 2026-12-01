@@ -69,7 +69,12 @@ down node back into service; the user is arranging administrator activation.
   28,594,387,966 bytes. Latest evidence is `job-0006-coordinate_audit.json`,
   `jobs-0000-0006-completion_audit.json` and `jobs-0000-0006-production_checkpoint.json`.
   Task **10615_7** started at 02:30:26 UTC on 2026-12-01 on the same node (numeric
-  allocation ID 10932). Inspect live state, do not submit again.
+  allocation ID 10932) and passed generation in 50:39: 25,000 structures,
+  20,000,000 attempts, 19,880,795 accepted geometries, 119,205 retained failures,
+  minimum free VRAM 33.9561%. Its eight completion reports are copied to YSU
+  `control/job-0007`; verified offload and coordinate checks are still pending.
+  Task **10615_8** started at 03:21:21 UTC on 2026-12-01 on the same node (numeric
+  allocation ID 10987). Inspect live state, do not submit again.
   Retry only failed/incomplete
   campaign jobs; completed ligands are recovered from sealed shards and verified
   receipts. Continuous monitoring and final completion remain the agent's task.
@@ -98,8 +103,8 @@ down node back into service; the user is arranging administrator activation.
   versus 10–11 in the short panel, and passed the actual sampling memory floor.
 - Weka free space was decreasing and below the full-dataset estimate. Check live
   capacity. At **02:23 UTC on 2026-12-01**, it fell below the live 64 GB transfer
-  threshold; the pull loop is correctly deferring copies and retrying, not deleting
-  source shards. Generation continues within the protected source buffers (about
+  threshold; the pull loop correctly deferred copies and retried without deleting
+  source shards. Generation continued within the protected source buffers (about
   209/498 GiB free on fs1/fs2 at that checkpoint). Do not lower any floor.
   **At 02:51 UTC, external filesystem activity restored roughly 125 GiB free.** The
   same loop resumed automatically on Weka and job 6 is now verified/offloaded.
