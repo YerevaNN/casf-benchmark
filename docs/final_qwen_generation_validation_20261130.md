@@ -1057,3 +1057,46 @@ offload streams are now copying job-14 shards; source buffers remain ample. Weka
 free space has declined to approximately **1.9 TiB**, still above the planning
 reserve and unchanged safety floor. No numerical/index/storage-policy change,
 generation retry, alternate placement or duplicate submission was required.
+
+### Seventh 1,000-attempt-tier job passed; job 14 durable
+
+Task **10615_20** completed with exit code **0:0** at **14:10:33 UTC on 2026-12-01**
+in **47 minutes 15 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,815,312 accepted geometries**, **176,648 graph mismatches**, **8,039 parse
+errors** and **one no-span output**. All eight reports passed frozen configuration,
+source, per-rank count, group-size, no-postprocessing and distinct-GPU checks.
+Minimum free VRAM was **30.9511%**. Reports are copied to YSU `control/job-0020`
+and summarized in `job-0020-generation_gate.json`.
+
+All eight retained source shards, **5,792,263,442 bytes**, independently passed
+native checksums and exact frozen CSV ligand/rank coverage. Counts reconcile with
+the reports; evidence is `job-0020-source_validation.json`. Verified offload and
+standard-reader destination coordinate checks remain pending. Generation is
+complete through job 20: **869,123 structures**, **377,404,150 attempts**,
+**374,121,826 accepted geometries**, **3,282,324 recorded failures**,
+**112,645,765,661 bytes** and **208 sealed shards**.
+
+Meanwhile, all eight job-14 shards (**4,054,723,525 bytes**) completed verified
+offload and acknowledged source reclamation. `job-0014-coordinate_audit.json`
+passed checksums, all **20,000,000** attempt joins and finite float32 coordinates;
+its **318,462,675 coordinate atom rows** reconcile with cumulative coverage.
+Jobs **0–14** passed the cumulative completion audit: **749,123 structures**,
+**257,404,150 attempts**, **255,442,982 accepted geometries**, **1,961,168 recorded
+failures**, **6,336,586,128 coordinate atom rows**, **160 shards** and
+**80,352,675,359 bytes**. Evidence is the job-14 coordinate audit,
+`jobs-0000-0014-completion_audit.json` and `jobs-0000-0014-production_checkpoint.json`.
+This partial durable gate leaves **1,014,806,000 scheduled attempts** beyond it,
+including already-generated source jobs 15–20.
+
+Copy growth across the same eight partial files averaged approximately **3.76
+MiB/s** in the 14:00–14:04 interval, above the preceding degraded pass's rate.
+This short logical-file-growth observation is not a sustained wire-capacity
+benchmark or proof of root-cause resolution. No tuning changed. External
+filesystem activity also restored Weka headroom above 2 TiB again; all guards
+remain enabled. The native source and scientific policy remain frozen.
+
+Task **10615_21** started at **14:10:48 UTC** on `b200-8d`, numeric allocation
+**11491**, with the same **20,000-structure/20,000,000-attempt** budget. Jobs 21–65
+are already queued with one eight-GPU allocation at a time. All remaining
+**894,806 structures** have 1,000-attempt budgets. Source buffers remain ample;
+no generation retry, alternate placement or duplicate submission was required.
