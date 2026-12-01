@@ -1535,3 +1535,30 @@ job 27; its normal between-pass pause is not treated as a transfer failure.
 Job 28 remains healthy on the only eight-GPU allocation, source buffers are ample,
 and Weka has approximately 1.24 TiB free. No numerical, index or storage-policy
 change, generation retry, alternate placement or duplicate submission was required.
+
+### Job 27 durable; offload caught up with completed generation
+
+By approximately **20:45 UTC**, job 27's **16 shards**, **6,469,967,750 bytes**, had
+completed verified offload and acknowledged source reclamation. Its standard
+reader audit passed checksums, all **20,000,000** attempt joins and finite float32
+coordinates. Its **516,045,598 coordinate atom rows** reconcile with cumulative
+coverage.
+
+Jobs **0–27** passed the cumulative completion audit: **1,009,123 structures**,
+**517,404,150 attempts**, **512,783,046 accepted geometries**, **4,621,104 recorded
+failures**, **12,388,181,039 coordinate atom rows**, **288 shards** and
+**156,296,364,383 bytes**. Evidence is `job-0027-coordinate_audit.json`,
+`jobs-0000-0027-completion_audit.json` and `jobs-0000-0027-production_checkpoint.json`.
+This partial durable gate leaves **754,806,000 scheduled attempts** beyond it.
+
+At **20:44 UTC**, the retained sealed-source backlog reached **zero**: offload had
+caught up with all completed generation. The same guarded eight-stream loop
+continued polling, without a restart or any network/concurrency change. Its normal
+idle passes were not treated as failures. This is an observed recovery of campaign
+throughput, not an established diagnosis or resolution of the earlier network loss.
+
+Job 28 is nearing completion on the only eight-GPU allocation; its first source
+shard has now sealed and can be copied as the job continues. All eight ranks are
+healthy, source buffers are ample, and Weka has approximately 1.18 TiB free. No
+numerical, index or storage-policy change, generation retry, alternate placement
+or duplicate submission was required.
