@@ -1032,3 +1032,28 @@ are already queued with one eight-GPU allocation at a time. All remaining
 rechecked clean at exactly `64c7a1e4bb0bc4071349e239d8ed4aa0559e1677` near 13:25 UTC.
 Source buffers remain ample; Weka has approximately 2 TiB free. No numerical,
 index or storage-policy change, alternate placement or duplicate submission occurred.
+
+### Final 800-attempt tail durably verified; all lower tiers complete
+
+By approximately **13:39 UTC**, all **eight** job-13 shards had completed verified
+offload: **6,191,380,055 bytes**. Their acknowledged source copies were reclaimed.
+`job-0013-coordinate_audit.json` passed checksums, all **13,076,000** attempt joins,
+per-ligand identities/summaries and finite float32 coordinates. Its **493,739,706
+coordinate atom rows** reconcile with cumulative coverage. The smaller tail was
+audited against its frozen **16,345-structure** budget, not a full-job assumption.
+
+Jobs **0–13** passed the cumulative completion audit: **729,123 structures**,
+**237,404,150 attempts**, **235,710,086 accepted geometries**, **1,694,064 recorded
+failures**, **6,018,123,453 coordinate atom rows**, **152 shards** and
+**76,297,951,834 bytes**. Evidence is `job-0013-coordinate_audit.json`,
+`jobs-0000-0013-completion_audit.json` and `jobs-0000-0013-production_checkpoint.json`.
+This completes verified destination coverage of all 10/100/800-attempt cohorts.
+The remaining **1,034,806,000 attempts beyond this partial durable gate** are the
+1,000-attempt cohort, including already-generated source jobs 14–19.
+
+Generation is complete through job 19 (**849,123 structures**, **357,404,150
+attempts**), while job 20 is healthy on the only eight-GPU allocation. All eight
+offload streams are now copying job-14 shards; source buffers remain ample. Weka
+free space has declined to approximately **1.9 TiB**, still above the planning
+reserve and unchanged safety floor. No numerical/index/storage-policy change,
+generation retry, alternate placement or duplicate submission was required.

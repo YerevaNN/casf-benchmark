@@ -19,8 +19,8 @@ down node back into service; the user is arranging administrator activation.
 ## Live continuation state
 
 Latest gate: generation has passed jobs **0–19**, with **849,123 structures** and
-**357,404,150 terminal attempts**. Jobs **0–12 are fully durable/audited on YSU**:
-**712,778 structures**, **224,328,150 attempts**, **144 shards**, **70,106,571,779
+**357,404,150 terminal attempts**. Jobs **0–13 are fully durable/audited on YSU**:
+**729,123 structures**, **237,404,150 attempts**, **152 shards**, **76,297,951,834
 bytes**. Task **10615_20**, numeric allocation **11477**, started at **13:23:18 UTC
 on 2026-12-01** on `b200-8d`; jobs 20–65 are already queued. Inspect live state;
 do not submit them again. The timeline below preserves earlier checkpoints.
@@ -154,9 +154,16 @@ do not submit them again. The timeline below preserves earlier checkpoints.
   All eight passed native checksums and frozen CSV ligand/rank coverage:
   **6,191,380,055 bytes**. See `job-0013-generation_gate.json` and
   `job-0013-source_validation.json` on YSU.
+  **Update: by 13:39 UTC all eight were verified/reclaimed; both destination audits
+  subsequently passed.** Jobs **0–13 are now durable**: **729,123 structures**,
+  **237,404,150 attempts**, **235,710,086 accepted geometries**, **1,694,064 recorded
+  failures**, **6,018,123,453 coordinate atom rows**, **152 shards** and
+  **76,297,951,834 bytes**. This completes all 10/100/800-attempt cohorts. Evidence
+  is `job-0013-coordinate_audit.json`, `jobs-0000-0013-completion_audit.json` and
+  `jobs-0000-0013-production_checkpoint.json`.
   Generation has completed jobs **0–19**: **849,123 structures**, **357,404,150
   terminal attempts**, **354,306,514 accepted geometries** and **3,097,636 recorded
-  model-output failures**. The durable full-job checkpoint is now **0–12**.
+  model-output failures**. The durable full-job checkpoint is now **0–13**.
   Task **10615_14** started at **09:10:21 UTC on 2026-12-01** on `b200-8d`, numeric
   allocation **11403**. This begins the 1,000-attempt tier: **20,000 structures and
   20,000,000 attempts**, 2,500 structures per rank. It **passed** at **09:46:02 UTC**
