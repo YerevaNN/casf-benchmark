@@ -1088,7 +1088,7 @@ failures**, **6,336,586,128 coordinate atom rows**, **160 shards** and
 This partial durable gate leaves **1,014,806,000 scheduled attempts** beyond it,
 including already-generated source jobs 15–20.
 
-Copy growth across the same eight partial files averaged approximately **3.76
+Copy growth across the same eight partial shards averaged approximately **3.76
 MiB/s** in the 14:00–14:04 interval, above the preceding degraded pass's rate.
 This short logical-file-growth observation is not a sustained wire-capacity
 benchmark or proof of root-cause resolution. No tuning changed. External
@@ -1100,3 +1100,30 @@ Task **10615_21** started at **14:10:48 UTC** on `b200-8d`, numeric allocation
 are already queued with one eight-GPU allocation at a time. All remaining
 **894,806 structures** have 1,000-attempt budgets. Source buffers remain ample;
 no generation retry, alternate placement or duplicate submission was required.
+
+### Job 15 durably verified; copy progress remains improved but variable
+
+By approximately **14:35 UTC**, all eight job-15 shards had completed verified
+offload: **4,808,811,295 bytes**. Their acknowledged source copies were reclaimed.
+`job-0015-coordinate_audit.json` passed checksums, all **20,000,000** attempt joins,
+per-ligand identities/summaries and finite float32 coordinates. Its **380,618,740
+coordinate atom rows** reconcile with cumulative coverage.
+
+Jobs **0–15** passed the cumulative completion audit: **769,123 structures**,
+**277,404,150 attempts**, **275,214,546 accepted geometries**, **2,189,604 recorded
+failures**, **6,717,204,868 coordinate atom rows**, **168 shards** and
+**85,161,486,654 bytes**. Evidence is `job-0015-coordinate_audit.json`,
+`jobs-0000-0015-completion_audit.json` and `jobs-0000-0015-production_checkpoint.json`.
+This partial durable gate leaves **994,806,000 scheduled attempts** beyond it,
+including already-generated source jobs 16–20.
+
+Recent same-shard copy-growth intervals ranged approximately **2.7–3.8 MiB/s**,
+above the preceding degraded pass. Rates are variable, include logical file growth
+rather than wire traffic, and are not proof of root-cause resolution. No global or
+per-client tuning changed. All eight streams are now copying job-16 shards, and
+source buffers remain ample. Weka has over 2 TiB free again; all guards remain.
+
+Generation remains complete through job 20 (**869,123 structures**, **377,404,150
+attempts**), while job 21 is healthy on the only eight-GPU allocation. All remaining
+jobs are already queued. No numerical/index/storage-policy change, generation
+retry, alternate placement or duplicate submission was required.

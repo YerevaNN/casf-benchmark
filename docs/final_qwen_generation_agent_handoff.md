@@ -19,8 +19,8 @@ down node back into service; the user is arranging administrator activation.
 ## Live continuation state
 
 Latest gate: generation has passed jobs **0–20**, with **869,123 structures** and
-**377,404,150 terminal attempts**. Jobs **0–14 are fully durable/audited on YSU**:
-**749,123 structures**, **257,404,150 attempts**, **160 shards**, **80,352,675,359
+**377,404,150 terminal attempts**. Jobs **0–15 are fully durable/audited on YSU**:
+**769,123 structures**, **277,404,150 attempts**, **168 shards**, **85,161,486,654
 bytes**. Task **10615_21**, numeric allocation **11491**, started at **14:10:48 UTC
 on 2026-12-01** on `b200-8d`; jobs 21–65 are already queued. Inspect live state;
 do not submit them again. The timeline below preserves earlier checkpoints.
@@ -163,7 +163,7 @@ do not submit them again. The timeline below preserves earlier checkpoints.
   `jobs-0000-0013-production_checkpoint.json`.
   Generation has completed jobs **0–20**: **869,123 structures**, **377,404,150
   terminal attempts**, **374,121,826 accepted geometries** and **3,282,324 recorded
-  model-output failures**. The durable full-job checkpoint is now **0–14**.
+  model-output failures**. The durable full-job checkpoint is now **0–15**.
   Task **10615_14** started at **09:10:21 UTC on 2026-12-01** on `b200-8d`, numeric
   allocation **11403**. This begins the 1,000-attempt tier: **20,000 structures and
   20,000,000 attempts**, 2,500 structures per rank. It **passed** at **09:46:02 UTC**
@@ -187,7 +187,14 @@ do not submit them again. The timeline below preserves earlier checkpoints.
   shards independently passed checksums and frozen CSV ligand/rank coverage:
   **4,808,811,295 bytes**. See `job-0015-generation_gate.json` and
   `job-0015-source_validation.json`; verified offload and YSU coordinate checks
-  remain pending. Task **10615_16** started at **10:26:17 UTC on 2026-12-01** on
+  were pending at generation completion. **Update: by 14:35 UTC all eight job-15
+  shards were verified/reclaimed; both destination audits passed.** Jobs **0–15
+  are now durable**: **769,123 structures**, **277,404,150 attempts**, **275,214,546
+  accepted geometries**, **2,189,604 recorded failures**, **6,717,204,868 coordinate
+  atom rows**, **168 shards** and **85,161,486,654 bytes**. Evidence is
+  `job-0015-coordinate_audit.json`, `jobs-0000-0015-completion_audit.json` and
+  `jobs-0000-0015-production_checkpoint.json`.
+  Task **10615_16** started at **10:26:17 UTC on 2026-12-01** on
   `b200-8d`, numeric allocation **11421**, with the same **20,000-structure and
   20,000,000-attempt** budget. It **passed** at **11:08:09 UTC**, exit **0:0**, in
   **41:52**: 19,767,224 accepted geometries, 226,476 graph mismatches and 6,300
