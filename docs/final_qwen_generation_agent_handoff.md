@@ -72,7 +72,11 @@ down node back into service; the user is arranging administrator activation.
   allocation ID 10932) and passed generation in 50:39: 25,000 structures,
   20,000,000 attempts, 19,880,795 accepted geometries, 119,205 retained failures,
   minimum free VRAM 33.9561%. Its eight completion reports are copied to YSU
-  `control/job-0007`; verified offload and coordinate checks are still pending.
+  `control/job-0007`; all eight shards passed verified offload and the standard-reader
+  coordinate/identity audit, and acknowledged source copies were reclaimed.
+  Jobs **0–7 are durable**: 587,778 structures, 124,328,150 attempts, 64 shards and
+  34,657,964,621 bytes. Latest evidence is `job-0007-coordinate_audit.json`,
+  `jobs-0000-0007-completion_audit.json` and `jobs-0000-0007-production_checkpoint.json`.
   Task **10615_8** started at 03:21:21 UTC on 2026-12-01 on the same node (numeric
   allocation ID 10987). Inspect live state, do not submit again.
   Retry only failed/incomplete

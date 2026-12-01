@@ -534,3 +534,18 @@ numeric allocation ID **10987**. The active native checkout remains exactly
 still jobs 0–6 (562,778 structures and 104,328,150 attempts). Weka had approximately
 105 GiB free at the transition and the existing pull loop is active. All storage
 floors and scientific settings remain unchanged; no infrastructure retry is needed.
+
+Job 7's eight shards subsequently passed verified transfer (**6,063,576,655 bytes**)
+and the standard-reader audit, including all 20,000,000 attempt identities,
+per-ligand summaries, coordinate offsets/counts and finite float32 values. All
+acknowledged source copies were reclaimed. A fresh overlapping GPU diagnostic on
+job 8 confirmed all eight B200s loaded and active; its workload continues normally.
+
+Cumulative `--jobs 0 1 2 3 4 5 6 7` coverage passed: **587,778 structures**,
+**124,328,150 terminal attempts**, **123,299,110 accepted geometries**, **1,029,040
+recorded failures**, **2,676,609,553 coordinate atom rows**, and **64 verified shards**
+totaling **34,657,964,621 bytes**. Evidence is `job-0007-coordinate_audit.json`,
+`jobs-0000-0007-completion_audit.json` and `jobs-0000-0007-production_checkpoint.json`.
+This remains partial coverage: **1,147,882,000 scheduled attempts** remain beyond
+the durable checkpoint, including active job 8. No numerical settings, index,
+storage floors or native generation source were changed.
