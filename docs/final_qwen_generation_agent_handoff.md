@@ -62,8 +62,12 @@ down node back into service; the user is arranging administrator activation.
   allocation ID 10873) and passed generation in 48:26: 25,000 structures,
   20,000,000 attempts, 19,870,683 accepted geometries, 129,317 retained failures,
   minimum free VRAM 34.2845%. Its eight sealed shards (5,786,219,549 bytes) passed
-  native source checksum/payload validation, but are **not offloaded** because Weka
-  is below its floor. Do not issue destination receipts or reclaim these source copies.
+  native source checks while Weka was below its floor. Headroom returned at 02:51 UTC;
+  automatic offload subsequently completed, destination coordinate/identity checks
+  passed, and all eight acknowledged source copies were reclaimed.
+  Jobs **0–6 are durable**: 562,778 structures, 104,328,150 attempts, 56 shards and
+  28,594,387,966 bytes. Latest evidence is `job-0006-coordinate_audit.json`,
+  `jobs-0000-0006-completion_audit.json` and `jobs-0000-0006-production_checkpoint.json`.
   Task **10615_7** started at 02:30:26 UTC on 2026-12-01 on the same node (numeric
   allocation ID 10932). Inspect live state, do not submit again.
   Retry only failed/incomplete
@@ -97,6 +101,9 @@ down node back into service; the user is arranging administrator activation.
   threshold; the pull loop is correctly deferring copies and retrying, not deleting
   source shards. Generation continues within the protected source buffers (about
   209/498 GiB free on fs1/fs2 at that checkpoint). Do not lower any floor.
+  **At 02:51 UTC, external filesystem activity restored roughly 125 GiB free.** The
+  same loop resumed automatically on Weka and job 6 is now verified/offloaded.
+  Inspect live capacity: it remains below the full-run estimate and can fluctuate.
   An alternate durable share at `/data/mbedrosian` had about **366 GiB** free,
   but overflow use is **awaiting the user's answer**. Do not assume permission from
   a preselected question option. Do not use container-root or nearly-full home storage.
@@ -453,9 +460,8 @@ The user will start the main campaign.
 
 ## Phase 5: agent-owned eight-GPU production continuation
 
-Production jobs 0–5 passed generation, verified transfer and scoped coverage;
-job 6 passed generation/source validation but awaits offload; job 7 is running in
-array **10615**.
+Production jobs 0–6 passed generation, verified transfer and scoped coverage;
+job 7 is running in array **10615**.
 All remaining jobs are already submitted.
 Continue monitoring that array, transfers and storage; do not repeat the submission
 below. Check GPU mapping and both shared mounts on each newly used node. Do not use

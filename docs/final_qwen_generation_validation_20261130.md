@@ -496,3 +496,22 @@ allocation ID **10932**. Generation has completed jobs 0–6 (562,778 structures
 (537,778 structures, 84,328,150 attempts). Do not conflate these states. All remaining
 array jobs are submitted; no infrastructure retry or numerical-generation change has
 been needed. Storage placement approval is still pending.
+
+### Automatic recovery after destination headroom returned
+
+At **02:51 UTC on 2026-12-01**, unrelated filesystem activity restored Weka to
+approximately **125 GiB free**. The existing pull loop resumed automatically at the
+same destination, with the same 64 GB threshold and no alternate volume. All eight
+held job-6 shards were verified, receipted and reclaimed; no generation was repeated.
+
+`job-0006-coordinate_audit.json` passed all 20,000,000 attempts, including exact
+identity/order, per-ligand summaries, coordinate joins and finite float32 arrays.
+Cumulative `--jobs 0 1 2 3 4 5 6` coverage passed: **562,778 structures**,
+**104,328,150 terminal attempts**, **103,418,315 accepted geometries**, **909,835
+recorded failures**, **2,191,131,420 coordinate atom rows**, and **56 verified shards**
+totaling **28,594,387,966 bytes**. Evidence is the job-6 coordinate audit,
+`jobs-0000-0006-completion_audit.json` and
+`jobs-0000-0006-production_checkpoint.json`. This is partial coverage: **1,167,882,000
+scheduled attempts** remain beyond the durable checkpoint, including active job 7.
+All data stayed in the original approved storage paths, and no floor or scientific
+setting was changed. Additional full-campaign capacity remains an outstanding concern.
