@@ -372,3 +372,17 @@ Task **10615_4** started at **00:10:22 UTC on 2026-12-01**, on the same node wit
 numeric allocation ID **10721**. The pinned source and scientific settings remain
 unchanged. Weka had approximately 127 GiB free; the transfer and source free-space
 floors remain enforced, and alternative destination approval is still pending.
+
+Job 3 subsequently passed verified transfer of all **eight shards** totaling
+**4,195,598,364 bytes**. Standard Zarr 3.2.1 reads checked every stored coordinate
+for finite float32 values and all **20,000,000** attempt offsets/counts. The returned
+receipts allowed the source daemon to reclaim all eight acknowledged copies.
+
+Cumulative `--jobs 0 1 2 3` coverage passed: **487,778 structures**, **44,328,150
+terminal attempts**, **43,902,203 accepted geometries**, **425,947 retained
+failures**, **896,561,903 coordinate atom rows**, and **32 verified shards** totaling
+**12,329,321,990 bytes**. Evidence is saved as
+`jobs-0000-0003-completion_audit.json` and
+`jobs-0000-0003-production_checkpoint.json`. This remains a partial campaign;
+**1,227,882,000 scheduled attempts are still outstanding**, including active job 4.
+No infrastructure retry or numerical-generation change has been necessary.

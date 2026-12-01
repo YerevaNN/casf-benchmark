@@ -38,7 +38,10 @@ down node back into service; the user is arranging administrator activation.
   cumulative coverage audit in the final-run YSU directory.
   Task **10615_3** passed generation in 38:12: 25,000 structures, 20,000,000 attempts,
   19,746,386 accepted geometries, 253,614 retained failures, minimum free VRAM
-  37.5665%. Its eight shards are transferring; its durable audit is not yet complete.
+  37.5665%. Its eight shards passed verified transfer, coverage and coordinate checks.
+  Jobs **0–3 are durable**: 487,778 structures, 44,328,150 attempts, 32 shards and
+  12,329,321,990 bytes. Latest evidence is
+  `jobs-0000-0003-production_checkpoint.json` and its cumulative completion audit.
   Task **10615_4** started on `b200-8d` at 00:10:22 UTC on 2026-12-01 (numeric
   allocation ID 10721). Inspect live state, do not submit again.
   Retry only failed/incomplete
@@ -418,8 +421,8 @@ The user will start the main campaign.
 
 ## Phase 5: agent-owned eight-GPU production continuation
 
-Production jobs 0–2 passed generation, verified transfer and scoped coverage;
-job 3 passed generation (transfer pending), and job 4 is running in array **10615**.
+Production jobs 0–3 passed generation, verified transfer and scoped coverage;
+job 4 is running in array **10615**. All remaining jobs are already submitted.
 Continue monitoring that array, transfers and storage; do not repeat the submission
 below. Check GPU mapping and both shared mounts on each newly used node. Do not use
 a four-GPU node for this eight-rank campaign or repartition the frozen campaign.
