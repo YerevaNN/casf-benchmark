@@ -679,3 +679,10 @@ The active native checkout remains exactly `64c7a1e4bb0bc4071349e239d8ed4aa0559e
 No generation retry or numerical change has been needed. Weka had approximately
 **73 GiB** free near 06:12 UTC; the full-run reserve remains unmet, and alternate
 placement remains unused/unapproved. Continue watching live capacity and all jobs.
+
+At **06:42 UTC**, external filesystem activity restored Weka to approximately
+**545 GiB free**, materially improving headroom on the original destination. The
+existing eight-stream loop remains active; no alternate placement, file deletion by
+this operator, generation retry, source change or floor adjustment was required.
+Job 11 was healthy at **13,652 processed structures**. This is a live capacity
+snapshot, not a reservation against other users or proof of full-campaign completion.

@@ -161,6 +161,10 @@ down node back into service; the user is arranging administrator activation.
   loop had transferred and acknowledged all nineteen held shards; source copies
   were reclaimed and jobs 0–9 passed durable checks. Weka had about 84 GiB free
   near 05:58 UTC. The full-dataset reserve remains unmet; continue checking capacity.
+  **At 06:42 UTC, external filesystem activity restored roughly 545 GiB free on
+  Weka.** The original-destination loop remains active, no alternate share has been
+  used, and generation is healthy. This improves headroom materially but does not
+  reserve capacity against other users or satisfy the recommended 1 TB reserve.
   Inspect live capacity: it remains below the full-run estimate and can fluctuate.
   An alternate durable share at `/data/mbedrosian` had about **362 GiB** free,
   but overflow use is **awaiting the user's answer**. Do not assume permission from
