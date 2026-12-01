@@ -1592,3 +1592,28 @@ limit is a cap, not a guarantee that eight eligible files are present in every
 snapshot. Source buffers remain ample, with approximately 1.17 TiB free on Weka.
 No numerical, index or storage-policy change, generation retry, alternate
 placement or duplicate submission was required.
+
+### Job 28 durable; offload caught up again
+
+By approximately **21:26 UTC**, job 28's **16 shards**, **6,684,103,105 bytes**, had
+completed verified offload and acknowledged source reclamation. Its standard
+reader audit passed checksums, all **20,000,000** attempt joins and finite float32
+coordinates. Its **536,688,936 coordinate atom rows** reconcile with cumulative
+coverage.
+
+Jobs **0–28** passed the cumulative completion audit: **1,029,123 structures**,
+**537,404,150 attempts**, **532,660,414 accepted geometries**, **4,743,736 recorded
+failures**, **12,924,869,975 coordinate atom rows**, **304 shards** and
+**162,980,467,488 bytes**. Evidence is `job-0028-coordinate_audit.json`,
+`jobs-0000-0028-completion_audit.json` and `jobs-0000-0028-production_checkpoint.json`.
+This partial durable gate leaves **734,806,000 scheduled attempts** beyond it.
+
+The existing eight-stream loop copied the early singleton shard, then discovered
+and copied the remaining sealed job-28 files in its next pass. By **21:25 UTC**,
+the retained sealed-source backlog was again **zero**, with no transfer restart,
+network/concurrency change or duplicate copy process needed. Partial copies and
+unverified source data were never reclaimed.
+
+Job 29 remains healthy on the only eight-GPU allocation, source buffers are ample,
+and Weka has approximately 1.10 TiB free. No numerical, index or storage-policy
+change, generation retry, alternate placement or duplicate submission was required.
