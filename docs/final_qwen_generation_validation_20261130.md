@@ -474,3 +474,25 @@ as Weka approached its threshold. No alternate volume, ephemeral root filesystem
 or nearly-full home directory has been used for generated payloads. Keep all hard
 floors unchanged. Full durable offload cannot be claimed without approved capacity
 or sufficient space returning on Weka.
+
+### Fourth 800-attempt job completed; output retained at source
+
+Task **10615_6** completed with exit code **0:0** in **48 minutes 26 seconds**:
+**25,000 structures**, **20,000,000 attempts**, **19,870,683 accepted geometries**,
+**125,076 graph mismatches**, **4,241 parse errors**, and minimum free VRAM
+**34.2845%**. Eight reports passed the same GPU identity, budget and group-size
+checks and are copied to YSU `control/job-0006`.
+
+An independent CPU-only invocation of the pinned native `validate_shard()` on the
+controller verified all eight sealed source payloads and checksums: **5,786,219,549
+bytes**, exact 25,000/20,000,000 counts and matching success/failure totals. This is
+**source validation, not verified YSU offload**. All eight copies remain intact on
+fs1, without destination receipts or source reclamation. The transfer guard continues
+to defer copying below the unchanged 64 GB threshold.
+
+Task **10615_7** started at **02:30:26 UTC on 2026-12-01** on the same node, numeric
+allocation ID **10932**. Generation has completed jobs 0–6 (562,778 structures,
+104,328,150 terminal attempts), but the durable YSU checkpoint is still jobs 0–5
+(537,778 structures, 84,328,150 attempts). Do not conflate these states. All remaining
+array jobs are submitted; no infrastructure retry or numerical-generation change has
+been needed. Storage placement approval is still pending.

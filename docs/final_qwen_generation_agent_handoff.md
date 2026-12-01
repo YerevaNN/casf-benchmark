@@ -59,7 +59,13 @@ down node back into service; the user is arranging administrator activation.
   22,808,168,417 bytes. Latest evidence is `job-0005-coordinate_audit.json`,
   `jobs-0000-0005-completion_audit.json` and `jobs-0000-0005-production_checkpoint.json`.
   Task **10615_6** started at 01:41:56 UTC on 2026-12-01 on the same node (numeric
-  allocation ID 10873). Inspect live state, do not submit again.
+  allocation ID 10873) and passed generation in 48:26: 25,000 structures,
+  20,000,000 attempts, 19,870,683 accepted geometries, 129,317 retained failures,
+  minimum free VRAM 34.2845%. Its eight sealed shards (5,786,219,549 bytes) passed
+  native source checksum/payload validation, but are **not offloaded** because Weka
+  is below its floor. Do not issue destination receipts or reclaim these source copies.
+  Task **10615_7** started at 02:30:26 UTC on 2026-12-01 on the same node (numeric
+  allocation ID 10932). Inspect live state, do not submit again.
   Retry only failed/incomplete
   campaign jobs; completed ligands are recovered from sealed shards and verified
   receipts. Continuous monitoring and final completion remain the agent's task.
@@ -448,7 +454,8 @@ The user will start the main campaign.
 ## Phase 5: agent-owned eight-GPU production continuation
 
 Production jobs 0–5 passed generation, verified transfer and scoped coverage;
-job 6 is running in array **10615**.
+job 6 passed generation/source validation but awaits offload; job 7 is running in
+array **10615**.
 All remaining jobs are already submitted.
 Continue monitoring that array, transfers and storage; do not repeat the submission
 below. Check GPU mapping and both shared mounts on each newly used node. Do not use
