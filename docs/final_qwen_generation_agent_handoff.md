@@ -119,14 +119,29 @@ down node back into service; the user is arranging administrator activation.
   native checksum and frozen ligand/rank-coverage checks: 8,013,358,447 bytes.
   See `job-0012-generation_gate.json` and `job-0012-source_validation.json` on YSU.
   Generation is complete through job 12 (712,778 structures, 224,328,150 attempts),
-  but the full-job YSU checkpoint remains 0–10. Jobs 11/12 have 32 source-retained
-  shards totaling 15,440,903,152 bytes while bulk SSH progresses slowly.
+  but the full-job YSU checkpoint remains 0–10. At job-12 completion, jobs 11/12 had
+  32 source-retained shards totaling 15,440,903,152 bytes. Bulk SSH continues making
+  slow progress; by 09:07 UTC, 14/16 job-11 shards were verified/reclaimed, totaling
+  6,499,368,552 bytes. The remaining two and all sixteen job-12 shards were retained.
   Task **10615_13** started at 08:15:57 UTC on 2026-12-01 on the same node (numeric
   allocation ID 11217). It is the final 800-attempt tail: **16,345 ligands and
   13,076,000 attempts**, not a full 25,000-ligand/20-million-attempt job. Rank 0 has
   2,044 ligands; ranks 1–7 have 2,043 each. Derive expected counts from the frozen
-  manifest rather than assuming every job has equal size. Inspect live state, do not
-  submit again.
+  manifest rather than assuming every job has equal size. It **passed** at
+  **09:10:18 UTC**, exit **0:0**, in **54:21**: 12,925,801 accepted geometries,
+  136,369 graph mismatches, 13,787 parse errors and 43 no-span outputs. All eight
+  reports passed the frozen checks; minimum free VRAM was **18.0115%**. The eight
+  sealed shards are awaiting offload, not yet part of the durable YSU checkpoint.
+  All eight passed native checksums and frozen CSV ligand/rank coverage:
+  **6,191,380,055 bytes**. See `job-0013-generation_gate.json` and
+  `job-0013-source_validation.json` on YSU.
+  Generation has completed jobs **0–13**: **729,123 structures**, **237,404,150
+  terminal attempts**, **235,710,086 accepted geometries** and **1,694,064 recorded
+  model-output failures**. The durable full-job checkpoint remains **0–10**.
+  Task **10615_14** started at **09:10:21 UTC on 2026-12-01** on `b200-8d`, numeric
+  allocation **11403**. This begins the 1,000-attempt tier: **20,000 structures and
+  20,000,000 attempts**, 2,500 structures per rank. Jobs 14–65 are already queued.
+  Inspect live state; do not submit again.
   Retry only failed/incomplete
   campaign jobs; completed ligands are recovered from sealed shards and verified
   receipts. Continuous monitoring and final completion remain the agent's task.
@@ -207,7 +222,7 @@ down node back into service; the user is arranging administrator activation.
   full-run reserve. The original approved destination is currently sufficient for
   the planning estimate; alternate storage is not currently needed. This remains
   shared free space, not a reservation: keep all guards and live capacity checks.
-  Inspect live capacity: it remains below the full-run estimate and can fluctuate.
+  Inspect live capacity: it can fluctuate despite the currently adequate headroom.
   An alternate durable share at `/data/mbedrosian` had about **362 GiB** free,
   but overflow use is **awaiting the user's answer**. Do not assume permission from
   a preselected question option. Do not use container-root or nearly-full home storage.

@@ -786,3 +786,35 @@ cap. Keep eight streams; no persistent transport setting changed. The full repor
 is `job11-lossy-path-concurrency-probe.json`. Generation remains healthy, and the
 seven first large job-11 copies have now completed verified transfer/reclaim;
 remaining source data is preserved.
+
+### Final 800-attempt tail completed; 1,000-attempt tier started
+
+Task **10615_13** completed with exit code **0:0** at **09:10:18 UTC on 2026-12-01**
+in **54 minutes 21 seconds**. Its smaller frozen budget was **16,345 structures and
+13,076,000 terminal attempts**. The eight reports reconcile exactly: **12,925,801
+accepted geometries**, **136,369 graph mismatches**, **13,787 parse errors** and
+**43 no-span outputs**. These are terminal model-output failures, retained without
+top-ups or geometry repair. All frozen per-rank counts, configuration/source hashes,
+group-size, no-postprocessing and distinct-GPU checks passed. Minimum free VRAM was
+**18.0115%**, above the enforced floor. Eight sealed shards are awaiting transfer;
+reports are copied to YSU `control/job-0013` and summarized in
+`job-0013-generation_gate.json`.
+
+All eight retained source shards, **6,191,380,055 bytes**, independently passed
+native checksums and frozen CSV ligand/rank coverage. Payload counts reconcile
+with all eight completion reports. Evidence is `job-0013-source_validation.json`;
+this does not replace verified transfer or a standard-reader YSU coordinate audit.
+
+Generation is complete through job 13: **729,123 structures**, **237,404,150 terminal
+attempts**, **235,710,086 accepted geometries** and **1,694,064 recorded failures**.
+Full-job destination durability remains jobs 0–10 (**662,778 structures**,
+**184,328,150 attempts**). By 09:07 UTC, verified transport had completed/reclaimed
+14/16 job-11 shards, **6,499,368,552 bytes**; its remaining two and all sixteen
+job-12 shards were preserved. Do not equate partial receipts with full-job coverage.
+Weka still has over 2 TiB free and source buffers remain ample.
+
+Task **10615_14** started at **09:10:21 UTC** on `b200-8d`, numeric allocation
+**11403**, beginning the 1,000-attempt tier: **20,000 structures and 20,000,000
+attempts**, 2,500 structures per rank. The existing array already contains jobs
+14–65 with one eight-GPU allocation at a time. No generation retry, numerical code
+change, index alteration, storage-floor relaxation or alternate placement was needed.
