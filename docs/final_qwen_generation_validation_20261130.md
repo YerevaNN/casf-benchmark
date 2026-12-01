@@ -1508,3 +1508,30 @@ Task **10615_28** started at **19:58:19 UTC** on `b200-8d`, numeric allocation
 eight-stream pull loop continues copying job 26, source buffers remain ample,
 and Weka has about 1.29 TiB free. No numerical, index or storage-policy change,
 generation retry, alternate placement or duplicate submission was required.
+
+### Job 26 durably verified
+
+By approximately **20:21 UTC**, job 26's **16 shards**, **6,447,468,545 bytes**, had
+completed verified offload and acknowledged source reclamation. Its standard
+reader audit passed checksums, all **20,000,000** attempt joins and finite float32
+coordinates. Its **514,984,158 coordinate atom rows** reconcile with cumulative
+coverage.
+
+Jobs **0–26** passed the cumulative completion audit: **989,123 structures**,
+**497,404,150 attempts**, **492,991,214 accepted geometries**, **4,412,936 recorded
+failures**, **11,872,135,441 coordinate atom rows**, **272 shards** and
+**149,826,396,633 bytes**. Evidence is `job-0026-coordinate_audit.json`,
+`jobs-0000-0026-completion_audit.json` and `jobs-0000-0026-production_checkpoint.json`.
+This partial durable gate leaves **774,806,000 scheduled attempts** beyond it,
+including already-generated source job 27.
+
+The completed jobs-25–26 transfer pass verified **32 new shards**, **12,826,868,205
+bytes**, in **2,953.563 seconds**, approximately **4.142 MiB/s** of logical payload
+including copy, verification and acknowledgement. Four already-verified shards
+were recognized idempotently; no data was regenerated. Evidence is
+`jobs25-26-offload-pass.json`. The same guarded eight-stream loop will next copy
+job 27; its normal between-pass pause is not treated as a transfer failure.
+
+Job 28 remains healthy on the only eight-GPU allocation, source buffers are ample,
+and Weka has approximately 1.24 TiB free. No numerical, index or storage-policy
+change, generation retry, alternate placement or duplicate submission was required.
