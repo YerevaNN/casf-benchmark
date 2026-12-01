@@ -1373,3 +1373,24 @@ Task **10615_26** started at **18:14:49 UTC**, numeric allocation **11564**, on
 eight-stream pull loop continues copying jobs 22–24. Source buffers remain ample
 and Weka has about 2 TiB free. No numerical, index or storage-policy change,
 generation retry, alternate placement or duplicate submission was required.
+
+### Job 22 durably verified
+
+By approximately **18:40 UTC**, all eight job-22 shards had completed verified
+offload and acknowledged source reclamation: **5,999,362,333 bytes**. Its standard
+reader audit passed checksums, all **20,000,000** attempt joins and finite float32
+coordinates. Its **478,251,409 coordinate atom rows** reconcile with cumulative
+coverage.
+
+Jobs **0–22** passed the cumulative completion audit: **909,123 structures**,
+**417,404,150 attempts**, **413,724,852 accepted geometries**, **3,679,298 recorded
+failures**, **9,855,909,784 coordinate atom rows**, **224 shards** and
+**124,596,100,207 bytes**. Evidence is `job-0022-coordinate_audit.json`,
+`jobs-0000-0022-completion_audit.json` and `jobs-0000-0022-production_checkpoint.json`.
+This partial durable gate leaves **854,806,000 scheduled attempts** beyond it,
+including already-generated source jobs 23–25.
+
+Job 26 remains healthy on the only eight-GPU allocation. The existing eight-stream
+pull loop is copying job 23, with source buffers ample and approximately 1.88 TiB
+free on Weka. No numerical, index or storage-policy change, generation retry,
+alternate placement or duplicate submission was required.
