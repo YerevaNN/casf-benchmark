@@ -886,3 +886,33 @@ rechecked clean at exactly `64c7a1e4bb0bc4071349e239d8ed4aa0559e1677`. Slow netw
 transfers continue with source protection intact; no generation retry, numerical
 source change, index alteration, storage-floor relaxation or alternate placement
 was required. Weka still had over 2 TiB free at this checkpoint.
+
+### Third 1,000-attempt-tier job passed
+
+Task **10615_16** completed with exit code **0:0** at **11:08:09 UTC on 2026-12-01**
+in **41 minutes 52 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,767,224 accepted geometries**, **226,476 graph mismatches** and **6,300 parse
+errors**. All eight reports passed the frozen configuration/source, per-rank count,
+group-size, no-postprocessing and distinct-GPU checks. Minimum free VRAM was
+**31.8652%**. Reports are copied to YSU `control/job-0016` and summarized in
+`job-0016-generation_gate.json`.
+
+All eight retained source shards, **5,126,137,357 bytes**, independently passed
+native checksums and exact frozen CSV ligand/rank coverage. Attempts and
+success/failure counts reconcile with the worker reports; evidence is
+`job-0016-source_validation.json`. Verified offload and standard-reader destination
+coordinate checks remain pending.
+
+Generation is complete through job 16: **789,123 structures**, **297,404,150 terminal
+attempts**, **294,981,770 accepted geometries** and **2,422,380 recorded failures**.
+The full-job YSU checkpoint remains jobs 0–11 (**687,778 structures** and
+**204,328,150 attempts**); partial offloads of later jobs do not change that gate.
+All remaining **974,806 structures** have 1,000-attempt budgets. No generation
+retry, numerical source change, index alteration or safety-floor relaxation was
+needed. The single pull loop and read-only monitor were both confirmed alive;
+all active partial transfers continue growing despite the degraded network path.
+
+Task **10615_17** started at **11:08:17 UTC** on `b200-8d`, numeric allocation
+**11437**, with the same **20,000-structure/20,000,000-attempt** budget. Jobs 17–65
+are already queued with only one eight-GPU allocation at a time. Weka still has
+over 2 TiB free and source buffers remain ample. No alternate placement was used.
