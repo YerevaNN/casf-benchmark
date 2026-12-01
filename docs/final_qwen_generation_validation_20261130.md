@@ -1394,3 +1394,42 @@ Job 26 remains healthy on the only eight-GPU allocation. The existing eight-stre
 pull loop is copying job 23, with source buffers ample and approximately 1.88 TiB
 free on Weka. No numerical, index or storage-policy change, generation retry,
 alternate placement or duplicate submission was required.
+
+### Thirteenth 1,000-attempt-tier job passed; job 23 durable
+
+Task **10615_26** completed with exit code **0:0** at **19:05:00 UTC on 2026-12-01**
+in **50 minutes 11 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,807,083 accepted geometries**, **188,504 graph mismatches** and **4,413 parse
+errors**. All eight reports passed frozen configuration, source, per-rank count,
+group-size, no-postprocessing and distinct-GPU checks. Minimum free VRAM was
+**31.5892%**. Reports are copied to YSU `control/job-0026`; evidence is
+`job-0026-generation_gate.json`.
+
+Its **16 sealed shards**, **6,447,468,545 bytes**, independently passed native
+checksums and exact frozen CSV ligand/rank coverage; counts reconcile with every
+worker report. Evidence is `job-0026-source_validation.json`. Verified offload and
+standard-reader destination coordinate checks remain pending. Generation is
+complete through job 26: **989,123 structures**, **497,404,150 attempts**,
+**492,991,214 accepted geometries**, **4,412,936 recorded failures**, **272 shards**
+and **149,826,396,633 bytes**. The remaining **774,806 structures** all have
+1,000-attempt budgets.
+
+By approximately **19:08 UTC**, all eight job-23 shards (**6,196,882,647 bytes**)
+had completed verified offload and acknowledged source reclamation. Its standard
+reader audit passed checksums, all **20,000,000** attempt joins and finite float32
+coordinates, with **495,692,500 coordinate atom rows** reconciling with cumulative
+coverage. Jobs **0–23** passed the cumulative completion audit: **929,123
+structures**, **437,404,150 attempts**, **433,552,552 accepted geometries**,
+**3,851,598 recorded failures**, **10,351,602,284 coordinate atom rows**, **232
+shards** and **130,792,982,854 bytes**. Evidence is `job-0023-coordinate_audit.json`,
+`jobs-0000-0023-completion_audit.json` and `jobs-0000-0023-production_checkpoint.json`.
+This partial durable gate leaves **834,806,000 scheduled attempts** beyond it,
+including already-generated source jobs 24–26.
+
+Task **10615_27** started at **19:05:19 UTC** on `b200-8d`, numeric allocation
+**11574**, with the same **20,000-structure/20,000,000-attempt** budget. The next
+generation is healthy and the eight-stream loop is copying job 24. Weka has about
+1.66 TiB free, with source buffers ample and every disk guard enabled. The native
+checkout was rechecked clean at exactly `64c7a1e4bb0bc4071349e239d8ed4aa0559e1677`.
+No numerical, index or storage-policy change, generation retry, alternate
+placement or duplicate submission was required.
