@@ -2029,3 +2029,41 @@ output and continues polling. Source buffers are ample; shared Weka headroom is
 approximately **0.62 TiB**, with every guard enabled. Overflow approval remains
 pending, and no alternate destination has been used. No numerical, index or
 storage-policy change, generation retry or duplicate submission was required.
+
+### Twenty-third 1,000-attempt-tier job passed; different rank lag observed
+
+Task **10615_36** completed with exit code **0:0** at **04:27:53 UTC on 2026-12-02**
+in **1 hour 6 minutes 32 seconds**: **20,000 structures**, **20,000,000 terminal
+attempts**, **19,850,998 accepted geometries**, **141,486 graph mismatches**,
+**7,515 parse errors** and **one no-span failure**. All eight reports passed frozen
+configuration, source, per-rank count, group-size, no-postprocessing and distinct-GPU
+checks. Minimum free VRAM was **27.1564%**. Reports are copied to YSU
+`control/job-0036`; evidence is `job-0036-generation_gate.json`.
+
+A read-only audit waited for all eight completion reports and checked all
+**16 sealed shards**, **7,282,600,239 bytes**, before offload reclamation. Native
+checksums, exact frozen CSV ligand/rank coverage and worker counts passed.
+Evidence is `job-0036-source_validation.json`. No additional GPU attempts were
+issued. Destination transfer and standard-reader coordinate checks remain pending.
+
+Generation is complete through job 36: **1,189,123 structures**, **697,404,150
+attempts**, **691,414,527 accepted geometries**, **5,989,623 recorded failures**,
+**432 shards** and **218,970,271,005 bytes**. Jobs **0–35 remain fully durable**;
+the remaining **574,806 structures** all have 1,000-attempt budgets.
+
+Rank 2 was the last worker this time, rather than job 35's rank 7. Read-only
+process/UUID mapping showed these workers used **different physical GPUs**.
+The lagging device snapshot showed maximum memory clock and no active hardware,
+thermal or power-brake slowdown reason. This snapshot does not establish the
+timing difference's cause or exclude all hardware problems. Evidence is
+`job-0036-gpu_rank_health_snapshot.json` and
+`job-0036-rank_timing_comparison.json`. Diagnostic Slurm step **10615_36.1** passed
+**0:0** in two seconds. No settings, seeds, budgets or generation were changed.
+
+Task **10615_37** started at **04:28:21 UTC**, numeric allocation **11652**, on
+`b200-8d`, with the same **20,000-structure/20,000,000-attempt** budget. Shared
+Weka headroom is approximately **0.56 TiB**, source buffers remain ample, and the
+unchanged eight-stream loop is progressing. All disk guards remain enabled;
+overflow approval remains pending and no alternate destination has been used.
+No numerical, index or storage-policy change, generation retry or duplicate
+submission was required.
