@@ -2756,3 +2756,33 @@ A read-only recheck confirmed clean native checkout `64c7a1e4` and the unchanged
 qualified interpreter link/checksum. No recovery, resubmission, native environment
 change, retuning, scientific/index/budget change, unapproved payload storage or
 unrelated cleanup was performed.
+
+### Job 49 durably verified; original job 50 started
+
+Original **10615_49** completed at **17:59:44 UTC on 2026-12-02** in **3,863
+seconds**; main, batch and worker step all exited `COMPLETED/0:0`. Eight distinct
+GPU workers passed the frozen generation gates: **20,000 structures**,
+**20,000,000 attempts**, **19,903,876 accepted geometries**, **87,299 graph
+mismatches**, **8,824 parse errors**, **one no-span failure**, minimum free VRAM
+**27.1313%**. The eager source watcher validated exact coverage and all **16
+shards**, **8,374,556,683 bytes**, before possible verified reclamation. All
+receipts, standard-reader checksum/finite-float32/offset checks, **20,000,000
+attempt joins**, **676,731,784 coordinate atom rows**, and cumulative 0–49 coverage
+passed by **18:06 UTC**. Source-reclaim snapshot semantics remain explicit; no
+model-output top-ups occurred.
+
+Jobs **0–49 are fully durable/audited**: **1,449,123 structures**, **957,404,150
+attempts**, **949,868,415 accepted geometries**, **7,535,735 recorded failures**,
+**25,646,562,498 coordinate atom rows**, **640 shards**, **321,105,734,738 bytes**.
+Evidence: `job-0049-generation_gate.json`, `job-0049-source_validation.json`,
+`job-0049-coordinate_audit.json`, `jobs-0000-0049-completion_audit.json`,
+`jobs-0000-0049-production_checkpoint.json`. **314,806 structures /314,806,000
+scheduled attempts** remain beyond this checkpoint.
+
+Original **10615_50**, numeric **11672**, started at **17:59:57 UTC** on `b200-8d`;
+all eight workers subsequently reported generation progress without errors. Jobs
+51–65 remain queued under **%1** concurrency. Its eager source watcher, read-only
+monitor and eight-stream/64-GB-floor pull loop remain active. The sealed-source
+backlog is zero; shared Weka headroom is approximately **12.5 TiB**, not reserved.
+No recovery, resubmission, native environment change, retuning, scientific/index/
+budget change, unapproved payload storage or unrelated cleanup was performed.
