@@ -2603,3 +2603,39 @@ The sealed-source backlog reached zero; shared Weka headroom is approximately
 **12.9 TiB**, not reserved. No resubmission, generation-setting change, native
 checkout change, further interpreter change, unapproved storage destination or
 unrelated cleanup was needed. The native checkout remains pinned to `64c7a1e4`.
+
+### Job 44 passed and durably verified; original job 45 started
+
+Original **10615_44** completed at **12:41:54 UTC on 2026-12-02**, after **3,693
+seconds**. Main, batch and worker step all exited `COMPLETED/0:0`. All eight GPU
+workers passed frozen-config/input/count checks: **20,000 structures**,
+**20,000,000 terminal attempts**, **19,875,450 accepted geometries**, **115,755
+graph mismatches** and **8,795 parse errors**. Minimum free VRAM was **27.9701%**.
+No failed model outputs were retried or topped up.
+
+The eager native source watcher reconciled all eight completion reports against
+the frozen ligand/rank assignments and validated every sealed payload:
+**16 shards**, **7,884,579,122 bytes**. All sixteen destination receipts were
+verified by approximately **12:44 UTC**; acknowledged source reclamation then
+drained the sealed-source backlog. Standard-reader coordinate and cumulative
+coverage audits passed by **12:45 UTC**: every payload checksum, **20,000,000**
+attempt joins, offsets, finite float32 coordinates and **636,014,400 coordinate
+atom rows** were checked for job 44. Native snapshot/reclaim semantics are retained
+honestly in its source validation.
+
+Jobs **0–44 are fully durable/audited**: **1,349,123 structures**, **857,404,150
+attempts**, **850,448,239 accepted geometries**, **6,955,911 recorded failures**,
+**22,338,665,529 coordinate atom rows**, **560 shards** and **280,101,725,058
+bytes**. Evidence is `job-0044-generation_gate.json`,
+`job-0044-source_validation.json`, `job-0044-coordinate_audit.json`,
+`jobs-0000-0044-completion_audit.json` and
+`jobs-0000-0044-production_checkpoint.json`. The remaining **414,806 structures**
+have **414,806,000 scheduled attempts**.
+
+Original **10615_45**, numeric allocation **11667**, started at **12:42:21 UTC**
+on `b200-8d`. Jobs 46–65 remain queued under the existing **%1** throttle. The
+job-45 eager source watcher, read-only monitor and eight-stream/64-GB-floor pull
+loop remain active. Shared destination headroom remains approximately **12.9
+TiB**, not reserved. No recovery, resubmission, native checkout/interpreter change,
+scientific-setting/index/budget change, unapproved payload storage or unrelated
+cleanup was needed.
