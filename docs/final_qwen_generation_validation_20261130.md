@@ -1957,3 +1957,50 @@ including another observed increase, and is currently approximately **0.37 TiB**
 All disk guards remain enabled, overflow approval is still pending, and no alternate
 destination has been used. No numerical, index or storage-policy change, generation
 retry or duplicate submission was required.
+
+### Twenty-second 1,000-attempt-tier job passed; operational observations preserved
+
+Task **10615_35** completed with exit code **0:0** at **03:21:17 UTC on 2026-12-02**
+in **1 hour 6 minutes 56 seconds**: **20,000 structures**, **20,000,000 terminal
+attempts**, **19,846,664 accepted geometries**, **146,534 graph mismatches** and
+**6,802 parse errors**. All eight reports passed frozen configuration, source,
+per-rank count, group-size, no-postprocessing and distinct-GPU checks. Minimum
+free VRAM was **28.6147%**. Reports are copied to YSU `control/job-0035`; evidence
+is `job-0035-generation_gate.json`.
+
+A read-only source audit waited for the eighth completion report, then checked
+all **16 sealed shards**, **7,176,698,787 bytes**, before early offload cleanup
+could reclaim them. Native checksums, exact frozen CSV ligand/rank coverage and
+worker counts passed. No additional GPU attempts were issued. Evidence is
+`job-0035-source_validation.json`; destination coordinate checks remain pending.
+
+Generation is complete through job 35: **1,169,123 structures**, **677,404,150
+attempts**, **671,563,529 accepted geometries**, **5,840,621 recorded failures**,
+**416 shards** and **211,687,670,766 bytes**. The remaining **594,806 structures**
+all have 1,000-attempt budgets. Jobs **0–34 remain fully durable**; only completed
+source job 35 awaits verified offload and destination audits.
+
+Rank 7 progressed more slowly after its later startup. Its reported
+`generation_seconds` was **3,572.3 s**, versus **3,049.0 s** mean for ranks 0–6;
+its reported start was approximately **148.2 s** after their median. A read-only
+GPU snapshot found broadly comparable temperatures/clocks, not a confirmed cause.
+The diagnostic Slurm step **10615_35.1** completed **0:0** in three seconds. No
+inference parameter, node setting, seed or budget was changed and no generation
+was restarted. Evidence is `job-0035-gpu_health_snapshot.json` and the immutable
+per-rank completion reports.
+
+One monitoring SSH subprocess exceeded its 40-second timeout. A direct controller
+check succeeded immediately, and normal polling resumed without restarting the
+monitor, transfer loop or generation. The exact cause was not established.
+Evidence is `job-0035-monitor_observation.json`. Sealed-file counts were not used
+as a substitute for all eight completion reports: counts can include trailing
+shards, and final counts/coverage passed independently.
+
+Task **10615_36** started at **03:21:21 UTC** on `b200-8d`, numeric allocation
+**11651**, with the same **20,000-structure/20,000,000-attempt** budget. The existing
+eight-stream loop has finished its first job-35 pass and will discover the remaining
+sealed files. Weka headroom recovered again through shared-filesystem activity;
+no unrelated data was removed by this operator. Source buffers are ample, disk
+guards remain enabled, and overflow approval is still pending. No alternate
+destination, numerical/index/storage-policy change, generation retry or duplicate
+submission was required.
