@@ -19,12 +19,12 @@ down node back into service; the user is arranging administrator activation.
 ## Live continuation state
 
 Latest gate: generation has passed jobs **0–39**, with **1,249,123 structures** and
-**757,404,150 terminal attempts**. Jobs **0–38 are fully durable/audited on YSU**:
-**1,229,123 structures**, **737,404,150 attempts**, **464 shards**, **233,792,793,000
-bytes**. Job 38 passed standard-reader coordinate and cumulative coverage audits.
+**757,404,150 terminal attempts**. Jobs **0–39 are fully durable/audited on YSU**:
+**1,249,123 structures**, **757,404,150 attempts**, **480 shards**, **241,296,704,678
+bytes**. Job 39's successful retry passed destination coordinate and coverage audits.
 **Original jobs 39–42 failed before model startup after a compute-node Python-build
-change. Originals 43–65 are held.** Retry **11661_39** passed generation and native
-source checks; destination audits remain pending. Retry array **11662_40–42%1**
+change. Originals 43–65 are held.** Retry **11661_39** is fully durable/audited.
+Retry array **11662_40–42%1**
 is submitted. Task **11662_40**, numeric allocation **11663**, started at
 **07:31:34 UTC on 2026-12-02** on `b200-8d`. After retries 40–42 pass and their GPU
 allocations have exited, release held originals 43–65. Never overlap eight-GPU allocations.

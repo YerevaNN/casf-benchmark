@@ -2278,3 +2278,34 @@ scripts remain as historical artifacts. The original eight-stream/64-GB-floor
 transfer loop remains running without restart. Source buffers remain ample;
 Weka free space is approximately **174 GiB**, so all guards remain enabled.
 Overflow approval is still pending and no alternate destination has been used.
+
+### Job 39 durably verified; job-40 monitoring timeout recovered without intervention
+
+By approximately **07:54 UTC on 2026-12-02**, all **16 job-39 shards**,
+**7,503,911,678 bytes**, completed verified offload and acknowledged source
+reclamation. Its standard-reader audit passed checksums, all **20,000,000** attempt
+joins, offsets and finite float32 coordinates. Its **602,756,880 coordinate atom
+rows** reconcile with cumulative coverage. This completes recovery of campaign
+job 39, without changing the original failed Slurm accounting.
+
+Jobs **0–39** passed the cumulative completion audit: **1,249,123 structures**,
+**757,404,150 attempts**, **750,998,345 accepted geometries**, **6,405,805 recorded
+failures**, **19,208,486,680 coordinate atom rows**, **480 shards** and
+**241,296,704,678 bytes**. Evidence is `job-0039-coordinate_audit.json`,
+`jobs-0000-0039-completion_audit.json` and `jobs-0000-0039-production_checkpoint.json`.
+This partial durable gate leaves **514,806,000 scheduled attempts** beyond it.
+The sealed-source backlog reached **zero** by **07:54 UTC**.
+
+One monitoring SSH connection timed out during banner exchange at approximately
+**07:45 UTC**. A direct SSH check completed in **0.229 s**, confirmed job 40 still
+running, and observed active transfers. Normal structured polling resumed by
+**07:46:31 UTC**, with all eight workers advancing. The cause was not established.
+No generation/transfer restart or network/SSH setting change was made. Evidence is
+`job-0040-monitor_observation.json`.
+
+Task **11662_40** remains healthy on the only eight-GPU allocation; retries 41–42
+are queued behind it. Originals 43–65 remain held. The monitor now marks job 39
+durable independently of its historical failed original. The original eight-stream
+loop is caught up with completed output. Source buffers remain ample; Weka free
+space is approximately **142 GiB**. Every disk guard remains enabled; overflow
+approval is still pending and no alternate destination has been used.
