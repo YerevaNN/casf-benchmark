@@ -1896,3 +1896,33 @@ documented remaining-payload planning estimate plus its unchanged free-space flo
 Overflow approval remains pending, and no alternate destination has been used.
 No numerical, index or storage-policy change, generation retry or duplicate
 submission was required.
+
+### Twenty-first 1,000-attempt-tier job passed
+
+Task **10615_34** completed with exit code **0:0** at **02:14:05 UTC on 2026-12-02**
+in **54 minutes 7 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,878,970 accepted geometries**, **116,692 graph mismatches**, **4,337 parse
+errors** and **one no-span output**. All eight reports passed frozen configuration,
+source, per-rank count, group-size, no-postprocessing and distinct-GPU checks.
+Minimum free VRAM was **30.6315%**. Reports are copied to YSU `control/job-0034`;
+evidence is `job-0034-generation_gate.json`.
+
+Its **16 sealed shards**, **7,169,570,658 bytes**, independently passed native
+checksums and exact frozen CSV ligand/rank coverage. Counts reconcile with all
+worker reports; evidence is `job-0034-source_validation.json`. Verified offload
+and standard-reader destination coordinate checks remain pending.
+
+Generation is complete through job 34: **1,149,123 structures**, **657,404,150
+attempts**, **651,716,865 accepted geometries**, **5,687,285 recorded failures**,
+**400 shards** and **204,510,971,979 bytes**. The remaining **614,806 structures**
+all have 1,000-attempt budgets. Jobs **0–33 remain fully durable**; only completed
+source job 34 awaits verified offload and destination audits.
+
+Task **10615_35** started at **02:14:21 UTC** on `b200-8d`, numeric allocation
+**11650**, with the same **20,000-structure/20,000,000-attempt** budget. The existing
+eight-stream loop is copying job 34 without a stall. Source buffers remain ample,
+while shared Weka headroom has fallen to approximately **0.50 TiB**. This is still
+sufficient for the documented remaining-payload planning estimate and free-space
+floor, but is not reserved capacity. Every disk guard remains enabled; overflow
+approval is still pending and no alternate destination has been used. No numerical,
+index or storage-policy change, generation retry or duplicate submission was required.
