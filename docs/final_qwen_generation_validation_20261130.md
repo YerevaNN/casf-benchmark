@@ -1872,3 +1872,27 @@ and Weka has approximately 0.67 TiB free. Current headroom remains sufficient fo
 the documented storage estimate and free-space floor. Overflow approval remains
 pending and no alternate destination has been used. No numerical, index or
 storage-policy change, generation retry or duplicate submission was required.
+
+### Job 33 durable; more than half of all attempts fully verified
+
+By approximately **02:05 UTC on 2026-12-02**, job 33's **16 shards**,
+**7,032,450,605 bytes**, had completed verified offload and acknowledged source
+reclamation. Its standard reader audit passed checksums, all **20,000,000** attempt
+joins and finite float32 coordinates. Its **564,102,063 coordinate atom rows**
+reconcile with cumulative coverage.
+
+Jobs **0–33** passed the cumulative completion audit: **1,129,123 structures**,
+**637,404,150 attempts**, **631,837,895 accepted geometries**, **5,566,255 recorded
+failures**, **15,677,364,110 coordinate atom rows**, **384 shards** and
+**197,341,401,321 bytes**. Evidence is `job-0033-coordinate_audit.json`,
+`jobs-0000-0033-completion_audit.json` and `jobs-0000-0033-production_checkpoint.json`.
+This partial durable gate leaves **634,806,000 scheduled attempts** beyond it.
+The retained sealed-source backlog reached **zero** by **02:03 UTC**.
+
+Job 34 remains healthy on the only eight-GPU allocation. The existing eight-stream
+loop continues polling for new sealed output without a restart. Source buffers
+are ample; shared Weka free space is approximately **0.60 TiB**, still above the
+documented remaining-payload planning estimate plus its unchanged free-space floor.
+Overflow approval remains pending, and no alternate destination has been used.
+No numerical, index or storage-policy change, generation retry or duplicate
+submission was required.
