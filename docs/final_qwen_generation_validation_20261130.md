@@ -1736,3 +1736,25 @@ buffers remain ample; Weka has approximately 0.88 TiB free, fluctuating with sha
 filesystem activity. Every disk guard remains enabled. No numerical, index or
 storage-policy change, generation retry, alternate placement or duplicate
 submission was required.
+
+### Job 31 durably verified
+
+By approximately **00:21 UTC on 2026-12-02**, job 31's **16 shards**,
+**6,924,478,086 bytes**, had completed verified offload and acknowledged source
+reclamation. Its standard reader audit passed checksums, all **20,000,000** attempt
+joins and finite float32 coordinates. Its **556,202,024 coordinate atom rows**
+reconcile with cumulative coverage.
+
+Jobs **0–31** passed the cumulative completion audit: **1,089,123 structures**,
+**597,404,150 attempts**, **592,160,574 accepted geometries**, **5,243,576 recorded
+failures**, **14,558,148,439 coordinate atom rows**, **352 shards** and
+**183,376,449,119 bytes**. Evidence is `job-0031-coordinate_audit.json`,
+`jobs-0000-0031-completion_audit.json` and `jobs-0000-0031-production_checkpoint.json`.
+This partial durable gate leaves **674,806,000 scheduled attempts** beyond it.
+
+The existing eight-stream loop has completed offload of job 31 and can discover
+the first sealed job-32 shards. Job 32 remains healthy on the only eight-GPU
+allocation; its first eight shards are sealed while generation continues. Source
+buffers remain ample, with approximately 0.78 TiB free on Weka. No numerical,
+index or storage-policy change, generation retry, alternate placement or duplicate
+submission was required.

@@ -19,8 +19,8 @@ down node back into service; the user is arranging administrator activation.
 ## Live continuation state
 
 Latest gate: generation has passed jobs **0–31**, with **1,089,123 structures** and
-**597,404,150 terminal attempts**. Jobs **0–30 are fully durable/audited on YSU**:
-**1,069,123 structures**, **577,404,150 attempts**, **336 shards**, **176,451,971,033
+**597,404,150 terminal attempts**. Jobs **0–31 are fully durable/audited on YSU**:
+**1,089,123 structures**, **597,404,150 attempts**, **352 shards**, **183,376,449,119
 bytes**. Task **10615_32**, numeric allocation **11642**, started at **23:28:51 UTC
 on 2026-12-01** on `b200-8d`; jobs 32–65 are already queued. Inspect live state;
 do not submit them again. The timeline below preserves earlier checkpoints.
