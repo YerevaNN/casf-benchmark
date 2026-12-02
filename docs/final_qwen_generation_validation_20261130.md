@@ -2698,3 +2698,31 @@ monitor and eight-stream/64-GB-floor pull loop remain active. The sealed-source
 backlog is zero; shared Weka headroom is approximately **12.7 TiB**, not reserved.
 No recovery, resubmission, native environment change, retuning, scientific/index/
 budget change, unapproved storage or unrelated cleanup was performed.
+
+### Job 47 durably verified; original job 48 started
+
+Original **10615_47** completed at **15:51:25 UTC on 2026-12-02** in **3,860
+seconds**; main, batch and worker step all exited `COMPLETED/0:0`. Eight distinct
+GPU workers passed the frozen generation gates: **20,000 structures**,
+**20,000,000 attempts**, **19,859,549 accepted geometries**, **131,221 graph
+mismatches**, **9,230 parse errors**, minimum free VRAM **25.9642%**. The eager
+source watcher validated exact coverage and all **16 shards**, **8,141,912,335
+bytes**, before possible verified reclamation. All receipts, standard-reader
+checksum/finite-float32/offset checks, **20,000,000 attempt joins**, **655,365,117
+coordinate atom rows**, and cumulative 0–47 coverage passed by **15:55 UTC**.
+Source-reclaim snapshot semantics remain explicit; no model-output top-ups occurred.
+
+Jobs **0–47 are fully durable/audited**: **1,409,123 structures**, **917,404,150
+attempts**, **910,067,494 accepted geometries**, **7,336,656 recorded failures**,
+**24,296,307,786 coordinate atom rows**, **608 shards**, **304,391,654,234 bytes**.
+Evidence: `job-0047-generation_gate.json`, `job-0047-source_validation.json`,
+`job-0047-coordinate_audit.json`, `jobs-0000-0047-completion_audit.json`,
+`jobs-0000-0047-production_checkpoint.json`. **354,806 structures /354,806,000
+scheduled attempts** remain beyond this checkpoint.
+
+Original **10615_48**, numeric **11670**, started at **15:51:54 UTC** on `b200-8d`;
+49–65 remain queued under **%1** concurrency. Its eager source watcher, read-only
+monitor and eight-stream/64-GB-floor pull loop remain active. The sealed-source
+backlog is zero; shared Weka headroom is approximately **12.6 TiB**, not reserved.
+No recovery, resubmission, native environment change, retuning, scientific/index/
+budget change, unapproved payload storage or unrelated cleanup was performed.
