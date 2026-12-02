@@ -2118,3 +2118,26 @@ shared Weka headroom is approximately **0.45 TiB**, with all guards enabled.
 Overflow approval remains pending and no alternate destination has been used.
 No numerical, index or storage-policy change, generation retry or duplicate
 submission was required.
+
+### Job 37 durably verified
+
+By approximately **05:58 UTC on 2026-12-02**, all **16 job-37 shards**,
+**7,407,957,257 bytes**, completed verified offload and acknowledged source
+reclamation. Its standard-reader audit passed checksums, all **20,000,000** attempt
+joins, offsets and finite float32 coordinates. Its **596,483,640 coordinate atom
+rows** reconcile with cumulative coverage.
+
+Jobs **0–37** passed the cumulative completion audit: **1,209,123 structures**,
+**717,404,150 attempts**, **711,297,315 accepted geometries**, **6,106,835 recorded
+failures**, **18,010,268,380 coordinate atom rows**, **448 shards** and
+**226,378,228,262 bytes**. Evidence is `job-0037-coordinate_audit.json`,
+`jobs-0000-0037-completion_audit.json` and `jobs-0000-0037-production_checkpoint.json`.
+This partial durable gate leaves **554,806,000 scheduled attempts** beyond it.
+The sealed-source backlog reached **zero** by **05:58 UTC**.
+
+Job 38 remains healthy on the only eight-GPU allocation, with all eight workers
+progressing. The unchanged eight-stream loop is caught up with completed generation.
+Source buffers remain ample; shared Weka headroom is approximately **0.38 TiB**.
+All disk guards remain enabled. Overflow approval is still pending and no alternate
+destination has been used. No numerical, index or storage-policy change, generation
+retry or duplicate submission was required.
