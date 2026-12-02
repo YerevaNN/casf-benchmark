@@ -2209,3 +2209,33 @@ was sent at approximately **06:22 UTC**, with Weka free **370,334,142,464 bytes*
 and the separate `/data/mbedrosian` filesystem free **348,691,365,888 bytes**.
 There is no approval response. All guards remain enabled and no alternate
 destination has been used. Source buffers remain ample if guarded offload pauses.
+
+### Job 38 durably verified; job-39 retry progressing after environment restoration
+
+By approximately **06:55 UTC on 2026-12-02**, all **16 job-38 shards**,
+**7,414,564,738 bytes**, completed verified offload and acknowledged source
+reclamation. Its standard-reader audit passed checksums, all **20,000,000** attempt
+joins, offsets and finite float32 coordinates. Its **595,461,420 coordinate atom
+rows** reconcile with cumulative coverage.
+
+Jobs **0–38** passed the cumulative completion audit: **1,229,123 structures**,
+**737,404,150 attempts**, **731,146,029 accepted geometries**, **6,258,121 recorded
+failures**, **18,605,729,800 coordinate atom rows**, **464 shards** and
+**233,792,793,000 bytes**. Evidence is `job-0038-coordinate_audit.json`,
+`jobs-0000-0038-completion_audit.json` and `jobs-0000-0038-production_checkpoint.json`.
+This partial durable gate leaves **534,806,000 scheduled attempts** beyond it.
+The sealed-source backlog reached **zero** by **06:55 UTC**.
+
+Retry **11661_39** passed the previous startup failure point, and all eight workers
+are now generating without errors or stalls. This is progress, not a completed
+recovery gate. Original tasks 43–65 remain held, and retries 40–42 are not yet
+submitted. The monitor covers both arrays and retains the four original failed
+starts explicitly. The qualified interpreter pin and unchanged frozen cache/config
+remain in use; no further environment change was needed.
+
+The original eight-stream loop is caught up with completed generation. Source
+buffers remain ample. Shared Weka headroom has fallen to approximately **0.22 TiB**;
+this is below the remaining-payload planning allowance plus the 64-GB safety
+reserve, but transfers remain above their live guard. Overflow approval is still
+pending, no alternate destination has been used, and every disk guard remains
+enabled. Guarded offload may pause while source copies remain retained.

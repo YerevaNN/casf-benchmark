@@ -19,9 +19,9 @@ down node back into service; the user is arranging administrator activation.
 ## Live continuation state
 
 Latest gate: generation has passed jobs **0–38**, with **1,229,123 structures** and
-**737,404,150 terminal attempts**. Jobs **0–37 are fully durable/audited on YSU**:
-**1,209,123 structures**, **717,404,150 attempts**, **448 shards**, **226,378,228,262
-bytes**. Job 38's 16 shards passed native source checks; offload/audits are pending.
+**737,404,150 terminal attempts**. Jobs **0–38 are fully durable/audited on YSU**:
+**1,229,123 structures**, **737,404,150 attempts**, **464 shards**, **233,792,793,000
+bytes**. Job 38 passed standard-reader coordinate and cumulative coverage audits.
 **Original jobs 39–42 failed before model startup after a compute-node Python-build
 change. Originals 43–65 are held.** Retry **11661_39** started at **06:30:29 UTC on
 2026-12-02**, on `b200-8d`, after restoring the qualified interpreter and passing
