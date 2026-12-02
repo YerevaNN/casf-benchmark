@@ -1926,3 +1926,34 @@ sufficient for the documented remaining-payload planning estimate and free-space
 floor, but is not reserved capacity. Every disk guard remains enabled; overflow
 approval is still pending and no alternate destination has been used. No numerical,
 index or storage-policy change, generation retry or duplicate submission was required.
+
+### Job 34 durably verified; late job-35 startup recovered without intervention
+
+By approximately **02:36 UTC on 2026-12-02**, job 34's **16 shards**,
+**7,169,570,658 bytes**, had completed verified offload and acknowledged source
+reclamation. Its standard reader audit passed checksums, all **20,000,000** attempt
+joins and finite float32 coordinates. Its **576,490,130 coordinate atom rows**
+reconcile with cumulative coverage.
+
+Jobs **0–34** passed the cumulative completion audit: **1,149,123 structures**,
+**657,404,150 attempts**, **651,716,865 accepted geometries**, **5,687,285 recorded
+failures**, **16,253,854,240 coordinate atom rows**, **400 shards** and
+**204,510,971,979 bytes**. Evidence is `job-0034-coordinate_audit.json`,
+`jobs-0000-0034-completion_audit.json` and `jobs-0000-0034-production_checkpoint.json`.
+This partial durable gate leaves **614,806,000 scheduled attempts** beyond it.
+The retained sealed-source backlog reached **zero** by **02:36 UTC**.
+
+Job 35 initially reported progress from seven ranks. A bounded, read-only log
+check observed late kernel autotuning/CUDA graph capture completing without an
+exception. By **02:21:42 UTC**, **7:21** after launch, all eight ranks reported
+progress; rank 7 was the late reporter. No restart, configuration change or retry
+was performed. The precise cause of the startup timing difference was not
+established. Evidence is `job-0035-startup_observation.json`.
+
+All eight ranks now continue progressing normally on the only eight-GPU allocation.
+The unchanged eight-stream loop is caught up with completed generation and keeps
+polling. Source buffers remain ample. Shared Weka free space has varied sharply,
+including another observed increase, and is currently approximately **0.37 TiB**.
+All disk guards remain enabled, overflow approval is still pending, and no alternate
+destination has been used. No numerical, index or storage-policy change, generation
+retry or duplicate submission was required.
