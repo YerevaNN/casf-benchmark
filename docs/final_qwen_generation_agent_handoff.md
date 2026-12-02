@@ -25,6 +25,14 @@ bytes**. Task **10615_33**, numeric allocation **11648**, started at **00:23:58 
 on 2026-12-02** on `b200-8d`; jobs 33–65 are already queued. Inspect live state;
 do not submit them again. The timeline below preserves earlier checkpoints.
 
+Read-only storage sizing after job 32 gives **282,365,364,000 bytes** as the upper
+bound on remaining raw accepted float32 coordinate values if every attempt
+succeeds. A **15% planning allowance** gives approximately **325 GB remaining**,
+not a complete payload bound. Evidence is
+`remaining-coordinate-storage-envelope-after-job32.json` in the YSU run directory.
+Keep all disk guards; shared free space is not reserved, and overflow approval
+remains pending. No alternate destination has been used.
+
 - Production run ID: `chembl34-qwen-v22-v4-final`.
 - Slurm **10576_0** started on `b200-8d` at 22:14:53 UTC on 2026-11-30 after
   administrator activation and **passed** in 13 minutes 24 seconds. All eight workers

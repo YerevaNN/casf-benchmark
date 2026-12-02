@@ -1817,3 +1817,27 @@ ample and approximately 0.70 TiB free on Weka. The existing eight-stream loop is
 caught up with completed output and continues polling. Every disk guard remains
 enabled. No numerical, index or storage-policy change, generation retry, alternate
 placement or duplicate submission was required.
+
+### Index-derived remaining-coordinate storage envelope
+
+A read-only sizing pass after job 32 reverified the frozen campaign SHA-256 and
+every remaining CSV SHA-256, then summed `prompt_atom_count * generation_budget`
+for jobs **33–65**. Their **654,806 structures** and **654,806,000 attempts** have
+at most **23,530,447,000 accepted coordinate atom rows** if every scheduled attempt
+succeeds with the frozen topology. Float32 XYZ values therefore require at most
+**282,365,364,000 bytes** before storage padding and other payloads.
+
+This is an upper bound on raw coordinate values, **not the complete dataset**:
+it excludes Zarr chunk padding, topology, Parquet, manifests and raw failure-token
+records. The durable jobs-0–32 payload has **4.9349% overhead relative to its raw
+coordinate values**. Allowing **15%** for planning gives **324,720,168,600 bytes**
+remaining, approximately **325 GB**, and approximately **515 GB** for the full
+campaign including already-durable output. Future overhead and failure-token
+compression can differ; these complete-payload figures are estimates, not bounds.
+
+Evidence, per-job counts and caveats are in
+`remaining-coordinate-storage-envelope-after-job32.json`. Current Weka headroom
+of approximately **770 GB** is sufficient for this estimate plus the unchanged
+**64 GB free-space floor**, but is shared and not reserved. The overflow question
+remains a contingency; no storage destination, disk guard, index or generation
+parameter was changed, and no additional GPU attempts were made for this audit.
