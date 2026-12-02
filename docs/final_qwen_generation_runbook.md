@@ -403,6 +403,17 @@ This submits one Slurm array covering jobs 0–65 with a `%1` concurrency limit.
 contains at most 20 million attempts. If task 27 fails, rerun only that task with the
 same run ID, **after serializing it with any original array still active**. `%1` is
 per array; a second retry array can otherwise run on another node and double GPU use.
+The frozen launcher also starts a shared-spool reclaim loop per allocation. Its
+validate/rename/delete sequence has no cross-process lock: **do not raise array
+concurrency above one** without separately serializing and qualifying reclamation.
+A temporary externally observed `%2` setting on 2026-12-02 produced cleanup
+validation/deletion races; job 52 completed generation cleanly and job 53 continued
+without inference errors. Future
+starts were restored to `%1`; affected destination payloads must be checked in full,
+not regenerated merely because a source path vanished during verified reclamation.
+See `job-0052-cleanup_race_observation.json` and
+`job-0053-concurrency_change_observation.json` in the production run directory.
+
 Wait for the original array to finish, or hold its pending work and wait until no
 original task is running before launching a retry:
 

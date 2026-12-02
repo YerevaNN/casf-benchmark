@@ -18,21 +18,35 @@ down node back into service; the user is arranging administrator activation.
 
 ## Live continuation state
 
-Latest gate: generation has passed jobs **0–51**, with **1,489,123 structures** and
-**997,404,150 terminal attempts**. Jobs **0–51 are fully durable/audited on YSU**:
+Latest gate: generation has passed jobs **0–52**, with **1,509,123 structures** and
+**1,017,404,150 terminal attempts**. Jobs **0–51 are fully durable/audited on YSU**:
 **1,489,123 structures**, **997,404,150 attempts**, **672 shards**, **338,202,521,423
 bytes**. All four startup-failure retries are now fully durable/audited.
 **Original jobs 39–42 failed before model startup after a compute-node Python-build
 change. Their four retries have now passed every durable gate.** The existing originals
 **43–65 were released only after retry 42 passed and exited**, without resubmission.
-Task **10615_52**, numeric allocation **11674**, started at
-**20:11:21 UTC on 2026-12-02** on **`b200-8c`**. Read-only checks inside its existing
-allocation confirmed eight B200s with matching memory/driver, the qualified pinned
-interpreter, clean native source `64c7a1e4` and unchanged resolved configuration.
-See `job-0052-node_change_observation.json` in the YSU run directory. No extra
-generation attempts, environment changes or numerical replay qualification were
-performed by those checks. All eight workers are progressing. The original array remains **%1**;
-never overlap eight-GPU allocations.
+Task **10615_53**, numeric allocation **11675**, started at
+**21:14:17 UTC on 2026-12-02** on `b200-8d`. It is now the only active allocation.
+An unrequested-by-this-operator throttle increase from 1 to 2 caused a temporary
+52/53 overlap from **21:14:17–21:19:43 UTC**. The actor is not established. Future
+starts were restored to **%1**, without cancelling or resubmitting either healthy
+task. A user question about whether 16 GPUs were intended is pending; **do not treat
+the preselected answer as authorization**. Keep the documented eight-GPU total
+until an explicit change is authorized and shared reclamation is serialized.
+See `job-0053-concurrency_change_observation.json`.
+
+Job 52's main/batch/worker steps and all eight completion reports passed. Two
+receipt-backed cleanup loops overlapped and emitted validation/deletion tracebacks;
+native eager validation passed all 16 payloads, and full destination checks passed
+for both mentioned shards/chunks. **Full job-52 destination auditing is pending**:
+do not regenerate completed attempts or call it fully durable yet. See
+`job-0052-cleanup_race_observation.json`. Native source remains clean `64c7a1e4`.
+
+Previous task 52 ran on `b200-8c`; read-only checks inside its existing allocation
+confirmed eight B200s with matching memory/driver, the qualified pinned interpreter
+and unchanged resolved configuration. See `job-0052-node_change_observation.json`.
+Those checks made zero generation attempts or environment changes and did not
+perform a numerical replay qualification. All eight current task-53 workers progress.
 Inspect live state; do not submit the entire campaign again.
 
 **Capacity interruption resolved:** Weka crossed the 64-GB offload floor at

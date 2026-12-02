@@ -2857,3 +2857,49 @@ Jobs 53–65 remain queued. The job-52 eager source watcher, monitor and
 eight-stream/64-GB-floor pull loop are active. The sealed-source backlog is zero;
 shared Weka headroom is approximately **12.2 TiB**, not reserved. No recovery,
 resubmission, retuning, unapproved storage or unrelated cleanup was required.
+
+### Job 52 generation passed; transient throttle change and cleanup races
+
+Original **10615_52** on `b200-8c` completed at **21:19:43 UTC on 2026-12-02** in
+**4,102 seconds**. Main, batch and generation step all exited `COMPLETED/0:0`;
+the two earlier read-only diagnostic steps also exited `0:0`. All eight distinct
+GPU workers passed frozen generation gates: **20,000 structures**, **20,000,000
+attempts**, **19,862,141 accepted geometries**, **126,436 graph mismatches**,
+**11,423 parse errors**, minimum free VRAM **24.7414%**. Native eager validation
+passed exact coverage and all **16 shards**, **8,687,298,771 bytes**, before possible
+verified reclamation. Evidence: `job-0052-generation_gate.json` and
+`job-0052-source_validation.json`. No generation retry or model-output top-up occurred.
+
+At **21:14:43 UTC**, the monitor detected a second allocation: original
+**10615_53**, numeric **11675**, started at **21:14:17 UTC** on `b200-8d` while 52
+was active. Read-only `scontrol` confirmed **ArrayTaskThrottle=2** on both tasks;
+this operator had not requested that increase, and its actor/cause is not
+established. The future-start throttle was restored to **1**. Both healthy jobs
+were retained rather than cancelling completed work; they use distinct immutable
+campaign CSVs and budgets. The observed overlap lasted **326 seconds**, ending
+with job 52 at **21:19:43 UTC**; there was then only one eight-GPU allocation. No
+new submission or cancellation was made. The user was asked whether the increase
+to 16 GPUs was intentional; no answer had been received at this checkpoint.
+Evidence: `job-0053-concurrency_change_observation.json`.
+
+The frozen launcher runs one receipt-backed reclaim loop per allocation, every
+30 seconds. Inspection found no lock around validate/rename/delete of shared-spool
+shards. Job 52's cleanup loop reported a checksum-read failure for
+`shard_j0052_r00_00000/coordinates.zarr/948.0` and a missing chunk for
+`shard_j0052_r05_00000/coordinates.zarr/107.0`. Concurrent source reclamation is
+consistent with these symptoms; the exact checksum-read failure mechanism is not
+independently established. Both corresponding destination shards passed **full
+payload validation**, manifest/receipt matching and exact reported-chunk SHA256
+checks. No destination corruption was found in those targeted checks. Full job-52
+destination auditing remains pending; **a cleanup traceback is not a reason to
+resample or discard completed attempts**. Evidence is
+`job-0052-cleanup_race_observation.json`. Source code, environment, science settings
+and checksum safeguards remain unchanged; keep future generation serialized.
+
+Generation through job 52 covers **1,509,123 structures**, **1,017,404,150
+attempts**, **1,009,505,444 accepted geometries**, **7,898,706 recorded failures**,
+**688 shards**, **346,889,820,194 bytes**. Jobs **0–51 remain fully durable**.
+Original job 53 is healthy with all eight workers progressing. Its eager source
+watcher, main monitor and eight-stream/64-GB-floor pull loop are active. Native
+buffers and the approximately **12.1-TiB shared destination headroom** are ample;
+no unapproved payload destination or unrelated cleanup was used.
