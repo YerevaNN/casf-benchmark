@@ -18,15 +18,15 @@ down node back into service; the user is arranging administrator activation.
 
 ## Live continuation state
 
-Latest gate: generation has passed jobs **0–47**, with **1,409,123 structures** and
-**917,404,150 terminal attempts**. Jobs **0–47 are fully durable/audited on YSU**:
-**1,409,123 structures**, **917,404,150 attempts**, **608 shards**, **304,391,654,234
+Latest gate: generation has passed jobs **0–48**, with **1,429,123 structures** and
+**937,404,150 terminal attempts**. Jobs **0–48 are fully durable/audited on YSU**:
+**1,429,123 structures**, **937,404,150 attempts**, **624 shards**, **312,731,178,055
 bytes**. All four startup-failure retries are now fully durable/audited.
 **Original jobs 39–42 failed before model startup after a compute-node Python-build
 change. Their four retries have now passed every durable gate.** The existing originals
 **43–65 were released only after retry 42 passed and exited**, without resubmission.
-Task **10615_48**, numeric allocation **11670**, started at
-**15:51:54 UTC on 2026-12-02** on `b200-8d`. The original array remains **%1**;
+Task **10615_49**, numeric allocation **11671**, started at
+**16:55:21 UTC on 2026-12-02** on `b200-8d`. The original array remains **%1**;
 never overlap eight-GPU allocations.
 Inspect live state; do not submit the entire campaign again.
 

@@ -2726,3 +2726,33 @@ monitor and eight-stream/64-GB-floor pull loop remain active. The sealed-source
 backlog is zero; shared Weka headroom is approximately **12.6 TiB**, not reserved.
 No recovery, resubmission, native environment change, retuning, scientific/index/
 budget change, unapproved payload storage or unrelated cleanup was performed.
+
+### Job 48 durably verified; original job 49 started
+
+Original **10615_48** completed at **16:54:53 UTC on 2026-12-02** in **3,779
+seconds**; main, batch and worker step all exited `COMPLETED/0:0`. Eight distinct
+GPU workers passed the frozen generation gates: **20,000 structures**,
+**20,000,000 attempts**, **19,897,045 accepted geometries**, **95,014 graph
+mismatches**, **7,941 parse errors**, minimum free VRAM **22.8381%**. The eager
+source watcher validated exact coverage and all **16 shards**, **8,339,523,821
+bytes**, before possible verified reclamation. All receipts, standard-reader
+checksum/finite-float32/offset checks, **20,000,000 attempt joins**, **673,522,928
+coordinate atom rows**, and cumulative 0–48 coverage passed by **17:00 UTC**.
+Source-reclaim snapshot semantics remain explicit; no model-output top-ups occurred.
+
+Jobs **0–48 are fully durable/audited**: **1,429,123 structures**, **937,404,150
+attempts**, **929,964,539 accepted geometries**, **7,439,611 recorded failures**,
+**24,969,830,714 coordinate atom rows**, **624 shards**, **312,731,178,055 bytes**.
+Evidence: `job-0048-generation_gate.json`, `job-0048-source_validation.json`,
+`job-0048-coordinate_audit.json`, `jobs-0000-0048-completion_audit.json`,
+`jobs-0000-0048-production_checkpoint.json`. **334,806 structures /334,806,000
+scheduled attempts** remain beyond this checkpoint.
+
+Original **10615_49**, numeric **11671**, started at **16:55:21 UTC** on `b200-8d`;
+50–65 remain queued under **%1** concurrency. Its eager source watcher, read-only
+monitor and eight-stream/64-GB-floor pull loop remain active. The sealed-source
+backlog is zero; shared Weka headroom is approximately **12.6 TiB**, not reserved.
+A read-only recheck confirmed clean native checkout `64c7a1e4` and the unchanged
+qualified interpreter link/checksum. No recovery, resubmission, native environment
+change, retuning, scientific/index/budget change, unapproved payload storage or
+unrelated cleanup was performed.
