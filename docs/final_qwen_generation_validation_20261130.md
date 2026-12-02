@@ -1758,3 +1758,33 @@ allocation; its first eight shards are sealed while generation continues. Source
 buffers remain ample, with approximately 0.78 TiB free on Weka. No numerical,
 index or storage-policy change, generation retry, alternate placement or duplicate
 submission was required.
+
+### Nineteenth 1,000-attempt-tier job passed; 33 of 66 generation chunks complete
+
+Task **10615_32** completed with exit code **0:0** at **00:23:35 UTC on 2026-12-02**
+in **54 minutes 44 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,825,486 accepted geometries**, **168,155 graph mismatches**, **6,358 parse
+errors** and **one no-span output**. All eight reports passed frozen configuration,
+source, per-rank count, group-size, no-postprocessing and distinct-GPU checks.
+Minimum free VRAM was **29.9269%**. Reports are copied to YSU `control/job-0032`;
+evidence is `job-0032-generation_gate.json`.
+
+Its **16 sealed shards**, **6,932,501,597 bytes**, independently passed native
+checksums and exact frozen CSV ligand/rank coverage. Counts reconcile with all
+worker reports; evidence is `job-0032-source_validation.json`. Verified offload
+and standard-reader destination coordinate checks remain pending.
+
+Generation is complete through job 32: **1,109,123 structures**, **617,404,150
+attempts**, **611,986,060 accepted geometries**, **5,418,090 recorded failures**,
+**368 shards** and **190,308,950,716 bytes**. These are **33 of 66 chunks**, not yet
+half of all scheduled attempts. The remaining **654,806 structures** all have
+1,000-attempt budgets. Jobs **0–31 remain fully durable**; only completed source
+job 32 awaits verified offload and destination audits.
+
+Task **10615_33** started at **00:23:58 UTC** on `b200-8d`, numeric allocation
+**11648**, with the same **20,000-structure/20,000,000-attempt** budget. The native
+checkout was rechecked clean at exactly `64c7a1e4bb0bc4071349e239d8ed4aa0559e1677`
+at approximately **00:26 UTC**. The only eight-stream loop is copying job 32,
+source buffers are ample, and Weka has approximately 0.77 TiB free. Every disk
+guard remains enabled. No numerical, index or storage-policy change, generation
+retry, alternate placement or duplicate submission was required.
