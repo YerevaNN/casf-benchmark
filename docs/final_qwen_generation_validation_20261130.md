@@ -2141,3 +2141,71 @@ Source buffers remain ample; shared Weka headroom is approximately **0.38 TiB**.
 All disk guards remain enabled. Overflow approval is still pending and no alternate
 destination has been used. No numerical, index or storage-policy change, generation
 retry or duplicate submission was required.
+
+### Twenty-fifth 1,000-attempt-tier job passed
+
+Task **10615_38** completed **0:0** at **06:22:10 UTC on 2026-12-02**, in
+**57 minutes 49 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,848,714 accepted geometries**, **143,698 graph mismatches** and **7,588 parse
+errors**. All eight reports passed frozen configuration, source, per-rank count,
+group-size, no-postprocessing and distinct-GPU checks. Minimum free VRAM was
+**28.5427%**. Reports are copied to YSU `control/job-0038`; evidence is
+`job-0038-generation_gate.json`.
+
+Native checksums, exact frozen CSV ligand/rank coverage and worker counts passed
+for all **16 shards**, **7,414,564,738 bytes**. Evidence is
+`job-0038-source_validation.json`; destination audits remain pending.
+Generation is complete through job 38: **1,229,123 structures**, **737,404,150
+attempts**, **731,146,029 accepted geometries**, **6,258,121 recorded failures**,
+**464 shards** and **233,792,793,000 bytes**. Jobs **0–37 remain fully durable**.
+The remaining **534,806 structures** all have 1,000-attempt budgets.
+
+### Python-build startup incident; scoped environment recovery and isolated retry
+
+Original tasks **10615_39–42** failed during `during_tokenizer_import`, before
+tokenizer/model engine construction, with `Package-distribution cache belongs to
+another Python environment`. No generation progress, completion reports or sealed
+shards were produced for those jobs. The remaining **10615_43–65** tasks were held
+to stop further startup failures. Original logs are retained on Firebird and copied
+to YSU `startup-failure-logs/`; these are infrastructure failures, not terminal
+model-output failures or completed campaign jobs.
+
+CPU-only diagnostic **11658** established that the compute node's system Python
+was now **3.12.3, built November 25**, while the immutable cache expected the
+qualified **3.12.3, built August 31**. Package versions and the native metadata
+helper checksum still matched. The precise external cause of the system build
+change was not established. No global interpreter or node setting was changed by
+this operator.
+
+The controller retained the August-build interpreter. A copy was pinned at
+`/mnt/fs2/casf-chembl34/final-generation/interpreter/cpython-3.12.3-e50d468e8b0adfb0/python3.12`,
+SHA256 `e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f`.
+Only the project Qwen venv's `bin/python` symlink was repointed to this copy; its
+old `/usr/bin/python3.12` link is preserved as `python.system-link-before-20261202`.
+CPU-only recheck **11659** passed the unchanged cache guard with the exact expected
+prefix/build. Full staged-input preflight **11660** passed every campaign CSV,
+model/decoder checksum, native source and dependency version check. The cache,
+resolved config, native checkout, scientific settings, seeds and budgets remain
+unchanged. No new bitwise replay is claimed and diagnosis issued no GPU attempts.
+Evidence is `interpreter-recovery-20261202.json` and
+`interpreter-recovery-preflight.json`.
+
+Only campaign job **39** was resubmitted, as **11661_39**, on eight B200s at
+**06:30:29 UTC**. It passed the previous failure point and is initializing; its
+successful completion gate remains pending. Keep originals 43–65 held until this
+retry passes, then serialize retries 40–42 before releasing the held original
+tasks. Preserve original failed accounting and logs. All retries use the same
+production run ID; never run two eight-GPU allocations concurrently.
+
+The read-only monitor was restarted to cover both arrays, explicitly retaining
+the four acknowledged startup failures as **pending recovery**, not hiding or
+marking them successful. Its script and array control are in the YSU run directory.
+The existing eight-stream/64-GB-floor transfer loop was not restarted.
+
+Shared Weka headroom continues falling. The remaining raw-coordinate envelope
+after job 37 is **247,361,208,000 bytes**; a 15% planning allowance is
+**284,465,389,200 bytes**, not a complete payload bound. A fresh storage question
+was sent at approximately **06:22 UTC**, with Weka free **370,334,142,464 bytes**
+and the separate `/data/mbedrosian` filesystem free **348,691,365,888 bytes**.
+There is no approval response. All guards remain enabled and no alternate
+destination has been used. Source buffers remain ample if guarded offload pauses.

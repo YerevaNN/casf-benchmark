@@ -470,3 +470,53 @@ The paired coverage report is written alongside the coordinate report with a
 `-coverage.json` suffix. A failed payload check never writes a passing coordinate
 report. Keep the live generation checkout pinned; run this newer verification code
 only from the YSU checkout.
+
+## Recovering a changed system Python build
+
+On 2026-12-02, compute-node `/usr/bin/python3.12` changed from the qualified
+August 31 build to a November 25 build. Both advertised Python 3.12.3 and the same
+package versions, but the unchanged V22 cache correctly rejected the full build
+string mismatch before sampling. Do not bypass that guard or regenerate the cache
+and resolved config inside an existing immutable production run.
+
+The qualified interpreter is now project-local:
+
+```text
+/mnt/fs2/casf-chembl34/final-generation/interpreter/cpython-3.12.3-e50d468e8b0adfb0/python3.12
+SHA256: e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f
+```
+
+It was copied from the controller's retained August-build binary, verified, and
+the project Qwen venv's `bin/python` symlink was atomically repointed to it.
+The previous symlink is preserved as `bin/python.system-link-before-20261202`.
+No system interpreter, packages, frozen source, model, cache or resolved config
+was modified. Preserve this pinned binary when moving/restaging this environment;
+do not replace its symlink with the node's unqualified system interpreter.
+
+Recovery sequence:
+
+1. Hold pending original campaign tasks. Inspect accounting, all failed logs and
+   existing reports/shards before deciding which attempts actually need recovery.
+2. On the **compute node**, compare `sys.prefix` and the complete `sys.version`
+   with `runtime-v22/v22/package-distributions.json`. Controller-only checks are
+   insufficient because its system interpreter may differ.
+3. Restore the matching qualified interpreter only in this project's environment,
+   preserving the old link. Do not change `/usr/bin/python3.12`. Verify the binary
+   checksum, cache checksum, and the unchanged `during_tokenizer_import` guard
+   on a CPU-only compute-node diagnostic. Then run `preflight.py` on that node to
+   verify all frozen inputs, dependencies and clean native source.
+4. Retry only one affected eight-GPU task initially, using the same campaign CSV,
+   run ID and budgets. Preserve failed original logs/accounting. For this incident,
+   tasks 39–42 failed before model construction and generated no output, so their
+   retries are fresh, not top-ups or resampling of completed attempts.
+5. After retry 39 passes, serialize retries 40–42, then release held originals
+   43–65. `%1` is per array: do not release originals while an independent retry
+   array can allocate another eight GPUs. Completion gates must record the actual
+   successful retry Slurm IDs, not the failed original IDs.
+
+Evidence: `interpreter-recovery-20261202.json`,
+`interpreter-recovery-preflight.json`, `startup-failure-logs/`, and
+`campaign-monitor-20261202.py` in the YSU run directory. The monitor's
+`monitor-array-control.json` explicitly acknowledges the original startup failures
+as pending recovery; it must continue reporting any new retry failure. This
+environment restoration does not itself claim a new bitwise replay.

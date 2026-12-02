@@ -18,13 +18,24 @@ down node back into service; the user is arranging administrator activation.
 
 ## Live continuation state
 
-Latest gate: generation has passed jobs **0–37**, with **1,209,123 structures** and
-**717,404,150 terminal attempts**. Jobs **0–37 are fully durable/audited on YSU**:
+Latest gate: generation has passed jobs **0–38**, with **1,229,123 structures** and
+**737,404,150 terminal attempts**. Jobs **0–37 are fully durable/audited on YSU**:
 **1,209,123 structures**, **717,404,150 attempts**, **448 shards**, **226,378,228,262
-bytes**. Job 37 passed standard-reader coordinate and cumulative coverage audits.
-Task **10615_38**, numeric allocation **11653**, started at **05:24:21 UTC
-on 2026-12-02** on `b200-8d`; jobs 38–65 are already queued. Inspect live state;
-do not submit them again. The timeline below preserves earlier checkpoints.
+bytes**. Job 38's 16 shards passed native source checks; offload/audits are pending.
+**Original jobs 39–42 failed before model startup after a compute-node Python-build
+change. Originals 43–65 are held.** Retry **11661_39** started at **06:30:29 UTC on
+2026-12-02**, on `b200-8d`, after restoring the qualified interpreter and passing
+full input/environment preflight. Validate this retry, then serialize retries
+40–42 before releasing held originals 43–65. Never overlap eight-GPU allocations.
+Inspect live state; do not submit the entire campaign again.
+
+The project Qwen venv now points to the checksummed August-build CPython copy at
+`/mnt/fs2/casf-chembl34/final-generation/interpreter/cpython-3.12.3-e50d468e8b0adfb0/python3.12`.
+The former link is preserved as `bin/python.system-link-before-20261202` in that
+venv. System Python, native source `64c7a1e4`, resolved config and cache were not
+modified. See `interpreter-recovery-20261202.json` and
+`interpreter-recovery-preflight.json` in the YSU run directory and the runbook.
+The timeline below preserves earlier checkpoints.
 
 Read-only storage sizing after job 32 gives **282,365,364,000 bytes** as the upper
 bound on remaining raw accepted float32 coordinate values if every attempt
