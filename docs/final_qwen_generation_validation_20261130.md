@@ -2786,3 +2786,32 @@ monitor and eight-stream/64-GB-floor pull loop remain active. The sealed-source
 backlog is zero; shared Weka headroom is approximately **12.5 TiB**, not reserved.
 No recovery, resubmission, native environment change, retuning, scientific/index/
 budget change, unapproved payload storage or unrelated cleanup was performed.
+
+### Job 50 durably verified; original job 51 started
+
+Original **10615_50** completed at **19:05:55 UTC on 2026-12-02** in **3,958
+seconds**; main, batch and worker step all exited `COMPLETED/0:0`. Eight distinct
+GPU workers passed the frozen generation gates: **20,000 structures**,
+**20,000,000 attempts**, **19,862,359 accepted geometries**, **127,183 graph
+mismatches**, **10,457 parse errors**, **one no-span failure**, minimum free VRAM
+**24.2800%**. The eager source watcher validated exact coverage and all **16
+shards**, **8,480,632,394 bytes**, before possible verified reclamation. All
+receipts, standard-reader checksum/finite-float32/offset checks, **20,000,000
+attempt joins**, **683,312,219 coordinate atom rows**, and cumulative 0–50 coverage
+passed by **19:10 UTC**. Source-reclaim snapshot semantics remain explicit; no
+model-output top-ups occurred.
+
+Jobs **0–50 are fully durable/audited**: **1,469,123 structures**, **977,404,150
+attempts**, **969,730,774 accepted geometries**, **7,673,376 recorded failures**,
+**26,329,874,717 coordinate atom rows**, **656 shards**, **329,586,367,132 bytes**.
+Evidence: `job-0050-generation_gate.json`, `job-0050-source_validation.json`,
+`job-0050-coordinate_audit.json`, `jobs-0000-0050-completion_audit.json`,
+`jobs-0000-0050-production_checkpoint.json`. **294,806 structures /294,806,000
+scheduled attempts** remain beyond this checkpoint.
+
+Original **10615_51**, numeric **11673**, started at **19:06:21 UTC** on `b200-8d`;
+52–65 remain queued under **%1** concurrency. Its eager source watcher, read-only
+monitor and eight-stream/64-GB-floor pull loop remain active. The sealed-source
+backlog is zero; shared Weka headroom is approximately **12.4 TiB**, not reserved.
+No recovery, resubmission, native environment change, retuning, scientific/index/
+budget change, unapproved payload storage or unrelated cleanup was performed.
