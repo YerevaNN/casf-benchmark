@@ -2425,3 +2425,38 @@ Documentation edits were preserved in the worktree and as
 `/tmp/casf-final-generation-ops-poOiMP/pending-documentation-job41.patch` before
 retrying the commit after headroom returned. No generated payload was redirected
 to the metadata cache or any unapproved destination.
+
+### Full-sized partial corruption caught; guarded checksum-retry fix tested
+
+After offload resumed, job 41's full shard set passed the standard-reader audit:
+**20,000,000** attempt joins, checksums, finite float32 coordinates and
+**616,521,800 coordinate atom rows**. Its cumulative 0–41 coverage audit correctly
+remained incomplete because two job-40 shards were still unpublished: **4,240
+structures**, **4,240,000 attempts**. Do not mark the contiguous durable checkpoint
+complete or regenerate those structures.
+
+The two retained partials, `shard_j0040_r02_00000` and
+`shard_j0040_r06_00000`, had their full expected sizes but failed SHA256 validation.
+A complete local scan found exactly **one bad file per shard**:
+`coordinates.zarr/92.0`, **786,432 bytes** each. Both bad copies were all zero.
+Fresh native validation passed every source payload checksum, including the two
+original chunks, and the local/source checksum manifests matched. Evidence is
+`job-0040-corrupt_partial_diagnosis.json`. The exact cause of the bad destination
+bytes was not conclusively established; they were observed after Weka filled
+during transfer. No corrupt shard was published or acknowledged for source reclaim.
+
+The old append-only retry did not repair already full-sized bytes. The YSU-only
+puller now catches a failed shard validation, rechecks the unchanged disk floor,
+and makes **one bounded checksum-based retry without append mode**, then validates
+again before publication. Invalid second copies still fail, and source remains
+retained. The generation source, resolved config, cache, model, seeds, budgets and
+coordinate values were not changed. No GPU attempts were issued for this repair.
+
+Three regression cases failed before the fix and passed afterward: successful
+repair, persistent corruption without publication, and insufficient space before
+repair. All **69 final-generation tests** passed. Full `pytest`: **536 passed,
+one skipped, two known pre-existing missing-dashboard-asset/table failures**.
+The full suite created an empty SQLite placeholder; only that newly created
+zero-byte test artifact was removed. The owned transfer loop was stopped with
+`STOP_PULL` before changing its Python module; GPU generation and read-only
+monitoring continued. Live repair/publication verification remains pending.

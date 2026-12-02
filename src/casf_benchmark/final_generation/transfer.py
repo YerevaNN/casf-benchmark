@@ -214,13 +214,25 @@ def pull_once(
             # all concurrent in-flight shards (at most 1.5 GB each in production).
             check_destination_space()
             partial.mkdir(exist_ok=True)
-            subprocess.run(
-                ["rsync", "-a", "--compress", "--compress-choice=zstd",
-                 "--partial", "--append-verify", "-e", _rsync_shell(identity_file),
-                 f"{host}:{remote}/", str(partial) + "/"],
-                check=True,
-            )
-            metadata = validate_shard(partial)
+            command = [
+                "rsync", "-a", "--compress", "--compress-choice=zstd",
+                "--partial", "--append-verify", "-e", _rsync_shell(identity_file),
+                f"{host}:{remote}/", str(partial) + "/",
+            ]
+            subprocess.run(command, check=True)
+            try:
+                metadata = validate_shard(partial)
+            except StorageError:
+                # Append mode cannot repair already full-sized corrupt files.
+                # Retry once with content checksums, without append mode, while
+                # retaining the guard and withholding publication until valid.
+                check_destination_space()
+                repair_command = [
+                    "--checksum" if part == "--append-verify" else part
+                    for part in command
+                ]
+                subprocess.run(repair_command, check=True)
+                metadata = validate_shard(partial)
             if metadata["shard_id"] != shard_id:
                 raise TransferError(f"Remote directory and shard identity disagree: {remote}")
             os.replace(partial, final)

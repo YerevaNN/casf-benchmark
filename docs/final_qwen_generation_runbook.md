@@ -520,3 +520,23 @@ Evidence: `interpreter-recovery-20261202.json`,
 `monitor-array-control.json` explicitly acknowledges the original startup failures
 as pending recovery; it must continue reporting any new retry failure. This
 environment restoration does not itself claim a new bitwise replay.
+
+## Full-sized corrupt partial transfers
+
+After a full-disk interruption, a partial file can have the expected size but bad
+contents. Rsync append mode does not replace already full-sized files; see the
+[official append/append-verify documentation](https://download.samba.org/pub/rsync/rsync.1).
+Size and timestamps are not integrity evidence.
+
+The YSU-only puller retains its fast append-resume path, then validates every
+payload checksum. If shard validation fails, it rechecks the destination floor
+and makes **one** content-checksum retry, replacing append mode with `--checksum`.
+It validates again before atomic publication or receipt creation. A second failure
+propagates, and native source copies remain retained. No chunk deletion, checksum
+override, model rerun, minimization or geometry modification is needed.
+
+Keep the native generation checkout pinned to `64c7a1e4`; this repair is only in
+the YSU transfer checkout. Stop the owned pull loop with `STOP_PULL`, let its
+current pass and sleep finish, test/commit, remove that owned marker, then restart
+exactly one loop with the unchanged eight streams and 64-GB floor. Do not edit a
+live shell loop or run a second loop against the same partials.
