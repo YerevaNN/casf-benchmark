@@ -2004,3 +2004,28 @@ no unrelated data was removed by this operator. Source buffers are ample, disk
 guards remain enabled, and overflow approval is still pending. No alternate
 destination, numerical/index/storage-policy change, generation retry or duplicate
 submission was required.
+
+### Job 35 durably verified
+
+By approximately **03:49 UTC on 2026-12-02**, job 35's **16 shards**,
+**7,176,698,787 bytes**, had completed verified offload and acknowledged source
+reclamation. Its standard reader audit passed checksums, all **20,000,000** attempt
+joins and finite float32 coordinates. Its **575,553,256 coordinate atom rows**
+reconcile with cumulative coverage.
+
+Jobs **0–35** passed the cumulative completion audit: **1,169,123 structures**,
+**677,404,150 attempts**, **671,563,529 accepted geometries**, **5,840,621 recorded
+failures**, **16,829,407,496 coordinate atom rows**, **416 shards** and
+**211,687,670,766 bytes**. Evidence is `job-0035-coordinate_audit.json`,
+`jobs-0000-0035-completion_audit.json` and `jobs-0000-0035-production_checkpoint.json`.
+This partial durable gate leaves **594,806,000 scheduled attempts** beyond it.
+The retained sealed-source backlog reached **zero** by **03:48 UTC**.
+
+The native checkout was rechecked clean at exactly
+`64c7a1e4bb0bc4071349e239d8ed4aa0559e1677` at approximately **03:47 UTC**.
+Job 36 remains healthy on the only eight-GPU allocation; all eight ranks are
+reporting progress. The unchanged eight-stream loop is caught up with completed
+output and continues polling. Source buffers are ample; shared Weka headroom is
+approximately **0.62 TiB**, with every guard enabled. Overflow approval remains
+pending, and no alternate destination has been used. No numerical, index or
+storage-policy change, generation retry or duplicate submission was required.
