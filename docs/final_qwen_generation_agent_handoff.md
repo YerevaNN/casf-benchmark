@@ -19,8 +19,8 @@ down node back into service; the user is arranging administrator activation.
 ## Live continuation state
 
 Latest gate: generation has passed jobs **0–52**, with **1,509,123 structures** and
-**1,017,404,150 terminal attempts**. Jobs **0–51 are fully durable/audited on YSU**:
-**1,489,123 structures**, **997,404,150 attempts**, **672 shards**, **338,202,521,423
+**1,017,404,150 terminal attempts**. Jobs **0–52 are fully durable/audited on YSU**:
+**1,509,123 structures**, **1,017,404,150 attempts**, **688 shards**, **346,889,820,194
 bytes**. All four startup-failure retries are now fully durable/audited.
 **Original jobs 39–42 failed before model startup after a compute-node Python-build
 change. Their four retries have now passed every durable gate.** The existing originals
@@ -38,9 +38,11 @@ See `job-0053-concurrency_change_observation.json`.
 Job 52's main/batch/worker steps and all eight completion reports passed. Two
 receipt-backed cleanup loops overlapped and emitted validation/deletion tracebacks;
 native eager validation passed all 16 payloads, and full destination checks passed
-for both mentioned shards/chunks. **Full job-52 destination auditing is pending**:
-do not regenerate completed attempts or call it fully durable yet. See
-`job-0052-cleanup_race_observation.json`. Native source remains clean `64c7a1e4`.
+for both mentioned shards/chunks. **Full job-52 coordinate and cumulative coverage
+audits have now passed**: every payload checksum, all 20,000,000 attempt joins,
+offsets and finite float32 values were checked. No destination data loss was found,
+and no attempts were regenerated. See `job-0052-cleanup_resolution.json`; the earlier
+pending observation is retained for chronology. Native source remains `64c7a1e4`.
 
 Previous task 52 ran on `b200-8c`; read-only checks inside its existing allocation
 confirmed eight B200s with matching memory/driver, the qualified pinned interpreter

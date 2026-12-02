@@ -2903,3 +2903,34 @@ Original job 53 is healthy with all eight workers progressing. Its eager source
 watcher, main monitor and eight-stream/64-GB-floor pull loop are active. Native
 buffers and the approximately **12.1-TiB shared destination headroom** are ample;
 no unapproved payload destination or unrelated cleanup was used.
+
+### Job 52 fully durable; full destination audit resolves data-integrity concern
+
+By **21:36 UTC on 2026-12-02**, all **16 job-52 destination shards**,
+**8,687,298,771 bytes**, had verified receipts, and source acknowledgement/reclaim
+had drained the sealed backlog. Its standard-reader audit passed **every payload
+checksum**, **20,000,000 attempt joins**, offsets, ensemble coverage, finite
+float32 coordinates and **700,178,779 coordinate atom rows**. Cumulative 0–52
+coverage also passed. The earlier targeted proof for the two chunks named in
+cleanup tracebacks is now backed by full-job validation. **No destination data loss
+was found; no ligand or GPU generation attempt was repeated.** The transient
+shared-reclaim race remains an operational concern for parallel allocations, not
+a demonstrated loss of generated molecular data. The exact checksum-read symptom
+mechanism remains unproven; no checksum safeguard was relaxed.
+
+Jobs **0–52 are fully durable/audited**: **1,509,123 structures**, **1,017,404,150
+attempts**, **1,009,505,444 accepted geometries**, **7,898,706 recorded failures**,
+**27,726,992,011 coordinate atom rows**, **688 shards**, **346,889,820,194 bytes**.
+Evidence is `job-0052-coordinate_audit.json`, `jobs-0000-0052-completion_audit.json`,
+`jobs-0000-0052-production_checkpoint.json` and `job-0052-cleanup_resolution.json`.
+Earlier pending generation/source/cleanup observations were not rewritten to
+pretend destination verification had already happened. **254,806 structures /
+254,806,000 scheduled attempts** remain beyond this checkpoint.
+
+Only original **10615_53** is active on eight GPUs on `b200-8d`, with all workers
+progressing without errors. Jobs 54–65 remain queued under the restored **%1**
+throttle. The question about whether 16 GPUs were intended is unanswered; no
+further expansion was authorized by this operator. Native code/environment,
+index, seeds, budgets and scientific settings remain frozen. The source watcher,
+read-only monitor and eight-stream/64-GB-floor pull loop continue, with ample
+native buffers and approximately **12.1 TiB** shared destination headroom.
