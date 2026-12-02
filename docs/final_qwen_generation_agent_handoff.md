@@ -32,13 +32,16 @@ allocations have exited, release held originals 43–65. Never overlap eight-GPU
 Inspect live state; do not submit the entire campaign again.
 
 **Destination capacity warning:** Weka crossed the 64-GB offload floor at
-approximately **08:23 UTC** and fell to roughly **6 GiB free** by **08:31 UTC**.
-New copies are guarded; four already in-flight copies may finish or fail safely
-with resumable partials. All unverified source copies remain retained, and native
+approximately **08:23 UTC**, then reported **zero free space by 08:38 UTC**.
+Offload is now guard-deferred, with **zero job-40 receipts** and four retained
+partials (**2,956,838,757 bytes**). All sixteen validated job-40 source shards
+remain retained (**7,645,646,010 bytes**), and native
 buffers remain ample for generation. No overflow destination is approved or used.
 Wait for Weka headroom or explicit user direction; never lower the guard or delete
 unrelated files. See `job-0040-storage_guard_crossing.json` and
-`storage-headroom-question-job40-floor.json` in the YSU run directory.
+`storage-headroom-question-job40-floor.json` and `job-0040-offload_deferred.json`
+in the YSU run directory. The latter records the last nonzero headroom before the
+filesystem filled. The loop is alive and will resume only when its guard permits.
 
 The project Qwen venv now points to the checksummed August-build CPython copy at
 `/mnt/fs2/casf-chembl34/final-generation/interpreter/cpython-3.12.3-e50d468e8b0adfb0/python3.12`.

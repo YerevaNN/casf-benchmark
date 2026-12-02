@@ -2349,3 +2349,18 @@ destination has been used. Evidence is `job-0040-storage_guard_crossing.json` an
 `storage-headroom-question-job40-floor.json`. Source buffers remain ample, so
 generation continues safely while destination delivery is capacity-constrained.
 Keep every guard enabled; do not infer consent from a preselected answer.
+
+By **08:38 UTC**, Weka reported **zero free space**. The transfer loop remained
+alive and its subsequent pass explicitly deferred at the unchanged destination
+floor. No active copy subprocess remained. Job 40 still had **zero verified
+destination receipts**, all **16 source shards** were retained, and four partial
+destination trees totaled **2,956,838,757 bytes**. A definitive error from the
+preceding in-flight pass was not established from the retained log; do not invent
+an rsync exit code or successful publication. Evidence is
+`job-0040-offload_deferred.json`, captured just before headroom reached zero.
+
+All eight job-41 workers continued generating without errors. Retained partials
+remaining unchanged while the destination guard is active are expected, not an
+inference stall. No guard bypass, loop restart, unrelated cleanup, alternate
+destination or new environment change was performed. Await headroom or explicit
+user direction while preserving safe source-side generation.
