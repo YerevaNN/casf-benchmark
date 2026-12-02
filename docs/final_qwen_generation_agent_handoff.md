@@ -18,37 +18,34 @@ down node back into service; the user is arranging administrator activation.
 
 ## Live continuation state
 
-Latest gate: generation has passed jobs **0–41**, with **1,289,123 structures** and
-**797,404,150 terminal attempts**. Jobs **0–41 are fully durable/audited on YSU**:
+Latest gate: generation has passed jobs **0–42**, with **1,309,123 structures** and
+**817,404,150 terminal attempts**. Jobs **0–41 are fully durable/audited on YSU**:
 **1,289,123 structures**, **797,404,150 attempts**, **512 shards**, **256,595,136,451
 bytes**. Jobs 40–41 passed destination coordinate and cumulative coverage audits.
 **Original jobs 39–42 failed before model startup after a compute-node Python-build
-change. Originals 43–65 are held.** Retry **11661_39** is fully durable/audited.
-Retry array **11662_40–42%1**
-is submitted. Jobs 40–41 are fully durable; retry 42 remains in progress.
-Task **11662_42**, numeric allocation **11662**, started at
-**09:29:21 UTC on 2026-12-02** on `b200-8d`. After retry 42 passes and its GPU
-allocations have exited, release held originals 43–65. Never overlap eight-GPU allocations.
+change. Their four retries have now passed generation/source gates.** Jobs 39–41
+are fully durable; job 42's destination audits are running. The existing originals
+**43–65 were released only after retry 42 passed and exited**, without resubmission.
+Task **10615_43**, numeric allocation **11665**, started at
+**10:40:58 UTC on 2026-12-02** on `b200-8d`. The original array remains **%1**;
+never overlap eight-GPU allocations.
 Inspect live state; do not submit the entire campaign again.
 
-**Destination capacity warning:** Weka crossed the 64-GB offload floor at
-approximately **08:23 UTC**, then reported **zero free space by 08:38 UTC**.
-Offload is now guard-deferred, with **zero job-40 receipts** and four retained
-partials (**2,956,838,757 bytes**). All sixteen validated job-40 source shards
-remain retained (**7,645,646,010 bytes**), and native
-buffers remain ample for generation. No overflow destination is approved or used.
-Wait for Weka headroom or explicit user direction; never lower the guard or delete
-unrelated files. See `job-0040-storage_guard_crossing.json` and
-`storage-headroom-question-job40-floor.json` and `job-0040-offload_deferred.json`
-in the YSU run directory. The latter records the last nonzero headroom before the
-filesystem filled. The loop is alive and will resume only when its guard permits.
+**Capacity interruption resolved:** Weka crossed the 64-GB offload floor at
+approximately **08:23 UTC**, then reached zero free space. Source data remained
+retained while the guard deferred transfers. Headroom returned at **09:36 UTC**
+and subsequently exceeded **12,000 GiB**; inspect live shared capacity, not this
+snapshot. Keep every guard enabled; no overflow destination is approved or used,
+and no unrelated cleanup was performed by this operator. Incident evidence is
+`job-0040-storage_guard_crossing.json`, `storage-headroom-question-job40-floor.json`
+and `job-0040-offload_deferred.json` in the YSU run directory.
 
 Small **operator metadata only** is temporarily cached at
-`/tmp/casf-final-generation-ops-poOiMP` because Weka is full. It contains job 41's
+`/tmp/casf-final-generation-ops-poOiMP`, created when Weka was full. It contains job 41's
 `control/job-0041` reports and generation/source gates, plus the current read-only
 monitor script/control. **No generated molecular payload is stored there.**
-Mirror exact metadata to the approved YSU run directory after headroom returns;
-keep this cache until published evidence has been verified. The monitor still
+All cached job-41 reports/gates have been mirrored exactly to the approved YSU
+run directory. Keep this cache while its monitor is active. The monitor still
 measures the approved Weka destination, not the much larger temporary filesystem.
 Job 41's ten control/gate files were mirrored with exact SHA256 equality after
 headroom returned at approximately **09:36 UTC**; the cache remains in place for

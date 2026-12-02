@@ -2499,3 +2499,46 @@ Shared Weka headroom subsequently increased to approximately **10.7 TiB**; its
 cause was not established and no unrelated cleanup was performed by this operator.
 The original approved destination remains in use, all guards remain enabled,
 and no overflow payload storage has been approved or used.
+
+### Job 42 retry passed; original tasks 43–65 released without resubmission
+
+Retry **11662_42**, numeric allocation **11662**, completed **0:0** at
+**10:39:45 UTC on 2026-12-02**, in **1 hour 10 minutes 24 seconds**. All eight
+frozen-config/source/GPU/count checks passed: **20,000 structures**, **20,000,000
+terminal attempts**, **19,854,944 accepted geometries**, **135,561 graph mismatches**
+and **9,495 parse errors**. Minimum free VRAM was **25.9478%**. Seven ranks finished
+first; rank 6 continued progressing normally until completion. No restart, extra
+GPU attempts or retuning was performed. The gate records successful retry
+**11662_42** and failed original **10615_42**. Reports are copied to YSU
+`control/job-0042`; evidence is `job-0042-generation_gate.json`.
+
+A read-only native source watcher validated sealed shards as they appeared, before
+verified offload could reclaim early shards. After all eight reports existed, it
+reconciled those immutable native snapshots against the frozen campaign CSV,
+exact ligand/rank assignment, attempts and worker counts. All **16 shards**,
+**7,744,944,634 bytes**, passed. Source validation timestamps/paths and its explicit
+snapshot mode are retained in `job-0042-source_validation.json`; the source-reclaim
+state is deliberately not asserted from old snapshots. The watcher script is
+archived as `job-0042-eager-source-audit.py`. No generated payload was copied into
+the operator metadata cache. Destination audits are running after the full
+sixteen-shard receipt set completed.
+
+Generation is complete through job 42: **1,309,123 structures**, **817,404,150
+attempts**, **810,657,272 accepted geometries**, **6,746,878 recorded failures**,
+**528 shards** and **264,340,081,085 bytes**. Jobs **0–41 remain fully durable**;
+the remaining **454,806 structures** all have 1,000-attempt budgets.
+
+Only after retry 42's generation/source gates passed and the retry allocations
+exited, a read-only queue precheck confirmed **zero active campaign allocations**
+and exactly **23 held originals**, **10615_43–65**. Those exact tasks were released
+from hold. **No new jobs were submitted.** The original array's **%1** throttle
+remains in force. Evidence is `original-array-release-after-recovery42.json`.
+Original task **10615_43**, numeric allocation **11665**, started at **10:40:58 UTC**
+on `b200-8d`, with the frozen **20,000-structure/20,000,000-attempt** budget.
+
+The source watcher, read-only monitor and corrected eight-stream pull loop continue
+without changes to native source, model, seeds, index or generation budgets.
+Shared Weka headroom is approximately **11.7 TiB**, not reserved capacity. All
+guards remain enabled and no unapproved payload destination or unrelated cleanup
+was used. Historical failed originals 39–42 remain in accounting; their successful
+retries are tracked separately rather than hiding those failures.
