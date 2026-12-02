@@ -2090,3 +2090,31 @@ Source buffers remain ample and shared Weka headroom is approximately **0.48 TiB
 Every disk guard remains enabled; overflow approval is still pending, and no
 alternate destination has been used. No numerical, index or storage-policy change,
 generation retry or duplicate submission was required.
+
+### Twenty-fourth 1,000-attempt-tier job passed
+
+Task **10615_37** completed with exit code **0:0** at **05:24:16 UTC on 2026-12-02**
+in **55 minutes 55 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,882,788 accepted geometries**, **112,391 graph mismatches**, **4,820 parse
+errors** and **one no-span failure**. All eight reports passed frozen configuration,
+source, per-rank count, group-size, no-postprocessing and distinct-GPU checks.
+Minimum free VRAM was **30.0000%** (rounded). Reports are copied to YSU
+`control/job-0037`; evidence is `job-0037-generation_gate.json`.
+
+Native source checksums, exact frozen CSV ligand/rank coverage and worker counts
+passed for all **16 shards**, **7,407,957,257 bytes**. Evidence is
+`job-0037-source_validation.json`. No additional GPU attempts were issued.
+Destination transfer and standard-reader coordinate checks remain pending.
+
+Generation is complete through job 37: **1,209,123 structures**, **717,404,150
+attempts**, **711,297,315 accepted geometries**, **6,106,835 recorded failures**,
+**448 shards** and **226,378,228,262 bytes**. Jobs **0–36 remain fully durable**;
+the remaining **554,806 structures** all have 1,000-attempt budgets.
+
+Task **10615_38** started at **05:24:21 UTC**, numeric allocation **11653**, on
+`b200-8d`, with the same **20,000-structure/20,000,000-attempt** budget. The unchanged
+eight-stream loop is copying sealed job-37 output. Source buffers remain ample;
+shared Weka headroom is approximately **0.45 TiB**, with all guards enabled.
+Overflow approval remains pending and no alternate destination has been used.
+No numerical, index or storage-policy change, generation retry or duplicate
+submission was required.
