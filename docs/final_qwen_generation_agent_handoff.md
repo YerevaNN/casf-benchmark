@@ -18,15 +18,16 @@ down node back into service; the user is arranging administrator activation.
 
 ## Live continuation state
 
-Latest gate: generation has passed jobs **0–38**, with **1,229,123 structures** and
-**737,404,150 terminal attempts**. Jobs **0–38 are fully durable/audited on YSU**:
+Latest gate: generation has passed jobs **0–39**, with **1,249,123 structures** and
+**757,404,150 terminal attempts**. Jobs **0–38 are fully durable/audited on YSU**:
 **1,229,123 structures**, **737,404,150 attempts**, **464 shards**, **233,792,793,000
 bytes**. Job 38 passed standard-reader coordinate and cumulative coverage audits.
 **Original jobs 39–42 failed before model startup after a compute-node Python-build
-change. Originals 43–65 are held.** Retry **11661_39** started at **06:30:29 UTC on
-2026-12-02**, on `b200-8d`, after restoring the qualified interpreter and passing
-full input/environment preflight. Validate this retry, then serialize retries
-40–42 before releasing held originals 43–65. Never overlap eight-GPU allocations.
+change. Originals 43–65 are held.** Retry **11661_39** passed generation and native
+source checks; destination audits remain pending. Retry array **11662_40–42%1**
+is submitted. Task **11662_40**, numeric allocation **11663**, started at
+**07:31:34 UTC on 2026-12-02** on `b200-8d`. After retries 40–42 pass and their GPU
+allocations have exited, release held originals 43–65. Never overlap eight-GPU allocations.
 Inspect live state; do not submit the entire campaign again.
 
 The project Qwen venv now points to the checksummed August-build CPython copy at

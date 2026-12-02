@@ -2239,3 +2239,42 @@ this is below the remaining-payload planning allowance plus the 64-GB safety
 reserve, but transfers remain above their live guard. Overflow approval is still
 pending, no alternate destination has been used, and every disk guard remains
 enabled. Guarded offload may pause while source copies remain retained.
+
+### Job 39 retry passed; serialized recovery jobs 40–42 submitted
+
+Retry **11661_39** completed **0:0** at **07:29:56 UTC on 2026-12-02**, in
+**59 minutes 27 seconds**. All eight frozen-config/source/GPU/count checks passed:
+**20,000 structures**, **20,000,000 terminal attempts**, **19,852,316 accepted
+geometries**, **139,949 graph mismatches**, **7,734 parse errors** and **one no-span
+failure**. Minimum free VRAM was **26.3754%**. Its gate explicitly records the
+successful retry ID and failed original **10615_39**; original failed accounting
+and logs remain preserved. Reports are copied to YSU `control/job-0039`.
+
+The source audit waited for all eight completion reports, then passed native
+checksums, exact frozen CSV ligand/rank coverage and worker counts for all
+**16 shards**, **7,503,911,678 bytes**. Evidence is `job-0039-generation_gate.json`
+and `job-0039-source_validation.json`. No diagnostic/top-up attempts were added.
+The project-local qualified interpreter restored the unchanged cache/config path;
+no numerical, index, seed or budget change was needed. Destination transfer and
+standard-reader coordinate checks remain pending.
+
+Generation is complete through job 39: **1,249,123 structures**, **757,404,150
+attempts**, **750,998,345 accepted geometries**, **6,405,805 recorded failures**,
+**480 shards** and **241,296,704,678 bytes**. Jobs **0–38 remain fully durable**;
+the remaining **514,806 structures** all have 1,000-attempt budgets.
+
+Only after job 39's generation/source gate passed, retries **40–42** were submitted
+as **11662**, with **%1** concurrency and the original production run ID.
+Task **11662_40**, numeric allocation **11663**, started at **07:31:34 UTC** on
+`b200-8d`. **Original tasks 43–65 remain held** until this serialized recovery
+array has passed and released its GPU allocation. Never overlap the original and
+retry arrays' eight-GPU allocations.
+
+The read-only monitor now covers all three arrays and separately records
+historical startup failures and per-job recovery status. Current script:
+`campaign-monitor-20261202-recovery-status.py`; dynamic control:
+`monitor-array-control.json`, both in the YSU run directory. The earlier monitor
+scripts remain as historical artifacts. The original eight-stream/64-GB-floor
+transfer loop remains running without restart. Source buffers remain ample;
+Weka free space is approximately **174 GiB**, so all guards remain enabled.
+Overflow approval is still pending and no alternate destination has been used.
