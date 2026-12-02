@@ -2566,3 +2566,40 @@ corrected transfer loop is caught up with completed generation, all guards remai
 enabled, and shared Weka headroom is approximately **11.7 TiB**. No new jobs,
 unapproved payload destination, unrelated cleanup, further environment change or
 scientific-setting/index/budget change was required.
+
+### Job 43 passed and durably verified; original job 44 started
+
+Original **10615_43** completed at **11:40:09 UTC on 2026-12-02**, after **3,551
+seconds**, with main, batch and worker step all `COMPLETED/0:0`. Its eight distinct
+GPU workers passed the frozen-input/config/count gates: **20,000 structures**,
+**20,000,000 terminal attempts**, **19,915,517 accepted geometries**, **78,996 graph
+mismatches**, **5,486 parse errors** and **one no-span failure**. Minimum free VRAM
+was **29.5506%**. No model-output failures were retried or topped up.
+
+The eager native watcher validated every sealed payload before possible verified
+reclamation and reconciled exact ligand/rank/attempt coverage with all eight
+completion reports: **16 shards**, **7,877,064,851 bytes**. Full receipt coverage
+was reached by approximately **11:43 UTC**. The standard-reader coordinate audit
+and cumulative 0–43 coverage audit passed by **11:49 UTC**: checksums, all
+**20,000,000** attempt joins, offsets and finite float32 values were checked,
+including **637,296,544 coordinate atom rows** for job 43. Source snapshot/reclaim
+semantics remain explicit; no historical pending gate was rewritten as a later
+destination success.
+
+Jobs **0–43 are fully durable/audited**: **1,329,123 structures**, **837,404,150
+attempts**, **830,572,789 accepted geometries**, **6,831,361 recorded failures**,
+**21,702,651,129 coordinate atom rows**, **544 shards** and **272,217,145,936
+bytes**. Evidence is `job-0043-generation_gate.json`,
+`job-0043-source_validation.json`, `job-0043-coordinate_audit.json`,
+`jobs-0000-0043-completion_audit.json` and
+`jobs-0000-0043-production_checkpoint.json`. The remaining **434,806 structures**
+have **434,806,000 scheduled attempts**.
+
+Original **10615_44**, numeric allocation **11666**, started at **11:40:21 UTC**
+on `b200-8d`; all eight workers subsequently reported progress without errors.
+Jobs 45–65 remain queued under the original **%1** throttle. The job-44 eager source
+watcher, read-only monitor and eight-stream/64-GB-floor pull loop remain active.
+The sealed-source backlog reached zero; shared Weka headroom is approximately
+**12.9 TiB**, not reserved. No resubmission, generation-setting change, native
+checkout change, further interpreter change, unapproved storage destination or
+unrelated cleanup was needed. The native checkout remains pinned to `64c7a1e4`.
