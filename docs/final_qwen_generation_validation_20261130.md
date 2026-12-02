@@ -2460,3 +2460,42 @@ The full suite created an empty SQLite placeholder; only that newly created
 zero-byte test artifact was removed. The owned transfer loop was stopped with
 `STOP_PULL` before changing its Python module; GPU generation and read-only
 monitoring continued. Live repair/publication verification remains pending.
+
+### Checksum repair verified live; jobs 40–41 fully durable
+
+The tested transfer fix was committed/pushed as **1fee393bd**. The old owned pull
+loop exited after its stop marker; exactly one replacement was started with the
+same **eight streams**, **64,000,000,000-byte floor**, run ID and Weka destination.
+The native generation checkout remained pinned and no scientific setting changed.
+
+Its first pass repaired and published both withheld job-40 shards in
+**17.106 s**, covering **1,619,945,240 bytes of final shard payload**. That is a
+logical publication count, **not measured network throughput**: most bytes were
+already in the partials. Both formerly zero-filled chunks now match their original
+source SHA256s exactly. Full shard validation and destination receipts passed.
+Evidence is `job-0040-repair_verified.json`. No GPU attempts, coordinate edits,
+minimization or checksum bypass were used. Acknowledged source copies were
+reclaimed; the sealed-source backlog reached **zero by 10:01 UTC**.
+
+Job 40's standard-reader audit passed all **20,000,000** attempt joins, checksums,
+finite float32 coordinates and **617,401,673 coordinate atom rows**. The 0–40
+coverage audit passed: **1,269,123 structures**, **777,404,150 attempts**,
+**770,914,528 accepted geometries**, **6,489,622 failures**,
+**19,825,888,353 coordinate atom rows**, **496 shards** and
+**248,942,350,688 bytes**. Evidence is `job-0040-coordinate_audit.json`,
+`jobs-0000-0040-completion_audit.json` and `jobs-0000-0040-production_checkpoint.json`.
+
+With job 41's previously passed coordinate audit, the refreshed 0–41 coverage
+audit also passed. Jobs **0–41 are fully durable**: **1,289,123 structures**,
+**797,404,150 attempts**, **790,802,328 accepted geometries**, **6,601,822 failures**,
+**20,442,410,153 coordinate atom rows**, **512 shards** and
+**256,595,136,451 bytes**. Evidence is `job-0041-coordinate_audit.json`,
+`jobs-0000-0041-completion_audit.json` and `jobs-0000-0041-production_checkpoint.json`.
+This partial durable gate leaves **474,806,000 scheduled attempts** beyond it.
+
+Task **11662_42** continues without generation errors. Originals 43–65 remain
+held until its generation/source gate passes and the retry allocation exits.
+Shared Weka headroom subsequently increased to approximately **10.7 TiB**; its
+cause was not established and no unrelated cleanup was performed by this operator.
+The original approved destination remains in use, all guards remain enabled,
+and no overflow payload storage has been approved or used.

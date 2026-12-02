@@ -19,13 +19,13 @@ down node back into service; the user is arranging administrator activation.
 ## Live continuation state
 
 Latest gate: generation has passed jobs **0–41**, with **1,289,123 structures** and
-**797,404,150 terminal attempts**. Jobs **0–39 are fully durable/audited on YSU**:
-**1,249,123 structures**, **757,404,150 attempts**, **480 shards**, **241,296,704,678
-bytes**. Job 39's successful retry passed destination coordinate and coverage audits.
+**797,404,150 terminal attempts**. Jobs **0–41 are fully durable/audited on YSU**:
+**1,289,123 structures**, **797,404,150 attempts**, **512 shards**, **256,595,136,451
+bytes**. Jobs 40–41 passed destination coordinate and cumulative coverage audits.
 **Original jobs 39–42 failed before model startup after a compute-node Python-build
 change. Originals 43–65 are held.** Retry **11661_39** is fully durable/audited.
 Retry array **11662_40–42%1**
-is submitted. Jobs 40–41 passed generation/source checks; destination audits are pending.
+is submitted. Jobs 40–41 are fully durable; retry 42 remains in progress.
 Task **11662_42**, numeric allocation **11662**, started at
 **09:29:21 UTC on 2026-12-02** on `b200-8d`. After retry 42 passes and its GPU
 allocations have exited, release held originals 43–65. Never overlap eight-GPU allocations.
@@ -55,10 +55,14 @@ headroom returned at approximately **09:36 UTC**; the cache remains in place for
 monitoring and future capacity interruptions. The original pull loop resumed
 automatically on Weka without a restart or destination/guard change. Headroom
 is shared and not reserved; keep monitoring it.
-Jobs 40–41 retain **32 source shards**, **15,298,431,773 bytes**. Do not confuse
-source validation with completed destination/standard-reader verification. That
-source-retention snapshot preceded resumed transfer; inspect receipts/live source
-inventory for subsequent verified reclaim progress.
+After headroom returned, two full-sized job-40 partials needed a guarded checksum
+retry: one zero-filled chunk per partial was repaired from intact source, without
+new GPU attempts. The tested YSU-only fix is committed as `1fee393bd`; **do not
+pull it into the pinned native generation checkout**. See
+`job-0040-corrupt_partial_diagnosis.json` and `job-0040-repair_verified.json`.
+Jobs 40–41 are now fully verified; the acknowledged sealed-source backlog reached
+zero by **10:01 UTC**. The owned pull loop was restarted once for this tested fix,
+still with eight streams and the 64-GB floor. No partials remain from this incident.
 
 The project Qwen venv now points to the checksummed August-build CPython copy at
 `/mnt/fs2/casf-chembl34/final-generation/interpreter/cpython-3.12.3-e50d468e8b0adfb0/python3.12`.
