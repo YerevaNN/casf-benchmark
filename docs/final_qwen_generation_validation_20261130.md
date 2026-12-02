@@ -1841,3 +1841,34 @@ of approximately **770 GB** is sufficient for this estimate plus the unchanged
 **64 GB free-space floor**, but is shared and not reserved. The overflow question
 remains a contingency; no storage destination, disk guard, index or generation
 parameter was changed, and no additional GPU attempts were made for this audit.
+
+### Twentieth 1,000-attempt-tier job passed; more than half of scheduled attempts
+
+Task **10615_33** completed with exit code **0:0** at **01:19:27 UTC on 2026-12-02**
+in **55 minutes 29 seconds**: **20,000 structures**, **20,000,000 terminal attempts**,
+**19,851,835 accepted geometries**, **140,102 graph mismatches**, **8,062 parse
+errors** and **one no-span output**. All eight reports passed frozen configuration,
+source, per-rank count, group-size, no-postprocessing and distinct-GPU checks.
+Minimum free VRAM was **27.5763%**. Reports are copied to YSU `control/job-0033`;
+evidence is `job-0033-generation_gate.json`.
+
+Its **16 sealed shards**, **7,032,450,605 bytes**, independently passed native
+checksums and exact frozen CSV ligand/rank coverage. Counts reconcile with all
+worker reports; evidence is `job-0033-source_validation.json`. Verified offload
+and standard-reader destination coordinate checks remain pending.
+
+Generation is complete through job 33: **1,129,123 structures**, **637,404,150
+attempts**, **631,837,895 accepted geometries**, **5,566,255 recorded failures**,
+**384 shards** and **197,341,401,321 bytes**. This exceeds half of the frozen
+**1,272,210,150 scheduled attempts**. The remaining **634,806 structures** all have
+1,000-attempt budgets. Jobs **0–32 remain fully durable**; only completed source
+job 33 awaits verified offload and destination audits.
+
+Task **10615_34** started at **01:19:58 UTC** on `b200-8d`, numeric allocation
+**11649**, with the same **20,000-structure/20,000,000-attempt** budget. The existing
+pull loop is copying the four job-33 shards discovered in its first snapshot;
+remaining sealed files will enter its next pass. Source buffers remain ample,
+and Weka has approximately 0.67 TiB free. Current headroom remains sufficient for
+the documented storage estimate and free-space floor. Overflow approval remains
+pending and no alternate destination has been used. No numerical, index or
+storage-policy change, generation retry or duplicate submission was required.
