@@ -2542,3 +2542,27 @@ Shared Weka headroom is approximately **11.7 TiB**, not reserved capacity. All
 guards remain enabled and no unapproved payload destination or unrelated cleanup
 was used. Historical failed originals 39–42 remain in accounting; their successful
 retries are tracked separately rather than hiding those failures.
+
+### Job 42 durably verified; all four startup-failure retries recovered
+
+By approximately **10:43 UTC on 2026-12-02**, all **16 job-42 shards**,
+**7,744,944,634 bytes**, had completed verified offload and acknowledged source
+reclamation. Its standard-reader audit passed checksums, all **20,000,000** attempt
+joins, offsets, finite float32 coordinates and **622,944,432 coordinate atom rows**.
+The 0–42 cumulative coverage audit passed.
+
+Jobs **0–42 are fully durable**: **1,309,123 structures**, **817,404,150 attempts**,
+**810,657,272 accepted geometries**, **6,746,878 recorded failures**,
+**21,065,354,585 coordinate atom rows**, **528 shards** and
+**264,340,081,085 bytes**. Evidence is `job-0042-coordinate_audit.json`,
+`jobs-0000-0042-completion_audit.json` and `jobs-0000-0042-production_checkpoint.json`.
+This partial durable gate leaves **454,806,000 scheduled attempts** beyond it.
+All four failed-startup campaign jobs **39–42** have now completed their successful
+retry and durable gates; the failed original accounting is preserved.
+
+Original task **10615_43** is initializing on the sole eight-GPU allocation.
+The existing original tasks 44–65 remain queued with **%1** concurrency. The
+corrected transfer loop is caught up with completed generation, all guards remain
+enabled, and shared Weka headroom is approximately **11.7 TiB**. No new jobs,
+unapproved payload destination, unrelated cleanup, further environment change or
+scientific-setting/index/budget change was required.
