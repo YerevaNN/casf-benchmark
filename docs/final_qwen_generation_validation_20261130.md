@@ -2934,3 +2934,55 @@ further expansion was authorized by this operator. Native code/environment,
 index, seeds, budgets and scientific settings remain frozen. The source watcher,
 read-only monitor and eight-stream/64-GB-floor pull loop continue, with ample
 native buffers and approximately **12.1 TiB** shared destination headroom.
+
+### Job 53 fully durable; second external throttle change and source retention
+
+Original **10615_53** completed at **22:20:58 UTC on 2026-12-02** in **4,001
+seconds**, main/batch/generation step all `COMPLETED/0:0`. Eight distinct GPU workers
+passed frozen gates: **20,000 structures**, **20,000,000 attempts**, **19,909,412
+accepted geometries**, **82,032 graph mismatches**, **8,556 parse errors**, minimum
+free VRAM **27.4781%**. No inference failure or model-output top-up occurred.
+
+Its eager native watcher reported an incomplete snapshot inventory for
+`shard_j0053_r01_00001`, which had already been receipt-backed and reclaimed. This
+auxiliary audit was **not relabelled as a complete native payload audit**. A separate
+read-only reconciliation checked all **16 native returned receipts and reclaim
+tombstones**, their exact frozen ligand/rank assignment, native/local receipt
+manifest hashes and **8,854,284,591 bytes**. Full destination standard-reader checks
+passed every payload checksum, **20,000,000 attempt joins**, offsets, finite float32
+values and **716,738,832 coordinate atom rows**. Cumulative 0–53 coverage passed by
+**22:34 UTC**. Evidence: `job-0053-generation_gate.json`,
+`job-0053-source_validation.json`, `job-0053-coordinate_audit.json`,
+`jobs-0000-0053-completion_audit.json`, `jobs-0000-0053-production_checkpoint.json`.
+No missing geometry was regenerated to compensate for source reclamation.
+
+Jobs **0–53 are fully durable/audited**: **1,529,123 structures**, **1,037,404,150
+attempts**, **1,029,414,856 accepted geometries**, **7,989,294 recorded failures**,
+**28,443,730,843 coordinate atom rows**, **704 shards**, **355,744,104,785 bytes**.
+**234,806 structures /234,806,000 attempts** remain beyond this checkpoint.
+
+At **22:20:08 UTC**, monitoring detected another overlap: original **10615_54**,
+numeric **11676**, had started on `b200-8c` at **22:19:27 UTC** while 53 still ran.
+`scontrol` again showed **ArrayTaskThrottle=2**, despite the prior restoration to 1;
+the actor is unknown and the GPU-count question remained unanswered. No second
+throttle override was made. After 53 exited at **22:20:58 UTC** (a **91-second**
+53/54 overlap), existing original **10615_55**, numeric **11677**, started on
+`b200-8d` at **22:21:21 UTC**. Both now run eight GPUs each under the externally
+set throttle. This operator made **no new GPU submissions, cancellations, numerical
+changes or self-authorized resource increase**; read-only health checks and data
+auditing continue while the intended GPU total is clarified.
+
+To avoid competing shared-spool cleanup loops, supported source-reclaim stop
+markers for allocations **11676 and 11677** were applied at approximately
+**22:28 UTC**. They stop only background reclamation, not inference or verified
+offload; an in-flight receipt-checked sweep can finish first. Source retention is
+feasible: frozen jobs 54–65 contain **121,423,896,000 bytes** of raw coordinates if
+every attempt succeeds, or **139,637,480,400 bytes** with a **15% planning allowance**
+(not a hard total-payload bound). Native free space was approximately **209 GiB on
+fs1 +424 GiB on fs2**. All disk guards remain enabled; any eventual cleanup must
+have a single owner after per-job reclaimers quiesce. Fresh jobs remove their own
+stop markers on startup, which must be accounted for before further reclamation.
+Native source remains pinned to `64c7a1e4`; no scientific code or configuration was
+changed. Both jobs 54–55 subsequently showed all eight workers progressing without
+errors. The source watchers, observed-fleet monitor and original eight-stream/
+64-GB-floor pull loop remain active, with no transfer backlog at this checkpoint.

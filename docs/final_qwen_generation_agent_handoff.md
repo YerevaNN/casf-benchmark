@@ -18,22 +18,40 @@ down node back into service; the user is arranging administrator activation.
 
 ## Live continuation state
 
-Latest gate: generation has passed jobs **0–52**, with **1,509,123 structures** and
-**1,017,404,150 terminal attempts**. Jobs **0–52 are fully durable/audited on YSU**:
-**1,509,123 structures**, **1,017,404,150 attempts**, **688 shards**, **346,889,820,194
+Latest gate: generation has passed jobs **0–53**, with **1,529,123 structures** and
+**1,037,404,150 terminal attempts**. Jobs **0–53 are fully durable/audited on YSU**:
+**1,529,123 structures**, **1,037,404,150 attempts**, **704 shards**, **355,744,104,785
 bytes**. All four startup-failure retries are now fully durable/audited.
 **Original jobs 39–42 failed before model startup after a compute-node Python-build
 change. Their four retries have now passed every durable gate.** The existing originals
 **43–65 were released only after retry 42 passed and exited**, without resubmission.
-Task **10615_53**, numeric allocation **11675**, started at
-**21:14:17 UTC on 2026-12-02** on `b200-8d`. It is now the only active allocation.
-An unrequested-by-this-operator throttle increase from 1 to 2 caused a temporary
-52/53 overlap from **21:14:17–21:19:43 UTC**. The actor is not established. Future
-starts were restored to **%1**, without cancelling or resubmitting either healthy
-task. A user question about whether 16 GPUs were intended is pending; **do not treat
-the preselected answer as authorization**. Keep the documented eight-GPU total
-until an explicit change is authorized and shared reclamation is serialized.
-See `job-0053-concurrency_change_observation.json`.
+Existing tasks **10615_54 /11676** (`b200-8c`, start **22:19:27 UTC**) and
+**10615_55 /11677** (`b200-8d`, start **22:21:21 UTC**) are running, eight GPUs each.
+The scheduler throttle was changed back to **2 a second time**, after this operator's
+earlier restoration to 1. The actor is not established. **No second override, new
+GPU submission or cancellation was made by this operator.** The user question about
+8 versus 16 GPUs remains unanswered; **do not treat a preselected answer or the
+external scheduler setting as authorization to increase resources yourself**.
+Read-only monitoring and data verification continue for existing campaign jobs.
+Do not repeatedly fight another operator's scheduler changes; clarify intent before
+further scheduler expansion or runtime redesign.
+
+For data safety, existing per-job source-reclaim loops were stopped using supported
+control files `reclaim-stop-11676` and `reclaim-stop-11677` in the native run control
+directory. These do **not** stop inference or transfers. Source copies are retained:
+frozen jobs 54–65 have **121,423,896,000 bytes** as their all-attempts-accepted raw
+coordinate upper bound; a **15% planning allowance** gives **139,637,480,400 bytes**,
+not a hard metadata/failure-token bound. Native free space was approximately
+**209 + 424 GiB** when these controls were applied. Keep all disk guards enabled;
+do not run competing reclaimers. Before a manual receipt-backed sweep, ensure all
+per-job reclaimers have quiesced and no new job is starting. New jobs remove their
+own stop marker on startup, so controls must be applied after startup if this
+temporary retention strategy is still needed. No frozen source/model/index changed.
+
+The earlier temporary 52/53 overlap lasted **21:14:17–21:19:43 UTC** and was followed
+by the first throttle restoration. The second 53/54 overlap lasted
+**22:19:27–22:20:58 UTC**. See `job-0053-concurrency_change_observation.json` and
+the validation timeline; resource preference remains unresolved.
 
 Job 52's main/batch/worker steps and all eight completion reports passed. Two
 receipt-backed cleanup loops overlapped and emitted validation/deletion tracebacks;
@@ -48,7 +66,14 @@ Previous task 52 ran on `b200-8c`; read-only checks inside its existing allocati
 confirmed eight B200s with matching memory/driver, the qualified pinned interpreter
 and unchanged resolved configuration. See `job-0052-node_change_observation.json`.
 Those checks made zero generation attempts or environment changes and did not
-perform a numerical replay qualification. All eight current task-53 workers progress.
+perform a numerical replay qualification.
+Job 53 has since completed. Its eager source watcher missed one already-reclaimed
+shard (`shard_j0053_r01_00001`); this was **not** a generation failure. All 16 native
+returned receipts/reclaim tombstones, exact frozen ligand/rank inventory, and YSU
+receipt hashes were reconciled. Full destination payload/coordinate/coverage audits
+passed. `job-0053-source_validation.json` explicitly records that the eager payload
+audit was incomplete; no pre-reclaim validation result was invented and no attempt
+was repeated. Use destination audits as the authoritative durability proof.
 Inspect live state; do not submit the entire campaign again.
 
 **Capacity interruption resolved:** Weka crossed the 64-GB offload floor at

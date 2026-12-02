@@ -414,6 +414,21 @@ not regenerated merely because a source path vanished during verified reclamatio
 See `job-0052-cleanup_race_observation.json` and
 `job-0053-concurrency_change_observation.json` in the production run directory.
 
+If an external operator repeatedly changes the throttle, clarify the intended
+GPU total rather than repeatedly overwriting their changes or cancelling healthy
+work. Do not infer new resource authorization from a scheduler setting. Existing
+jobs and their data can still be observed and verified without new submissions.
+The launcher's supported `control/RUN_ID/reclaim-stop-SLURM_JOB_ID` file stops
+only its background source-reclaim loop; inference and offload continue. Use the
+actual numeric allocation ID. Startup removes that job's old marker, so apply it
+only after the job has started. An in-flight receipt-checked sweep may finish before
+the loop observes the marker. This is **not** a cross-process lock or permission to
+enable parallel generation. With a verified source-space envelope and guards still
+enabled, retaining source copies can safely defer cleanup until reclaimers are
+quiescent. Run any later receipt-backed sweep as a single owner; never delete
+unreceipted data or bypass checksum validation. Qualify a shared-cleanup serialization
+change before intentionally supporting a parallel campaign.
+
 Wait for the original array to finish, or hold its pending work and wait until no
 original task is running before launching a retry:
 
