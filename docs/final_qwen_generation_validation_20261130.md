@@ -2986,3 +2986,75 @@ Native source remains pinned to `64c7a1e4`; no scientific code or configuration 
 changed. Both jobs 54–55 subsequently showed all eight workers progressing without
 errors. The source watchers, observed-fleet monitor and original eight-stream/
 64-GB-floor pull loop remain active, with no transfer backlog at this checkpoint.
+
+### Jobs 54–55 fully durable; startup cleanup overlap checked without regeneration
+
+Original **10615_54** completed on `b200-8c` at **23:29:27 UTC on 2026-12-02**,
+after **4,200 seconds**. Main, batch and generation step exited `COMPLETED/0:0`.
+Eight distinct GPU workers passed frozen gates: **20,000 structures**, **20,000,000
+attempts**, **19,860,055 accepted geometries**, **128,817 graph mismatches**,
+**11,126 parse errors**, **2 no-span failures**, minimum free VRAM **23.8863%**.
+Eager native validation passed all **16 shards /8,967,980,058 bytes**. Full
+destination checks passed every payload checksum, all attempt/offset joins, finite
+float32 coordinates and **723,251,828 atom rows**; cumulative 0–54 coverage passed.
+Evidence: `job-0054-generation_gate.json`, `job-0054-source_validation.json`,
+`job-0054-coordinate_audit.json`, `jobs-0000-0054-completion_audit.json`,
+`jobs-0000-0054-production_checkpoint.json`.
+
+Original **10615_55** completed on `b200-8d` at **23:31:23 UTC**, after **4,202
+seconds**. Main, batch and generation step exited `COMPLETED/0:0`. Eight distinct
+GPU workers passed frozen gates: **20,000 structures**, **20,000,000 attempts**,
+**19,898,106 accepted geometries**, **91,070 graph mismatches**, **10,823 parse
+errors**, **1 no-span failure**, minimum free VRAM **25.5268%**. Its full destination
+reader audit passed all **16 shards /9,104,598,851 bytes**, every checksum,
+**20,000,000 attempt joins** and **736,229,922 finite float32 coordinate atom rows**.
+Cumulative 0–55 coverage passed by **23:36 UTC**. Evidence:
+`job-0055-generation_gate.json`, `job-0055-source_validation.json`,
+`job-0055-coordinate_audit.json`, `jobs-0000-0055-completion_audit.json`,
+`jobs-0000-0055-production_checkpoint.json`.
+
+The job-55 eager source watcher did not retain a snapshot of
+`shard_j0055_r01_00001`. Unlike the job-53 native state at reconciliation, a direct
+inspection at approximately **23:32 UTC** still found this job-55 native path.
+Thus the snapshot miss alone does **not** establish reclamation or data loss. All
+16 returned receipts, frozen ligand/rank assignments, remaining native payloads
+and reclaim tombstones were reconciled. The source report explicitly preserves
+the incomplete eager audit; destination audits provide the complete durability
+proof. The exact original watcher-miss mechanism was not independently proven.
+
+A demonstrated auxiliary timing gap was corrected: the original watcher took a
+directory snapshot before checking whether all eight completion reports existed.
+A shard sealing between those actions could be omitted. The read-only watcher
+now rescans once after observing all eight reports. A zero-GPU control-flow
+regression reproduced the old miss and passed with the fix. The preserved future
+watcher is `operator-controls/eager-source-audit.py`, SHA256
+`78dfa3234809189ebd281ded3bc9f2e8a26794fdde43e549c1fd84230ac7b992`, with
+`operator-controls/eager-source-audit-rescan-regression.json`. Existing job-56/57
+watchers were not replaced. **No native inference code, model, decoder, scientific
+setting, index or generated geometry changed.**
+
+Existing originals **10615_56 /11678** and **10615_57 /11679** started at
+**23:29:58 UTC** on `b200-8c` and **23:31:53 UTC** on `b200-8d`, respectively.
+Supported stop markers were verified at **23:30:21** and **23:32:59 UTC** after
+their actual generation steps started. The launcher starts its first reclaim sweep
+before a late marker can be applied; an in-flight sweep is not cancelled. Job 57
+reported an unsafe/vanished job-54 source target and a job-55 source checksum read;
+job 56 reported a missing job-55 source chunk. All three destination shards passed
+targeted full-payload validation, receipt/manifest checks, and both named chunks
+matched their manifest SHA256 values. Full job-54/55 audits also passed. **No
+destination data loss was found and no GPU generation was repeated.** Concurrent
+reclamation is consistent with these errors; the exact checksum-read mechanism
+remains unproven. Evidence: `jobs-0056-0057-cleanup_resolution.json`. The monitor
+acknowledges only exact investigated traceback digests, not arbitrary later errors.
+
+Jobs **0–55 are fully durable/audited**: **1,569,123 structures**, **1,077,404,150
+terminal attempts**, **1,069,173,017 accepted geometries**, **8,231,133 retained
+model-output failures**, **29,903,212,593 coordinate atom rows**, **736 shards**,
+**373,816,683,694 bytes**. **194,806 structures /194,806,000 attempts** remain beyond
+this checkpoint. Both jobs 56–57 have all eight workers advancing; 58–65 remain
+queued under the externally observed throttle of 2. The GPU-count question remains
+unanswered. No new submission, cancellation or further throttle change was made by
+this operator. All guards, the native source pin, read-only monitor and the single
+eight-stream/64-GB-floor pull loop remain in place. Three already-receipted sealed
+source copies remained at 23:40 UTC; this is retained physical data, not an offload
+backlog. Shared destination free space remained above **12,000 GiB**.

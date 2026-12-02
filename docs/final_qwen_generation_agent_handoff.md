@@ -18,15 +18,15 @@ down node back into service; the user is arranging administrator activation.
 
 ## Live continuation state
 
-Latest gate: generation has passed jobs **0–53**, with **1,529,123 structures** and
-**1,037,404,150 terminal attempts**. Jobs **0–53 are fully durable/audited on YSU**:
-**1,529,123 structures**, **1,037,404,150 attempts**, **704 shards**, **355,744,104,785
+Latest gate: generation has passed jobs **0–55**, with **1,569,123 structures** and
+**1,077,404,150 terminal attempts**. Jobs **0–55 are fully durable/audited on YSU**:
+**1,569,123 structures**, **1,077,404,150 attempts**, **736 shards**, **373,816,683,694
 bytes**. All four startup-failure retries are now fully durable/audited.
 **Original jobs 39–42 failed before model startup after a compute-node Python-build
 change. Their four retries have now passed every durable gate.** The existing originals
 **43–65 were released only after retry 42 passed and exited**, without resubmission.
-Existing tasks **10615_54 /11676** (`b200-8c`, start **22:19:27 UTC**) and
-**10615_55 /11677** (`b200-8d`, start **22:21:21 UTC**) are running, eight GPUs each.
+Existing tasks **10615_56 /11678** (`b200-8c`, start **23:29:58 UTC**) and
+**10615_57 /11679** (`b200-8d`, start **23:31:53 UTC**) are running, eight GPUs each.
 The scheduler throttle was changed back to **2 a second time**, after this operator's
 earlier restoration to 1. The actor is not established. **No second override, new
 GPU submission or cancellation was made by this operator.** The user question about
@@ -36,14 +36,24 @@ Read-only monitoring and data verification continue for existing campaign jobs.
 Do not repeatedly fight another operator's scheduler changes; clarify intent before
 further scheduler expansion or runtime redesign.
 
-For data safety, existing per-job source-reclaim loops were stopped using supported
-control files `reclaim-stop-11676` and `reclaim-stop-11677` in the native run control
-directory. These do **not** stop inference or transfers. Source copies are retained:
-frozen jobs 54–65 have **121,423,896,000 bytes** as their all-attempts-accepted raw
-coordinate upper bound; a **15% planning allowance** gives **139,637,480,400 bytes**,
-not a hard metadata/failure-token bound. Native free space was approximately
-**209 + 424 GiB** when these controls were applied. Keep all disk guards enabled;
-do not run competing reclaimers. Before a manual receipt-backed sweep, ensure all
+For data safety, supported source-reclaim stop controls were applied to allocations
+**11676–11679** in the native run control directory. These do **not** stop inference
+or transfers and cannot cancel an in-flight sweep. The mandatory startup sweep can
+still overlap another allocation before a marker takes effect. Jobs 56–57 emitted
+cleanup tracebacks naming job-54/55 source paths. Every mentioned destination shard
+and chunk passed targeted checks, and full job-54/55 coordinate/coverage audits
+passed. **No destination data loss was found and no generation was repeated.**
+Evidence: `jobs-0056-0057-cleanup_resolution.json`. The monitor acknowledges only
+exact stable traceback digests; new errors, failed jobs and stalled workers still
+alert. At 23:40 UTC, three already-receipted sealed source copies remained; physical
+retained copies are not transfer backlog.
+
+The archived estimate for full frozen jobs 54–65 is **121,423,896,000 bytes** as
+their all-attempts-accepted raw coordinate upper bound; a **15% planning allowance**
+gives **139,637,480,400 bytes**, not a hard metadata/failure-token bound. Native free
+space was approximately **209 + 424 GiB** when the original controls were applied.
+Keep all disk guards enabled; do not run competing reclaimers. Before a manual
+receipt-backed sweep, ensure all
 per-job reclaimers have quiesced and no new job is starting. New jobs remove their
 own stop marker on startup, so controls must be applied after startup if this
 temporary retention strategy is still needed. No frozen source/model/index changed.
@@ -74,6 +84,18 @@ receipt hashes were reconciled. Full destination payload/coordinate/coverage aud
 passed. `job-0053-source_validation.json` explicitly records that the eager payload
 audit was incomplete; no pre-reclaim validation result was invented and no attempt
 was repeated. Use destination audits as the authoritative durability proof.
+
+Job 55's eager watcher also missed `shard_j0055_r01_00001`, but that source path
+was still present during a subsequent inspection. Do **not** infer source reclamation
+merely from a missing snapshot. Returned receipts, remaining native payloads and
+reclaim tombstones were reconciled for all 16 shards; full destination audits passed.
+The read-only watcher now rescans once after all eight completion reports appear,
+covering shards sealed between its earlier directory snapshot and completion check.
+The exact preserved script and zero-GPU regression proof are in
+`operator-controls/eager-source-audit.py` and
+`operator-controls/eager-source-audit-rescan-regression.json` in the YSU run directory.
+Future watchers use it; already-running job-56/57 watchers were not replaced and may
+still need the honest receipt-backed fallback. Native inference/source remains frozen.
 Inspect live state; do not submit the entire campaign again.
 
 **Capacity interruption resolved:** Weka crossed the 64-GB offload floor at

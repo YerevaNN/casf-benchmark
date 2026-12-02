@@ -429,6 +429,23 @@ quiescent. Run any later receipt-backed sweep as a single owner; never delete
 unreceipted data or bypass checksum validation. Qualify a shared-cleanup serialization
 change before intentionally supporting a parallel campaign.
 
+The startup sweep begins before a late stop marker can be installed. A marker
+therefore cannot guarantee that two initial sweeps never overlap. Jobs 56–57 showed
+this again; full destination audits for the affected job-54/55 data and targeted
+chunk hashes passed without regenerating anything. Preserve and acknowledge only
+the exact investigated traceback blocks, not every error from an allocation. Any
+new traceback, different error, failed state or stalled rank must still alert.
+
+An auxiliary source watcher must rescan after observing all eight completion
+reports: a final shard may seal between a directory snapshot and that observation.
+Missing eager snapshots alone do not establish reclamation or data loss. The
+preserved read-only watcher at `operator-controls/eager-source-audit.py` in the YSU
+run directory now makes that final scan. Its recorded zero-GPU regression reproduced
+the old miss and validated the new control flow. If source was already reclaimed,
+reconcile returned receipts/tombstones and perform the full destination reader
+audit instead of repeating molecular generation. This operator-only change did
+not alter the pinned native checkout, model, seeds, budgets or output geometries.
+
 Wait for the original array to finish, or hold its pending work and wait until no
 original task is running before launching a retry:
 
