@@ -2639,3 +2639,33 @@ loop remain active. Shared destination headroom remains approximately **12.9
 TiB**, not reserved. No recovery, resubmission, native checkout/interpreter change,
 scientific-setting/index/budget change, unapproved payload storage or unrelated
 cleanup was needed.
+
+### Job 45 durably verified; original job 46 started
+
+Original **10615_45** completed at **13:44:42 UTC on 2026-12-02** in **3,741
+seconds**; main, batch and worker step all exited `COMPLETED/0:0`. Eight distinct
+GPU workers passed the frozen generation gates: **20,000 structures**,
+**20,000,000 attempts**, **19,850,279 accepted geometries**, **141,213 graph
+mismatches**, **8,507 parse errors**, **one no-span failure**, minimum free VRAM
+**25.6337%**. The eager source audit validated exact coverage and all **16 shards**,
+**8,016,901,486 bytes**, before possible verified reclamation. All destination
+receipts, standard-reader checksum/finite-float32/offset checks, **20,000,000
+attempt joins**, **645,266,049 coordinate atom rows**, and cumulative 0–45 coverage
+passed by **13:49 UTC**. Source-reclaim snapshot semantics remain explicit.
+
+Jobs **0–45 are fully durable/audited**: **1,369,123 structures**, **877,404,150
+attempts**, **870,298,518 accepted geometries**, **7,105,632 recorded failures**,
+**22,983,931,578 coordinate atom rows**, **576 shards**, **288,118,626,544 bytes**.
+Evidence: `job-0045-generation_gate.json`, `job-0045-source_validation.json`,
+`job-0045-coordinate_audit.json`, `jobs-0000-0045-completion_audit.json`,
+`jobs-0000-0045-production_checkpoint.json`. **394,806 structures /394,806,000
+scheduled attempts** remain beyond this checkpoint.
+
+Original **10615_46**, numeric **11668**, started at **13:45:12 UTC** on `b200-8d`;
+47–65 remain queued under **%1** concurrency. Its eager source watcher, monitor and
+eight-stream/64-GB-floor pull loop are active. The sealed-source backlog is zero;
+shared Weka headroom is approximately **12.8 TiB**, not reserved. A read-only check
+again confirmed clean native checkout `64c7a1e4` and qualified interpreter SHA256
+`e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f`.
+No recovery, resubmission, retuning, extra GPU attempts, scientific/index/budget
+change, unapproved storage or unrelated cleanup was performed.
