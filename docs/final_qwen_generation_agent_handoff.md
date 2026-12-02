@@ -18,16 +18,16 @@ down node back into service; the user is arranging administrator activation.
 
 ## Live continuation state
 
-Latest gate: generation has passed jobs **0–40**, with **1,269,123 structures** and
-**777,404,150 terminal attempts**. Jobs **0–39 are fully durable/audited on YSU**:
+Latest gate: generation has passed jobs **0–41**, with **1,289,123 structures** and
+**797,404,150 terminal attempts**. Jobs **0–39 are fully durable/audited on YSU**:
 **1,249,123 structures**, **757,404,150 attempts**, **480 shards**, **241,296,704,678
 bytes**. Job 39's successful retry passed destination coordinate and coverage audits.
 **Original jobs 39–42 failed before model startup after a compute-node Python-build
 change. Originals 43–65 are held.** Retry **11661_39** is fully durable/audited.
 Retry array **11662_40–42%1**
-is submitted. Job 40 passed generation/source checks; destination audits are pending.
-Task **11662_41**, numeric allocation **11664**, started at
-**08:29:21 UTC on 2026-12-02** on `b200-8d`. After retries 41–42 pass and their GPU
+is submitted. Jobs 40–41 passed generation/source checks; destination audits are pending.
+Task **11662_42**, numeric allocation **11662**, started at
+**09:29:21 UTC on 2026-12-02** on `b200-8d`. After retry 42 passes and its GPU
 allocations have exited, release held originals 43–65. Never overlap eight-GPU allocations.
 Inspect live state; do not submit the entire campaign again.
 
@@ -42,6 +42,23 @@ unrelated files. See `job-0040-storage_guard_crossing.json` and
 `storage-headroom-question-job40-floor.json` and `job-0040-offload_deferred.json`
 in the YSU run directory. The latter records the last nonzero headroom before the
 filesystem filled. The loop is alive and will resume only when its guard permits.
+
+Small **operator metadata only** is temporarily cached at
+`/tmp/casf-final-generation-ops-poOiMP` because Weka is full. It contains job 41's
+`control/job-0041` reports and generation/source gates, plus the current read-only
+monitor script/control. **No generated molecular payload is stored there.**
+Mirror exact metadata to the approved YSU run directory after headroom returns;
+keep this cache until published evidence has been verified. The monitor still
+measures the approved Weka destination, not the much larger temporary filesystem.
+Job 41's ten control/gate files were mirrored with exact SHA256 equality after
+headroom returned at approximately **09:36 UTC**; the cache remains in place for
+monitoring and future capacity interruptions. The original pull loop resumed
+automatically on Weka without a restart or destination/guard change. Headroom
+is shared and not reserved; keep monitoring it.
+Jobs 40–41 retain **32 source shards**, **15,298,431,773 bytes**. Do not confuse
+source validation with completed destination/standard-reader verification. That
+source-retention snapshot preceded resumed transfer; inspect receipts/live source
+inventory for subsequent verified reclaim progress.
 
 The project Qwen venv now points to the checksummed August-build CPython copy at
 `/mnt/fs2/casf-chembl34/final-generation/interpreter/cpython-3.12.3-e50d468e8b0adfb0/python3.12`.

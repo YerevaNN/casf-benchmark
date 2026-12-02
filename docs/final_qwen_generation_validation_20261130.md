@@ -2364,3 +2364,64 @@ remaining unchanged while the destination guard is active are expected, not an
 inference stall. No guard bypass, loop restart, unrelated cleanup, alternate
 destination or new environment change was performed. Await headroom or explicit
 user direction while preserving safe source-side generation.
+
+### Job 41 retry passed; small control metadata cached while Weka remains full
+
+Retry **11662_41** completed **0:0** at **09:29:06 UTC on 2026-12-02**, in
+**59 minutes 45 seconds**. All eight frozen-config/source/GPU/count checks passed:
+**20,000 structures**, **20,000,000 terminal attempts**, **19,887,800 accepted
+geometries**, **104,601 graph mismatches** and **7,599 parse errors**. Minimum free
+VRAM was **28.1675%**. Its gate records successful retry **11662_41** and failed
+original **10615_41**; original failed accounting/logs remain preserved.
+
+The source audit waited for all eight completion reports, then passed native
+checksums, exact frozen CSV ligand/rank coverage and worker counts for all
+**16 shards**, **7,652,785,763 bytes**. No diagnostic/top-up attempts were added.
+Because Weka is full, the small control reports and proof JSONs are cached at
+`/tmp/casf-final-generation-ops-poOiMP/control/job-0041`,
+`/tmp/casf-final-generation-ops-poOiMP/job-0041-generation_gate.json` and
+`/tmp/casf-final-generation-ops-poOiMP/job-0041-source_validation.json`.
+These are operator metadata, **not an alternate generated-payload destination**.
+Mirror their exact bytes to the approved YSU run directory once it has headroom;
+do not delete the cache before verifying that publication. Destination transfer
+and standard-reader audits remain pending for jobs 40–41.
+
+Generation is complete through job 41: **1,289,123 structures**, **797,404,150
+attempts**, **790,802,328 accepted geometries**, **6,601,822 recorded failures**,
+**512 shards** and **256,595,136,451 bytes**. Jobs **0–39 remain fully durable**.
+Jobs **40–41** retain **32 validated source shards**, **15,298,431,773 bytes**;
+the remaining **474,806 structures** all have 1,000-attempt budgets.
+
+Task **11662_42** started at **09:29:21 UTC** on `b200-8d`, numeric allocation
+**11662** (the final array task uses its parent allocation ID). It is initializing
+without errors. After this retry's generation/source gate passes and its GPU
+allocation exits, release held originals **10615_43–65**. Keep one eight-GPU
+allocation globally; destination capacity does not justify duplicating generation.
+
+The read-only monitor now reads its control JSON from the metadata cache, since
+the Weka control file cannot safely be updated while full. Current script and
+control: `campaign-monitor-cached-controls.py` and `monitor-array-control.json`
+under that cache. Its capacity check explicitly still targets **Weka**, not the
+temporary metadata filesystem. The older scripts are retained. The original
+eight-stream/64-GB-floor pull loop was not restarted and remains guard-deferred.
+Weka still reports approximately zero free space; native buffers remain ample.
+Overflow approval is still pending, and no alternate payload destination, guard
+bypass, unrelated cleanup, numerical/index/seed/budget or further environment
+change was performed.
+
+At **09:35:58 UTC**, observed Weka headroom returned above the floor to
+approximately **76.31 GiB**, without cleanup or a destination change by this
+operator. The existing pull loop automatically resumed, and partial trees began
+advancing. This is shared capacity, not a reservation or an established cause of
+the recovery. Overflow approval remains pending.
+
+Job 41's **ten** cached control/gate files were mirrored to the approved YSU run
+directory and their SHA256s checked for exact equality. Evidence is
+`job-0041-metadata_mirror.json`. The monitor script/control were also mirrored;
+the local metadata cache remains in place for monitoring and future interruptions.
+The temporary Git commit failure was caused by the same full Weka filesystem:
+although the worktree files are under `/home`, the shared Git metadata is on Weka.
+Documentation edits were preserved in the worktree and as
+`/tmp/casf-final-generation-ops-poOiMP/pending-documentation-job41.patch` before
+retrying the commit after headroom returned. No generated payload was redirected
+to the metadata cache or any unapproved destination.
