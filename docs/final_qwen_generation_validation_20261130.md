@@ -2309,3 +2309,43 @@ durable independently of its historical failed original. The original eight-stre
 loop is caught up with completed output. Source buffers remain ample; Weka free
 space is approximately **142 GiB**. Every disk guard remains enabled; overflow
 approval is still pending and no alternate destination has been used.
+
+### Job 40 retry passed; destination guard crossed during shared-capacity depletion
+
+Retry **11662_40** completed **0:0** at **08:29:19 UTC on 2026-12-02**, in
+**57 minutes 45 seconds**. All eight frozen-config/source/GPU/count checks passed:
+**20,000 structures**, **20,000,000 terminal attempts**, **19,916,183 accepted
+geometries**, **78,893 graph mismatches**, **4,923 parse errors** and **one no-span
+failure**. Minimum free VRAM was **30.1592%**. Its gate records the successful retry
+and failed original **10615_40**; failed accounting/logs are preserved. Reports are
+copied to YSU `control/job-0040`.
+
+The source audit waited for all eight completion reports, then passed native
+checksums, exact frozen CSV ligand/rank coverage and worker counts for all
+**16 shards**, **7,645,646,010 bytes**. Evidence is `job-0040-generation_gate.json`
+and `job-0040-source_validation.json`. No diagnostic/top-up attempts were added.
+Destination transfer and standard-reader audits remain pending.
+
+Generation is complete through job 40: **1,269,123 structures**, **777,404,150
+attempts**, **770,914,528 accepted geometries**, **6,489,622 recorded failures**,
+**496 shards** and **248,942,350,688 bytes**. Jobs **0–39 remain fully durable**.
+The remaining **494,806 structures** all have 1,000-attempt budgets.
+Task **11662_41**, numeric allocation **11664**, started at **08:29:21 UTC** on
+`b200-8d`; retry 42 follows serially. Originals 43–65 remain held until this
+recovery array completes successfully and releases its GPU allocation.
+
+Weka free space crossed below the **64,000,000,000-byte floor** by
+**08:23:07 UTC** (approximately **58.34 GiB** free), then fell to approximately
+**6 GiB** by **08:31 UTC**, through shared-filesystem activity. No unrelated files
+were removed or node/network/storage settings changed by this operator. The
+unchanged guard blocks new copies below the floor; four copies already in flight
+can continue, with source retained until verified receipts. A full-disk transfer
+failure leaves resumable partials, not a successful publication.
+
+A fresh storage request was sent after the threshold crossing, with Weka free
+**26,126,503,936 bytes** and the separate `/data/mbedrosian` filesystem free
+**348,591,751,168 bytes**. No approval response has arrived, and no alternate
+destination has been used. Evidence is `job-0040-storage_guard_crossing.json` and
+`storage-headroom-question-job40-floor.json`. Source buffers remain ample, so
+generation continues safely while destination delivery is capacity-constrained.
+Keep every guard enabled; do not infer consent from a preselected answer.
