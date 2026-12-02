@@ -2815,3 +2815,45 @@ monitor and eight-stream/64-GB-floor pull loop remain active. The sealed-source
 backlog is zero; shared Weka headroom is approximately **12.4 TiB**, not reserved.
 No recovery, resubmission, native environment change, retuning, scientific/index/
 budget change, unapproved payload storage or unrelated cleanup was performed.
+
+### Job 51 durably verified; original job 52 placed on b200-8c
+
+Original **10615_51** completed at **20:11:20 UTC on 2026-12-02** in **3,899
+seconds**; main, batch and worker step all exited `COMPLETED/0:0`. Eight distinct
+GPU workers passed the frozen generation gates: **20,000 structures**,
+**20,000,000 attempts**, **19,912,529 accepted geometries**, **79,818 graph
+mismatches**, **7,653 parse errors**, minimum free VRAM **27.5578%**. The eager
+source watcher validated exact coverage and all **16 shards**, **8,616,154,291
+bytes**, before possible verified reclamation. Transfers remained progressing
+despite variable throughput; the exact receipt set, standard-reader checksum/
+finite-float32/offset checks, **20,000,000 attempt joins**, **696,938,515 coordinate
+atom rows**, and cumulative 0–51 coverage passed by **20:19 UTC**. Source-reclaim
+snapshot semantics remain explicit; no model-output top-ups occurred.
+
+Jobs **0–51 are fully durable/audited**: **1,489,123 structures**, **997,404,150
+attempts**, **989,643,303 accepted geometries**, **7,760,847 recorded failures**,
+**27,026,813,232 coordinate atom rows**, **672 shards**, **338,202,521,423 bytes**.
+Evidence: `job-0051-generation_gate.json`, `job-0051-source_validation.json`,
+`job-0051-coordinate_audit.json`, `jobs-0000-0051-completion_audit.json`,
+`jobs-0000-0051-production_checkpoint.json`. **274,806 structures /274,806,000
+scheduled attempts** remain beyond this checkpoint.
+
+The scheduler placed original **10615_52**, numeric **11674**, on **`b200-8c`**
+starting **20:11:21 UTC**, under the existing **%1** throttle. The original job has
+no fixed-node request; no node was activated or allocation added by this operator.
+Direct compute-node SSH was denied, so two short read-only Slurm steps inside the
+existing allocation checked GPU metadata and standard-library environment/source/
+config fingerprints. The node has **eight distinct B200s, 183,359 MiB each, driver
+580.178.04**, matching the preceding node's model/memory/driver. Actual compute
+Python is the qualified August build with interpreter SHA256 `e50d468e…bb150f`;
+native source is clean `64c7a1e4`, and resolved config SHA256 remains `139c69ba…fbad3`.
+These checks imported no model, made **zero extra GPU generation attempts**, and
+changed no environment, authentication or scientific setting. They are **not a new
+bitwise numerical-replay qualification**. Evidence is
+`job-0052-node_change_observation.json`; all eight production workers subsequently
+reported generation progress without errors.
+
+Jobs 53–65 remain queued. The job-52 eager source watcher, monitor and
+eight-stream/64-GB-floor pull loop are active. The sealed-source backlog is zero;
+shared Weka headroom is approximately **12.2 TiB**, not reserved. No recovery,
+resubmission, retuning, unapproved storage or unrelated cleanup was required.
