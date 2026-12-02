@@ -1788,3 +1788,32 @@ at approximately **00:26 UTC**. The only eight-stream loop is copying job 32,
 source buffers are ample, and Weka has approximately 0.77 TiB free. Every disk
 guard remains enabled. No numerical, index or storage-policy change, generation
 retry, alternate placement or duplicate submission was required.
+
+### Job 32 durably verified; storage authority remains unchanged
+
+By approximately **01:08 UTC on 2026-12-02**, job 32's **16 shards**,
+**6,932,501,597 bytes**, had completed verified offload and acknowledged source
+reclamation. Its standard reader audit passed checksums, all **20,000,000** attempt
+joins and finite float32 coordinates. Its **555,113,608 coordinate atom rows**
+reconcile with cumulative coverage.
+
+Jobs **0–32** passed the cumulative completion audit: **1,109,123 structures**,
+**617,404,150 attempts**, **611,986,060 accepted geometries**, **5,418,090 recorded
+failures**, **15,113,262,047 coordinate atom rows**, **368 shards** and
+**190,308,950,716 bytes**. Evidence is `job-0032-coordinate_audit.json`,
+`jobs-0000-0032-completion_audit.json` and `jobs-0000-0032-production_checkpoint.json`.
+This partial durable gate leaves **654,806,000 scheduled attempts** beyond it.
+The retained sealed-source backlog reached **zero** by **01:05 UTC**.
+
+At approximately **01:00 UTC**, fresh read-only capacity checks found
+**783,994,650,624 bytes** free on shared Weka and **348,803,563,520 bytes** free
+under owner-writable `/data/mbedrosian` on separate NFS `172.26.30.200:/data`.
+Because primary headroom is falling, the user was asked to arrange reserved/free
+Weka space or explicitly approve this overflow path. No answer has been received;
+the preselected UI option is not consent. **No alternate placement was used.**
+
+Job 33 remains healthy on the only eight-GPU allocation, with source buffers
+ample and approximately 0.70 TiB free on Weka. The existing eight-stream loop is
+caught up with completed output and continues polling. Every disk guard remains
+enabled. No numerical, index or storage-policy change, generation retry, alternate
+placement or duplicate submission was required.
