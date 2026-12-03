@@ -34,10 +34,11 @@ class Native:
     def add_request(self, request): self.accepted = request
     def _update_request_with_output(self, request, ids, is_stale=False):
         request.output_token_ids.extend(ids)
-        request.counter += len(ids)
-        return ids, request.counter >= 3
-    def update_from_output(self, request, ids):
-        tokens, stopped = self._update_request_with_output(request, ids)
+        if not is_stale:
+            request.counter += len(ids)
+        return ids, len(request.output_token_ids) >= 3
+    def update_from_output(self, request, ids, is_stale=False):
+        tokens, stopped = self._update_request_with_output(request, ids, is_stale=is_stale)
         self.kv_cache_manager.cached = 24  # Native publishes cache blocks after the helper.
         if not tokens and not stopped: return {}
         stats = request.take_prefill_stats()
@@ -88,7 +89,6 @@ def test_unsupported_request_features_are_rejected_before_admission(monkeypatch,
     fast = module.FinalOnlyAsyncScheduler(); req = Request()
     setattr(req.sampling_params, field, value)
     with pytest.raises(ValueError, match='cannot defer'): fast.add_request(req)
-    with pytest.raises(RuntimeError, match='stale'): fast._update_request_with_output(Request(), [1], is_stale=True)
 
 
 def test_changed_native_scheduler_source_is_rejected(monkeypatch):
@@ -104,3 +104,27 @@ def test_abort_control_packet_clears_deferred_metadata(monkeypatch):
     monkeypatch.setattr(Native, 'update_from_output', lambda *a, **kw: control)
     assert fast.update_from_output(None) is control
     assert not fast._deferred_events and not fast._deferred_prefill
+
+
+@pytest.mark.parametrize('stale_step', [1, 2])
+def test_preempted_inflight_output_preserves_native_tokens_and_reset_counters(monkeypatch, stale_step):
+    module = load(monkeypatch)
+    monkeypatch.setattr(module, 'verify_source', lambda: None)
+    native, fast = Native(), module.FinalOnlyAsyncScheduler()
+    reference_request, request = Request(), Request()
+    expected = []
+    for step, token in enumerate([11, 12, 13]):
+        stale = step == stale_step
+        reference = native.update_from_output(reference_request, [token], is_stale=stale)[0].outputs[0]
+        expected.extend(reference.new_token_ids)
+        actual = fast.update_from_output(request, [token], is_stale=stale)
+        assert request.output_token_ids == reference_request.output_token_ids
+        assert request.counter == reference_request.counter
+        if step < 2:
+            assert actual == {}
+        else:
+            output = actual[0].outputs[0]
+            assert output.new_token_ids == expected == [11, 12, 13]
+            assert output.finish_reason == 0
+    assert request.counter == 2  # Stale tokens append to history, not reset counters.
+    assert not fast._deferred_events and not fast._deferred_prefill and not fast._prefill_to_collect

@@ -3272,3 +3272,44 @@ Final unrestricted completion and coordinate audits, using the identical frozen
 `provenance/campaign` input mirror and omitting `--jobs`, are still required after
 both remaining jobs finish. A shorter job-65 tail completing first must not be
 mistaken for missing job-64 data or trigger repeated generation.
+
+### Job 65 scheduler-preemption failure; preserved prefix and local fix
+
+Original **10615_65 /10615** failed at **06:14:21 UTC on 2026-12-03**, after
+**4,410 seconds**, exit `15:0`. Its generation step was cancelled after worker
+ranks 3 and 6 raised `EngineDeadError`; both engine traces identify the actual
+cause: `FinalOnlyAsyncScheduler._update_request_with_output` raised
+`Unexpected stale output in the non-resumable pilot`. Job 64 remained healthy.
+
+Inspection of the exact pinned vLLM scheduler shows that ordinary KV-cache
+preemption marks in-flight output stale, even for non-resumable requests. Native
+handling deliberately appends these valid tokens and applies stopping, but does
+not mutate reset computed-token/placeholder counters. Drop-mode stale output is
+already discarded by the native caller before this helper. The custom V22 guard
+incorrectly rejected the remaining supported case. No evidence of an OOM was found.
+
+The job's **8 sealed shards /9,552 molecules /9,552,000 attempts** are verified on
+YSU (**7,159,577,625 bytes**) and are not being repeated. The remaining **5,254
+molecules** lack a durable shard. The last stdout counters total **10,920 buffered
+molecules**, not 10,920 durably saved molecules: ShardWriter accumulates complete
+ligands in RAM between atomic shard seals. Thus at least **1,368 logged buffered
+molecules**, plus any unlogged in-flight work, need recomputation after this actual
+process failure. This is infrastructure recovery, not topping up terminal model
+failures. The original stdout/stderr are preserved under
+`recovery-job0065-20261203/original-logs/`; no original COMPLETE reports existed.
+
+A minimal local fix removes only the stale-output rejection and forwards the flag
+to the unchanged native helper. Two regression cases first failed against the old
+guard and now pass: preemption output on an intermediate step and on a stopping
+step preserve native token history, reset-counter behavior and one final delivery.
+All **79 focused scheduler/final-generation tests pass**; the full suite reports
+**538 passed, 1 skipped and the same 2 pre-existing missing-dashboard-asset/table
+failures**. The test-created empty SQLite file was removed, leaving user data intact.
+
+The native production checkout, original staged V22 files and configuration remain
+unchanged while job 64 runs. GPU qualification and a provenance-recorded recovery
+entrypoint are still pending; no retry or new GPU allocation has been submitted.
+Recovery must skip the existing 9,552 verified molecules, retain exact budgets and
+seeds, and aggregate prior shards with new completion reports rather than applying
+the fresh-run-only gate to resumed work. Wait for job 64 to finish before recovery
+GPU work; do not treat the external throttle as consent to increase concurrency.

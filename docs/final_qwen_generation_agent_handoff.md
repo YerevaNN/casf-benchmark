@@ -25,11 +25,17 @@ bytes**. All four startup-failure retries are now fully durable/audited.
 **Original jobs 39–42 failed before model startup after a compute-node Python-build
 change. Their four retries have now passed every durable gate.** The existing originals
 **43–65 were released only after retry 42 passed and exited**, without resubmission.
-Existing tasks **10615_64 /11686** (`b200-8c`, start **04:45:21 UTC on December 3**)
-and **10615_65 /10615** (`b200-8d`, start **05:00:51 UTC**) are running, eight GPUs each.
-These are the final two logical jobs; no production tasks remain queued. The last
-task's actual numeric allocation ID is **10615**, not an inferred sequential ID.
-Do not resubmit completed or running tasks.
+Existing task **10615_64 /11686** (`b200-8c`, start **04:45:21 UTC on December 3**)
+is running normally on eight GPUs. **10615_65 /10615 failed at 06:14:21 UTC** after
+4,410 allocated seconds: V22's final-only scheduler rejected a supported native
+asynchronous preemption output. This is not an OOM or a terminal model-output failure.
+Its first **8 shards /9,552 molecules /9,552,000 attempts** are verified on YSU and
+must be preserved; **5,254 molecules** remain to be durably generated. Some unsealed
+RAM-buffered results were lost with the failed processes. No retry has yet been
+submitted, and the healthy allocation/native frozen runtime remain untouched.
+The minimal local scheduler fix passes 79 focused tests; GPU recovery qualification
+is still required. Wait for 64 to finish before a recovery GPU allocation, so the
+unanswered concurrency question is not used to expand resource use.
 The scheduler throttle was changed back to **2 a second time**, after this operator's
 earlier restoration to 1. The actor is not established. **No second override, new
 GPU submission or cancellation was made by this operator.** The user question about
@@ -122,7 +128,7 @@ Both final audits must still omit `--jobs` and require the complete campaign.
 Jobs 60–63 passed every native and destination check without new operational
 failures or generation retries. See `jobs-0000-0063-production_checkpoint.json`.
 Exactly **34,806 structures /34,806,000 attempts** remain beyond that durable
-checkpoint, comprising the two currently active jobs. The shorter job-65 tail may
+checkpoint, including job 64 and the partially saved failed job 65. The job-65 tail may
 finish before 64: verify its coordinates independently, but do not build a full
 0–65 checkpoint before 64 is also durable. Keep source reclamation single-owner
 and quiescent for final cleanup; never treat retained source copies as new attempts.

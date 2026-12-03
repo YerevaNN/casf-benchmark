@@ -44,8 +44,9 @@ class FinalOnlyAsyncScheduler(async_scheduler.AsyncScheduler):
         return super().add_request(request)
 
     def _update_request_with_output(self, request, new_token_ids, is_stale=False):
-        if is_stale:
-            raise RuntimeError('Unexpected stale output in the non-resumable pilot')
+        # KV-cache preemption can leave valid in-flight tokens even for a
+        # non-resumable request. Native stale handling appends those tokens but
+        # does not mutate the reset scheduling counters; do not discard them.
         tokens, stopped = super()._update_request_with_output(request, new_token_ids, is_stale=is_stale)
         if stopped:
             # The native helper has already appended and trimmed at stop/length.
