@@ -89,6 +89,16 @@ The retained V22 settings include:
 Each B200 runs an independent complete model and decoder replica. There is no tensor
 parallelism or cross-GPU token/coordinate copy.
 
+The only production runtime exception is the last **5,254 unsaved molecules of job
+65**, after its original allocation failed. The qualified recovery forwards native
+stale asynchronous outputs instead of rejecting them and caps admission at one
+1,000-attempt ligand. It does not change the molecule budget, seeds, model, sampler,
+decoder or saved geometries. `SCHEDULER_RECOVERY.json` records the actual overlay
+and grouping for every resumed rank; the 9,552-molecule prefix stays original V22.
+See the validation timeline and immutable recovery manifest before interpreting
+these shards. Never silently apply this exception to completed jobs or claim all
+shards ran pristine unpatched V22.
+
 V22 measured 1 million attempts in 486.391 seconds on four B200s including metadata
 preparation. Ideal linear scaling of 1,272,210,150 attempts to eight B200s is 85.94
 hours (3.58 days). Queueing, 66 allocation/model startups, rsync, and storage

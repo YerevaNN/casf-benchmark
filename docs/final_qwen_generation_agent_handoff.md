@@ -18,7 +18,39 @@ down node back into service; the user is arranging administrator activation.
 
 ## Live continuation state
 
-Latest gate: generation has passed jobs **0–64**, with **1,749,123 structures** and
+**2026-12-03 final-verification checkpoint:** all **66 logical jobs (0–65)** have
+finished generation and are on YSU. The cumulative destination checkpoint covers
+**1,763,929 structures**, **1,272,210,150 terminal attempts**, **1,260,709,741 accepted
+geometries**, **11,500,409 retained model-output failures**, **896 shards**, and
+**480,641,874,530 payload bytes**. The unrestricted `completion_audit.json` passed
+with `audit_scope: campaign` and every job ID. The unrestricted standard-reader
+`coordinate_audit.json` is still running; **do not substitute the passing selected
+job audits for this final proof or claim completion yet**. No further GPU job is
+needed unless verification finds a real missing/damaged payload that cannot be
+restored from an existing copy.
+
+Recovery **11716_65 /11716** ended at **08:14:13 UTC**, main/batch/steps all
+`COMPLETED/0:0`. It preserved the 9,552-molecule prefix and generated the 5,254
+unsaved tail molecules only. Job 65's full source gate and destination coordinate
+audit passed for **14,806 structures /14,806,000 attempts**. Its one-ligand cap
+applies only to the recovered tail; do not relabel that tail as pristine unpatched
+V22. The source base checkout remains clean `64c7a1e4`.
+
+Next: let the full coordinate audit finish, run the gated
+`provenance/final_dataset_statistics.py` to count zero-accepted molecules and
+per-tier outcomes, reconcile all returned receipts, then perform one quiescent,
+receipt-backed source reclaim. Retained source copies are not transfer backlog.
+Preserve and document all failed allocations and qualification outputs. Slurm
+accounting currently proves **519.482222 allocated B200 GPU-hours across 73 main
+allocations**; child steps are not counted twice and separate prelaunch optimization
+is excluded. Archive the production logs, record final proof hashes and statistics,
+stop only this campaign's owned monitoring/offload loops, and commit/push the final
+report. Until then, keep monitoring the owned verifier and storage. The earlier
+continuation snapshots below are history, not an instruction to resubmit work.
+
+### Earlier continuation snapshots
+
+Generation had passed jobs **0–64**, with **1,749,123 structures** and
 **1,257,404,150 terminal attempts**. Jobs **0–64 are fully durable/audited on YSU**:
 **1,749,123 structures**, **1,257,404,150 attempts**, **880 shards**, **468,974,830,845
 bytes**. All four startup-failure retries are now fully durable/audited.
@@ -43,7 +75,7 @@ allocation retry saw only about 130 MB free. Its four completed reference ligand
 payloads and all logs are archived under `attempt-11705/`, not canonical data.
 Current recovery **11716_65 /11716** started on `b200-8c` at **07:17:41 UTC**.
 Its manifest-controlled **one-ligand group cap** (1,000
-requests, not 2,000) for only the 5,254 unsaved tail molecules. Budgets, per-attempt
+requests, not 2,000) applies only to the 5,254 unsaved tail molecules. Budgets, per-attempt
 seeds, model/sampling settings, decoder and raw geometry handling remain unchanged.
 **87 focused tests pass. GPU qualification has now passed**: 16,000 paired attempts
 have identical tokens/seeds/statuses and 10,933 accepted geometries have identical
@@ -948,11 +980,10 @@ The user will start the main campaign.
 
 ## Phase 5: agent-owned eight-GPU production continuation
 
-Production jobs 0–6 passed generation, verified transfer and scoped coverage;
-job 7 is running in array **10615**.
-All remaining jobs are already submitted.
-Continue monitoring that array, transfers and storage; do not repeat the submission
-below. Check GPU mapping and both shared mounts on each newly used node. Do not use
+All production jobs have now finished; see the latest verification checkpoint above.
+The following launch instructions and original array **10615** are historical
+provenance, not pending work. Do not repeat any submission below. For an actual
+missing-output recovery, check GPU mapping and both shared mounts on each newly used node. Do not use
 a four-GPU node for this eight-rank campaign or repartition the frozen campaign.
 
 Before any recovery submission, verify again:

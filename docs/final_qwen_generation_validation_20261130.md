@@ -1,13 +1,12 @@
 # Qwen final-generation qualification — 2026-11-30
 
-Status: **four_gpu_validation_passed**. Code, model, decoder, runtime and the frozen
-66-job campaign are staged on Firebird. The user subsequently delegated full
-production and recovery to the agent. Eight-GPU job **10576_0** is submitted and was
-last pending administrator activation; jobs 1–65 remain gated on its success. The
-eight-B200 nodes still reported DOWN/not responding at the last check, and the
-durable destination's capacity gap remains unresolved. See the live continuation
-section in the agent handoff before taking action; do not repeat qualification or
-resubmit job 0 merely because this is a new turn.
+Qualification status: **four_gpu_validation_passed**. The user subsequently
+delegated full production and recovery to the agent. By **2026-12-03 08:14:13 UTC**,
+all 66 production jobs had finished, including the qualified job-65 partial resume.
+All data is on YSU; unrestricted coverage has passed and the unrestricted coordinate
+audit is running. The chronological entries below retain earlier pending/failure
+states as history. See the live continuation section in the agent handoff before
+taking action; do not repeat qualification or submit completed work again.
 
 ## Results
 
@@ -3477,3 +3476,48 @@ manifest-controlled one-ligand grouping, recorded per rank. All model-output
 failures remain terminal. There is no background source reclaimer in this launcher.
 Final resumed-job aggregation must include both the old prefix and new shards;
 both unrestricted full-campaign audits remain mandatory before task completion.
+
+### All generation and scoped destination gates complete; full audit running
+
+Recovery **11716_65 /11716** completed at **08:14:13 UTC on 2026-12-03** after
+**3,392 allocated seconds**; its canonical step `.2` ran **07:29:12–08:14:13 UTC**
+(2,701 seconds). Main, batch and all three steps are `COMPLETED/0:0`. The new
+workers' minimum free VRAM was **24.9737537%**. This minimum covers the successful
+recovery workers, not the earlier failed partial job.
+
+Full job-65 aggregation passed for **14,806 structures /14,806,000 attempts**:
+**13,448,710 accepted geometries**, **1,290,080 graph mismatches** and **67,210 parse
+errors**; **16 shards /11,667,043,685 bytes**. The source proof validates both the
+eight preserved-prefix shards and the eight new shards, including recovery
+sidecars. The original fresh-run watcher rejected the prefix/new-report union;
+that was an unsupported audit scope, not another generation failure. Its diagnostic
+is retained in `recovery-job0065-20261203/legacy-fresh-watcher-scope.json`.
+The resume-aware `operator-controls/job0065-resumed-source-audit.py` passed.
+Full selected-job destination checks passed every payload checksum,
+**14,806,000 attempt joins** and **832,751,876 finite float32 atom rows**.
+
+The cumulative **jobs-0000-0065-production_checkpoint.json** passed with:
+
+- **1,763,929 structures /1,272,210,150 canonical terminal attempts**;
+- **1,260,709,741 accepted geometries /11,500,409 retained model-output failures**;
+- **38,379,710,447 coordinate atom rows**;
+- **896 canonical shards /480,641,874,530 payload bytes**.
+
+Both unrestricted full-campaign commands were then actually started, without
+`--jobs`, using the byte-identical `provenance/campaign` mirror.
+`completion_audit.json` passed at **08:23:32 UTC**, with `audit_scope: campaign`
+and all 66 jobs. The unchanged standard-reader coordinate verifier is still
+reading the full dataset; selected gates are not substituted for its final proof.
+Its source SHA256 remains
+`a196453c3b61d816b819bd832ac1a266ffb6edd1e50b6d1a9deafdc2026e3393`.
+
+`provenance/slurm_allocation_accounting.json` reconciles **73 main allocations**:
+**519.482222 B200 GPU-hours**, consisting of **508.215556** for 66 eventual-success
+allocations, **9.8** for the partially successful original job 65, **0.308889** for
+the four pre-model startup failures, **0.442222** for the rejected qualification
+setup, and **0.715556** for the failed native-control memory qualification.
+The partial original produced durable data; its entire 9.8 GPU-hours is not
+classified as wasted. Successful recovery includes both comparison modes.
+Child steps are not counted twice, and separate prelaunch optimization/qualification
+allocations are excluded. Final zero-accepted-molecule statistics and a quiescent
+source reclaim remain gated on both unrestricted proofs.
