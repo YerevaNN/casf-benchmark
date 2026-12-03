@@ -18,15 +18,15 @@ down node back into service; the user is arranging administrator activation.
 
 ## Live continuation state
 
-Latest gate: generation has passed jobs **0–55**, with **1,569,123 structures** and
-**1,077,404,150 terminal attempts**. Jobs **0–55 are fully durable/audited on YSU**:
-**1,569,123 structures**, **1,077,404,150 attempts**, **736 shards**, **373,816,683,694
+Latest gate: generation has passed jobs **0–57**, with **1,609,123 structures** and
+**1,117,404,150 terminal attempts**. Jobs **0–57 are fully durable/audited on YSU**:
+**1,609,123 structures**, **1,117,404,150 attempts**, **768 shards**, **392,609,670,718
 bytes**. All four startup-failure retries are now fully durable/audited.
 **Original jobs 39–42 failed before model startup after a compute-node Python-build
 change. Their four retries have now passed every durable gate.** The existing originals
 **43–65 were released only after retry 42 passed and exited**, without resubmission.
-Existing tasks **10615_56 /11678** (`b200-8c`, start **23:29:58 UTC**) and
-**10615_57 /11679** (`b200-8d`, start **23:31:53 UTC**) are running, eight GPUs each.
+Existing tasks **10615_58 /11680** (`b200-8c`, start **00:41:21 UTC on December 3**)
+and **10615_59 /11681** (`b200-8d`, start **00:45:21 UTC**) are running, eight GPUs each.
 The scheduler throttle was changed back to **2 a second time**, after this operator's
 earlier restoration to 1. The actor is not established. **No second override, new
 GPU submission or cancellation was made by this operator.** The user question about
@@ -37,7 +37,7 @@ Do not repeatedly fight another operator's scheduler changes; clarify intent bef
 further scheduler expansion or runtime redesign.
 
 For data safety, supported source-reclaim stop controls were applied to allocations
-**11676–11679** in the native run control directory. These do **not** stop inference
+**11676–11681** in the native run control directory. These do **not** stop inference
 or transfers and cannot cancel an in-flight sweep. The mandatory startup sweep can
 still overlap another allocation before a marker takes effect. Jobs 56–57 emitted
 cleanup tracebacks naming job-54/55 source paths. Every mentioned destination shard
@@ -46,7 +46,11 @@ passed. **No destination data loss was found and no generation was repeated.**
 Evidence: `jobs-0056-0057-cleanup_resolution.json`. The monitor acknowledges only
 exact stable traceback digests; new errors, failed jobs and stalled workers still
 alert. At 23:40 UTC, three already-receipted sealed source copies remained; physical
-retained copies are not transfer backlog.
+retained copies are not transfer backlog. Job 59 subsequently reported an unsafe/
+vanished job-57 source target during its startup sweep. The target's returned
+receipt and reclaim tombstone matched YSU; full native job-57 snapshots and full
+destination checks passed. See `job-0059-cleanup_resolution.json`. Only its exact
+investigated traceback is acknowledged; this was not an inference failure.
 
 The archived estimate for full frozen jobs 54–65 is **121,423,896,000 bytes** as
 their all-attempts-accepted raw coordinate upper bound; a **15% planning allowance**
@@ -94,8 +98,11 @@ covering shards sealed between its earlier directory snapshot and completion che
 The exact preserved script and zero-GPU regression proof are in
 `operator-controls/eager-source-audit.py` and
 `operator-controls/eager-source-audit-rescan-regression.json` in the YSU run directory.
-Future watchers use it; already-running job-56/57 watchers were not replaced and may
-still need the honest receipt-backed fallback. Native inference/source remains frozen.
+Jobs 58 onward use it. Jobs 56–57 used the original watcher: 57 passed all 16 native
+snapshots, while 56 missed final snapshots `r02_00001` and `r07_00001` and needed
+the honest receipt-backed fallback. Its first read-only reconciliation encountered
+`ESTALE` during cleanup; a subsequent attempt passed, as did the full destination
+audit. No generated attempt was repeated. Native inference/source remains frozen.
 Inspect live state; do not submit the entire campaign again.
 
 **Capacity interruption resolved:** Weka crossed the 64-GB offload floor at
