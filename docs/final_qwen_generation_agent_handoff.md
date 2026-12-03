@@ -16,9 +16,9 @@ The agent may submit/retry this campaign's jobs, transfer output, make minimal t
 fixes, and commit/push regularly. Do not interfere with another Slurm job or bring a
 down node back into service; the user is arranging administrator activation.
 
-## Live continuation state
+## Completed campaign
 
-**2026-12-03 fully verified data checkpoint:** all **66 logical jobs (0–65)** have
+**Complete on 2026-12-03:** all **66 logical jobs (0–65)** have
 finished generation and are on YSU. Both unrestricted full-campaign audits passed,
 including the standard-reader coordinate check at **09:35:00 UTC**. They cover
 **1,763,929 structures**, **1,272,210,150 terminal attempts**, **1,260,709,741 accepted
@@ -37,16 +37,32 @@ audit passed for **14,806 structures /14,806,000 attempts**. Its one-ligand cap
 applies only to the recovered tail; do not relabel that tail as pristine unpatched
 V22. The source base checkout remains clean `64c7a1e4`.
 
-Next: reconcile all returned receipts, then perform one quiescent, receipt-backed
-source reclaim. The owned offload loop has exited cleanly after `STOP_PULL`.
-Retained source copies are not transfer backlog.
-Preserve and document all failed allocations and qualification outputs. Slurm
-accounting currently proves **519.482222 allocated B200 GPU-hours across 73 main
+Operational close-out also passed: all **896 returned receipts and reclaim
+tombstones** match; neither run spool has retained, partial/reclaiming or unexpected
+shard entries or symlinks. The final **40 verified source copies /29,595,810,989
+bytes** were reclaimed after both unrestricted proofs passed. All canonical data
+remains on YSU; weights, environments, caches, logs and control records were
+preserved. The owned offload loop exited cleanly after `STOP_PULL`, and only the
+identity-checked owned monitor was terminated. No other job was stopped.
+
+Slurm accounting proves **519.482222 allocated B200 GPU-hours across 73 main
 allocations**; child steps are not counted twice and separate prelaunch optimization
-is excluded. Archive the production logs, record final proof hashes and statistics,
-stop only this campaign's owned monitoring/offload loops, and commit/push the final
-report. Until then, keep monitoring the cleanup and storage. The earlier
-continuation snapshots below are history, not an instruction to resubmit work.
+is excluded. All 146 production logs are archived and checksum-verified. The
+campaign's actual concurrency history includes a 16-GPU peak; see the final
+validation timeline rather than assuming serial eight-GPU use throughout.
+
+Final data and evidence root:
+
+```text
+/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final
+```
+
+Read its `README.txt`, `final_dataset_statistics.json` and `CAMPAIGN_COMPLETE.json`.
+The completion receipt SHA256 is
+`1c20af1de8c7b0fb7fe5be340437e4638ed38e8535e35106c0fa9c202d7ce209`;
+`provenance/final_evidence_manifest.json` pins 36 core proof files. **No submission,
+generation retry, further top-up or cleanup remains required.** Earlier snapshots
+below are history, not an instruction to resubmit completed work.
 
 ### Earlier continuation snapshots
 

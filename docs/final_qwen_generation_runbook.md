@@ -1,5 +1,16 @@
 # Final ChEMBL 34 Qwen generation runbook
 
+All 66 logical jobs have finished generation and verified transfer. Both
+unrestricted full-campaign audits passed on **2026-12-03**, covering **1,763,929
+structures /1,272,210,150 terminal attempts /1,260,709,741 accepted geometries**.
+The result has **645 zero-accepted structures**, whose complete attempt/failure
+records remain present; no top-ups ran. See the final evidence in the validation
+timeline and the run's `README.txt` before taking action. The commands below retain
+the launch/recovery procedure for reproducibility, not an instruction to regenerate
+this completed dataset. Operational close-out also passed: all 896 native receipts
+and reclaim tombstones match, source duplicates are reclaimed, and the owned loops
+are stopped. The handoff records the closed state and final completion-receipt hash.
+
 ## Frozen scope
 
 This run generates unminimized Qwen/CoordToken conformers for the 1,763,929 structures

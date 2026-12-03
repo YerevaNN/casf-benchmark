@@ -45,8 +45,8 @@ Installs the package editable via `pip install -e ".[dev]"` (see `environment-an
 | [docs/casf_geometric_report_ref_1219_ligands.md](docs/casf_geometric_report_ref_1219_ligands.md) | Snapshot geometric report (ref set) |
 | [docs/generation_pipeline_design.md](docs/generation_pipeline_design.md) | Original SMILES conformer generation design notes |
 | [docs/final_qwen_generation_runbook.md](docs/final_qwen_generation_runbook.md) | Tiered ChEMBL 34 Qwen V22 generation on eight B200s, storage, offload, and recovery |
-| [docs/final_qwen_generation_agent_handoff.md](docs/final_qwen_generation_agent_handoff.md) | Agent execution order: stage, four-B200 V22 replay, short production-path qualification, and launch gate |
-| [docs/final_qwen_generation_validation_20261130.md](docs/final_qwen_generation_validation_20261130.md) | Completed four-B200 validation, exact V22 replay, full-index stereo checks, fixes, and manual eight-GPU launch prerequisites |
+| [docs/final_qwen_generation_agent_handoff.md](docs/final_qwen_generation_agent_handoff.md) | Campaign handoff, frozen resources, recovery provenance, and current completion state |
+| [docs/final_qwen_generation_validation_20261130.md](docs/final_qwen_generation_validation_20261130.md) | Qualification and production evidence: exact V22 replay, full-campaign audits, per-tier outcomes, incidents, and resource accounting |
 
 ## Common commands
 

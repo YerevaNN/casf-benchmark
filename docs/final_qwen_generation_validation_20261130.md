@@ -4,7 +4,8 @@ Qualification status: **four_gpu_validation_passed**. The user subsequently
 delegated full production and recovery to the agent. By **2026-12-03 08:14:13 UTC**,
 all 66 production jobs had finished, including the qualified job-65 partial resume.
 All data is on YSU; both unrestricted full-campaign audits and final statistics have
-passed. Final receipt reconciliation/source cleanup is in progress. The chronological entries below retain earlier pending/failure
+passed. Native receipts, source cleanup and owned-loop shutdown also passed; the
+campaign is complete. The chronological entries below retain earlier pending/failure
 states as history. See the live continuation section in the agent handoff before
 taking action; do not repeat qualification or submit completed work again.
 
@@ -3585,3 +3586,58 @@ receipt/file-inventory reconciliation and source reclamation are still in progre
 no source copy has been deleted by this final cleanup yet. A first read-only native
 reconciliation exceeded its 55-second I/O deadline; the same complete checks are
 being retried with a configurable longer deadline, not reduced validation.
+
+### Operational close-out complete; final receipt published
+
+The longer-deadline read-only source check passed the **same full checks**: all
+**896 native acknowledgements** matched YSU, and the remaining **40 sealed source
+copies** had exactly their expected manifest file inventory, sizes and metadata
+hashes, with no unexpected files or symlinks. Only `verified_at_unix` is excluded
+from the stable receipt digest; full ligand IDs, payload hashes, byte counts and
+paths remain protected.
+
+After the owned pull loop had exited cleanly, one unmodified native `transfer
+reclaim` sweep ran **09:39:55–09:46:48 UTC** from clean pinned **64c7a1e4**. A guard
+also reconfirmed the qualified private interpreter and an empty queue for all
+owned campaign arrays. It revalidated source payloads and reclaimed exactly
+**40 copies /29,595,810,989 bytes**. These copies remain recoverable from the
+verified canonical YSU data. No weight, environment, cache, log, control record or
+YSU payload was deleted.
+
+The final read-only post-reclaim reconciliation passed at **09:47:34 UTC**:
+**896 returned receipts /896 reclaim tombstones**, zero retained source shards,
+zero partial/reclaiming directories, zero unexpected entries and zero symlinks in
+either run spool. Before/after stable-receipt SHA256 is identical:
+`58581f5e65e57f26a96b2e49ed32d60be087b1e58836bde76bfed687fb555ac7`.
+Native free-space snapshots were approximately **200.03 GiB fs1 /423.06 GiB fs2**;
+these are observed shared capacities, not reservations.
+
+Only the identity-checked owned monitor was then sent SIGTERM (expected exit 143).
+The owned pull loop had exited 0; its `STOP_PULL` marker remains intentionally.
+No other Slurm task, process or service was stopped. Historical failed allocations
+remain `FAILED` in accounting; their successful logical-job replacements are
+separately recorded. Nothing was relabeled as an allocation that never failed.
+
+Final evidence is under:
+
+```text
+/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final
+```
+
+`CAMPAIGN_COMPLETE.json` was built only after all mandatory gates passed, at
+**09:48:49 UTC**. Its SHA256 is
+`1c20af1de8c7b0fb7fe5be340437e4638ed38e8535e35106c0fa9c202d7ce209`.
+`provenance/final_evidence_manifest.json` pins **36 core proof files** and has SHA256
+`d853de9b2a4b5a9a905f277430c90c2b7d3363a4a46943135758392e097adde7`.
+Exact frozen input/runtime/tokenizer/log inventories have their own validation
+reports referenced by that registry; canonical payloads are protected by all
+896 shard manifests/receipts and the unrestricted full coordinate audit.
+`provenance/receipts-before-reclaim.json`, `receipts-after-reclaim.json`,
+`source-reclaim.json` and `owned-loop-shutdown.json` retain the close-out proofs.
+
+The run's `README.txt` explains the topology-SDF/float32-Zarr/Parquet join and
+scientific limitations. Accepted geometry remains raw, unminimized and not claimed
+unique or physically validated. The 645 zero-accepted structures remain explicit
+budget-complete records. Qualification outputs and lost in-memory work are separate
+overhead, never additional canonical attempts. No GPU work or further source
+cleanup remains; do not submit the completed campaign again.
