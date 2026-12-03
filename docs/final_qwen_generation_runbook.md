@@ -564,6 +564,17 @@ Evidence: `interpreter-recovery-20261202.json`,
 as pending recovery; it must continue reporting any new retry failure. This
 environment restoration does not itself claim a new bitwise replay.
 
+## Frozen verification inputs
+
+The production run also preserves a portable frozen-input mirror in its YSU
+`provenance/` directory. `input_bundle_validation.json` lists the exact copied
+files, hashes and original locations. It includes the complete Qwen input, all
+campaign files and resolved production config, but not the complete master index.
+Final audits may point `--campaign-root` at the run's `provenance/campaign`; its
+campaign/CSV hashes are identical to the live frozen campaign. This changes only
+the verification input location, not generation or its index. Omit `--jobs` from
+both final full-campaign audit commands.
+
 ## Full-sized corrupt partial transfers
 
 After a full-disk interruption, a partial file can have the expected size but bad

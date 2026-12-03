@@ -18,15 +18,15 @@ down node back into service; the user is arranging administrator activation.
 
 ## Live continuation state
 
-Latest gate: generation has passed jobs **0–57**, with **1,609,123 structures** and
-**1,117,404,150 terminal attempts**. Jobs **0–57 are fully durable/audited on YSU**:
-**1,609,123 structures**, **1,117,404,150 attempts**, **768 shards**, **392,609,670,718
+Latest gate: generation has passed jobs **0–59**, with **1,649,123 structures** and
+**1,157,404,150 terminal attempts**. Jobs **0–59 are fully durable/audited on YSU**:
+**1,649,123 structures**, **1,157,404,150 attempts**, **800 shards**, **412,223,894,393
 bytes**. All four startup-failure retries are now fully durable/audited.
 **Original jobs 39–42 failed before model startup after a compute-node Python-build
 change. Their four retries have now passed every durable gate.** The existing originals
 **43–65 were released only after retry 42 passed and exited**, without resubmission.
-Existing tasks **10615_58 /11680** (`b200-8c`, start **00:41:21 UTC on December 3**)
-and **10615_59 /11681** (`b200-8d`, start **00:45:21 UTC**) are running, eight GPUs each.
+Existing tasks **10615_60 /11682** (`b200-8c`, start **01:56:59 UTC on December 3**)
+and **10615_61 /11683** (`b200-8d`, start **02:02:48 UTC**) are running, eight GPUs each.
 The scheduler throttle was changed back to **2 a second time**, after this operator's
 earlier restoration to 1. The actor is not established. **No second override, new
 GPU submission or cancellation was made by this operator.** The user question about
@@ -37,7 +37,7 @@ Do not repeatedly fight another operator's scheduler changes; clarify intent bef
 further scheduler expansion or runtime redesign.
 
 For data safety, supported source-reclaim stop controls were applied to allocations
-**11676–11681** in the native run control directory. These do **not** stop inference
+**11676–11683** in the native run control directory. These do **not** stop inference
 or transfers and cannot cancel an in-flight sweep. The mandatory startup sweep can
 still overlap another allocation before a marker takes effect. Jobs 56–57 emitted
 cleanup tracebacks naming job-54/55 source paths. Every mentioned destination shard
@@ -102,7 +102,19 @@ Jobs 58 onward use it. Jobs 56–57 used the original watcher: 57 passed all 16 
 snapshots, while 56 missed final snapshots `r02_00001` and `r07_00001` and needed
 the honest receipt-backed fallback. Its first read-only reconciliation encountered
 `ESTALE` during cleanup; a subsequent attempt passed, as did the full destination
-audit. No generated attempt was repeated. Native inference/source remains frozen.
+audit. No generated attempt was repeated. The corrected watchers for both jobs
+58–59 have now passed all 16 native snapshots each. Native inference/source remains
+frozen; a read-only pin check at **02:18 UTC** reconfirmed clean `64c7a1e4`, config
+SHA256 `139c69ba…fbad3` and private interpreter SHA256 `e50d468e…bb150f`.
+
+The YSU run now includes an exact input mirror under `provenance/`: the complete
+Qwen SMILES list plus original README/checksum manifest, all 66 frozen campaign
+CSVs and campaign JSON, and the native resolved production configuration.
+`provenance/input_bundle_validation.json` verifies **71 files /218,731,673 bytes**.
+This is a Qwen-only bundle: the original index manifest also names full-master
+sidecars that are not copied. No input was modified or recompiled. Final full
+audits can use `provenance/campaign` as their campaign root; its SHA256 is unchanged.
+Both final audits must still omit `--jobs` and require the complete campaign.
 Inspect live state; do not submit the entire campaign again.
 
 **Capacity interruption resolved:** Weka crossed the 64-GB offload floor at

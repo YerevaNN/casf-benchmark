@@ -3118,3 +3118,61 @@ checkout, model, index, seeds, budgets and no-postprocessing contract are unchan
 The monitor and single eight-stream/64-GB-floor pull loop continue. Sealed source
 copies that remain after verified offload are retained copies, not transfer backlog;
 all disk guards remain enabled and shared headroom remains ample, not reserved.
+
+### Jobs 58–59 fully durable; frozen input bundle preserved
+
+Original **10615_58** on `b200-8c` completed at **01:56:28 UTC on 2026-12-03** in
+**4,507 seconds**, main/batch/generation step all `COMPLETED/0:0`. Eight distinct GPU
+workers passed frozen gates: **20,000 structures**, **20,000,000 attempts**,
+**19,878,000 accepted geometries**, **109,217 graph mismatches**, **12,783 parse
+errors**, minimum free VRAM **22.6919%**. The corrected final-rescan watcher passed
+all **16 native shards /9,682,773,291 bytes**. Full destination checks passed every
+payload checksum, all **20,000,000 attempt joins**, offsets and **782,943,190 finite
+float32 coordinate atom rows**; cumulative 0–58 coverage passed.
+
+Original **10615_59** on `b200-8d` completed at **02:02:37 UTC** in **4,636 seconds**,
+main/batch/generation step all `COMPLETED/0:0`. Eight distinct GPU workers passed
+frozen gates: **20,000 structures**, **20,000,000 attempts**, **19,875,461 accepted
+geometries**, **110,473 graph mismatches**, **14,066 parse errors**, minimum free
+VRAM **22.3036%**. Its corrected watcher passed all **16 native shards
+/9,931,450,384 bytes**. Full destination checks passed every checksum, all
+**20,000,000 attempt joins**, offsets and **803,134,965 finite float32 coordinate
+atom rows**. Cumulative 0–59 coverage passed by **02:13 UTC**. This does not erase
+the earlier investigated startup-cleanup warning; it confirms all job-59 outputs
+are durable without resampling or changing the inference method.
+
+Evidence is the job-0058/job-0059 generation/source/coordinate reports, their
+cumulative completion audits and `jobs-0000-0058-production_checkpoint.json` /
+`jobs-0000-0059-production_checkpoint.json`. Jobs **0–59 are fully durable/audited**:
+**1,649,123 structures**, **1,157,404,150 terminal attempts**, **1,148,679,788 accepted
+geometries**, **8,724,362 retained model-output failures**, **33,007,728,047 coordinate
+atom rows**, **800 shards**, **412,223,894,393 bytes**. **114,806 structures /
+114,806,000 attempts** remain beyond this checkpoint.
+
+Existing originals **10615_60 /11682** and **10615_61 /11683** started at
+**01:56:59 UTC** on `b200-8c` and **02:02:48 UTC** on `b200-8d`, eight GPUs each.
+Both have all eight workers reporting progress without new errors. Supported
+source-retention controls and corrected source watchers are installed. Jobs 62–65
+remain queued under the externally observed throttle of 2; the GPU-count question
+is still unanswered. No new submission, cancellation, further throttle change,
+scientific adjustment or model-output top-up was made by this operator. By
+**02:07 UTC**, receipt-backed cleanup had drained the canonical sealed-source
+backlog to zero. The single eight-stream/64-GB-floor pull loop and all disk guards
+continue; shared source/destination headroom remains ample, not reserved.
+
+For portable rechecking, the approved YSU run directory now contains exact frozen
+input copies under `provenance/`: the Qwen index and original README/checksum
+manifest, all 66 campaign CSVs and campaign JSON, and native resolved production
+configuration. **71 files /218,731,673 bytes** were checked against original hashes;
+the Qwen SMILES still matches `dad7e67a…4f91e`, the campaign `abdd7f7e…90630`, and
+the production config `139c69ba…fbad3`. The bundle does **not** claim to contain the
+complete master index or every sidecar referenced by its archived full-index
+checksum manifest. See `provenance/input_bundle_validation.json`. No original
+index/campaign file or generated coordinate was changed. Final full audits will
+use the identical `provenance/campaign` mirror, with no `--jobs` restriction.
+
+A read-only native pin check at **02:18 UTC** reconfirmed clean source `64c7a1e4`,
+unchanged production config and the qualified private interpreter SHA256
+`e50d468e…bb150f`, with zero extra GPU attempts. Evidence is
+`provenance/native_pin_after_job0059.json`. No environment or native code repair
+was needed in this interval.
