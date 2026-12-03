@@ -18,23 +18,23 @@ down node back into service; the user is arranging administrator activation.
 
 ## Live continuation state
 
-Latest gate: generation has passed jobs **0–63**, with **1,729,123 structures** and
-**1,237,404,150 terminal attempts**. Jobs **0–63 are fully durable/audited on YSU**:
-**1,729,123 structures**, **1,237,404,150 attempts**, **864 shards**, **455,910,952,238
+Latest gate: generation has passed jobs **0–64**, with **1,749,123 structures** and
+**1,257,404,150 terminal attempts**. Jobs **0–64 are fully durable/audited on YSU**:
+**1,749,123 structures**, **1,257,404,150 attempts**, **880 shards**, **468,974,830,845
 bytes**. All four startup-failure retries are now fully durable/audited.
 **Original jobs 39–42 failed before model startup after a compute-node Python-build
 change. Their four retries have now passed every durable gate.** The existing originals
 **43–65 were released only after retry 42 passed and exited**, without resubmission.
-Existing task **10615_64 /11686** (`b200-8c`, start **04:45:21 UTC on December 3**)
-is running normally on eight GPUs. **10615_65 /10615 failed at 06:14:21 UTC** after
+Existing task **10615_64 /11686** completed and passed every durable gate at
+**06:35:09 UTC on December 3**. **10615_65 /10615 failed at 06:14:21 UTC** after
 4,410 allocated seconds: V22's final-only scheduler rejected a supported native
 asynchronous preemption output. This is not an OOM or a terminal model-output failure.
 Its first **8 shards /9,552 molecules /9,552,000 attempts** are verified on YSU and
 must be preserved; **5,254 molecules** remain to be durably generated. Some unsealed
 RAM-buffered results were lost with the failed processes. No retry has yet been
-submitted, and the healthy allocation/native frozen runtime remain untouched.
-The minimal local scheduler fix and recovery entrypoint pass 83 focused tests; GPU recovery qualification
-is still required. Wait for 64 to finish before a recovery GPU allocation, so the
+submitted, and the native frozen runtime remains untouched.
+The minimal local scheduler fix and recovery entrypoint pass 84 focused tests; GPU recovery qualification
+is still required. Job 64 has finished, so one recovery GPU allocation can now run without
 unanswered concurrency question is not used to expand resource use.
 
 Recovery entrypoints are `scripts/b200_final_generation/preemption_recovery.py`,
@@ -141,8 +141,9 @@ Both final audits must still omit `--jobs` and require the complete campaign.
 
 Jobs 60–63 passed every native and destination check without new operational
 failures or generation retries. See `jobs-0000-0063-production_checkpoint.json`.
-Exactly **34,806 structures /34,806,000 attempts** remain beyond that durable
-checkpoint, including job 64 and the partially saved failed job 65. The job-65 tail may
+Exactly **14,806 structures /14,806,000 attempts** remain beyond the job-64 durable
+checkpoint, all in the partially saved failed job 65. Its 9,552-molecule prefix is
+already saved separately, leaving **5,254 molecules** to durably generate. The job-65 tail may
 finish before 64: verify its coordinates independently, but do not build a full
 0–65 checkpoint before 64 is also durable. Keep source reclamation single-owner
 and quiescent for final cleanup; never treat retained source copies as new attempts.

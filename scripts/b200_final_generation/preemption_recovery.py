@@ -8,6 +8,7 @@ Every recovered rank records the overlay and qualification provenance separately
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib
 import json
 import os
@@ -19,6 +20,14 @@ import time
 from prepare import atomic_json, sha256
 
 
+def receipt_contract_sha256(path: Path) -> str:
+    payload = json.loads(path.read_text())
+    # The pull loop revalidates retained shards and refreshes only this timestamp.
+    # Hash every other field, including payload hashes and the full ID inventory.
+    payload.pop('verified_at_unix')
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
 def checked_manifest(path: Path) -> dict:
     manifest = json.loads(path.read_text())
     if manifest['job_id'] != 65 or manifest['run_id'] != 'chembl34-qwen-v22-v4-final':
@@ -26,6 +35,9 @@ def checked_manifest(path: Path) -> dict:
     for name, digest in manifest['files'].items():
         if sha256(Path(name)) != digest:
             raise ValueError(f'Recovery provenance file changed: {name}')
+    for name, digest in manifest.get('preserved_receipt_contracts', {}).items():
+        if receipt_contract_sha256(Path(name)) != digest:
+            raise ValueError(f'Preserved receipt payload or ligand inventory changed: {name}')
     config = json.loads(Path(manifest['resolved_config']).read_text())
     if config['vllm_multiprocessing_method'] != 'fork':
         raise ValueError('Scheduler overlay requires the qualified fork engine')

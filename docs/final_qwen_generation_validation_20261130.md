@@ -3331,3 +3331,37 @@ hashes and successful completion report are recorded per rank in
 `SCHEDULER_RECOVERY.json`. Thus the original base provenance is preserved without
 claiming recovered shards used an unpatched runtime. The recovery launcher has no
 background source reclaimer. GPU qualification/retry has not yet been submitted.
+
+### Job 64 fully durable; stable receipt contracts for recovery staging
+
+Original **10615_64 /11686** completed at **06:35:09 UTC on 2026-12-03** in
+**6,588 seconds**, main/batch/generation step all `COMPLETED/0:0`. Eight workers
+passed: **20,000 molecules**, **20,000,000 attempts**, **19,411,138 accepted
+geometries**, **546,357 graph mismatches**, **42,504 parse errors**, **1 no-span
+failure**, minimum free VRAM **13.4030%**. All **16 native shards /13,063,878,607
+bytes** passed checksums. Destination checks passed every payload checksum,
+all **20,000,000 attempt joins**, and **1,024,079,524 finite float32 atom rows**.
+Cumulative 0–64 coverage passed by **06:40 UTC**.
+
+Jobs **0–64 are fully durable/audited**: **1,749,123 molecules**,
+**1,257,404,150 terminal attempts**, **1,247,261,031 accepted geometries**,
+**10,143,119 retained model-output failures**, **37,546,958,571 coordinate atom
+rows**, **880 shards**, **468,974,830,845 bytes**. The failed job-65 prefix adds
+9,552 already-saved molecules outside that contiguous checkpoint; only 5,254
+molecules lack durable generation. No original allocation is still generating.
+
+Recovery code, the explicit fixed scheduler module and a manifest were staged in a
+new native `final-generation/recovery/job0065-preemption-20261203/` directory, without
+changing the native base checkout or original staged runtime. Read-only full hashes
+reconfirmed the pinned model, decoder, qualified interpreter and original scheduler.
+The first zero-GPU staging guard correctly rejected a whole-file receipt hash that
+had changed: the pull loop revalidates intentionally retained source shards and
+refreshes `verified_at_unix`. It was not a payload or ligand-inventory change.
+
+The recovery manifest now distinguishes immutable code/config hashes from stable
+receipt contracts. Those contract hashes exclude **only** `verified_at_unix` and
+retain every other field, including full ligand IDs, byte count and payload hashes.
+A regression allows timestamp refreshes but rejects ID/payload changes. **84 focused
+tests pass**; the final full suite reports **543 passed, 1 skipped and the same
+2 pre-existing dashboard asset/table failures**. No GPU qualification/retry has yet
+been submitted; staging is being rechecked under the corrected metadata contract.

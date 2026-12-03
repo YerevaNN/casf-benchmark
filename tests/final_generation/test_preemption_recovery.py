@@ -56,6 +56,23 @@ def test_recovery_refuses_changed_base_config(tmp_path, recovery):
         recovery.checked_manifest(path)
 
 
+def test_receipt_timestamp_refresh_is_allowed_but_payload_changes_are_not(tmp_path, recovery):
+    path, manifest = fixture_manifest(tmp_path, recovery)
+    receipt = tmp_path / 'receipt.json'
+    value = {'verified_at_unix': 1, 'state': 'verified_at_destination',
+             'checksums_sha256': 'payload', 'ligand_ids': ['ch34_a']}
+    receipt.write_text(json.dumps(value))
+    manifest['preserved_receipt_contracts'] = {str(receipt): recovery.receipt_contract_sha256(receipt)}
+    path.write_text(json.dumps(manifest))
+    value['verified_at_unix'] = 2
+    receipt.write_text(json.dumps(value))
+    recovery.checked_manifest(path)
+    value['ligand_ids'] = ['ch34_b']
+    receipt.write_text(json.dumps(value))
+    with pytest.raises(ValueError, match='receipt payload or ligand inventory changed'):
+        recovery.checked_manifest(path)
+
+
 def test_native_fixed_comparison_checks_all_tokens_seeds_and_coordinate_bits(tmp_path, recovery):
     path, manifest = fixture_manifest(tmp_path, recovery)
     fixture_outputs(path, manifest, recovery)
