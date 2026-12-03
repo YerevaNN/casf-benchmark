@@ -25,17 +25,22 @@ bytes**. All four startup-failure retries are now fully durable/audited.
 **Original jobs 39–42 failed before model startup after a compute-node Python-build
 change. Their four retries have now passed every durable gate.** The existing originals
 **43–65 were released only after retry 42 passed and exited**, without resubmission.
-Existing task **10615_64 /11686** completed and passed every durable gate at
-**06:35:09 UTC on December 3**. **10615_65 /10615 failed at 06:14:21 UTC** after
+Existing task **10615_64 /11686** completed at **06:35:09 UTC on December 3**
+and passed every durable gate by **06:40 UTC**. **10615_65 /10615 failed at 06:14:21 UTC** after
 4,410 allocated seconds: V22's final-only scheduler rejected a supported native
 asynchronous preemption output. This is not an OOM or a terminal model-output failure.
 Its first **8 shards /9,552 molecules /9,552,000 attempts** are verified on YSU and
 must be preserved; **5,254 molecules** remain to be durably generated. Some unsealed
-RAM-buffered results were lost with the failed processes. No retry has yet been
-submitted, and the native frozen runtime remains untouched.
-The minimal local scheduler fix and recovery entrypoint pass 84 focused tests; GPU recovery qualification
-is still required. Job 64 has finished, so one recovery GPU allocation can now run without
-unanswered concurrency question is not used to expand resource use.
+RAM-buffered results were lost with the failed processes. Recovery allocation
+**11704_65** ran **06:45:05–06:48:24 UTC**, then failed its qualification harness
+before LLM construction: V22 requires the frozen scheduler import name, not the
+probe implementation's class name. It generated **zero new Qwen attempts** and no
+canonical data. Its code/manifest/logs are archived under `attempt-11704/`.
+The harness now keeps that frozen import name and explicitly binds/records the
+actual native or fixed probe class. **86 focused tests pass**; GPU qualification
+is still required. A new versioned staging directory will preserve the failed
+attempt's files. Job 64 has finished, so recovery uses one eight-GPU allocation
+without increasing campaign concurrency. The original native runtime is untouched.
 
 Recovery entrypoints are `scripts/b200_final_generation/preemption_recovery.py`,
 `preemption_probe.py`, `preemption_recovery_slot.sh` and
@@ -143,9 +148,10 @@ Jobs 60–63 passed every native and destination check without new operational
 failures or generation retries. See `jobs-0000-0063-production_checkpoint.json`.
 Exactly **14,806 structures /14,806,000 attempts** remain beyond the job-64 durable
 checkpoint, all in the partially saved failed job 65. Its 9,552-molecule prefix is
-already saved separately, leaving **5,254 molecules** to durably generate. The job-65 tail may
-finish before 64: verify its coordinates independently, but do not build a full
-0–65 checkpoint before 64 is also durable. Keep source reclamation single-owner
+already saved separately, leaving **5,254 molecules** to durably generate. The
+job-65 recovery gate must aggregate those eight prior shards with new completion
+reports; fresh-run-only gates and report-only shard unions are not valid for this
+resume. Both unrestricted final audits remain mandatory. Keep source reclamation single-owner
 and quiescent for final cleanup; never treat retained source copies as new attempts.
 Inspect live state; do not submit the entire campaign again.
 

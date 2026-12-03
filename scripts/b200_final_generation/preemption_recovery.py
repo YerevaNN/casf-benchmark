@@ -53,6 +53,17 @@ def load_overlay(manifest: dict):
     return module
 
 
+def bind_qualification_scheduler(mode: str) -> str:
+    # V22 validates this import name before constructing LLM. Keep the frozen
+    # setting and bind the qualification implementation explicitly, as resume
+    # does for its fixed overlay. Each mode runs in a fresh fork-based process.
+    probe = importlib.import_module('preemption_probe')
+    selected = probe.NativeProbeScheduler if mode == 'native' else probe.FixedProbeScheduler
+    probe.FinalOnlyAsyncScheduler = selected
+    sys.modules['final_only_scheduler'] = probe
+    return selected.__module__ + '.' + selected.__qualname__
+
+
 def qualify(path: Path, mode: str) -> dict:
     manifest = checked_manifest(path)
     config = json.loads(Path(manifest['resolved_config']).read_text())
@@ -77,8 +88,7 @@ def qualify(path: Path, mode: str) -> dict:
     output = Path(manifest['qualification_root']) / mode / f'rank-{rank:02d}'
     if (output / 'COMPLETE.json').exists():
         raise ValueError('Refusing to repeat completed qualification')
-    config['scheduler_cls'] = 'preemption_probe.' + (
-        'NativeProbeScheduler' if mode == 'native' else 'FixedProbeScheduler')
+    actual_scheduler = bind_qualification_scheduler(mode)
     with during_tokenizer_import(config):
         from transformers import AutoTokenizer
         tokenizer = AutoTokenizer.from_pretrained(config['model_path'], local_files_only=True, padding_side='left')
@@ -107,6 +117,8 @@ def qualify(path: Path, mode: str) -> dict:
     if minimum < config['minimum_free_vram_fraction']:
         raise ValueError('Qualification crossed the free-VRAM floor')
     report = {'state': 'complete', 'mode': mode, 'rank': rank, 'attempts': 2000,
+              'actual_qualification_scheduler': actual_scheduler,
+              'scheduler_name_in_frozen_config': config['scheduler_cls'],
               'manifest_sha256': sha256(path), 'minimum_free_vram_fraction': minimum,
               'ligands': [t.row['topology_id'] for t in tops], 'receipts': receipts,
               'allocation': engine.allocation_info(require_exercised=True),
@@ -130,6 +142,9 @@ def compare(path: Path) -> dict:
     for rank in range(8):
         directories = [root / mode / f'rank-{rank:02d}' for mode in ('native', 'fixed')]
         reports = [json.loads((p / 'COMPLETE.json').read_text()) for p in directories]
+        for report, implementation in zip(reports, ('NativeProbeScheduler', 'FixedProbeScheduler')):
+            if report['actual_qualification_scheduler'] != 'preemption_probe.' + implementation:
+                raise ValueError('Qualification did not use the declared native/fixed implementation')
         expected = [r['topology_id'] for r in manifest['rows_by_rank'][str(rank)]]
         if any(r['state'] != 'complete' or r['attempts'] != 2000 or r['ligands'] != expected
                or r['manifest_sha256'] != sha256(path) for r in reports):

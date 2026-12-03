@@ -1,6 +1,8 @@
 import importlib.util
 import json
 from pathlib import Path
+import sys
+from types import ModuleType
 
 import numpy as np
 import pytest
@@ -45,6 +47,7 @@ def fixture_outputs(path, manifest, module):
                          attempt_index=np.arange(1000), seeds=np.arange(1000)+123)
                 output.with_suffix('.json').write_text(json.dumps({'attempts': 1000, 'sha256': module.sha256(output)}))
             (directory / 'COMPLETE.json').write_text(json.dumps({'state': 'complete', 'attempts': 2000,
+                                                               'actual_qualification_scheduler': 'preemption_probe.' + ('NativeProbeScheduler' if mode == 'native' else 'FixedProbeScheduler'),
                                                                'ligands': ids, 'manifest_sha256': module.sha256(path)}))
 
 
@@ -105,3 +108,15 @@ def test_recovery_does_not_import_overlay_before_exact_gpu_qualification(tmp_pat
     monkeypatch.setattr(recovery, 'load_overlay', lambda *_: pytest.fail('unqualified overlay imported'))
     with pytest.raises(ValueError, match='has not passed GPU qualification'):
         recovery.resume(path, [])
+
+
+@pytest.mark.parametrize('mode,name', [('native', 'NativeProbeScheduler'), ('fixed', 'FixedProbeScheduler')])
+def test_qualification_keeps_v22_import_name_and_binds_declared_class(recovery, monkeypatch, mode, name):
+    probe = ModuleType('preemption_probe')
+    probe.NativeProbeScheduler = type('NativeProbeScheduler', (), {'__module__': 'preemption_probe'})
+    probe.FixedProbeScheduler = type('FixedProbeScheduler', (), {'__module__': 'preemption_probe'})
+    monkeypatch.setitem(sys.modules, 'preemption_probe', probe)
+    monkeypatch.setitem(sys.modules, 'final_only_scheduler', ModuleType('original'))
+    selected = recovery.bind_qualification_scheduler(mode)
+    assert selected == 'preemption_probe.' + name
+    assert sys.modules['final_only_scheduler'].FinalOnlyAsyncScheduler is getattr(probe, name)

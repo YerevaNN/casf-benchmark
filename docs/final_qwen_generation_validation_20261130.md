@@ -3365,3 +3365,29 @@ A regression allows timestamp refreshes but rejects ID/payload changes. **84 foc
 tests pass**; the final full suite reports **543 passed, 1 skipped and the same
 2 pre-existing dashboard asset/table failures**. No GPU qualification/retry has yet
 been submitted; staging is being rechecked under the corrected metadata contract.
+
+### First recovery qualification setup rejected; no new generation
+
+After zero-GPU preflight passed **12 immutable files and 8 stable receipt
+contracts**, a single eight-B200 recovery allocation **11704_65 /11704** started on
+`b200-8c` at **06:45:05 UTC**. It did not overlap job 64. The original partial job-65
+failure remained explicitly tracked, not reclassified as a startup failure.
+
+The native qualification phase failed at **06:48:24 UTC**, after **199 seconds**,
+before `LLM(...)` construction. `models.VLLM` explicitly requires the frozen import
+name `final_only_scheduler.FinalOnlyAsyncScheduler` for backend-final-only mode;
+the qualification harness had instead supplied its probe class's qualified name.
+Thus there were **zero new Qwen attempts**, no COMPLETE reports or qualification
+NPZ outputs, and no canonical data changes. The allocated **0.442222 GPU-hours**
+are setup overhead. Its exact native staging tree and logs are preserved under
+YSU `recovery-job0065-20261203/attempt-11704/`.
+
+The harness now preserves the original config/import name and binds the concrete
+native or fixed probe implementation in each fresh qualification process, recording
+that actual class in the completion report. Production's explicit fixed overlay
+remains separate. Binding tests cover both modes; **86 focused tests pass**, and
+the full suite reports **545 passed, 1 skipped and the same 2 pre-existing dashboard
+failures**. No frozen model, index, config, original staged source or native base
+checkout was changed. The next attempt must use a new versioned staging directory
+and pass a CPU evaluation of the actual installed constructor guard before GPU
+submission. Prior attempt files must not be overwritten.
