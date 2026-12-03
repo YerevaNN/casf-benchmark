@@ -3,8 +3,8 @@
 Qualification status: **four_gpu_validation_passed**. The user subsequently
 delegated full production and recovery to the agent. By **2026-12-03 08:14:13 UTC**,
 all 66 production jobs had finished, including the qualified job-65 partial resume.
-All data is on YSU; unrestricted coverage has passed and the unrestricted coordinate
-audit is running. The chronological entries below retain earlier pending/failure
+All data is on YSU; both unrestricted full-campaign audits and final statistics have
+passed. Final receipt reconciliation/source cleanup is in progress. The chronological entries below retain earlier pending/failure
 states as history. See the live continuation section in the agent handoff before
 taking action; do not repeat qualification or submit completed work again.
 
@@ -3521,3 +3521,67 @@ classified as wasted. Successful recovery includes both comparison modes.
 Child steps are not counted twice, and separate prelaunch optimization/qualification
 allocations are excluded. Final zero-accepted-molecule statistics and a quiescent
 source reclaim remain gated on both unrestricted proofs.
+
+### Both unrestricted audits and final outcome statistics passed
+
+The unchanged standard-reader coordinate audit completed successfully at
+**2026-12-03 09:35:00 UTC**, using Zarr **3.2.1**. Both commands ran without
+`--jobs`; both proofs cover all **66 jobs /1,763,929 structures /1,272,210,150
+terminal attempts /896 shards**. Every payload checksum passed, all attempt and
+ensemble coordinate joins/ranges/null masks agreed, and all **38,379,710,447 atom
+rows** were finite float32. The verifier source hash remained
+`a196453c3b61d816b819bd832ac1a266ffb6edd1e50b6d1a9deafdc2026e3393` throughout.
+
+Final proof SHA256 values:
+
+- `completion_audit.json`: `92c04d65bc72c54f568014fae46109eadfba87b46576c481cc1f3f77802f45a2`;
+- `coordinate_audit.json`: `fffa4fc8d4e04f8226d2e052a70cef91e5012ce597d2638cfb5736b6d9702a89`.
+
+The gated read-only `provenance/final_dataset_statistics.py` passed at
+**09:35:53 UTC**. It reconciled all ensemble rows, 528 winning rank reports, the
+saved job-65 prefix plus new shards exactly once, and all failure categories read
+from `failures.parquet` against the generation reports. See
+`final_dataset_statistics.json` in the YSU run directory.
+
+| Strict rotors | Attempts/structure | Structures | Accepted geometries | Terminal failures | Structures with zero accepted geometry |
+|---:|---:|---:|---:|---:|---:|
+| 0–2 | 10 | 243,885 | 2,416,491 | 22,359 | 305 |
+| 3 | 100 | 218,893 | 21,739,326 | 149,974 | 88 |
+| 4 | 800 | 266,345 | 211,554,269 | 1,521,731 | 43 |
+| 5+ | 1,000 | 1,034,806 | 1,024,999,655 | 9,806,345 | 209 |
+| **Total** | — | **1,763,929** | **1,260,709,741** | **11,500,409** | **645** |
+
+**1,763,284 structures** have at least one accepted geometry. The 645 zero-accepted
+structures retain their topology and every terminal attempt/failure; none was
+removed or topped up. Failure reasons total **10,866,597 graph mismatches**,
+**633,738 parse errors**, and **74 no-span failures**. Parser/graph/finite-coordinate
+acceptance is **99.0960291%**, not a uniqueness, physical-quality, energy or
+experimentally confirmed stereo claim. All accepted coordinates remain unminimized.
+
+Canonical shard payload is **480,641,874,530 bytes** (480.64 GB /447.63 GiB),
+excluding input mirrors, receipts and operational evidence. Its coordinate rows
+represent **460,556,525,364 raw float32 coordinate bytes** before chunk padding.
+`provenance/slurm_resource_timeline.json` integrates the 73 allocations without
+double-counting steps: generation spanned **57.988889 hours**, with **519.482222
+allocated B200 GPU-hours** and a **16-GPU peak**. Each allocation used eight GPUs;
+the existing array's externally increased concurrency produced **28,597 seconds
+(7.943611 hours)** with two active allocations. Do not describe this as a serial
+eight-GPU campaign for its entire duration. The operator did not infer permission
+for resource expansion from that external setting; the job-65 recovery allocations
+were sequential eight-GPU jobs after job 64 ended.
+
+Exact archives passed native SHA256 comparisons: **146 production logs /225,503,480
+bytes**, **35 frozen V22 runtime files /279,139 bytes**, **9 FSQ/CoordToken source
+files /93,322 bytes**, and **13 tokenizer/model metadata files /19,657,460 bytes**.
+Model/decoder weight payloads were not copied into these small metadata archives;
+their native paths and full hashes remain pinned. The final test rerun passed all
+**87 relevant tests**; the full suite had **546 passed, 1 skipped and the same
+2 unrelated pre-existing missing dashboard-asset/table failures**. The test-created
+zero-byte dashboard SQLite was removed; no user database or canonical dataset
+payload was changed.
+
+The owned offload loop exited cleanly after both audits passed. Final native
+receipt/file-inventory reconciliation and source reclamation are still in progress;
+no source copy has been deleted by this final cleanup yet. A first read-only native
+reconciliation exceeded its 55-second I/O deadline; the same complete checks are
+being retried with a configurable longer deadline, not reduced validation.

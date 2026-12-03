@@ -18,16 +18,17 @@ down node back into service; the user is arranging administrator activation.
 
 ## Live continuation state
 
-**2026-12-03 final-verification checkpoint:** all **66 logical jobs (0–65)** have
-finished generation and are on YSU. The cumulative destination checkpoint covers
+**2026-12-03 fully verified data checkpoint:** all **66 logical jobs (0–65)** have
+finished generation and are on YSU. Both unrestricted full-campaign audits passed,
+including the standard-reader coordinate check at **09:35:00 UTC**. They cover
 **1,763,929 structures**, **1,272,210,150 terminal attempts**, **1,260,709,741 accepted
 geometries**, **11,500,409 retained model-output failures**, **896 shards**, and
-**480,641,874,530 payload bytes**. The unrestricted `completion_audit.json` passed
-with `audit_scope: campaign` and every job ID. The unrestricted standard-reader
-`coordinate_audit.json` is still running; **do not substitute the passing selected
-job audits for this final proof or claim completion yet**. No further GPU job is
-needed unless verification finds a real missing/damaged payload that cannot be
-restored from an existing copy.
+**480,641,874,530 payload bytes**. Every payload checksum and all attempt/coordinate
+joins passed; all coordinates are finite float32. Both proofs have campaign scope
+and all 66 job IDs, not a selected-job substitute. Final statistics passed:
+**1,763,284 structures have an accepted geometry; 645 have none** after their full
+attempt budgets. Their topologies and failures remain recorded, with no top-ups.
+No further GPU job is needed.
 
 Recovery **11716_65 /11716** ended at **08:14:13 UTC**, main/batch/steps all
 `COMPLETED/0:0`. It preserved the 9,552-molecule prefix and generated the 5,254
@@ -36,16 +37,15 @@ audit passed for **14,806 structures /14,806,000 attempts**. Its one-ligand cap
 applies only to the recovered tail; do not relabel that tail as pristine unpatched
 V22. The source base checkout remains clean `64c7a1e4`.
 
-Next: let the full coordinate audit finish, run the gated
-`provenance/final_dataset_statistics.py` to count zero-accepted molecules and
-per-tier outcomes, reconcile all returned receipts, then perform one quiescent,
-receipt-backed source reclaim. Retained source copies are not transfer backlog.
+Next: reconcile all returned receipts, then perform one quiescent, receipt-backed
+source reclaim. The owned offload loop has exited cleanly after `STOP_PULL`.
+Retained source copies are not transfer backlog.
 Preserve and document all failed allocations and qualification outputs. Slurm
 accounting currently proves **519.482222 allocated B200 GPU-hours across 73 main
 allocations**; child steps are not counted twice and separate prelaunch optimization
 is excluded. Archive the production logs, record final proof hashes and statistics,
 stop only this campaign's owned monitoring/offload loops, and commit/push the final
-report. Until then, keep monitoring the owned verifier and storage. The earlier
+report. Until then, keep monitoring the cleanup and storage. The earlier
 continuation snapshots below are history, not an instruction to resubmit work.
 
 ### Earlier continuation snapshots
