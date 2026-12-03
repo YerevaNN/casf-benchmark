@@ -1,0 +1,90 @@
+import importlib.util
+import json
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+
+@pytest.fixture
+def recovery(monkeypatch):
+    directory = Path(__file__).resolve().parents[2] / 'scripts/b200_final_generation'
+    monkeypatch.syspath_prepend(str(directory))
+    spec = importlib.util.spec_from_file_location('preemption_recovery_test', directory / 'preemption_recovery.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def fixture_manifest(tmp_path, module):
+    config = tmp_path / 'config.json'
+    config.write_text(json.dumps({'vllm_multiprocessing_method': 'fork'}))
+    path = tmp_path / 'manifest.json'
+    data = {'job_id': 65, 'run_id': 'chembl34-qwen-v22-v4-final',
+            'resolved_config': str(config), 'files': {str(config): module.sha256(config)},
+            'qualification_root': str(tmp_path / 'qualification'),
+            'rows_by_rank': {str(n): [{'topology_id': f'ch34_{n}_{i}'} for i in range(2)] for n in range(8)}}
+    path.write_text(json.dumps(data))
+    return path, data
+
+
+def fixture_outputs(path, manifest, module):
+    logs = Path(manifest['qualification_root']) / 'logs'
+    logs.mkdir(parents=True)
+    for mode, name in (('native', 'NativeProbeScheduler'), ('fixed', 'FixedProbeScheduler')):
+        (logs / (mode + '-test-0.out')).write_text(json.dumps({'preemption_probe_stale_output_seen': True, 'scheduler': name}))
+    for mode in ('native', 'fixed'):
+        for rank in range(8):
+            directory = Path(manifest['qualification_root']) / mode / f'rank-{rank:02d}'
+            directory.mkdir(parents=True)
+            ids = [r['topology_id'] for r in manifest['rows_by_rank'][str(rank)]]
+            for ligand in ids:
+                output = directory / (ligand + '.npz')
+                np.savez(output, ids=np.arange(3000, dtype=np.int32), offsets=np.arange(1001)*3,
+                         status=np.full(1000, 'ok'), coordinates=np.zeros((1000, 1, 3), np.float32),
+                         attempt_index=np.arange(1000), seeds=np.arange(1000)+123)
+                output.with_suffix('.json').write_text(json.dumps({'attempts': 1000, 'sha256': module.sha256(output)}))
+            (directory / 'COMPLETE.json').write_text(json.dumps({'state': 'complete', 'attempts': 2000,
+                                                               'ligands': ids, 'manifest_sha256': module.sha256(path)}))
+
+
+def test_recovery_refuses_changed_base_config(tmp_path, recovery):
+    path, manifest = fixture_manifest(tmp_path, recovery)
+    recovery.checked_manifest(path)
+    Path(manifest['resolved_config']).write_text('{}')
+    with pytest.raises(ValueError, match='provenance file changed'):
+        recovery.checked_manifest(path)
+
+
+def test_native_fixed_comparison_checks_all_tokens_seeds_and_coordinate_bits(tmp_path, recovery):
+    path, manifest = fixture_manifest(tmp_path, recovery)
+    fixture_outputs(path, manifest, recovery)
+    report = recovery.compare(path)
+    assert report['paired_attempts'] == report['bitwise_equal_accepted_geometries'] == 16000
+    assert report['additional_qualification_attempts'] == 32000
+    output = Path(manifest['qualification_root']) / 'fixed/rank-00/ch34_0_0.npz'
+    with np.load(output) as data:
+        changed = {key: data[key].copy() for key in data.files}
+    changed['seeds'][0] += 1
+    np.savez(output, **changed)
+    output.with_suffix('.json').write_text(json.dumps({'attempts': 1000, 'sha256': recovery.sha256(output)}))
+    with pytest.raises(ValueError, match='seeds mismatch'):
+        recovery.compare(path)
+
+
+def test_qualification_requires_actual_stale_output_coverage(tmp_path, recovery):
+    path, manifest = fixture_manifest(tmp_path, recovery)
+    fixture_outputs(path, manifest, recovery)
+    (Path(manifest['qualification_root']) / 'logs/fixed-test-0.out').write_text('no preemption')
+    with pytest.raises(ValueError, match='must exercise'):
+        recovery.compare(path)
+
+
+def test_recovery_does_not_import_overlay_before_exact_gpu_qualification(tmp_path, recovery, monkeypatch):
+    path, manifest = fixture_manifest(tmp_path, recovery)
+    directory = Path(manifest['qualification_root'])
+    directory.mkdir()
+    (directory / 'COMPARISON.json').write_text(json.dumps({'state': 'passed', 'manifest_sha256': 'wrong'}))
+    monkeypatch.setattr(recovery, 'load_overlay', lambda *_: pytest.fail('unqualified overlay imported'))
+    with pytest.raises(ValueError, match='has not passed GPU qualification'):
+        recovery.resume(path, [])

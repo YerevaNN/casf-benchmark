@@ -33,9 +33,23 @@ Its first **8 shards /9,552 molecules /9,552,000 attempts** are verified on YSU 
 must be preserved; **5,254 molecules** remain to be durably generated. Some unsealed
 RAM-buffered results were lost with the failed processes. No retry has yet been
 submitted, and the healthy allocation/native frozen runtime remain untouched.
-The minimal local scheduler fix passes 79 focused tests; GPU recovery qualification
+The minimal local scheduler fix and recovery entrypoint pass 83 focused tests; GPU recovery qualification
 is still required. Wait for 64 to finish before a recovery GPU allocation, so the
 unanswered concurrency question is not used to expand resource use.
+
+Recovery entrypoints are `scripts/b200_final_generation/preemption_recovery.py`,
+`preemption_probe.py`, `preemption_recovery_slot.sh` and
+`preemption_recovery_8xb200.sbatch`. An immutable recovery manifest must checksum
+the overlay and entrypoints, original base worker, deployment, resolved config and
+stage manifest. The eight-GPU allocation first compares native and fixed schedulers
+on 16 difficult ligands, 1,000 attempts each per mode (**32,000 extra qualification
+attempts**, never canonical data). Both modes must actually observe stale output;
+every token, seed, status and accepted coordinate bit must match. Only then may the
+same allocation resume job 65, using the original worker's receipt-based skipping.
+Every recovered rank writes a `SCHEDULER_RECOVERY.json` sidecar: base V22 files and
+config remain unchanged, but recovered shards explicitly have this compatibility
+overlay. Do not claim their runtime is pristine unpatched V22. No competing source
+reclaimer runs in this recovery launcher.
 The scheduler throttle was changed back to **2 a second time**, after this operator's
 earlier restoration to 1. The actor is not established. **No second override, new
 GPU submission or cancellation was made by this operator.** The user question about

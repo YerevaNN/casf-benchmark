@@ -3313,3 +3313,21 @@ Recovery must skip the existing 9,552 verified molecules, retain exact budgets a
 seeds, and aggregate prior shards with new completion reports rather than applying
 the fresh-run-only gate to resumed work. Wait for job 64 to finish before recovery
 GPU work; do not treat the external throttle as consent to increase concurrency.
+
+The recovery entrypoint and its guards now pass **83 focused tests**. The final
+full-suite check reports **542 passed, 1 skipped and the same 2 existing dashboard
+asset/table failures**. The recovery allocation will first compare 16 selected
+heavy/failure-neighborhood ligands, 1,000 attempts each, between the native async
+scheduler and the fixed final-only scheduler. This is **32,000 additional
+qualification attempts**, kept outside the canonical dataset. Both scheduler paths
+must actually encounter stale preemption output and match all tokens, seeds,
+statuses and accepted coordinate bits before production can resume.
+
+The implementation leaves the original staged V22 files and their manifest, the
+original production worker, deployment and resolved config unchanged. A separate
+checksummed module is loaded only in each recovery process (fork children inherit
+the explicit module binding). Its exact patch commit, module/config/qualification
+hashes and successful completion report are recorded per rank in
+`SCHEDULER_RECOVERY.json`. Thus the original base provenance is preserved without
+claiming recovered shards used an unpatched runtime. The recovery launcher has no
+background source reclaimer. GPU qualification/retry has not yet been submitted.
