@@ -41,10 +41,14 @@ actual native or fixed probe class. Second qualification **11705_65** ran
 **06:55:09–07:00:31 UTC** and stopped on the 5% VRAM floor; a native-control
 allocation retry saw only about 130 MB free. Its four completed reference ligand
 payloads and all logs are archived under `attempt-11705/`, not canonical data.
-The next recovery uses a manifest-controlled **one-ligand group cap** (1,000
+Current recovery **11716_65 /11716** started on `b200-8c` at **07:17:41 UTC**.
+Its manifest-controlled **one-ligand group cap** (1,000
 requests, not 2,000) for only the 5,254 unsaved tail molecules. Budgets, per-attempt
 seeds, model/sampling settings, decoder and raw geometry handling remain unchanged.
-**87 focused tests pass**; GPU qualification is still required. Every attempt has
+**87 focused tests pass. GPU qualification has now passed**: 16,000 paired attempts
+have identical tokens/seeds/statuses and 10,933 accepted geometries have identical
+coordinate bits; both modes stayed above **22.4366% free VRAM**. Canonical resume
+step **11716_65.2** started at **07:29:12 UTC** and is warming up. Every attempt has
 a separate versioned staging directory. Recovery uses one eight-GPU allocation
 without increasing campaign concurrency. The original native runtime is untouched.
 
@@ -66,9 +70,17 @@ Every recovered rank writes a `SCHEDULER_RECOVERY.json` sidecar: base V22 files 
 config remain unchanged, but recovered shards explicitly have this compatibility
 overlay and one-ligand grouping override. Do not claim their runtime is pristine unpatched V22. No competing source
 reclaimer runs in this recovery launcher.
+The active immutable manifest is `recovery-job0065-20261203/recovery-manifest-v4.json`;
+native staging ends in `job0065-preemption-20261203-v4`. See `GPU-QUALIFICATION.json`
+and the checksum-verified `qualified-11716/` backup in that YSU recovery directory.
+The resumed source/generation gate must use
+`operator-controls/job0065-resumed-source-audit.py`, not the old fresh-run-only
+source watcher, which cannot aggregate the saved prefix with new report-only shards.
 The scheduler throttle was changed back to **2 a second time**, after this operator's
-earlier restoration to 1. The actor is not established. **No second override, new
-GPU submission or cancellation was made by this operator.** The user question about
+earlier restoration to 1. The actor is not established. **At that second concurrency
+change, no second override, GPU submission or cancellation was made by this operator.**
+The later job-65 recovery allocations above are sequential, eight GPUs each.
+The user question about
 8 versus 16 GPUs remains unanswered; **do not treat a preselected answer or the
 external scheduler setting as authorization to increase resources yourself**.
 Read-only monitoring and data verification continue for existing campaign jobs.

@@ -3437,3 +3437,43 @@ The updated entrypoint passes **87 focused tests**; the full suite reports
 **546 passed, 1 skipped and the same 2 pre-existing dashboard failures**. The next
 staging/allocation has not yet been submitted. Neither failed qualification
 allocation overlapped another campaign GPU allocation.
+
+### One-ligand eight-GPU recovery qualified; canonical resume started
+
+Versioned staging `job0065-preemption-20261203-v4` passed zero-GPU verification of
+**14 immutable files**, **8 stable prefix-receipt contracts**, all **32 original
+staged Python files**, the actual installed constructor guard, and the actual base
+worker's one-ligand group cap. Four actual-helper CPU cases passed. The source
+config, original worker and model/decoder files remain unchanged. See
+`recovery-job0065-20261203/native-recovery-preflight-v4.json` and the immutable
+`recovery-manifest-v4.json` (SHA256 `a9e5f116d54f086a9fdfb5abb27e4414537842df6d21b9c8122521ee5f436d75`).
+
+Single eight-B200 allocation **11716_65 /11716** started at **07:17:41 UTC** on
+`b200-8c`, with no other campaign GPU allocation running. Native comparison step
+`.0` passed **07:17:44–07:23:34 UTC** (350 seconds); fixed step `.1` passed
+**07:23:34–07:29:10 UTC** (336 seconds), all `COMPLETED/0:0`.
+
+Both modes completed **16 ligands /16,000 attempts** using one-ligand groups,
+generation/decode overlap, and full remaining decoder warmup (**656–661 topologies
+per worker**, including the selected comparison molecules). The native and fixed
+token sequences, attempt seeds and statuses matched exactly on all **16,000 paired
+attempts**; all **10,933 accepted coordinate arrays** matched bitwise. Both modes'
+minimum free VRAM was **22.4366543%**, above the unchanged 5% guard. Neither mode
+needed natural GPU preemption under the smaller groups; the separate actual-helper
+CPU proof covers stale forwarding, with its stop-stub scope stated explicitly.
+This is not a full-million-attempt V22 replay claim.
+
+`COMPARISON.json` passed (SHA256
+`d2e5800b289cdf4a52eabb45c25bebc4c4cced0be892a4d1529baf3bc99c3bed`). Its **32
+ligand/mode NPZ payloads /32,000 qualification attempts** and receipts are copied to
+YSU under `recovery-job0065-20261203/qualified-11716/`; every payload checksum and
+the comparison hash were verified there. See `GPU-QUALIFICATION.json`.
+
+Canonical resume step **11716_65.2** started at **07:29:12 UTC**, only after the
+comparison gate passed. It will skip the existing 9,552 saved molecules and generate
+the 5,254 unsaved molecules, preserving their 1,000-attempt budgets and seed policy.
+The only runtime changes are the native stale-forwarding compatibility overlay and
+manifest-controlled one-ligand grouping, recorded per rank. All model-output
+failures remain terminal. There is no background source reclaimer in this launcher.
+Final resumed-job aggregation must include both the old prefix and new shards;
+both unrestricted full-campaign audits remain mandatory before task completion.
