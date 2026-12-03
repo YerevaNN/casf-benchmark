@@ -52,7 +52,9 @@ def qualify(path: Path, mode: str) -> dict:
     from models import DeviceMemory, VLLM, precision_setup
     from optimized_decoder import OptimizedDecoder
     from package_distribution_cache import during_tokenizer_import
+    from rdkit import Chem
 
+    Chem.SetUseLegacyStereoPerception(False)
     precision_setup()
     if torch.cuda.is_initialized() or int(os.environ['SLURM_NTASKS']) != 8:
         raise ValueError('Qualification requires eight deferred-CUDA workers')
