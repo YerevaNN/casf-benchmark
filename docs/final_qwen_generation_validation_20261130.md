@@ -3391,3 +3391,49 @@ failures**. No frozen model, index, config, original staged source or native bas
 checkout was changed. The next attempt must use a new versioned staging directory
 and pass a CPU evaluation of the actual installed constructor guard before GPU
 submission. Prior attempt files must not be overwritten.
+
+### Native-control VRAM failure; isolate a one-ligand retry for the extreme tail
+
+The corrected harness passed zero-GPU verification of all **32 original staged
+Python files**, immutable config/code and eight preserved receipt contracts, and
+evaluation of the actual installed constructor guard. Single eight-B200 allocation
+**11705_65 /11705** then ran on `b200-8c`, **06:55:09–07:00:31 UTC**, **322 seconds**.
+Its native-control phase exercised stale preemption output, but rank 4 crossed
+the unchanged **5% free-VRAM floor**. The CUDA allocator logged a retry for
+**1,203,765,248 bytes** with only **129,630,208 bytes free** on a 191,502,876,672-byte
+device. The native control could finish two ligand payloads on rank 4 after that
+allocation retry, but the qualification correctly failed its memory gate. The
+fixed phase and canonical resume never ran.
+
+Exactly **four 1,000-attempt native-control ligand payloads** were saved with
+receipts (ranks 4 and 5); other in-flight native attempts were killed. Do not claim
+zero generation for this allocation, or that all 16,000 native requests completed.
+The full failed staging tree, payloads and logs are preserved under
+`recovery-job0065-20261203/attempt-11705/`. Its **0.715556 allocated GPU-hours** are
+qualification cost, not canonical dataset work. No existing canonical conformer
+or terminal model-output failure was removed or repeated.
+
+For this failed extreme tail only, recovery now caps groups at **one ligand /
+1,000 requests**, while still making every required 1,000 attempts per molecule.
+This is an explicit runtime grouping change, not a change to the index, molecular
+budget, per-attempt seed, model, sampler settings, FSQ decoder or geometries. The
+original worker and deployment/config files remain intact; an isolated loaded
+worker module gets the manifest-controlled cap, which it reports as actual group
+size. Per-rank recovery sidecars also record the cap.
+
+Both comparison modes use those same groups, generation/decode overlap and the
+full remaining per-rank decoder warmup, not just two small test topologies. The
+VRAM floor remains **5%**. Safer grouping can avoid natural GPU preemption: rather
+than forcing memory pressure again, a zero-GPU proof compiled the **actual pinned
+native and fixed helper bodies** and passed intermediate-stale, stopping-stale,
+multi-token stop-trimming and ordinary cases. It uses a deterministic history-length
+stop stub and makes no claim to be a full scheduler/GPU integration replay. See
+`operator-controls/cpu-native-stale-forwarding-proof.py` and
+`recovery-job0065-20261203/cpu-stale-forwarding-proof.json`. GPU stale observation
+remains reported separately. Token/seed/status/accepted-coordinate-bit equality
+and both GPU memory gates are still required before canonical resume.
+
+The updated entrypoint passes **87 focused tests**; the full suite reports
+**546 passed, 1 skipped and the same 2 pre-existing dashboard failures**. The next
+staging/allocation has not yet been submitted. Neither failed qualification
+allocation overlapped another campaign GPU allocation.

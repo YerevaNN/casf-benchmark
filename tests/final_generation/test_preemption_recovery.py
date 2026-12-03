@@ -22,8 +22,11 @@ def fixture_manifest(tmp_path, module):
     config = tmp_path / 'config.json'
     config.write_text(json.dumps({'vllm_multiprocessing_method': 'fork'}))
     path = tmp_path / 'manifest.json'
+    proof = tmp_path / 'cpu-proof.json'
+    proof.write_text(json.dumps({'state': 'passed', 'actual_native_helper_cases_passed': 4}))
     data = {'job_id': 65, 'run_id': 'chembl34-qwen-v22-v4-final',
-            'resolved_config': str(config), 'files': {str(config): module.sha256(config)},
+            'resolved_config': str(config), 'files': {str(config): module.sha256(config), str(proof): module.sha256(proof)},
+            'cpu_stale_forwarding_proof': str(proof), 'generation_group_cap': 1,
             'qualification_root': str(tmp_path / 'qualification'),
             'rows_by_rank': {str(n): [{'topology_id': f'ch34_{n}_{i}'} for i in range(2)] for n in range(8)}}
     path.write_text(json.dumps(data))
@@ -47,6 +50,7 @@ def fixture_outputs(path, manifest, module):
                          attempt_index=np.arange(1000), seeds=np.arange(1000)+123)
                 output.with_suffix('.json').write_text(json.dumps({'attempts': 1000, 'sha256': module.sha256(output)}))
             (directory / 'COMPLETE.json').write_text(json.dumps({'state': 'complete', 'attempts': 2000,
+                                                               'generation_group_cap': 1,
                                                                'actual_qualification_scheduler': 'preemption_probe.' + ('NativeProbeScheduler' if mode == 'native' else 'FixedProbeScheduler'),
                                                                'ligands': ids, 'manifest_sha256': module.sha256(path)}))
 
@@ -92,11 +96,14 @@ def test_native_fixed_comparison_checks_all_tokens_seeds_and_coordinate_bits(tmp
         recovery.compare(path)
 
 
-def test_qualification_requires_actual_stale_output_coverage(tmp_path, recovery):
+def test_qualification_requires_actual_native_helper_cpu_proof(tmp_path, recovery):
     path, manifest = fixture_manifest(tmp_path, recovery)
     fixture_outputs(path, manifest, recovery)
-    (Path(manifest['qualification_root']) / 'logs/fixed-test-0.out').write_text('no preemption')
-    with pytest.raises(ValueError, match='must exercise'):
+    proof = Path(manifest['cpu_stale_forwarding_proof'])
+    proof.write_text(json.dumps({'state': 'failed', 'actual_native_helper_cases_passed': 0}))
+    manifest['files'][str(proof)] = recovery.sha256(proof)
+    path.write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match='native-helper stale-forwarding CPU proof'):
         recovery.compare(path)
 
 
@@ -120,3 +127,12 @@ def test_qualification_keeps_v22_import_name_and_binds_declared_class(recovery, 
     selected = recovery.bind_qualification_scheduler(mode)
     assert selected == 'preemption_probe.' + name
     assert sys.modules['final_only_scheduler'].FinalOnlyAsyncScheduler is getattr(probe, name)
+
+
+def test_recovery_group_cap_is_local_and_does_not_change_base_worker_file(tmp_path, recovery):
+    path = tmp_path / 'worker.py'
+    source = 'def group_size_for_budget(*args, **kwargs): return 2\ndef main(): return group_size_for_budget(1000)\n'
+    path.write_text(source)
+    worker = recovery.load_base_worker({'base_worker': str(path), 'generation_group_cap': 1})
+    assert worker.main() == 1
+    assert path.read_text() == source

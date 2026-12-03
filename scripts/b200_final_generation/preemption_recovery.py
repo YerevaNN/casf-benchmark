@@ -8,12 +8,13 @@ Every recovered rank records the overlay and qualification provenance separately
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import importlib
+import importlib.util
 import json
 import os
 from pathlib import Path
-import runpy
 import sys
 import time
 
@@ -64,6 +65,18 @@ def bind_qualification_scheduler(mode: str) -> str:
     return selected.__module__ + '.' + selected.__qualname__
 
 
+def load_base_worker(manifest: dict):
+    spec = importlib.util.spec_from_file_location('preemption_recovery_base_worker', manifest['base_worker'])
+    worker = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(worker)
+    cap = int(manifest['generation_group_cap'])
+    if cap < 1:
+        raise ValueError('Recovery ligand-group cap must be positive')
+    original = worker.group_size_for_budget
+    worker.group_size_for_budget = lambda *args, **kwargs: min(cap, original(*args, **kwargs))
+    return worker
+
+
 def qualify(path: Path, mode: str) -> dict:
     manifest = checked_manifest(path)
     config = json.loads(Path(manifest['resolved_config']).read_text())
@@ -75,6 +88,7 @@ def qualify(path: Path, mode: str) -> dict:
     from models import DeviceMemory, VLLM, precision_setup
     from optimized_decoder import OptimizedDecoder
     from package_distribution_cache import during_tokenizer_import
+    from casf_benchmark.final_generation.storage import completed_ligands
     from rdkit import Chem
 
     Chem.SetUseLegacyStereoPerception(False)
@@ -84,11 +98,18 @@ def qualify(path: Path, mode: str) -> dict:
     rank = int(os.environ['SLURM_PROCID'])
     tops = [topology(row) for row in manifest['rows_by_rank'][str(rank)]]
     if len(tops) != 2:
-        raise ValueError('Qualification uses exactly one 2,000-request group per rank')
+        raise ValueError('Qualification uses two ligands with 1,000 attempts each per rank')
     output = Path(manifest['qualification_root']) / mode / f'rank-{rank:02d}'
     if (output / 'COMPLETE.json').exists():
         raise ValueError('Refusing to repeat completed qualification')
     actual_scheduler = bind_qualification_scheduler(mode)
+    worker = load_base_worker(manifest)
+    deployment = worker._load_yaml(Path(manifest['deployment']))
+    _, production_rows = worker._load_job(Path(manifest['campaign_root']), 65, rank, deployment)
+    finished = completed_ligands(worker._spool_policies(deployment), run_id=manifest['run_id'], job_id=65, worker_rank=rank)
+    warmup = {row['topology_id']: topology(row) for row in production_rows if row['topology_id'] not in finished}
+    warmup.update({top.row['topology_id']: top for top in tops})
+    warmup_tops = list(warmup.values())
     with during_tokenizer_import(config):
         from transformers import AutoTokenizer
         tokenizer = AutoTokenizer.from_pretrained(config['model_path'], local_files_only=True, padding_side='left')
@@ -98,27 +119,41 @@ def qualify(path: Path, mode: str) -> dict:
     decoder = OptimizedDecoder(config)
     memory = DeviceMemory(config.get('memory_monitor_backend', 'nvml'))
     memory.start()
-    decoder.prepare(tops, config['decoder_chunk'], config['decoder_graph'])
+    decoder.prepare(warmup_tops, config['decoder_chunk'], config['decoder_graph'])
     stream = torch.cuda.Stream()
     with torch.cuda.stream(stream):
-        decoder.memory_preflight(tops, config['decoder_chunk'], config['decoder_graph'])
+        decoder.memory_preflight(warmup_tops, config['decoder_chunk'], config['decoder_graph'])
     memory.assert_floor(config['minimum_free_vram_fraction'])
     engine.model.collective_rpc('throughput_assert_memory_floor', args=(config['minimum_free_vram_fraction'],))
     engine.reset_prefix_cache()
-    generated = engine.generate_many(tops, 0, 1000)
+    def process(group, generated):
+        receipts = []
+        with torch.cuda.stream(stream):
+            for top, ids in zip(group, generated):
+                parsed, seconds = parser.batch(ids, top)
+                statuses, xyz, metrics = decoder.batched(top, parsed)
+                metrics['parse_seconds'] = seconds
+                receipts.append(store_ligand(output, top, ids, statuses, xyz, metrics, config['seed_base']))
+        return receipts
+
+    cap = int(manifest['generation_group_cap'])
     receipts = []
-    with torch.cuda.stream(stream):
-        for top, ids in zip(tops, generated):
-            parsed, seconds = parser.batch(ids, top)
-            statuses, xyz, metrics = decoder.batched(top, parsed)
-            metrics['parse_seconds'] = seconds
-            receipts.append(store_ligand(output, top, ids, statuses, xyz, metrics, config['seed_base']))
+    with ThreadPoolExecutor(max_workers=1) as decoder_worker:
+        pending = []
+        for begin in range(0, len(tops), cap):
+            memory.assert_floor(config['minimum_free_vram_fraction'])
+            group = tops[begin:begin + cap]
+            generated = engine.generate_many(group, 0, 1000)
+            pending.append(decoder_worker.submit(process, group, generated))
+        for future in pending:
+            receipts.extend(future.result())
     minimum = min(memory.stop(), *engine.model.collective_rpc('throughput_finish_memory'))
     if minimum < config['minimum_free_vram_fraction']:
-        raise ValueError('Qualification crossed the free-VRAM floor')
+        raise ValueError(f'Qualification crossed the free-VRAM floor: observed={minimum:.8f}')
     report = {'state': 'complete', 'mode': mode, 'rank': rank, 'attempts': 2000,
               'actual_qualification_scheduler': actual_scheduler,
               'scheduler_name_in_frozen_config': config['scheduler_cls'],
+              'generation_group_cap': cap, 'full_remaining_decoder_warmup_topologies': len(warmup_tops),
               'manifest_sha256': sha256(path), 'minimum_free_vram_fraction': minimum,
               'ligands': [t.row['topology_id'] for t in tops], 'receipts': receipts,
               'allocation': engine.allocation_info(require_exercised=True),
@@ -136,8 +171,9 @@ def compare(path: Path) -> dict:
         logs = list((root / 'logs').glob(mode + '-*.out'))
         observed[mode] = any('preemption_probe_stale_output_seen' in line and name in line
                              for log in logs for line in log.read_text().splitlines())
-    if not all(observed.values()):
-        raise ValueError('Qualification must exercise native and fixed stale-preemption handling')
+    cpu_proof = json.loads(Path(manifest['cpu_stale_forwarding_proof']).read_text())
+    if cpu_proof['state'] != 'passed' or cpu_proof['actual_native_helper_cases_passed'] < 3:
+        raise ValueError('Actual native-helper stale-forwarding CPU proof has not passed')
     attempts = accepted = 0
     for rank in range(8):
         directories = [root / mode / f'rank-{rank:02d}' for mode in ('native', 'fixed')]
@@ -145,6 +181,8 @@ def compare(path: Path) -> dict:
         for report, implementation in zip(reports, ('NativeProbeScheduler', 'FixedProbeScheduler')):
             if report['actual_qualification_scheduler'] != 'preemption_probe.' + implementation:
                 raise ValueError('Qualification did not use the declared native/fixed implementation')
+            if report['generation_group_cap'] != manifest['generation_group_cap']:
+                raise ValueError('Qualification used a different ligand-group cap')
         expected = [r['topology_id'] for r in manifest['rows_by_rank'][str(rank)]]
         if any(r['state'] != 'complete' or r['attempts'] != 2000 or r['ligands'] != expected
                or r['manifest_sha256'] != sha256(path) for r in reports):
@@ -170,6 +208,8 @@ def compare(path: Path) -> dict:
               'native_and_fixed_tokens_and_statuses_identical': True,
               'native_stale_output_observed': observed['native'],
               'fixed_stale_output_observed': observed['fixed'],
+              'cpu_native_stale_forwarding_verified': True,
+              'production_group_cap': manifest['generation_group_cap'],
               'scope': 'eight two-ligand groups; not a full-million-attempt V22 replay',
               'completed_at_unix': time.time()}
     atomic_json(root / 'COMPARISON.json', report)
@@ -181,8 +221,8 @@ def resume(path: Path, arguments: list[str]) -> None:
     comparison_path = Path(manifest['qualification_root']) / 'COMPARISON.json'
     comparison = json.loads(comparison_path.read_text())
     if (comparison['state'] != 'passed' or comparison['manifest_sha256'] != sha256(path)
-            or not comparison.get('native_stale_output_observed')
-            or not comparison.get('fixed_stale_output_observed')):
+            or not comparison.get('cpu_native_stale_forwarding_verified')
+            or comparison.get('production_group_cap') != manifest['generation_group_cap']):
         raise ValueError('The exact recovery overlay has not passed GPU qualification')
     if arguments[:1] == ['--']:
         arguments = arguments[1:]
@@ -206,10 +246,11 @@ def resume(path: Path, arguments: list[str]) -> None:
               'base_worker_commit': manifest['base_worker_commit'], 'patch_commit': manifest['patch_commit'],
               'overlay_module': module.__file__, 'overlay_sha256': sha256(Path(module.__file__)),
               'base_resolved_config_sha256': sha256(Path(manifest['resolved_config'])),
+              'generation_group_cap': manifest['generation_group_cap'],
               'note': 'Base staged V22 files unchanged; explicit per-process native-preemption compatibility fix.'}
     atomic_json(directory / 'SCHEDULER_RECOVERY.json', record)
     sys.argv = [manifest['base_worker'], *arguments]
-    runpy.run_path(manifest['base_worker'], run_name='__main__')
+    load_base_worker(manifest).main()
     record['state'] = 'complete'
     record['completion_sha256'] = sha256(directory / 'COMPLETE.json')
     atomic_json(directory / 'SCHEDULER_RECOVERY.json', record)

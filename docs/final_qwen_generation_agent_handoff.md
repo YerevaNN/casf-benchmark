@@ -37,9 +37,15 @@ before LLM construction: V22 requires the frozen scheduler import name, not the
 probe implementation's class name. It generated **zero new Qwen attempts** and no
 canonical data. Its code/manifest/logs are archived under `attempt-11704/`.
 The harness now keeps that frozen import name and explicitly binds/records the
-actual native or fixed probe class. **86 focused tests pass**; GPU qualification
-is still required. A new versioned staging directory will preserve the failed
-attempt's files. Job 64 has finished, so recovery uses one eight-GPU allocation
+actual native or fixed probe class. Second qualification **11705_65** ran
+**06:55:09–07:00:31 UTC** and stopped on the 5% VRAM floor; a native-control
+allocation retry saw only about 130 MB free. Its four completed reference ligand
+payloads and all logs are archived under `attempt-11705/`, not canonical data.
+The next recovery uses a manifest-controlled **one-ligand group cap** (1,000
+requests, not 2,000) for only the 5,254 unsaved tail molecules. Budgets, per-attempt
+seeds, model/sampling settings, decoder and raw geometry handling remain unchanged.
+**87 focused tests pass**; GPU qualification is still required. Every attempt has
+a separate versioned staging directory. Recovery uses one eight-GPU allocation
 without increasing campaign concurrency. The original native runtime is untouched.
 
 Recovery entrypoints are `scripts/b200_final_generation/preemption_recovery.py`,
@@ -48,12 +54,17 @@ Recovery entrypoints are `scripts/b200_final_generation/preemption_recovery.py`,
 the overlay and entrypoints, original base worker, deployment, resolved config and
 stage manifest. The eight-GPU allocation first compares native and fixed schedulers
 on 16 difficult ligands, 1,000 attempts each per mode (**32,000 extra qualification
-attempts**, never canonical data). Both modes must actually observe stale output;
-every token, seed, status and accepted coordinate bit must match. Only then may the
+attempts**, never canonical data). It now uses the same one-ligand groups,
+generation/decode overlap and full remaining decoder-shape warmup as the retry.
+Every token, seed, status and accepted coordinate bit must match. Stale handling is
+also checked on CPU by executing the actual pinned native and fixed helper bodies
+(four passing cases); safer GPU grouping may avoid preemption, so GPU branch
+observation is reported but no longer required. The 5% VRAM floor is unchanged.
+Only then may the
 same allocation resume job 65, using the original worker's receipt-based skipping.
 Every recovered rank writes a `SCHEDULER_RECOVERY.json` sidecar: base V22 files and
 config remain unchanged, but recovered shards explicitly have this compatibility
-overlay. Do not claim their runtime is pristine unpatched V22. No competing source
+overlay and one-ligand grouping override. Do not claim their runtime is pristine unpatched V22. No competing source
 reclaimer runs in this recovery launcher.
 The scheduler throttle was changed back to **2 a second time**, after this operator's
 earlier restoration to 1. The actor is not established. **No second override, new
