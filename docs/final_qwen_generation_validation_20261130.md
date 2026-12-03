@@ -3176,3 +3176,51 @@ unchanged production config and the qualified private interpreter SHA256
 `e50d468e…bb150f`, with zero extra GPU attempts. Evidence is
 `provenance/native_pin_after_job0059.json`. No environment or native code repair
 was needed in this interval.
+
+### Jobs 60–61 fully durable; only the last four logical jobs remain
+
+Original **10615_60** on `b200-8c` completed at **03:17:16 UTC on 2026-12-03** in
+**4,817 seconds**, main/batch/generation step all `COMPLETED/0:0`. Eight distinct GPU
+workers passed frozen gates: **20,000 structures**, **20,000,000 attempts**,
+**19,853,289 accepted geometries**, **129,101 graph mismatches**, **17,610 parse
+errors**, minimum free VRAM **21.5368%**. Its corrected native watcher passed all
+**16 shards /10,222,870,211 bytes**. Full destination checks passed every checksum,
+all **20,000,000 attempt joins**, offsets and **825,566,884 finite float32 coordinate
+atom rows**; cumulative 0–60 coverage passed by **03:25 UTC**.
+
+Original **10615_61** on `b200-8d` completed at **03:25:46 UTC** in **4,978 seconds**,
+main/batch/generation step all `COMPLETED/0:0`. Eight distinct GPU workers passed
+frozen gates: **20,000 structures**, **20,000,000 attempts**, **19,831,331 accepted
+geometries**, **148,235 graph mismatches**, **20,434 parse errors**, minimum free
+VRAM **19.5527%**. Its corrected watcher passed all **16 native shards
+/10,597,280,657 bytes**. Full destination checks passed every checksum, all
+**20,000,000 attempt joins**, offsets and **854,772,437 finite float32 coordinate
+atom rows**. Cumulative 0–61 coverage passed by **03:31 UTC**. No operational
+failure, extra model sampling, numerical change or new repair was needed for either
+job. All model-output failures remain terminal records with their raw failed tokens.
+
+Evidence is the job-0060/job-0061 generation/source/coordinate reports, cumulative
+completion audits and `jobs-0000-0060-production_checkpoint.json` /
+`jobs-0000-0061-production_checkpoint.json`. Jobs **0–61 are fully durable/audited**:
+**1,689,123 structures**, **1,197,404,150 terminal attempts**, **1,188,364,408 accepted
+geometries**, **9,039,742 retained model-output failures**, **34,688,067,368 coordinate
+atom rows**, **832 shards**, **433,044,045,261 bytes**. **74,806 structures /
+74,806,000 attempts** remain beyond this checkpoint.
+
+Existing originals **10615_62 /11684** and **10615_63 /11685** started at
+**03:17:21 UTC** on `b200-8c` and **03:25:51 UTC** on `b200-8d`, eight GPUs each.
+Both have all eight workers reporting progress without new errors. Their supported
+stop markers and corrected source watchers are installed; only originals **64–65**
+remain queued. The externally observed throttle remains 2 and the GPU-count
+question remains unanswered. No new submission, cancellation or further throttle
+change was made by this operator. Native source/config, index, model, decoder,
+seeds, budgets and no-postprocessing settings remain frozen.
+
+The single eight-stream/64-GB-floor pull loop and all disk guards remain active.
+Some receipt-backed source copies are retained until a later safe sweep; they are
+not missing destination data. Source/destination free space remains ample and
+shared, not reserved. The exact frozen input mirror remains available under YSU
+`provenance/` for final unrestricted full-campaign audits. The shorter job-65 tail
+may finish out of order: its selected coordinate audit can pass first, but a full
+0–65 checkpoint must wait for job 64. Do not repeat generated attempts to force
+completion order or top up model-output failures.
