@@ -1,0 +1,19 @@
+{
+  "figures": {
+    "loqi_production.png": "a9b3001c1b45045e549b451d2e5250598cf1d7cd5409de1dd858a99cf92d4d32",
+    "loqi_production.svg": "e8c4a0ce8733343a3246cf93e755699f0b9bd545723d3dc96c66154ae3f6533d",
+    "loqi_runtime.png": "c305af2ff2d5a8795afbc0c5d2f6e0f61ef2d145cc8b66f4a0862bf6dd594e16",
+    "loqi_runtime.svg": "02f2d89129fb13375bc8f3025ebd9daa6c44db342759ab90068f6aa2bcbf7800",
+    "qwen_production.png": "a57b13eea5dd2ca6bfd46289a41c17ccabe6552a3f0d3de5339bedd27d7b981b",
+    "qwen_production.svg": "fb7496662e773a20fef43bb9779f9254843ea6e1fc97b0dd601bc8057095af85",
+    "qwen_runtime.png": "7c73c2c8924b5b17666a6dfe63571dd2c16d7ec7032ad3de58f939718885dba0",
+    "qwen_runtime.svg": "53a4b03b8ecb986419a2c7dd11690157c7e389f42ff79bb56ebb0b4e64bea5fd"
+  },
+  "inputs": {
+    "loqi_generation_evidence/observed_statistics_20261203.json": "e426af6564f86161e0a582ea95682d5b7cde3095cbd619e673c085092c416343",
+    "reproducibility/benchmark_data.json": "1ad1655a24626f1da5e09640ea2191cb62d3ff1561bb4cccf915410ed94b5054",
+    "reproducibility/qwen_campaign_complete.json": "1c20af1de8c7b0fb7fe5be340437e4638ed38e8535e35106c0fa9c202d7ce209"
+  },
+  "matplotlib": "3.10.8",
+  "numpy": "2.2.6"
+}

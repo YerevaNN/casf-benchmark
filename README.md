@@ -45,8 +45,9 @@ Installs the package editable via `pip install -e ".[dev]"` (see `environment-an
 | [docs/casf_geometric_report_ref_1219_ligands.md](docs/casf_geometric_report_ref_1219_ligands.md) | Snapshot geometric report (ref set) |
 | [docs/generation_pipeline_design.md](docs/generation_pipeline_design.md) | Original SMILES conformer generation design notes |
 | [docs/final_qwen_generation_runbook.md](docs/final_qwen_generation_runbook.md) | Tiered ChEMBL 34 Qwen V22 generation on eight B200s, storage, offload, and recovery |
-| [docs/final_qwen_generation_reproducibility_report.md](docs/final_qwen_generation_reproducibility_report.md) | HF baseline, V22 optimization, production methods, estimated versus actual cost, final output and reproducibility |
-| [docs/loqi_generation_reproducibility_report.md](docs/loqi_generation_reproducibility_report.md) | Both LoQI optimization campaigns, Triton winner, population costs, output schema and verification scope |
+| [docs/final_qwen_generation_reproducibility_report.md](docs/final_qwen_generation_reproducibility_report.md) | Qwen results first, optimization/production figures, tier tables and complete technical appendix |
+| [docs/loqi_generation_reproducibility_report.md](docs/loqi_generation_reproducibility_report.md) | Both LoQI campaigns, Triton results, quality caveats, figures and complete technical appendix |
+| [docs/reproducibility/README.md](docs/reproducibility/README.md) | Rebuildable figure data, timing definitions, evidence and hashed runtime source/tokenizer capsule |
 | [docs/final_qwen_generation_agent_handoff.md](docs/final_qwen_generation_agent_handoff.md) | Campaign handoff, frozen resources, recovery provenance, and current completion state |
 | [docs/final_qwen_generation_validation_20261130.md](docs/final_qwen_generation_validation_20261130.md) | Qualification and production evidence: exact V22 replay, full-campaign audits, per-tier outcomes, incidents, and resource accounting |
 
