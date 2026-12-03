@@ -18,16 +18,18 @@ down node back into service; the user is arranging administrator activation.
 
 ## Live continuation state
 
-Latest gate: generation has passed jobs **0–61**, with **1,689,123 structures** and
-**1,197,404,150 terminal attempts**. Jobs **0–61 are fully durable/audited on YSU**:
-**1,689,123 structures**, **1,197,404,150 attempts**, **832 shards**, **433,044,045,261
+Latest gate: generation has passed jobs **0–63**, with **1,729,123 structures** and
+**1,237,404,150 terminal attempts**. Jobs **0–63 are fully durable/audited on YSU**:
+**1,729,123 structures**, **1,237,404,150 attempts**, **864 shards**, **455,910,952,238
 bytes**. All four startup-failure retries are now fully durable/audited.
 **Original jobs 39–42 failed before model startup after a compute-node Python-build
 change. Their four retries have now passed every durable gate.** The existing originals
 **43–65 were released only after retry 42 passed and exited**, without resubmission.
-Existing tasks **10615_62 /11684** (`b200-8c`, start **03:17:21 UTC on December 3**)
-and **10615_63 /11685** (`b200-8d`, start **03:25:51 UTC**) are running, eight GPUs each.
-Only originals 64–65 remain queued. Do not resubmit completed or pending tasks.
+Existing tasks **10615_64 /11686** (`b200-8c`, start **04:45:21 UTC on December 3**)
+and **10615_65 /10615** (`b200-8d`, start **05:00:51 UTC**) are running, eight GPUs each.
+These are the final two logical jobs; no production tasks remain queued. The last
+task's actual numeric allocation ID is **10615**, not an inferred sequential ID.
+Do not resubmit completed or running tasks.
 The scheduler throttle was changed back to **2 a second time**, after this operator's
 earlier restoration to 1. The actor is not established. **No second override, new
 GPU submission or cancellation was made by this operator.** The user question about
@@ -38,7 +40,7 @@ Do not repeatedly fight another operator's scheduler changes; clarify intent bef
 further scheduler expansion or runtime redesign.
 
 For data safety, supported source-reclaim stop controls were applied to allocations
-**11676–11685** in the native run control directory. These do **not** stop inference
+**11676–11686 and 10615** in the native run control directory. These do **not** stop inference
 or transfers and cannot cancel an in-flight sweep. The mandatory startup sweep can
 still overlap another allocation before a marker takes effect. Jobs 56–57 emitted
 cleanup tracebacks naming job-54/55 source paths. Every mentioned destination shard
@@ -117,10 +119,10 @@ sidecars that are not copied. No input was modified or recompiled. Final full
 audits can use `provenance/campaign` as their campaign root; its SHA256 is unchanged.
 Both final audits must still omit `--jobs` and require the complete campaign.
 
-Jobs 60–61 passed every native and destination check without new operational
-failures or generation retries. See `jobs-0000-0061-production_checkpoint.json`.
-Exactly **74,806 structures /74,806,000 attempts** remain beyond that durable
-checkpoint, including the two currently active jobs. The shorter job-65 tail may
+Jobs 60–63 passed every native and destination check without new operational
+failures or generation retries. See `jobs-0000-0063-production_checkpoint.json`.
+Exactly **34,806 structures /34,806,000 attempts** remain beyond that durable
+checkpoint, comprising the two currently active jobs. The shorter job-65 tail may
 finish before 64: verify its coordinates independently, but do not build a full
 0–65 checkpoint before 64 is also durable. Keep source reclamation single-owner
 and quiescent for final cleanup; never treat retained source copies as new attempts.
