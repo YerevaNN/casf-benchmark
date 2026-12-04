@@ -1,0 +1,24 @@
+item,value
+Original CASF reference entries,1236
+Frozen selected unique ligands,1044
+Multi-crystal compounds,114
+Entries in multi-crystal compounds,306
+Excluded by frozen deduplication,192
+Ligands with Qwen pool,1031
+Ligands missing Qwen pool,13
+Ligands with LoQI pool,1025
+Ligands missing LoQI pool,19
+Ligands with both pools,1025
+Qwen valid conformers,990116
+LoQI valid conformers,1019391
+Qwen cached candidate slots,1044000
+LoQI cached candidate slots,1044000
+Qwen generation manifests available,1044
+LoQI generation manifests available,1044
+Qwen generated candidates recorded by manifests,1043780
+LoQI generated candidates recorded by manifests,1044000
+Qwen PoseBusters inputs recorded by manifests,1043780
+LoQI PoseBusters inputs recorded by manifests,1044000
+Qwen PoseBusters passes recorded by manifests,990116
+LoQI PoseBusters passes recorded by manifests,1019391
+Rotatable-bond distribution,"{""0"": 55, ""1"": 111, ""2"": 177, ""3"": 180, ""4"": 148, ""5"": 131, ""6"": 101, ""7"": 54, ""8"": 41, ""9"": 16, ""10"": 11, ""11"": 8, ""12"": 5, ""13"": 4, ""14"": 1, ""17"": 1}"

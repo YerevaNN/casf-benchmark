@@ -1,0 +1,52 @@
+{
+  "analysis_version": "conformer-budget-retention-v1",
+  "input_hashes": {
+    "cohort_manifest": "991d9565e87b8a5601fd55e8cc73c7f0337951c59a81204f91063d1bfa367e4f",
+    "cohort_provenance": "04610a9d2de555c4bc2387a26c5eea289870bd3b262498fc29f9eb88d92a631c",
+    "selected_rmsd_cache_digest": "a812a956634da2d5da940006d795c1b21a1bdbcd04825a06e99e9d5f0b924109",
+    "source_config": "2f7aafd1d59b3808f79564c4235b926107ec5520488d4781888fa4c9cb86a4aa"
+  },
+  "output_hashes": {
+    "REPORT.md": "6c076614f6f4174123dc80107b0a6eb84765a2fcb4f675f441ccb4a152971fdd",
+    "figures/full_pool_recovery_by_rotatable_bonds.pdf": "df87ca0793160ccf49a0468967a60386173d5dc60ccce73e71eca0337c78fb24",
+    "figures/full_pool_recovery_by_rotatable_bonds.png": "b00c9c82da1c1c3421f2261858e5fbef29ea542f2a40604be22ecfdf6a11d71d",
+    "figures/minimum_budget_by_rotatable_bonds.pdf": "ca1bea51ecc22cf62aa9af67f14369871a951f399dc14c5a6485e2321d565787",
+    "figures/minimum_budget_by_rotatable_bonds.png": "63486f638d8e1495eea459198fbd5332546e311959ce4825993779e2fe5bceeb",
+    "figures/retention_curves_0p75.pdf": "0e9b6cd93776017b504b47274dd73c1c55967c9305d375e549c0d59a22c32dbc",
+    "figures/retention_curves_0p75.png": "2b97c7995c21e9966ed9f68918e1f5e4a74ac5878025808e05e6d7802a58efe8",
+    "frozen_config.yaml": "9c6e82597440b48532b423b272528aa67c1d19e3e0555b9f5936f09954dd152d",
+    "tables/band_recommendations.csv": "49064d24c6f37b7701035b14d50438f3d8026c51c12dea8c6b79d2eb40b74e41",
+    "tables/candidate_pool_audit.csv": "1eaa1da164986f313910f686de4d3cb7199d23d7c4afa50f39c7f32803c46995",
+    "tables/casf_ligand_descriptors.csv": "7c7ea605c49b52b08d9cceb3770ee3bd75f164a451b7942053b7cc9fda61549d",
+    "tables/hit_counts_by_exact_rb.csv": "0c2fb79e271ff3b6215f7d3f108edd56e3ed6015f731bc0c1f909846516b6bfe",
+    "tables/minimum_budget_by_band.csv": "5bfb60bf81609f732676a549f036a23edfc0badd744ced20eb9d0f608e36970c",
+    "tables/minimum_budget_by_exact_rb.csv": "6e819dd9a04372369a1f6379b13f7008bad0aaa1cbbf410e44553fdfd231db0d",
+    "tables/recommendation_evaluation.csv": "ac419a6221f9322f58d29ad61b4482fe20bf077bfb3e6fda4e636541bdae5b51",
+    "tables/recovery_at_checkpoint_budgets.csv": "f6536a097450a8ce9131ecab0eb32968fe7703f35e797a08e66bdbe0402d71f3",
+    "tables/retention_curves_by_band.csv": "5a9d38f26549bb9acf043dce85c4febd4365747abb864a7edc24c86f145bce87",
+    "tables/retention_curves_by_exact_rb.csv": "7604d28ff0d2e1a32c6656f12001f5b90eee9feff9ea16babbbbcaf5a8de1b88"
+  },
+  "primary_retention_target": 0.9,
+  "primary_rule": [
+    {
+      "band": "0-3",
+      "operational_budget": 50
+    },
+    {
+      "band": "4-6",
+      "operational_budget": 500
+    },
+    {
+      "band": "7-9",
+      "operational_budget": 800
+    },
+    {
+      "band": "10+",
+      "operational_budget": 800
+    }
+  ],
+  "primary_threshold_angstrom": 0.75,
+  "rdkit_version": "2026.03.5",
+  "selection_version": "casf-ref-dedup-v1",
+  "status": "complete"
+}

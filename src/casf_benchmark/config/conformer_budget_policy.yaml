@@ -1,0 +1,84 @@
+analysis_version: conformer-budget-heuristic-v1
+selection_version: casf-ref-dedup-v1
+seed: 20261124
+
+inputs:
+  cohort_manifest: data/mapping/casf16_ref_dedup_selection_v1.csv
+  cohort_provenance: data/mapping/casf16_ref_dedup_selection_v1.json
+  rmsd_cache_root: data/results/extended_analysis/cache/per_conformer_casf_rmsd_parts/ref
+  qwen_source: qwen_1p7b_fsq_bigdata_step47023_fixed
+  loqi_source: loqi_raw_fixed
+  qwen_generation_manifest_root: /mnt/weka/vtarasov/outputs/casf_benchmark_runs/qwen_1p7b_fsq_bigdata_step47023_ref/generation/manifest_parts_normalized
+  loqi_generation_manifest_root: /mnt/weka/mbedrosian/codex_dir/loqi/generations/casf16_ref_loqi_1k/generation/manifest_parts
+  plinder22_root: data/results/cdpkit_plinder22_exploration_v1
+  atc48_root: data/results/cdpkit_atc48_exploration_v1
+
+output_dir: data/results/conformer_budget_heuristic_v1
+
+candidate_pool:
+  cached_candidate_slots: 1000
+  invalid_slots_are_non_hits: true
+  missing_pools_are_all_non_hits: true
+
+endpoints:
+  primary_rmsd_angstrom: 0.75
+  sensitivity_rmsd_angstrom: [0.5, 1.0]
+  noninferiority_margin: 0.01
+  sensitivity_margins: [0.005, 0.02]
+  one_sided_confidence: 0.95
+
+allocations:
+  primary:
+    name: qwen50_loqi50
+    qwen_fraction: 0.5
+  sensitivity:
+    - name: qwen75_loqi25
+      qwen_fraction: 0.75
+  single_sources: [qwen, loqi]
+  status: "The paper/configuration freezes the production sources but not a unique cross-source allocation; 50:50 is the primary continuity analysis and 75:25 is sensitivity only."
+
+policy:
+  maximum_budget: 1000
+  maximum_tiers: 3
+  minimum_ligands_per_interval: 20
+  highest_interval_budget: 1000
+  operational_rounding_multiple: 100
+  simplicity_tie_candidates: 25
+  require_integer_split_for: [qwen50_loqi50, qwen75_loqi25]
+  prefer_two_tiers_when_three_tier_cross_validated_loss_exceeds_margin: true
+  intuitive_comparator:
+    cutpoints: [4, 9]
+    budgets: [100, 500, 1000]
+
+cross_validation:
+  folds: 5
+  grouping: bemis_murcko_scaffold
+  fold_seed: 20261124
+
+bootstrap:
+  ligand_replicates: 5000
+  cross_validation_replicates: 5000
+  stability_replicates: 200
+  external_replicates: 5000
+
+monte_carlo:
+  replicates: 20000
+  ligand_count: 6
+
+external_validation:
+  radius_angstrom: 0.5
+  primary_condition: "4/4"
+  hard_conditions: ["5/5", "6/6"]
+  diversity_cluster_radius_angstrom: 0.5
+  diversity_repeats: 20
+  qwen_source: qwen_1p7b_v2_coordtoken_step41054
+  loqi_source: loqi_druglike_or_atc48
+  exact_production_qwen_match: false
+  source_provenance: "The retained PLINDER22 and ATC48 pharmacophore tables use Qwen v2 CoordToken step41054 plus their panel-specific LoQI pools, whereas the primary CASF analysis uses Qwen FSQ step47023 plus loqi_raw_fixed. No step47023 slot-level external pharmacophore cache is available."
+
+descriptor_definition:
+  rotatable_bonds: RDKit CalcNumRotatableBonds strict=true
+  heavy_atoms: RDKit molecule GetNumHeavyAtoms
+  rings: RDKit CalcNumRings
+  macrocycle: any RDKit ring with at least 12 atoms
+  scaffold: achiral Bemis-Murcko scaffold; acyclic ligands share the <acyclic> label
