@@ -1,8 +1,8 @@
-# Generated conformer validation results: Qwen and LoQI
+# Generated conformer validation results currently available: Qwen and LoQI
 
 **Report date:** 2026-12-09
 
-**Run status:** complete
+**Run status:** Qwen full campaign complete; LoQI coverage incomplete
 
 **Validation profile:** `generated_conformer_structural_validity_v1`
 
@@ -14,6 +14,12 @@
 
 ## Scope and interpretation
 
+> **Correction (2026-12-09):** The LoQI results below cover only the targeted
+> ≥128-total-atom add-on. They are not results for all LoQI conformers generated
+> on the B200 campaign. The existing one-million-conformer LoQI benchmark has
+> not been run through this structural-validation profile, and the full-ChEMBL
+> LoQI production population was never generated.
+
 This report records the completed structural-validation runs for:
 
 - **Qwen v22:** the full ChEMBL34 generation campaign, containing 1,763,929 molecules.
@@ -22,6 +28,15 @@ This report records the completed structural-validation runs for:
 The headline percentages are therefore **not an apples-to-apples model comparison**. The LoQI population is a small, unusually large-molecule subset, while the Qwen result is aggregated over the full campaign. The paired-comparison output contains zero eligible pairs because the two published releases do not represent the same evaluated population. A model-ranking claim requires a molecule-matched evaluation.
 
 Generation success and structural validity are separate quantities throughout this report. Generation failures remain in the denominator of end-to-end valid yield.
+
+## Missing LoQI coverage
+
+An audit after publication of the first version of this report found two additional LoQI artifact sets that were not included in the structural-validation release:
+
+1. `loqi-million-production100-v1` contains 1,000,000 successful generations for 1,000 molecules with 1,000 attempts per molecule. Its benchmark report records 997,848/1,000,000 passing its internal `strict_qc` check and 999,800/1,000,000 passing `core_geometry`, but those checks are not equivalent to the 16-check PoseBusters profile used in this report. No paper-validation result should be quoted for this ensemble until it is normalized and run through the common profile.
+2. The mixed Qwen-style store under `chembl34-1k-x1k-firebird-v6-4gpu/generated_dataset` contains only 652,000 transferred LoQI attempts, covering target ordinals 0–651 of the intended 1,000-molecule cohort. The transfer process is no longer running. This partial set was also not included below.
+
+The benchmark manifest explicitly records `production_population_run_started: false`, and the production plan records `production_generation_authorized_or_started: false`. Therefore there is currently no full-ChEMBL LoQI population corresponding to the full Qwen campaign. Completing that comparison requires both a new LoQI production generation and common-profile validation. The current report must be read as **Qwen full campaign plus one validated LoQI add-on**, not as complete results for both generators.
 
 ## What was checked
 
@@ -166,4 +181,4 @@ The completed runs used NumPy 2.2.6, pandas 2.3.3, PoseBusters 0.6.5, PyArrow 25
 
 ## Conclusion
 
-Both validation pipelines completed and published checksummed, merge-compatible releases. Qwen achieved 88.4660% end-to-end structurally valid yield over the full campaign and covered 98.5443% of molecules with at least one valid conformer. LoQI achieved 20.1169% end-to-end structurally valid yield and 89.4118% molecule coverage on the much harder ≥128-total-atom subset. The LoQI failure profile is dominated by tetrahedral-chirality disagreement, with additional losses from double-bond planarity and local geometry. A direct LoQI-versus-Qwen performance conclusion should wait for a molecule-matched validation of the same ≥128-atom set.
+The Qwen full-campaign validation and the LoQI ≥128-atom add-on validation completed and published checksummed, merge-compatible releases. Qwen achieved 88.4660% end-to-end structurally valid yield over the full campaign and covered 98.5443% of molecules with at least one valid conformer. The validated LoQI add-on achieved 20.1169% end-to-end structurally valid yield and 89.4118% molecule coverage on the much harder ≥128-total-atom subset. These are not complete LoQI campaign results: the existing one-million-conformer benchmark remains unvalidated under the common profile, and full-ChEMBL LoQI production was never run. No direct LoQI-versus-Qwen model comparison should be made from this report.
