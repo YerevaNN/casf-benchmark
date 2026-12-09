@@ -3,8 +3,8 @@
 **Report date:** 2026-12-09
 
 **Run status:** Qwen full-campaign and LoQI ≥128-tail validation complete;
-full budget-matched LoQI production generation complete on Firebird, with the
-<128-atom bulk still awaiting YSU transfer and common-profile validation
+full budget-matched LoQI production generation complete on Firebird, with YSU
+transfer of the <128-atom bulk in progress and common-profile validation pending
 
 **Validation profile:** `generated_conformer_structural_validity_v1`
 
@@ -59,11 +59,12 @@ The two molecule counts sum exactly to the 1,763,929-molecule Qwen campaign,
 and the 127,221,015 LoQI attempts are exactly one tenth of Qwen's
 1,272,210,150 attempts.
 
-The `<128` component remains on Firebird in its original binary shard format
-and has not yet been mirrored to YSU or run through the common 16-check
-PoseBusters profile. Until that work publishes a checksummed release, the
-completed numerical LoQI results in this report remain those of the
-≥128-total-atom tail only.
+The `<128` component remains authoritative on Firebird in its original binary
+shard format. Its YSU mirror is being populated by CPU Slurm transfer job
+`429312`; it has not yet been run through the common 16-check PoseBusters
+profile. Until that work publishes a checksummed release, the completed
+numerical LoQI results in this report remain those of the ≥128-total-atom tail
+only.
 
 ## What was checked
 
@@ -199,7 +200,7 @@ Both releases use the normalized `parquet_zarr_v1` storage contract so they can 
 - Firebird `<128` source: `/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-lt128-v1`
 - Firebird `≥128` source: `/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-ge128-v1`
 - Firebird generation status: 1,763,929/1,763,929 molecules and 127,221,015/127,221,015 attempts independently verified
-- YSU status: the `≥128` tail is present and validated; the 103 GiB `<128` bulk is not yet mirrored
+- YSU status: the `≥128` tail is present and validated; transfer of the 103 GiB `<128` bulk is in progress as job `429312`
 - Whole-production common-profile validation: not yet complete
 
 The separate `chembl34-1k-x1k-firebird-v6-4gpu` store is a fixed-budget
@@ -231,4 +232,4 @@ budget-matched LoQI Firebird production also completed generation for all
 1,763,929 Qwen molecules, producing 127,221,015 conformers with zero recorded
 generation failures. Its 1,759,169-molecule `<128` bulk still needs transfer,
 normalization and common-profile validation before a complete LoQI-versus-Qwen
-comparison can be reported.
+comparison can be reported; the transfer is currently in progress.
