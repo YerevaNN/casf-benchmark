@@ -1,0 +1,36 @@
+{
+  "analysis_version": "conformer-budget-retention-raw-v1",
+  "input_hashes": {
+    "cohort_manifest": "991d9565e87b8a5601fd55e8cc73c7f0337951c59a81204f91063d1bfa367e4f",
+    "cohort_provenance": "04610a9d2de555c4bc2387a26c5eea289870bd3b262498fc29f9eb88d92a631c",
+    "selected_rmsd_cache_digest": "a812a956634da2d5da940006d795c1b21a1bdbcd04825a06e99e9d5f0b924109",
+    "source_config": "786b72d071b4170884b7d2d7709da90e3eec2e2fea53151d8794554f7912790c"
+  },
+  "monotonic_adjustment": "none",
+  "output_hashes": {
+    "REPORT.md": "3b3fec2fedbf038194e08c2e34bb9e3713d66e6f9c854d139d76dbed775cdece",
+    "figures/full_pool_recovery_by_rotatable_bonds.pdf": "629a030418803f9bfe7ad2387082762bc58e651f4941fe7e862fca19743c554a",
+    "figures/full_pool_recovery_by_rotatable_bonds.png": "b00c9c82da1c1c3421f2261858e5fbef29ea542f2a40604be22ecfdf6a11d71d",
+    "figures/minimum_budget_by_rotatable_bonds.pdf": "83ae12f3ca901b16d930745698549d967a3bda4c09a0d2631f05d9929a0793ea",
+    "figures/minimum_budget_by_rotatable_bonds.png": "63486f638d8e1495eea459198fbd5332546e311959ce4825993779e2fe5bceeb",
+    "figures/retention_curves_0p75.pdf": "8d25ffc0a348d5235b124f6b47b32b4fd003cff086ae5e7b024087194417d7d9",
+    "figures/retention_curves_0p75.png": "9ca5c83e3df09a810bbecd227bb01c5a2b17f4bf72e9edf77096430b4df050e7",
+    "frozen_config.yaml": "3487499e539f287f90b5d492cb8f1ad699e1ecbec83e419b4ef9567d439f1155",
+    "tables/candidate_pool_audit.csv": "1eaa1da164986f313910f686de4d3cb7199d23d7c4afa50f39c7f32803c46995",
+    "tables/casf_ligand_descriptors.csv": "7c7ea605c49b52b08d9cceb3770ee3bd75f164a451b7942053b7cc9fda61549d",
+    "tables/hit_counts_by_exact_rb.csv": "0c2fb79e271ff3b6215f7d3f108edd56e3ed6015f731bc0c1f909846516b6bfe",
+    "tables/minimum_budget_by_band.csv": "5bfb60bf81609f732676a549f036a23edfc0badd744ced20eb9d0f608e36970c",
+    "tables/minimum_budget_by_exact_rb.csv": "6e819dd9a04372369a1f6379b13f7008bad0aaa1cbbf410e44553fdfd231db0d",
+    "tables/recovery_at_checkpoint_budgets.csv": "f6536a097450a8ce9131ecab0eb32968fe7703f35e797a08e66bdbe0402d71f3",
+    "tables/retention_curves_by_band.csv": "5a9d38f26549bb9acf043dce85c4febd4365747abb864a7edc24c86f145bce87",
+    "tables/retention_curves_by_exact_rb.csv": "7604d28ff0d2e1a32c6656f12001f5b90eee9feff9ea16babbbbcaf5a8de1b88"
+  },
+  "primary_retention_target": 0.9,
+  "primary_threshold_angstrom": 0.75,
+  "rdkit_version": "2026.03.5",
+  "rounding": "none",
+  "selected_rule": null,
+  "selection_version": "casf-ref-dedup-v1",
+  "source_combination": "none",
+  "status": "complete"
+}

@@ -1,0 +1,63 @@
+{
+  "analysis": "casf-geometric-saturation-parameter-sensitivity-v1",
+  "selected_ligands": 1044,
+  "threshold_angstrom": 0.75,
+  "lookahead_windows": [
+    50,
+    100,
+    200
+  ],
+  "maximum_new_states_per_100_attempts": [
+    2.5,
+    5.0,
+    10.0
+  ],
+  "coverage_sensitivity": {
+    "threshold_angstrom": 0.75,
+    "lookahead_attempts": 100,
+    "maximum_new_states_per_100_attempts": 5.0,
+    "coverage_targets": [
+      0.5,
+      0.75,
+      0.8,
+      0.9,
+      0.95
+    ],
+    "methods": [
+      "interpolated_percentile",
+      "direct_ligand_coverage"
+    ],
+    "production_cap": 1000
+  },
+  "budgets": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    125,
+    150,
+    175,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000
+  ],
+  "seed": 20261125,
+  "workers": 48,
+  "rdkit_version": "2026.03.5",
+  "elapsed_seconds": 1016.2
+}

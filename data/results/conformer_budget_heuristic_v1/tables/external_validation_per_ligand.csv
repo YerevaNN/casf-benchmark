@@ -1,0 +1,628 @@
+smiles_id,name,family,condition,radius_angstrom,construction_count,support_rule,selected,uniform_1000,parents,queries,loss,panel,assigned_budget
+22b52a4048a44746,Diclofenac,individual_interaction,5/5,0.5,1,single_pose,1.0,1.0,4,16,0.0,PLINDER22,1000
+22b52a4048a44746,Diclofenac,individual_ligand,4/4,0.5,1,single_pose,1.0,1.0,6,30,0.0,PLINDER22,1000
+22b52a4048a44746,Diclofenac,shared_protein,5/5,0.5,2,all,1.0,1.0,2,6,0.0,PLINDER22,1000
+22b52a4048a44746,Diclofenac,shared_ligand,6/6,0.5,2,all,1.0,1.0,3,15,0.0,PLINDER22,1000
+22b52a4048a44746,Diclofenac,individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,5,24,0.0,PLINDER22,1000
+22b52a4048a44746,Diclofenac,shared_ligand,4/4,0.5,2,all,1.0,1.0,3,15,0.0,PLINDER22,1000
+22b52a4048a44746,Diclofenac,individual_ligand,5/5,0.5,1,single_pose,0.9812562555258765,0.9812562555258765,6,30,0.0,PLINDER22,1000
+22b52a4048a44746,Diclofenac,individual_ligand,6/6,0.5,1,single_pose,0.9786674695744856,0.9786674695744856,6,30,0.0,PLINDER22,1000
+22b52a4048a44746,Diclofenac,individual_interaction,6/6,0.5,1,single_pose,1.0,1.0,3,7,0.0,PLINDER22,1000
+22b52a4048a44746,Diclofenac,shared_ligand,5/5,0.5,2,all,1.0,1.0,3,15,0.0,PLINDER22,1000
+22b52a4048a44746,Diclofenac,shared_protein,4/4,0.5,2,all,1.0,1.0,3,11,0.0,PLINDER22,1000
+22b52a4048a44746,Diclofenac,shared_protein,6/6,0.5,2,all,1.0,1.0,1,1,0.0,PLINDER22,1000
+3b2292df0413b325,Cyclothiazide,individual_interaction,4/4,0.5,1,single_pose,0.997034756618716,1.0,5,22,0.0029652433812840107,PLINDER22,100
+3b2292df0413b325,Cyclothiazide,individual_ligand,6/6,0.5,1,single_pose,0.9556673778950385,0.9998734137510561,6,30,0.04420603585601757,PLINDER22,100
+3b2292df0413b325,Cyclothiazide,individual_ligand,5/5,0.5,1,single_pose,0.984721679156897,0.9999999967362254,6,30,0.015278317579328404,PLINDER22,100
+3b2292df0413b325,Cyclothiazide,shared_ligand,4/4,0.5,2,all,0.9999930683637087,1.0,3,15,6.931636291285237e-06,PLINDER22,100
+3b2292df0413b325,Cyclothiazide,individual_ligand,4/4,0.5,1,single_pose,0.992290121273297,0.9999999999994205,6,30,0.007709878726123498,PLINDER22,100
+3b2292df0413b325,Cyclothiazide,individual_interaction,5/5,0.5,1,single_pose,0.9633995891022397,1.0,4,11,0.03660041089776034,PLINDER22,100
+3b2292df0413b325,Cyclothiazide,shared_ligand,6/6,0.5,2,all,0.9977159352167506,1.0,3,15,0.0022840647832493843,PLINDER22,100
+3b2292df0413b325,Cyclothiazide,shared_ligand,5/5,0.5,2,all,0.9939064072860422,1.0,3,15,0.006093592713957818,PLINDER22,100
+3b2292df0413b325,Cyclothiazide,individual_interaction,6/6,0.5,1,single_pose,0.9489267167452881,1.0,1,2,0.05107328325471194,PLINDER22,100
+3e82315abfa11772,Colchicine,individual_ligand,4/4,0.5,1,single_pose,1.0,1.0,6,30,0.0,PLINDER22,1000
+3e82315abfa11772,Colchicine,individual_ligand,5/5,0.5,1,single_pose,0.9833013983298917,0.9833013983298917,6,30,0.0,PLINDER22,1000
+3e82315abfa11772,Colchicine,shared_ligand,4/4,0.5,2,all,1.0,1.0,9,45,0.0,PLINDER22,1000
+3e82315abfa11772,Colchicine,individual_ligand,6/6,0.5,1,single_pose,0.9989645989805406,0.9989645989805406,6,30,0.0,PLINDER22,1000
+3e82315abfa11772,Colchicine,shared_ligand,6/6,0.5,2,all,0.9999999999931938,0.9999999999931938,9,45,0.0,PLINDER22,1000
+3e82315abfa11772,Colchicine,individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,6,30,0.0,PLINDER22,1000
+3e82315abfa11772,Colchicine,shared_ligand,5/5,0.5,2,all,1.0,1.0,9,45,0.0,PLINDER22,1000
+3e82315abfa11772,Colchicine,shared_protein,4/4,0.5,2,all,1.0,1.0,5,9,0.0,PLINDER22,1000
+3e82315abfa11772,Colchicine,individual_interaction,5/5,0.5,1,single_pose,1.0,1.0,6,10,0.0,PLINDER22,1000
+3e82315abfa11772,Colchicine,individual_interaction,6/6,0.5,1,single_pose,1.0,1.0,1,1,0.0,PLINDER22,1000
+3e82315abfa11772,Colchicine,shared_protein,5/5,0.5,2,all,1.0,1.0,1,1,0.0,PLINDER22,1000
+472be9b5a206f38a,Pleconaril,individual_ligand,5/5,0.5,1,single_pose,0.8513336792049135,0.8513336792049135,6,30,0.0,PLINDER22,1000
+472be9b5a206f38a,Pleconaril,individual_interaction,6/6,0.5,1,single_pose,0.5839369413063492,0.5839369413063492,6,19,0.0,PLINDER22,1000
+472be9b5a206f38a,Pleconaril,individual_interaction,4/4,0.5,1,single_pose,0.8777639376859342,0.8777639376859342,6,30,0.0,PLINDER22,1000
+472be9b5a206f38a,Pleconaril,individual_ligand,4/4,0.5,1,single_pose,0.925007797236587,0.925007797236587,6,30,0.0,PLINDER22,1000
+472be9b5a206f38a,Pleconaril,individual_interaction,5/5,0.5,1,single_pose,0.8359137848984378,0.8359137848984378,6,30,0.0,PLINDER22,1000
+472be9b5a206f38a,Pleconaril,individual_ligand,6/6,0.5,1,single_pose,0.7431168042114202,0.7431168042114202,6,30,0.0,PLINDER22,1000
+5066d3f93e7e1928,Nicotine,shared_ligand,4/4,0.5,2,all,1.0,1.0,6,12,0.0,PLINDER22,100
+5066d3f93e7e1928,Nicotine,individual_ligand,4/4,0.5,1,single_pose,1.0,1.0,6,12,0.0,PLINDER22,100
+5066d3f93e7e1928,Nicotine,individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,1,2,0.0,PLINDER22,100
+590fb4c39189ac4d,Bromosporine,individual_ligand,6/6,0.5,1,single_pose,0.9919524308164126,0.9919524308164126,6,30,0.0,PLINDER22,1000
+590fb4c39189ac4d,Bromosporine,individual_interaction,6/6,0.5,1,single_pose,0.9994188951689491,0.9994188951689491,6,30,0.0,PLINDER22,1000
+590fb4c39189ac4d,Bromosporine,individual_ligand,4/4,0.5,1,single_pose,0.9999681073124308,0.9999681073124308,6,30,0.0,PLINDER22,1000
+590fb4c39189ac4d,Bromosporine,individual_interaction,5/5,0.5,1,single_pose,0.9989619024493197,0.9989619024493197,6,30,0.0,PLINDER22,1000
+590fb4c39189ac4d,Bromosporine,individual_interaction,4/4,0.5,1,single_pose,0.9999999994901555,0.9999999994901555,6,30,0.0,PLINDER22,1000
+590fb4c39189ac4d,Bromosporine,individual_ligand,5/5,0.5,1,single_pose,0.9769544844495704,0.9769544844495704,6,30,0.0,PLINDER22,1000
+5938277496bfae40,IBMX,individual_ligand,5/5,0.5,1,single_pose,1.0,1.0,6,30,0.0,PLINDER22,100
+5938277496bfae40,IBMX,shared_ligand,5/5,0.5,2,all,1.0,1.0,3,15,0.0,PLINDER22,100
+5938277496bfae40,IBMX,individual_ligand,6/6,0.5,1,single_pose,1.0,1.0,6,12,0.0,PLINDER22,100
+5938277496bfae40,IBMX,individual_ligand,4/4,0.5,1,single_pose,1.0,1.0,6,30,0.0,PLINDER22,100
+5938277496bfae40,IBMX,shared_ligand,4/4,0.5,2,all,1.0,1.0,3,15,0.0,PLINDER22,100
+5938277496bfae40,IBMX,shared_ligand,6/6,0.5,2,all,1.0,1.0,3,6,0.0,PLINDER22,100
+5938277496bfae40,IBMX,individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,2,6,0.0,PLINDER22,100
+5938277496bfae40,IBMX,individual_interaction,5/5,0.5,1,single_pose,1.0,1.0,1,1,0.0,PLINDER22,100
+5b0b56f17ca44e26,4-Hydroxytamoxifen,individual_interaction,5/5,0.5,1,single_pose,0.9999999999949264,0.9999999999949264,6,30,0.0,PLINDER22,1000
+5b0b56f17ca44e26,4-Hydroxytamoxifen,shared_ligand,4/4,0.5,2,all,1.0,1.0,6,30,0.0,PLINDER22,1000
+5b0b56f17ca44e26,4-Hydroxytamoxifen,shared_protein,4/4,0.5,2,all,1.0,1.0,5,25,0.0,PLINDER22,1000
+5b0b56f17ca44e26,4-Hydroxytamoxifen,individual_ligand,5/5,0.5,1,single_pose,0.9999999998969916,0.9999999998969916,6,30,0.0,PLINDER22,1000
+5b0b56f17ca44e26,4-Hydroxytamoxifen,shared_ligand,5/5,0.5,2,all,1.0,1.0,6,30,0.0,PLINDER22,1000
+5b0b56f17ca44e26,4-Hydroxytamoxifen,shared_ligand,6/6,0.5,2,all,0.9999999999873659,0.9999999999873659,5,25,0.0,PLINDER22,1000
+5b0b56f17ca44e26,4-Hydroxytamoxifen,individual_interaction,6/6,0.5,1,single_pose,0.9999999999986438,0.9999999999986438,6,24,0.0,PLINDER22,1000
+5b0b56f17ca44e26,4-Hydroxytamoxifen,individual_interaction,4/4,0.5,1,single_pose,0.9999999999976005,0.9999999999976005,6,30,0.0,PLINDER22,1000
+5b0b56f17ca44e26,4-Hydroxytamoxifen,individual_ligand,6/6,0.5,1,single_pose,0.9999997509969806,0.9999997509969806,6,30,0.0,PLINDER22,1000
+5b0b56f17ca44e26,4-Hydroxytamoxifen,shared_protein,6/6,0.5,2,all,0.9999999999999976,0.9999999999999976,1,2,0.0,PLINDER22,1000
+5b0b56f17ca44e26,4-Hydroxytamoxifen,individual_ligand,4/4,0.5,1,single_pose,0.9999999999999831,0.9999999999999831,6,30,0.0,PLINDER22,1000
+5b0b56f17ca44e26,4-Hydroxytamoxifen,shared_protein,5/5,0.5,2,all,0.9999999999999997,0.9999999999999997,5,17,0.0,PLINDER22,1000
+6eeb3b1074fd05d1,Fosmidomycin,shared_ligand,4/4,0.5,2,all,0.9999999998613566,0.9999999998613566,9,41,0.0,PLINDER22,1000
+6eeb3b1074fd05d1,Fosmidomycin,individual_interaction,4/4,0.5,1,single_pose,0.9916692048690395,0.9916692048690395,6,30,0.0,PLINDER22,1000
+6eeb3b1074fd05d1,Fosmidomycin,shared_ligand,5/5,0.5,2,all,0.993266269741278,0.993266269741278,8,30,0.0,PLINDER22,1000
+6eeb3b1074fd05d1,Fosmidomycin,individual_interaction,5/5,0.5,1,single_pose,0.9394858454977263,0.9394858454977263,6,30,0.0,PLINDER22,1000
+6eeb3b1074fd05d1,Fosmidomycin,shared_protein,4/4,0.5,2,all,0.9999999963301777,0.9999999963301777,6,18,0.0,PLINDER22,1000
+6eeb3b1074fd05d1,Fosmidomycin,individual_ligand,5/5,0.5,1,single_pose,0.9307535395872532,0.9307535395872532,6,30,0.0,PLINDER22,1000
+6eeb3b1074fd05d1,Fosmidomycin,individual_interaction,6/6,0.5,1,single_pose,0.8973866665007773,0.8973866665007773,6,19,0.0,PLINDER22,1000
+6eeb3b1074fd05d1,Fosmidomycin,individual_ligand,6/6,0.5,1,single_pose,0.8141793171971715,0.8141793171971715,6,30,0.0,PLINDER22,1000
+6eeb3b1074fd05d1,Fosmidomycin,shared_ligand,6/6,0.5,2,all,0.9747036413787296,0.9747036413787296,5,22,0.0,PLINDER22,1000
+6eeb3b1074fd05d1,Fosmidomycin,individual_ligand,4/4,0.5,1,single_pose,0.9994682653582397,0.9994682653582397,6,30,0.0,PLINDER22,1000
+6eeb3b1074fd05d1,Fosmidomycin,shared_protein,6/6,0.5,2,all,0.9980721179176664,0.9980721179176664,2,6,0.0,PLINDER22,1000
+6eeb3b1074fd05d1,Fosmidomycin,shared_protein,5/5,0.5,2,all,0.9996787447835533,0.9996787447835533,3,12,0.0,PLINDER22,1000
+74a37516f1885ca6,Indomethacin,individual_ligand,6/6,0.5,1,single_pose,0.9630395063475415,0.9630395063475415,6,30,0.0,PLINDER22,1000
+74a37516f1885ca6,Indomethacin,shared_ligand,4/4,0.5,2,all,1.0,1.0,9,45,0.0,PLINDER22,1000
+74a37516f1885ca6,Indomethacin,individual_interaction,6/6,0.5,1,single_pose,0.9996718401999602,0.9996718401999602,5,21,0.0,PLINDER22,1000
+74a37516f1885ca6,Indomethacin,individual_ligand,4/4,0.5,1,single_pose,0.9916749954684723,0.9916749954684723,6,30,0.0,PLINDER22,1000
+74a37516f1885ca6,Indomethacin,shared_protein,4/4,0.5,2,all,0.9984530970995716,0.9984530970995716,4,20,0.0,PLINDER22,1000
+74a37516f1885ca6,Indomethacin,individual_interaction,5/5,0.5,1,single_pose,0.9999884492142398,0.9999884492142398,5,25,0.0,PLINDER22,1000
+74a37516f1885ca6,Indomethacin,shared_protein,6/6,0.5,2,all,0.8330801325704802,0.8330801325704802,3,11,0.0,PLINDER22,1000
+74a37516f1885ca6,Indomethacin,individual_ligand,5/5,0.5,1,single_pose,0.9494826748071108,0.9494826748071108,6,30,0.0,PLINDER22,1000
+74a37516f1885ca6,Indomethacin,individual_interaction,4/4,0.5,1,single_pose,0.9999999715267798,0.9999999715267798,6,26,0.0,PLINDER22,1000
+74a37516f1885ca6,Indomethacin,shared_ligand,5/5,0.5,2,all,0.9944474200825528,0.9944474200825528,9,39,0.0,PLINDER22,1000
+74a37516f1885ca6,Indomethacin,shared_protein,5/5,0.5,2,all,0.9929838599682844,0.9929838599682844,4,16,0.0,PLINDER22,1000
+74a37516f1885ca6,Indomethacin,shared_ligand,6/6,0.5,2,all,0.8828822758987908,0.8828822758987908,7,35,0.0,PLINDER22,1000
+78ff271b479261f4,Actinonin,individual_interaction,5/5,0.5,1,single_pose,0.7694454493338988,0.7694454493338988,6,30,0.0,PLINDER22,1000
+78ff271b479261f4,Actinonin,shared_protein,6/6,0.5,2,all,0.622688438036094,0.622688438036094,4,12,0.0,PLINDER22,1000
+78ff271b479261f4,Actinonin,individual_ligand,5/5,0.5,1,single_pose,0.709944334927688,0.709944334927688,6,30,0.0,PLINDER22,1000
+78ff271b479261f4,Actinonin,shared_protein,4/4,0.5,2,all,0.9375485776820882,0.9375485776820882,4,20,0.0,PLINDER22,1000
+78ff271b479261f4,Actinonin,individual_ligand,6/6,0.5,1,single_pose,0.40096960160705647,0.40096960160705647,6,30,0.0,PLINDER22,1000
+78ff271b479261f4,Actinonin,individual_interaction,6/6,0.5,1,single_pose,0.3768035499472058,0.3768035499472058,6,30,0.0,PLINDER22,1000
+78ff271b479261f4,Actinonin,individual_interaction,4/4,0.5,1,single_pose,0.9947201103803999,0.9947201103803999,6,30,0.0,PLINDER22,1000
+78ff271b479261f4,Actinonin,individual_ligand,4/4,0.5,1,single_pose,0.9236904750833507,0.9236904750833507,6,30,0.0,PLINDER22,1000
+78ff271b479261f4,Actinonin,shared_ligand,5/5,0.5,2,all,0.8843962514689512,0.8843962514689512,4,20,0.0,PLINDER22,1000
+78ff271b479261f4,Actinonin,shared_protein,5/5,0.5,2,all,0.8086207017046643,0.8086207017046643,4,20,0.0,PLINDER22,1000
+78ff271b479261f4,Actinonin,shared_ligand,4/4,0.5,2,all,0.9794592720067821,0.9794592720067821,5,22,0.0,PLINDER22,1000
+78ff271b479261f4,Actinonin,shared_ligand,6/6,0.5,2,all,0.5219180812667553,0.5219180812667553,4,20,0.0,PLINDER22,1000
+7a731c66e2b28dda,Amprenavir,individual_interaction,5/5,0.5,1,single_pose,0.3883338373710625,0.3883338373710625,4,20,0.0,PLINDER22,1000
+7a731c66e2b28dda,Amprenavir,shared_ligand,6/6,0.5,2,all,0.6570693724848485,0.6570693724848485,9,45,0.0,PLINDER22,1000
+7a731c66e2b28dda,Amprenavir,shared_ligand,5/5,0.5,2,all,0.8455814927651167,0.8455814927651167,9,45,0.0,PLINDER22,1000
+7a731c66e2b28dda,Amprenavir,shared_protein,4/4,0.5,2,all,0.9953268509567036,0.9953268509567036,7,35,0.0,PLINDER22,1000
+7a731c66e2b28dda,Amprenavir,shared_protein,6/6,0.5,2,all,0.3700999494982153,0.3700999494982153,5,21,0.0,PLINDER22,1000
+7a731c66e2b28dda,Amprenavir,individual_ligand,5/5,0.5,1,single_pose,0.5945045857168446,0.5945045857168446,6,30,0.0,PLINDER22,1000
+7a731c66e2b28dda,Amprenavir,individual_ligand,4/4,0.5,1,single_pose,0.8974644950681455,0.8974644950681455,6,30,0.0,PLINDER22,1000
+7a731c66e2b28dda,Amprenavir,individual_interaction,4/4,0.5,1,single_pose,0.8629011020761972,0.8629011020761972,4,20,0.0,PLINDER22,1000
+7a731c66e2b28dda,Amprenavir,shared_ligand,4/4,0.5,2,all,0.9429713462197447,0.9429713462197447,9,45,0.0,PLINDER22,1000
+7a731c66e2b28dda,Amprenavir,individual_ligand,6/6,0.5,1,single_pose,0.3058624986081586,0.3058624986081586,6,30,0.0,PLINDER22,1000
+7a731c66e2b28dda,Amprenavir,shared_protein,5/5,0.5,2,all,0.7655082687842235,0.7655082687842235,7,27,0.0,PLINDER22,1000
+7a731c66e2b28dda,Amprenavir,individual_interaction,6/6,0.5,1,single_pose,0.13439375935622902,0.13439375935622902,4,16,0.0,PLINDER22,1000
+7fc51244191b1b10,Trichostatin A,individual_interaction,4/4,0.5,1,single_pose,0.9941638663572632,0.9941638663572632,6,24,0.0,PLINDER22,1000
+7fc51244191b1b10,Trichostatin A,shared_ligand,6/6,0.5,2,all,0.9988781822839347,0.9988781822839347,6,27,0.0,PLINDER22,1000
+7fc51244191b1b10,Trichostatin A,individual_interaction,5/5,0.5,1,single_pose,0.9426542966896749,0.9426542966896749,4,13,0.0,PLINDER22,1000
+7fc51244191b1b10,Trichostatin A,shared_protein,4/4,0.5,2,all,1.0,1.0,2,4,0.0,PLINDER22,1000
+7fc51244191b1b10,Trichostatin A,individual_ligand,4/4,0.5,1,single_pose,0.9970296188468648,0.9970296188468648,6,30,0.0,PLINDER22,1000
+7fc51244191b1b10,Trichostatin A,individual_ligand,5/5,0.5,1,single_pose,0.8881656489597609,0.8881656489597609,6,30,0.0,PLINDER22,1000
+7fc51244191b1b10,Trichostatin A,individual_interaction,6/6,0.5,1,single_pose,0.8751251251250689,0.8751251251250689,2,4,0.0,PLINDER22,1000
+7fc51244191b1b10,Trichostatin A,shared_ligand,5/5,0.5,2,all,0.9989625006610239,0.9989625006610239,6,30,0.0,PLINDER22,1000
+7fc51244191b1b10,Trichostatin A,shared_ligand,4/4,0.5,2,all,0.999999993098034,0.999999993098034,6,30,0.0,PLINDER22,1000
+7fc51244191b1b10,Trichostatin A,individual_ligand,6/6,0.5,1,single_pose,0.7887217091757054,0.7887217091757054,6,30,0.0,PLINDER22,1000
+9594d6554481ae70,Fluconazole,individual_interaction,5/5,0.5,1,single_pose,1.0,1.0,5,14,0.0,PLINDER22,1000
+9594d6554481ae70,Fluconazole,individual_ligand,4/4,0.5,1,single_pose,1.0,1.0,6,30,0.0,PLINDER22,1000
+9594d6554481ae70,Fluconazole,individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,6,27,0.0,PLINDER22,1000
+9594d6554481ae70,Fluconazole,shared_ligand,6/6,0.5,2,all,0.9999999747553375,0.9999999747553375,3,15,0.0,PLINDER22,1000
+9594d6554481ae70,Fluconazole,shared_protein,4/4,0.5,2,all,1.0,1.0,3,15,0.0,PLINDER22,1000
+9594d6554481ae70,Fluconazole,individual_ligand,6/6,0.5,1,single_pose,0.895818807012882,0.895818807012882,6,30,0.0,PLINDER22,1000
+9594d6554481ae70,Fluconazole,individual_ligand,5/5,0.5,1,single_pose,0.9910927668344,0.9910927668344,6,30,0.0,PLINDER22,1000
+9594d6554481ae70,Fluconazole,shared_ligand,5/5,0.5,2,all,1.0,1.0,3,15,0.0,PLINDER22,1000
+9594d6554481ae70,Fluconazole,shared_ligand,4/4,0.5,2,all,1.0,1.0,3,15,0.0,PLINDER22,1000
+9594d6554481ae70,Fluconazole,individual_interaction,6/6,0.5,1,single_pose,1.0,1.0,2,6,0.0,PLINDER22,1000
+9594d6554481ae70,Fluconazole,shared_protein,5/5,0.5,2,all,1.0,1.0,3,3,0.0,PLINDER22,1000
+9b5e6b3ae5dd9433,Acetazolamide,individual_ligand,5/5,0.5,1,single_pose,0.9999999965944347,1.0,6,30,3.405565274228195e-09,PLINDER22,100
+9b5e6b3ae5dd9433,Acetazolamide,individual_ligand,4/4,0.5,1,single_pose,0.9999999981554538,1.0,6,30,1.8445461824612153e-09,PLINDER22,100
+9b5e6b3ae5dd9433,Acetazolamide,individual_interaction,4/4,0.5,1,single_pose,0.999999999988513,1.0,4,12,1.1487033546586645e-11,PLINDER22,100
+9b5e6b3ae5dd9433,Acetazolamide,individual_ligand,6/6,0.5,1,single_pose,0.9322841699668657,0.9988431793474063,6,30,0.0665590093805406,PLINDER22,100
+9b5e6b3ae5dd9433,Acetazolamide,shared_ligand,6/6,0.5,2,all,0.999999999906345,1.0,3,15,9.365497266600187e-11,PLINDER22,100
+9b5e6b3ae5dd9433,Acetazolamide,shared_ligand,5/5,0.5,2,all,0.9999999999999437,1.0,3,15,5.6288307348495437e-14,PLINDER22,100
+9b5e6b3ae5dd9433,Acetazolamide,shared_ligand,4/4,0.5,2,all,0.9999999999994321,1.0,3,15,5.678790770957676e-13,PLINDER22,100
+9b5e6b3ae5dd9433,Acetazolamide,individual_interaction,5/5,0.5,1,single_pose,1.0,1.0,2,2,0.0,PLINDER22,100
+9c0d4dcb66afee9f,Chloramphenicol,individual_ligand,6/6,0.5,1,single_pose,0.9284011613416103,0.9284011613416103,6,30,0.0,PLINDER22,1000
+9c0d4dcb66afee9f,Chloramphenicol,shared_ligand,4/4,0.5,2,all,0.9999986741313988,0.9999986741313988,9,40,0.0,PLINDER22,1000
+9c0d4dcb66afee9f,Chloramphenicol,individual_interaction,5/5,0.5,1,single_pose,0.9999999974983176,0.9999999974983176,1,5,0.0,PLINDER22,1000
+9c0d4dcb66afee9f,Chloramphenicol,individual_ligand,4/4,0.5,1,single_pose,0.9999999999951962,0.9999999999951962,6,30,0.0,PLINDER22,1000
+9c0d4dcb66afee9f,Chloramphenicol,individual_ligand,5/5,0.5,1,single_pose,0.9802170907654336,0.9802170907654336,6,30,0.0,PLINDER22,1000
+9c0d4dcb66afee9f,Chloramphenicol,shared_ligand,5/5,0.5,2,all,0.9998666874568183,0.9998666874568183,7,34,0.0,PLINDER22,1000
+9c0d4dcb66afee9f,Chloramphenicol,shared_ligand,6/6,0.5,2,all,0.9999999999900858,0.9999999999900858,6,26,0.0,PLINDER22,1000
+9c0d4dcb66afee9f,Chloramphenicol,individual_interaction,6/6,0.5,1,single_pose,0.9999991433828949,0.9999991433828949,1,4,0.0,PLINDER22,1000
+9c0d4dcb66afee9f,Chloramphenicol,individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,2,7,0.0,PLINDER22,1000
+a0fed1dee1cc886b,Trimethoprim,shared_protein,6/6,0.5,2,all,0.9996800807461702,0.9996800807461702,3,15,0.0,PLINDER22,1000
+a0fed1dee1cc886b,Trimethoprim,individual_interaction,4/4,0.5,1,single_pose,0.999999999998422,0.999999999998422,6,30,0.0,PLINDER22,1000
+a0fed1dee1cc886b,Trimethoprim,individual_interaction,5/5,0.5,1,single_pose,0.9989365632913542,0.9989365632913542,6,30,0.0,PLINDER22,1000
+a0fed1dee1cc886b,Trimethoprim,individual_interaction,6/6,0.5,1,single_pose,0.9770830235312613,0.9770830235312613,6,27,0.0,PLINDER22,1000
+a0fed1dee1cc886b,Trimethoprim,individual_ligand,4/4,0.5,1,single_pose,0.9999998911810133,0.9999998911810133,6,30,0.0,PLINDER22,1000
+a0fed1dee1cc886b,Trimethoprim,individual_ligand,5/5,0.5,1,single_pose,0.9999990608592119,0.9999990608592119,6,30,0.0,PLINDER22,1000
+a0fed1dee1cc886b,Trimethoprim,shared_protein,5/5,0.5,2,all,0.9999881878776843,0.9999881878776843,4,16,0.0,PLINDER22,1000
+a0fed1dee1cc886b,Trimethoprim,shared_ligand,4/4,0.5,2,all,1.0,1.0,12,60,0.0,PLINDER22,1000
+a0fed1dee1cc886b,Trimethoprim,shared_ligand,5/5,0.5,2,all,1.0,1.0,12,60,0.0,PLINDER22,1000
+a0fed1dee1cc886b,Trimethoprim,shared_protein,4/4,0.5,2,all,0.9999999999999599,0.9999999999999599,6,23,0.0,PLINDER22,1000
+a0fed1dee1cc886b,Trimethoprim,shared_ligand,6/6,0.5,2,all,0.9999683351791924,0.9999683351791924,12,60,0.0,PLINDER22,1000
+a0fed1dee1cc886b,Trimethoprim,individual_ligand,6/6,0.5,1,single_pose,0.9661280013062812,0.9661280013062812,6,30,0.0,PLINDER22,1000
+a2f78b58ab2c0bd5,Triclosan,individual_ligand,4/4,0.5,1,single_pose,0.9165841835500111,0.98309504681501,6,30,0.06651086326499889,PLINDER22,100
+a2f78b58ab2c0bd5,Triclosan,shared_protein,4/4,0.5,2,all,0.9999999979973314,1.0,6,30,2.0026685865204286e-09,PLINDER22,100
+a2f78b58ab2c0bd5,Triclosan,individual_interaction,5/5,0.5,1,single_pose,0.9999999985963144,1.0,6,27,1.403685612189065e-09,PLINDER22,100
+a2f78b58ab2c0bd5,Triclosan,individual_ligand,5/5,0.5,1,single_pose,0.8757285422809634,0.9750249954864848,6,30,0.09929645320552138,PLINDER22,100
+a2f78b58ab2c0bd5,Triclosan,individual_interaction,6/6,0.5,1,single_pose,0.9999996718094234,1.0,3,11,3.2819057660393725e-07,PLINDER22,100
+a2f78b58ab2c0bd5,Triclosan,individual_interaction,4/4,0.5,1,single_pose,0.9999999998305157,1.0,6,30,1.6948431547092468e-10,PLINDER22,100
+a2f78b58ab2c0bd5,Triclosan,shared_protein,5/5,0.5,2,all,0.9999999738795854,1.0,6,29,2.612041460903214e-08,PLINDER22,100
+a2f78b58ab2c0bd5,Triclosan,individual_ligand,6/6,0.5,1,single_pose,0.8060742928280602,0.9583750396421081,6,30,0.15230074681404793,PLINDER22,100
+a2f78b58ab2c0bd5,Triclosan,shared_ligand,6/6,0.5,2,all,0.9999997255022196,1.0,4,20,2.74497780394789e-07,PLINDER22,100
+a2f78b58ab2c0bd5,Triclosan,shared_ligand,5/5,0.5,2,all,0.9999999185698446,1.0,5,25,8.143015539641141e-08,PLINDER22,100
+a2f78b58ab2c0bd5,Triclosan,shared_ligand,4/4,0.5,2,all,0.9999999998094024,1.0,6,30,1.905976487748262e-10,PLINDER22,100
+a2f78b58ab2c0bd5,Triclosan,shared_protein,6/6,0.5,2,all,0.9999997313289481,1.0,2,10,2.686710518506885e-07,PLINDER22,100
+b00b6dcc21c3bf4d,Imatinib,individual_interaction,5/5,0.5,1,single_pose,0.9821575732093552,0.9821575732093552,6,30,0.0,PLINDER22,1000
+b00b6dcc21c3bf4d,Imatinib,shared_ligand,4/4,0.5,2,all,0.9957655327675442,0.9957655327675442,6,30,0.0,PLINDER22,1000
+b00b6dcc21c3bf4d,Imatinib,individual_interaction,4/4,0.5,1,single_pose,0.9989516647095686,0.9989516647095686,6,30,0.0,PLINDER22,1000
+b00b6dcc21c3bf4d,Imatinib,individual_ligand,6/6,0.5,1,single_pose,0.6372855487906511,0.6372855487906511,6,30,0.0,PLINDER22,1000
+b00b6dcc21c3bf4d,Imatinib,shared_ligand,6/6,0.5,2,all,0.7679271006557212,0.7679271006557212,6,30,0.0,PLINDER22,1000
+b00b6dcc21c3bf4d,Imatinib,shared_protein,6/6,0.5,2,all,0.7553294474694474,0.7553294474694474,6,30,0.0,PLINDER22,1000
+b00b6dcc21c3bf4d,Imatinib,shared_ligand,5/5,0.5,2,all,0.8107333828313777,0.8107333828313777,6,30,0.0,PLINDER22,1000
+b00b6dcc21c3bf4d,Imatinib,shared_protein,4/4,0.5,2,all,0.9457831610046297,0.9457831610046297,6,30,0.0,PLINDER22,1000
+b00b6dcc21c3bf4d,Imatinib,shared_protein,5/5,0.5,2,all,0.8015245906953798,0.8015245906953798,6,30,0.0,PLINDER22,1000
+b00b6dcc21c3bf4d,Imatinib,individual_interaction,6/6,0.5,1,single_pose,0.8596661609035356,0.8596661609035356,6,14,0.0,PLINDER22,1000
+b00b6dcc21c3bf4d,Imatinib,individual_ligand,5/5,0.5,1,single_pose,0.8890301679448397,0.8890301679448397,6,30,0.0,PLINDER22,1000
+b00b6dcc21c3bf4d,Imatinib,individual_ligand,4/4,0.5,1,single_pose,0.9955547658526528,0.9955547658526528,6,30,0.0,PLINDER22,1000
+d98fc09cf98f57d1,Dexamethasone,individual_interaction,6/6,0.5,1,single_pose,0.8507447966413035,0.9999768360141577,4,20,0.14923203937285412,PLINDER22,100
+d98fc09cf98f57d1,Dexamethasone,individual_ligand,5/5,0.5,1,single_pose,0.6412833428408408,0.7833666438251864,6,30,0.14208330098434563,PLINDER22,100
+d98fc09cf98f57d1,Dexamethasone,shared_ligand,4/4,0.5,2,all,0.9969542333939773,1.0,9,45,0.0030457666060227373,PLINDER22,100
+d98fc09cf98f57d1,Dexamethasone,shared_ligand,5/5,0.5,2,all,0.9910249022533928,1.0,9,45,0.008975097746607208,PLINDER22,100
+d98fc09cf98f57d1,Dexamethasone,individual_interaction,5/5,0.5,1,single_pose,0.950387834371476,0.9998480964955796,5,22,0.04946026212410359,PLINDER22,100
+d98fc09cf98f57d1,Dexamethasone,shared_protein,4/4,0.5,2,all,0.9949569300160717,1.0,7,35,0.005043069983928339,PLINDER22,100
+d98fc09cf98f57d1,Dexamethasone,shared_protein,5/5,0.5,2,all,0.9830522316784922,1.0,7,32,0.016947768321507795,PLINDER22,100
+d98fc09cf98f57d1,Dexamethasone,individual_ligand,4/4,0.5,1,single_pose,0.8727039908242947,0.9328202967966842,6,30,0.06011630597238948,PLINDER22,100
+d98fc09cf98f57d1,Dexamethasone,individual_ligand,6/6,0.5,1,single_pose,0.580239732667334,0.7540455228600808,6,30,0.17380579019274678,PLINDER22,100
+d98fc09cf98f57d1,Dexamethasone,shared_ligand,6/6,0.5,2,all,0.9864775616944605,1.0,9,45,0.013522438305539453,PLINDER22,100
+d98fc09cf98f57d1,Dexamethasone,individual_interaction,4/4,0.5,1,single_pose,0.843547962037646,0.9583750417083562,6,26,0.11482707967071015,PLINDER22,100
+d98fc09cf98f57d1,Dexamethasone,shared_protein,6/6,0.5,2,all,0.9763678363682898,1.0,6,27,0.023632163631710168,PLINDER22,100
+d9f55bed119d855e,Staurosporine,shared_protein,4/4,0.5,2,all,0.9964209343122495,1.0,21,105,0.00357906568775046,PLINDER22,100
+d9f55bed119d855e,Staurosporine,shared_protein,5/5,0.5,2,all,0.9886565502896058,1.0,21,82,0.011343449710394249,PLINDER22,100
+d9f55bed119d855e,Staurosporine,individual_interaction,4/4,0.5,1,single_pose,0.9943922502121787,1.0,5,25,0.005607749787821303,PLINDER22,100
+d9f55bed119d855e,Staurosporine,shared_ligand,5/5,0.5,2,all,0.9794052834121563,0.9999999999486379,24,120,0.020594716536481594,PLINDER22,100
+d9f55bed119d855e,Staurosporine,shared_ligand,6/6,0.5,2,all,0.9752324602651036,0.9999999999250336,24,120,0.02476753965993006,PLINDER22,100
+d9f55bed119d855e,Staurosporine,shared_ligand,4/4,0.5,2,all,0.9924934460453309,0.9999999999999929,24,120,0.007506553954662043,PLINDER22,100
+d9f55bed119d855e,Staurosporine,shared_protein,6/6,0.5,2,all,0.9832642406559275,1.0,15,51,0.016735759344072454,PLINDER22,100
+d9f55bed119d855e,Staurosporine,individual_interaction,6/6,0.5,1,single_pose,0.969885656832832,1.0,4,16,0.03011434316716799,PLINDER22,100
+d9f55bed119d855e,Staurosporine,individual_ligand,6/6,0.5,1,single_pose,0.9660385807088129,0.9999999999998984,6,30,0.03396141929108554,PLINDER22,100
+d9f55bed119d855e,Staurosporine,individual_ligand,5/5,0.5,1,single_pose,0.9831818319789384,0.999999999999961,6,30,0.01681816802102265,PLINDER22,100
+d9f55bed119d855e,Staurosporine,individual_ligand,4/4,0.5,1,single_pose,0.985122731806654,0.9999999999999195,6,30,0.014877268193265514,PLINDER22,100
+d9f55bed119d855e,Staurosporine,individual_interaction,5/5,0.5,1,single_pose,0.986503286131789,1.0,5,21,0.013496713868211052,PLINDER22,100
+fac540cbf045ad61,S-thalidomide,individual_ligand,5/5,0.5,1,single_pose,1.0,1.0,6,30,0.0,PLINDER22,100
+fac540cbf045ad61,S-thalidomide,individual_ligand,6/6,0.5,1,single_pose,1.0,1.0,6,30,0.0,PLINDER22,100
+fac540cbf045ad61,S-thalidomide,shared_ligand,5/5,0.5,2,all,1.0,1.0,3,15,0.0,PLINDER22,100
+fac540cbf045ad61,S-thalidomide,individual_ligand,4/4,0.5,1,single_pose,1.0,1.0,6,30,0.0,PLINDER22,100
+fac540cbf045ad61,S-thalidomide,shared_ligand,4/4,0.5,2,all,1.0,1.0,3,15,0.0,PLINDER22,100
+fac540cbf045ad61,S-thalidomide,shared_ligand,6/6,0.5,2,all,1.0,1.0,3,15,0.0,PLINDER22,100
+fac540cbf045ad61,S-thalidomide,individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,1,1,0.0,PLINDER22,100
+00c9a1cecef5d9d0,L-CAPTOPRIL,individual_ligand,4/4,0.5,1,single_pose,0.9980704565459638,1.0,6,30,0.0019295434540361756,ATC48,100
+00c9a1cecef5d9d0,L-CAPTOPRIL,individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,1,1,0.0,ATC48,100
+00c9a1cecef5d9d0,L-CAPTOPRIL,individual_ligand,5/5,0.5,1,single_pose,0.992438772716726,1.0,6,12,0.007561227283274019,ATC48,100
+00ffdeb4a5ae34db,RETINOL,individual_ligand,5/5,0.5,1,single_pose,0.9979175886640999,0.9979175886640999,6,30,0.0,ATC48,1000
+00ffdeb4a5ae34db,RETINOL,individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,6,30,0.0,ATC48,1000
+00ffdeb4a5ae34db,RETINOL,individual_interaction,5/5,0.5,1,single_pose,0.9999990570059062,0.9999990570059062,6,30,0.0,ATC48,1000
+00ffdeb4a5ae34db,RETINOL,individual_ligand,4/4,0.5,1,single_pose,1.0,1.0,6,30,0.0,ATC48,1000
+00ffdeb4a5ae34db,RETINOL,individual_interaction,6/6,0.5,1,single_pose,0.883349961371194,0.883349961371194,6,30,0.0,ATC48,1000
+00ffdeb4a5ae34db,RETINOL,individual_ligand,6/6,0.5,1,single_pose,0.9145584142263256,0.9145584142263256,6,30,0.0,ATC48,1000
+02f6f3bcbff50bf4,TESTOSTERONE,individual_ligand,4/4,0.5,1,single_pose,1.0,1.0,6,30,0.0,ATC48,100
+02f6f3bcbff50bf4,TESTOSTERONE,individual_ligand,5/5,0.5,1,single_pose,0.9999721799843361,1.0,6,12,2.7820015663926334e-05,ATC48,100
+02f6f3bcbff50bf4,TESTOSTERONE,individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,3,5,0.0,ATC48,100
+0689528d3d3f0a1d,"6-[(6-chloranyl-2-methyl-indazol-5-yl)amino]-3-[(1-methyl-1,2,4-triazol-3-yl)methyl]-1-[[2,4,5-tris(fluoranyl)phenyl]methyl]-1,3,5-triazine-2,4-dione",individual_ligand,5/5,0.5,1,single_pose,0.784135232878151,0.784135232878151,6,30,0.0,ATC48,1000
+0689528d3d3f0a1d,"6-[(6-chloranyl-2-methyl-indazol-5-yl)amino]-3-[(1-methyl-1,2,4-triazol-3-yl)methyl]-1-[[2,4,5-tris(fluoranyl)phenyl]methyl]-1,3,5-triazine-2,4-dione",individual_ligand,4/4,0.5,1,single_pose,0.9915386917838641,0.9915386917838641,6,30,0.0,ATC48,1000
+0689528d3d3f0a1d,"6-[(6-chloranyl-2-methyl-indazol-5-yl)amino]-3-[(1-methyl-1,2,4-triazol-3-yl)methyl]-1-[[2,4,5-tris(fluoranyl)phenyl]methyl]-1,3,5-triazine-2,4-dione",individual_ligand,6/6,0.5,1,single_pose,0.595084759110171,0.595084759110171,6,30,0.0,ATC48,1000
+0689528d3d3f0a1d,"6-[(6-chloranyl-2-methyl-indazol-5-yl)amino]-3-[(1-methyl-1,2,4-triazol-3-yl)methyl]-1-[[2,4,5-tris(fluoranyl)phenyl]methyl]-1,3,5-triazine-2,4-dione",shared_ligand,4/4,0.5,2,all,0.9905150742911566,0.9905150742911566,6,30,0.0,ATC48,1000
+0689528d3d3f0a1d,"6-[(6-chloranyl-2-methyl-indazol-5-yl)amino]-3-[(1-methyl-1,2,4-triazol-3-yl)methyl]-1-[[2,4,5-tris(fluoranyl)phenyl]methyl]-1,3,5-triazine-2,4-dione",shared_ligand,5/5,0.5,2,all,0.7574655609946529,0.7574655609946529,6,30,0.0,ATC48,1000
+0689528d3d3f0a1d,"6-[(6-chloranyl-2-methyl-indazol-5-yl)amino]-3-[(1-methyl-1,2,4-triazol-3-yl)methyl]-1-[[2,4,5-tris(fluoranyl)phenyl]methyl]-1,3,5-triazine-2,4-dione",individual_interaction,6/6,0.5,1,single_pose,0.48909765064696553,0.48909765064696553,6,30,0.0,ATC48,1000
+0689528d3d3f0a1d,"6-[(6-chloranyl-2-methyl-indazol-5-yl)amino]-3-[(1-methyl-1,2,4-triazol-3-yl)methyl]-1-[[2,4,5-tris(fluoranyl)phenyl]methyl]-1,3,5-triazine-2,4-dione",shared_protein,5/5,0.5,2,all,0.7588158083874009,0.7588158083874009,6,30,0.0,ATC48,1000
+0689528d3d3f0a1d,"6-[(6-chloranyl-2-methyl-indazol-5-yl)amino]-3-[(1-methyl-1,2,4-triazol-3-yl)methyl]-1-[[2,4,5-tris(fluoranyl)phenyl]methyl]-1,3,5-triazine-2,4-dione",shared_protein,6/6,0.5,2,all,0.5589726708980637,0.5589726708980637,6,30,0.0,ATC48,1000
+0689528d3d3f0a1d,"6-[(6-chloranyl-2-methyl-indazol-5-yl)amino]-3-[(1-methyl-1,2,4-triazol-3-yl)methyl]-1-[[2,4,5-tris(fluoranyl)phenyl]methyl]-1,3,5-triazine-2,4-dione",shared_ligand,6/6,0.5,2,all,0.6814101986381481,0.6814101986381481,6,30,0.0,ATC48,1000
+0689528d3d3f0a1d,"6-[(6-chloranyl-2-methyl-indazol-5-yl)amino]-3-[(1-methyl-1,2,4-triazol-3-yl)methyl]-1-[[2,4,5-tris(fluoranyl)phenyl]methyl]-1,3,5-triazine-2,4-dione",shared_protein,4/4,0.5,2,all,0.9988343090312303,0.9988343090312303,6,30,0.0,ATC48,1000
+0689528d3d3f0a1d,"6-[(6-chloranyl-2-methyl-indazol-5-yl)amino]-3-[(1-methyl-1,2,4-triazol-3-yl)methyl]-1-[[2,4,5-tris(fluoranyl)phenyl]methyl]-1,3,5-triazine-2,4-dione",individual_interaction,5/5,0.5,1,single_pose,0.7092675281541546,0.7092675281541546,6,30,0.0,ATC48,1000
+0689528d3d3f0a1d,"6-[(6-chloranyl-2-methyl-indazol-5-yl)amino]-3-[(1-methyl-1,2,4-triazol-3-yl)methyl]-1-[[2,4,5-tris(fluoranyl)phenyl]methyl]-1,3,5-triazine-2,4-dione",individual_interaction,4/4,0.5,1,single_pose,0.9937445107649722,0.9937445107649722,6,30,0.0,ATC48,1000
+0ad67759b1800078,Tolcapone,individual_ligand,6/6,0.5,1,single_pose,0.9987770381967437,1.0,6,30,0.0012229618032563172,ATC48,100
+0ad67759b1800078,Tolcapone,individual_ligand,4/4,0.5,1,single_pose,0.9999999999845532,1.0,6,30,1.5446754986214728e-11,ATC48,100
+0ad67759b1800078,Tolcapone,individual_ligand,5/5,0.5,1,single_pose,0.9999999989725414,1.0,6,30,1.0274585626746102e-09,ATC48,100
+0ad67759b1800078,Tolcapone,shared_ligand,6/6,0.5,2,all,0.9999999994118228,1.0,3,15,5.881771736326868e-10,ATC48,100
+0ad67759b1800078,Tolcapone,shared_protein,4/4,0.5,2,all,1.0,1.0,3,9,0.0,ATC48,100
+0ad67759b1800078,Tolcapone,individual_interaction,4/4,0.5,1,single_pose,0.9999999999999949,1.0,5,24,5.10702591327572e-15,ATC48,100
+0ad67759b1800078,Tolcapone,individual_interaction,5/5,0.5,1,single_pose,0.9999999999999969,1.0,4,12,3.1086244689504383e-15,ATC48,100
+0ad67759b1800078,Tolcapone,shared_ligand,5/5,0.5,2,all,0.9999999999796668,1.0,3,15,2.033317958449743e-11,ATC48,100
+0ad67759b1800078,Tolcapone,shared_ligand,4/4,0.5,2,all,0.9999999999993117,1.0,3,15,6.883382752675971e-13,ATC48,100
+0ad67759b1800078,Tolcapone,shared_protein,5/5,0.5,2,all,0.9999999999999882,1.0,1,2,1.176836406102666e-14,ATC48,100
+0c6ced1854f24ce4,(9cis)-retinoic acid,shared_ligand,4/4,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,1000
+0c6ced1854f24ce4,(9cis)-retinoic acid,individual_ligand,5/5,0.5,1,single_pose,0.9999999999999951,0.9999999999999951,6,30,0.0,ATC48,1000
+0c6ced1854f24ce4,(9cis)-retinoic acid,individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,6,30,0.0,ATC48,1000
+0c6ced1854f24ce4,(9cis)-retinoic acid,individual_ligand,6/6,0.5,1,single_pose,0.9811863189458228,0.9811863189458228,6,30,0.0,ATC48,1000
+0c6ced1854f24ce4,(9cis)-retinoic acid,individual_ligand,4/4,0.5,1,single_pose,1.0,1.0,6,30,0.0,ATC48,1000
+0c6ced1854f24ce4,(9cis)-retinoic acid,shared_protein,6/6,0.5,2,all,0.9750250250207573,0.9750250250207573,1,5,0.0,ATC48,1000
+0c6ced1854f24ce4,(9cis)-retinoic acid,individual_interaction,6/6,0.5,1,single_pose,0.9979207775466361,0.9979207775466361,6,30,0.0,ATC48,1000
+0c6ced1854f24ce4,(9cis)-retinoic acid,individual_interaction,5/5,0.5,1,single_pose,0.9999999999992992,0.9999999999992992,6,30,0.0,ATC48,1000
+0c6ced1854f24ce4,(9cis)-retinoic acid,shared_protein,5/5,0.5,2,all,1.0,1.0,1,5,0.0,ATC48,1000
+0c6ced1854f24ce4,(9cis)-retinoic acid,shared_ligand,5/5,0.5,2,all,0.9999999999940169,0.9999999999940169,3,15,0.0,ATC48,1000
+0c6ced1854f24ce4,(9cis)-retinoic acid,shared_ligand,6/6,0.5,2,all,0.9999999999548069,0.9999999999548069,3,15,0.0,ATC48,1000
+0c6ced1854f24ce4,(9cis)-retinoic acid,shared_protein,4/4,0.5,2,all,1.0,1.0,1,5,0.0,ATC48,1000
+16e624e04e781e7d,PROGESTERONE,individual_ligand,4/4,0.5,1,single_pose,1.0,1.0,6,30,0.0,ATC48,100
+16e624e04e781e7d,PROGESTERONE,individual_ligand,5/5,0.5,1,single_pose,1.0,1.0,6,6,0.0,ATC48,100
+16e624e04e781e7d,PROGESTERONE,individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,5,5,0.0,ATC48,100
+1ef1b575f3c84fcc,"(4R,12aS)-N-(2,4-difluorobenzyl)-7-hydroxy-4-methyl-6,8-dioxo-3,4,6,8,12,12a-hexahydro-2H-pyrido[1',2':4,5]pyrazino[2,1-b][1,3]oxazine-9-carboxamide",individual_ligand,6/6,0.5,1,single_pose,0.6581844356390567,0.947344643536592,5,25,0.28916020789753527,ATC48,100
+1ef1b575f3c84fcc,"(4R,12aS)-N-(2,4-difluorobenzyl)-7-hydroxy-4-methyl-6,8-dioxo-3,4,6,8,12,12a-hexahydro-2H-pyrido[1',2':4,5]pyrazino[2,1-b][1,3]oxazine-9-carboxamide",individual_ligand,5/5,0.5,1,single_pose,0.8027399734105185,0.9787428909476628,5,25,0.17600291753714425,ATC48,100
+1ef1b575f3c84fcc,"(4R,12aS)-N-(2,4-difluorobenzyl)-7-hydroxy-4-methyl-6,8-dioxo-3,4,6,8,12,12a-hexahydro-2H-pyrido[1',2':4,5]pyrazino[2,1-b][1,3]oxazine-9-carboxamide",individual_ligand,4/4,0.5,1,single_pose,0.9490185583976878,0.9999987266209789,5,25,0.0509801682232911,ATC48,100
+21970e31a373f137,3-(4-AMINO-2-METHYL-PYRIMIDIN-5-YLMETHYL)-5-(2-HYDROXY-ETHYL)-4-METHYL-THIAZOL-3-IUM,individual_ligand,5/5,0.5,1,single_pose,0.9788510182492054,0.9788510182492054,6,30,0.0,ATC48,1000
+21970e31a373f137,3-(4-AMINO-2-METHYL-PYRIMIDIN-5-YLMETHYL)-5-(2-HYDROXY-ETHYL)-4-METHYL-THIAZOL-3-IUM,individual_ligand,6/6,0.5,1,single_pose,0.9305873278554048,0.9305873278554048,6,30,0.0,ATC48,1000
+21970e31a373f137,3-(4-AMINO-2-METHYL-PYRIMIDIN-5-YLMETHYL)-5-(2-HYDROXY-ETHYL)-4-METHYL-THIAZOL-3-IUM,individual_ligand,4/4,0.5,1,single_pose,0.9915173474696984,0.9915173474696984,6,30,0.0,ATC48,1000
+21970e31a373f137,3-(4-AMINO-2-METHYL-PYRIMIDIN-5-YLMETHYL)-5-(2-HYDROXY-ETHYL)-4-METHYL-THIAZOL-3-IUM,individual_interaction,6/6,0.5,1,single_pose,0.9500089023315308,0.9500089023315308,5,17,0.0,ATC48,1000
+21970e31a373f137,3-(4-AMINO-2-METHYL-PYRIMIDIN-5-YLMETHYL)-5-(2-HYDROXY-ETHYL)-4-METHYL-THIAZOL-3-IUM,individual_interaction,5/5,0.5,1,single_pose,0.9999429326561025,0.9999429326561025,5,25,0.0,ATC48,1000
+21970e31a373f137,3-(4-AMINO-2-METHYL-PYRIMIDIN-5-YLMETHYL)-5-(2-HYDROXY-ETHYL)-4-METHYL-THIAZOL-3-IUM,individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,5,25,0.0,ATC48,1000
+2255e7269aadd8d2,N-(2-{[2-(dimethylamino)ethyl](methyl)amino}-4-methoxy-5-{[4-(1-methyl-1H-indol-3-yl)pyrimidin-2-yl]amino}phenyl)prop-2-enamide,shared_ligand,5/5,0.5,2,all,0.9999953751153942,0.9999953751153942,3,15,0.0,ATC48,1000
+2255e7269aadd8d2,N-(2-{[2-(dimethylamino)ethyl](methyl)amino}-4-methoxy-5-{[4-(1-methyl-1H-indol-3-yl)pyrimidin-2-yl]amino}phenyl)prop-2-enamide,individual_ligand,5/5,0.5,1,single_pose,0.9828092845264229,0.9828092845264229,3,15,0.0,ATC48,1000
+2255e7269aadd8d2,N-(2-{[2-(dimethylamino)ethyl](methyl)amino}-4-methoxy-5-{[4-(1-methyl-1H-indol-3-yl)pyrimidin-2-yl]amino}phenyl)prop-2-enamide,shared_ligand,6/6,0.5,2,all,0.9999365423085421,0.9999365423085421,3,15,0.0,ATC48,1000
+2255e7269aadd8d2,N-(2-{[2-(dimethylamino)ethyl](methyl)amino}-4-methoxy-5-{[4-(1-methyl-1H-indol-3-yl)pyrimidin-2-yl]amino}phenyl)prop-2-enamide,individual_interaction,5/5,0.5,1,single_pose,0.9999995487808193,0.9999995487808193,3,15,0.0,ATC48,1000
+2255e7269aadd8d2,N-(2-{[2-(dimethylamino)ethyl](methyl)amino}-4-methoxy-5-{[4-(1-methyl-1H-indol-3-yl)pyrimidin-2-yl]amino}phenyl)prop-2-enamide,individual_ligand,4/4,0.5,1,single_pose,0.9999998893768245,0.9999998893768245,3,15,0.0,ATC48,1000
+2255e7269aadd8d2,N-(2-{[2-(dimethylamino)ethyl](methyl)amino}-4-methoxy-5-{[4-(1-methyl-1H-indol-3-yl)pyrimidin-2-yl]amino}phenyl)prop-2-enamide,shared_protein,4/4,0.5,2,all,1.0,1.0,2,10,0.0,ATC48,1000
+2255e7269aadd8d2,N-(2-{[2-(dimethylamino)ethyl](methyl)amino}-4-methoxy-5-{[4-(1-methyl-1H-indol-3-yl)pyrimidin-2-yl]amino}phenyl)prop-2-enamide,individual_interaction,6/6,0.5,1,single_pose,0.9656849259522947,0.9656849259522947,3,15,0.0,ATC48,1000
+2255e7269aadd8d2,N-(2-{[2-(dimethylamino)ethyl](methyl)amino}-4-methoxy-5-{[4-(1-methyl-1H-indol-3-yl)pyrimidin-2-yl]amino}phenyl)prop-2-enamide,shared_ligand,4/4,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,1000
+2255e7269aadd8d2,N-(2-{[2-(dimethylamino)ethyl](methyl)amino}-4-methoxy-5-{[4-(1-methyl-1H-indol-3-yl)pyrimidin-2-yl]amino}phenyl)prop-2-enamide,individual_interaction,4/4,0.5,1,single_pose,0.9999999724826788,0.9999999724826788,3,15,0.0,ATC48,1000
+2255e7269aadd8d2,N-(2-{[2-(dimethylamino)ethyl](methyl)amino}-4-methoxy-5-{[4-(1-methyl-1H-indol-3-yl)pyrimidin-2-yl]amino}phenyl)prop-2-enamide,shared_protein,5/5,0.5,2,all,1.0,1.0,2,6,0.0,ATC48,1000
+2255e7269aadd8d2,N-(2-{[2-(dimethylamino)ethyl](methyl)amino}-4-methoxy-5-{[4-(1-methyl-1H-indol-3-yl)pyrimidin-2-yl]amino}phenyl)prop-2-enamide,individual_ligand,6/6,0.5,1,single_pose,0.9832839908291605,0.9832839908291605,3,15,0.0,ATC48,1000
+2255e7269aadd8d2,N-(2-{[2-(dimethylamino)ethyl](methyl)amino}-4-methoxy-5-{[4-(1-methyl-1H-indol-3-yl)pyrimidin-2-yl]amino}phenyl)prop-2-enamide,shared_protein,6/6,0.5,2,all,1.0,1.0,1,1,0.0,ATC48,1000
+26215cc267867128,Paroxetine,individual_interaction,4/4,0.5,1,single_pose,0.999999999999711,0.999999999999711,6,23,0.0,ATC48,1000
+26215cc267867128,Paroxetine,individual_ligand,5/5,0.5,1,single_pose,0.9880016437652284,0.9880016437652284,6,30,0.0,ATC48,1000
+26215cc267867128,Paroxetine,shared_ligand,4/4,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,1000
+26215cc267867128,Paroxetine,individual_ligand,4/4,0.5,1,single_pose,0.9999045181488454,0.9999045181488454,6,30,0.0,ATC48,1000
+26215cc267867128,Paroxetine,shared_ligand,5/5,0.5,2,all,1.0,1.0,1,5,0.0,ATC48,1000
+26215cc267867128,Paroxetine,individual_ligand,6/6,0.5,1,single_pose,0.9702137722991208,0.9702137722991208,6,30,0.0,ATC48,1000
+26215cc267867128,Paroxetine,shared_ligand,6/6,0.5,2,all,1.0,1.0,1,5,0.0,ATC48,1000
+26215cc267867128,Paroxetine,individual_interaction,5/5,0.5,1,single_pose,0.999999946585734,0.999999946585734,3,9,0.0,ATC48,1000
+26215cc267867128,Paroxetine,shared_protein,4/4,0.5,2,all,1.0,1.0,1,1,0.0,ATC48,1000
+26215cc267867128,Paroxetine,individual_interaction,6/6,0.5,1,single_pose,0.9999983677152045,0.9999983677152045,1,1,0.0,ATC48,1000
+35b620bee8d97664,FUSIDIC ACID,individual_interaction,4/4,0.5,1,single_pose,0.9974279975687674,0.9974279975687674,5,25,0.0,ATC48,1000
+35b620bee8d97664,FUSIDIC ACID,individual_ligand,5/5,0.5,1,single_pose,0.8978607087756252,0.8978607087756252,5,25,0.0,ATC48,1000
+35b620bee8d97664,FUSIDIC ACID,individual_interaction,6/6,0.5,1,single_pose,0.8226894045843439,0.8226894045843439,4,12,0.0,ATC48,1000
+35b620bee8d97664,FUSIDIC ACID,individual_ligand,4/4,0.5,1,single_pose,0.9996932018682717,0.9996932018682717,5,25,0.0,ATC48,1000
+35b620bee8d97664,FUSIDIC ACID,individual_ligand,6/6,0.5,1,single_pose,0.7056389410206114,0.7056389410206114,5,25,0.0,ATC48,1000
+35b620bee8d97664,FUSIDIC ACID,individual_interaction,5/5,0.5,1,single_pose,0.9218070400818947,0.9218070400818947,5,21,0.0,ATC48,1000
+38a05c58c6e14772,reserpine,individual_ligand,6/6,0.5,1,single_pose,0.3682022678070336,0.3682022678070336,6,30,0.0,ATC48,1000
+38a05c58c6e14772,reserpine,individual_interaction,4/4,0.5,1,single_pose,0.9010861855998432,0.9010861855998432,6,30,0.0,ATC48,1000
+38a05c58c6e14772,reserpine,individual_interaction,6/6,0.5,1,single_pose,0.10835001668341039,0.10835001668341039,6,30,0.0,ATC48,1000
+38a05c58c6e14772,reserpine,shared_ligand,6/6,0.5,2,all,0.6145907182220246,0.6145907182220246,3,15,0.0,ATC48,1000
+38a05c58c6e14772,reserpine,individual_ligand,5/5,0.5,1,single_pose,0.6545993564369019,0.6545993564369019,6,30,0.0,ATC48,1000
+38a05c58c6e14772,reserpine,shared_ligand,4/4,0.5,2,all,0.9999961066772803,0.9999961066772803,3,15,0.0,ATC48,1000
+38a05c58c6e14772,reserpine,shared_ligand,5/5,0.5,2,all,0.9208141745169756,0.9208141745169756,3,15,0.0,ATC48,1000
+38a05c58c6e14772,reserpine,individual_interaction,5/5,0.5,1,single_pose,0.5093097405238063,0.5093097405238063,6,30,0.0,ATC48,1000
+38a05c58c6e14772,reserpine,individual_ligand,4/4,0.5,1,single_pose,0.9747370359382487,0.9747370359382487,6,30,0.0,ATC48,1000
+38a05c58c6e14772,reserpine,shared_protein,6/6,0.5,2,all,0.0,0.0,1,1,0.0,ATC48,1000
+38a05c58c6e14772,reserpine,shared_protein,4/4,0.5,2,all,0.9599396008939077,0.9599396008939077,3,7,0.0,ATC48,1000
+38a05c58c6e14772,reserpine,shared_protein,5/5,0.5,2,all,0.5747179779597089,0.5747179779597089,1,5,0.0,ATC48,1000
+3d0843fd04143e4a,ETHACRYNIC ACID,individual_ligand,5/5,0.5,1,single_pose,0.8499841939088917,0.8499841939088917,6,30,0.0,ATC48,1000
+3d0843fd04143e4a,ETHACRYNIC ACID,individual_ligand,4/4,0.5,1,single_pose,0.9973729797360636,0.9973729797360636,6,30,0.0,ATC48,1000
+3d0843fd04143e4a,ETHACRYNIC ACID,individual_interaction,5/5,0.5,1,single_pose,0.9374305998625404,0.9374305998625404,6,22,0.0,ATC48,1000
+3d0843fd04143e4a,ETHACRYNIC ACID,individual_ligand,6/6,0.5,1,single_pose,0.7181478855542983,0.7181478855542983,6,30,0.0,ATC48,1000
+3d0843fd04143e4a,ETHACRYNIC ACID,shared_ligand,4/4,0.5,2,all,1.0,1.0,2,10,0.0,ATC48,1000
+3d0843fd04143e4a,ETHACRYNIC ACID,individual_interaction,6/6,0.5,1,single_pose,0.8045927129981294,0.8045927129981294,4,7,0.0,ATC48,1000
+3d0843fd04143e4a,ETHACRYNIC ACID,individual_interaction,4/4,0.5,1,single_pose,0.9986243179106085,0.9986243179106085,6,30,0.0,ATC48,1000
+3d0843fd04143e4a,ETHACRYNIC ACID,shared_ligand,6/6,0.5,2,all,1.0,1.0,1,5,0.0,ATC48,1000
+3d0843fd04143e4a,ETHACRYNIC ACID,shared_ligand,5/5,0.5,2,all,1.0,1.0,2,9,0.0,ATC48,1000
+3d0843fd04143e4a,ETHACRYNIC ACID,shared_protein,4/4,0.5,2,all,1.0,1.0,1,2,0.0,ATC48,1000
+3e8da50da7c27420,RETINOIC ACID,individual_ligand,6/6,0.5,1,single_pose,0.7244910423920797,0.7244910423920797,6,30,0.0,ATC48,1000
+3e8da50da7c27420,RETINOIC ACID,individual_interaction,5/5,0.5,1,single_pose,0.9583086668242622,0.9583086668242622,6,30,0.0,ATC48,1000
+3e8da50da7c27420,RETINOIC ACID,individual_interaction,4/4,0.5,1,single_pose,0.9666511135366304,0.9666511135366304,6,30,0.0,ATC48,1000
+3e8da50da7c27420,RETINOIC ACID,individual_interaction,6/6,0.5,1,single_pose,0.7332923418527887,0.7332923418527887,6,30,0.0,ATC48,1000
+3e8da50da7c27420,RETINOIC ACID,individual_ligand,5/5,0.5,1,single_pose,0.8870016520596647,0.8870016520596647,6,30,0.0,ATC48,1000
+3e8da50da7c27420,RETINOIC ACID,individual_ligand,4/4,0.5,1,single_pose,0.9999981447777783,0.9999981447777783,6,30,0.0,ATC48,1000
+55be8531a4c77e10,ESTRADIOL,individual_ligand,4/4,0.5,1,single_pose,1.0,1.0,6,30,0.0,ATC48,100
+55be8531a4c77e10,ESTRADIOL,shared_ligand,5/5,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,100
+55be8531a4c77e10,ESTRADIOL,individual_interaction,5/5,0.5,1,single_pose,1.0,1.0,5,25,0.0,ATC48,100
+55be8531a4c77e10,ESTRADIOL,shared_ligand,6/6,0.5,2,all,1.0,1.0,3,12,0.0,ATC48,100
+55be8531a4c77e10,ESTRADIOL,shared_ligand,4/4,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,100
+55be8531a4c77e10,ESTRADIOL,individual_ligand,5/5,0.5,1,single_pose,1.0,1.0,6,30,0.0,ATC48,100
+55be8531a4c77e10,ESTRADIOL,individual_ligand,6/6,0.5,1,single_pose,1.0,1.0,6,24,0.0,ATC48,100
+55be8531a4c77e10,ESTRADIOL,individual_interaction,6/6,0.5,1,single_pose,1.0,1.0,5,9,0.0,ATC48,100
+55be8531a4c77e10,ESTRADIOL,shared_protein,4/4,0.5,2,all,1.0,1.0,3,11,0.0,ATC48,100
+55be8531a4c77e10,ESTRADIOL,individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,6,27,0.0,ATC48,100
+55be8531a4c77e10,ESTRADIOL,shared_protein,5/5,0.5,2,all,1.0,1.0,2,10,0.0,ATC48,100
+55be8531a4c77e10,ESTRADIOL,shared_protein,6/6,0.5,2,all,1.0,1.0,2,3,0.0,ATC48,100
+6163bc2446d21829,"3-(imidazo[1,2-b]pyridazin-3-ylethynyl)-4-methyl-N-{4-[(4-methylpiperazin-1-yl)methyl]-3-(trifluoromethyl)phenyl}benzam
+ide",individual_ligand,5/5,0.5,1,single_pose,0.8908287269189995,0.8908287269189995,6,30,0.0,ATC48,1000
+6163bc2446d21829,"3-(imidazo[1,2-b]pyridazin-3-ylethynyl)-4-methyl-N-{4-[(4-methylpiperazin-1-yl)methyl]-3-(trifluoromethyl)phenyl}benzam
+ide",individual_interaction,6/6,0.5,1,single_pose,0.9480145073114531,0.9480145073114531,6,30,0.0,ATC48,1000
+6163bc2446d21829,"3-(imidazo[1,2-b]pyridazin-3-ylethynyl)-4-methyl-N-{4-[(4-methylpiperazin-1-yl)methyl]-3-(trifluoromethyl)phenyl}benzam
+ide",individual_ligand,4/4,0.5,1,single_pose,0.9989686739507974,0.9989686739507974,6,30,0.0,ATC48,1000
+6163bc2446d21829,"3-(imidazo[1,2-b]pyridazin-3-ylethynyl)-4-methyl-N-{4-[(4-methylpiperazin-1-yl)methyl]-3-(trifluoromethyl)phenyl}benzam
+ide",individual_ligand,6/6,0.5,1,single_pose,0.9025327575469694,0.9025327575469694,6,30,0.0,ATC48,1000
+6163bc2446d21829,"3-(imidazo[1,2-b]pyridazin-3-ylethynyl)-4-methyl-N-{4-[(4-methylpiperazin-1-yl)methyl]-3-(trifluoromethyl)phenyl}benzam
+ide",individual_interaction,4/4,0.5,1,single_pose,0.999994313053051,0.999994313053051,6,30,0.0,ATC48,1000
+6163bc2446d21829,"3-(imidazo[1,2-b]pyridazin-3-ylethynyl)-4-methyl-N-{4-[(4-methylpiperazin-1-yl)methyl]-3-(trifluoromethyl)phenyl}benzam
+ide",individual_interaction,5/5,0.5,1,single_pose,0.9956603889445769,0.9956603889445769,6,30,0.0,ATC48,1000
+71c3c715e37ab50e,FLURBIPROFEN,individual_interaction,4/4,0.5,1,single_pose,0.9999999999362724,1.0,6,27,6.372757876960122e-11,ATC48,100
+71c3c715e37ab50e,FLURBIPROFEN,shared_protein,4/4,0.5,2,all,0.9997380526502263,1.0,3,15,0.0002619473497736946,ATC48,100
+71c3c715e37ab50e,FLURBIPROFEN,individual_interaction,6/6,0.5,1,single_pose,0.9931287130192747,1.0,4,12,0.006871286980725255,ATC48,100
+71c3c715e37ab50e,FLURBIPROFEN,shared_ligand,4/4,0.5,2,all,0.9996488259636125,1.0,2,10,0.00035117403638751377,ATC48,100
+71c3c715e37ab50e,FLURBIPROFEN,individual_ligand,5/5,0.5,1,single_pose,0.9968620347636962,1.0,6,30,0.00313796523630383,ATC48,100
+71c3c715e37ab50e,FLURBIPROFEN,individual_ligand,6/6,0.5,1,single_pose,0.9914479126322373,1.0,6,30,0.008552087367762695,ATC48,100
+71c3c715e37ab50e,FLURBIPROFEN,shared_ligand,5/5,0.5,2,all,0.9999890550193451,1.0,2,10,1.0944980654903347e-05,ATC48,100
+71c3c715e37ab50e,FLURBIPROFEN,individual_ligand,4/4,0.5,1,single_pose,0.9995833357117242,1.0,6,30,0.00041666428827580315,ATC48,100
+71c3c715e37ab50e,FLURBIPROFEN,shared_protein,6/6,0.5,2,all,0.9940744220046906,1.0,2,6,0.00592557799530935,ATC48,100
+71c3c715e37ab50e,FLURBIPROFEN,individual_interaction,5/5,0.5,1,single_pose,0.9975145895678701,1.0,5,21,0.0024854104321299086,ATC48,100
+71c3c715e37ab50e,FLURBIPROFEN,shared_protein,5/5,0.5,2,all,0.9976812182464911,1.0,3,11,0.0023187817535088584,ATC48,100
+71c3c715e37ab50e,FLURBIPROFEN,shared_ligand,6/6,0.5,2,all,0.9912748816619897,1.0,2,7,0.008725118338010263,ATC48,100
+78cb220407e1994f,2-(6-HYDROXY-3-OXO-3H-XANTHEN-9-YL)-BENZOIC ACID,individual_interaction,5/5,0.5,1,single_pose,0.9999688360548175,1.0,6,30,3.116394518254406e-05,ATC48,100
+78cb220407e1994f,2-(6-HYDROXY-3-OXO-3H-XANTHEN-9-YL)-BENZOIC ACID,individual_interaction,4/4,0.5,1,single_pose,0.9999999731536166,1.0,6,30,2.6846383449630196e-08,ATC48,100
+78cb220407e1994f,2-(6-HYDROXY-3-OXO-3H-XANTHEN-9-YL)-BENZOIC ACID,individual_ligand,4/4,0.5,1,single_pose,0.9999961483973151,1.0,6,30,3.851602684901145e-06,ATC48,100
+78cb220407e1994f,2-(6-HYDROXY-3-OXO-3H-XANTHEN-9-YL)-BENZOIC ACID,individual_ligand,5/5,0.5,1,single_pose,0.9981611492818878,1.0,6,30,0.0018388507181121838,ATC48,100
+78cb220407e1994f,2-(6-HYDROXY-3-OXO-3H-XANTHEN-9-YL)-BENZOIC ACID,individual_interaction,6/6,0.5,1,single_pose,0.9999086353039653,1.0,6,22,9.136469603465702e-05,ATC48,100
+78cb220407e1994f,2-(6-HYDROXY-3-OXO-3H-XANTHEN-9-YL)-BENZOIC ACID,individual_ligand,6/6,0.5,1,single_pose,0.9926531875756015,0.9999999999999997,6,30,0.007346812424398164,ATC48,100
+79a3928b5394b745,"5-(1,4-DIAZEPAN-1-SULFONYL)ISOQUINOLINE",individual_ligand,5/5,0.5,1,single_pose,0.9913574919635963,1.0,6,30,0.008642508036403651,ATC48,100
+79a3928b5394b745,"5-(1,4-DIAZEPAN-1-SULFONYL)ISOQUINOLINE",shared_ligand,5/5,0.5,2,all,0.9981304722894221,1.0,3,15,0.0018695277105779118,ATC48,100
+79a3928b5394b745,"5-(1,4-DIAZEPAN-1-SULFONYL)ISOQUINOLINE",individual_ligand,6/6,0.5,1,single_pose,0.9906782086901705,1.0,6,30,0.009321791309829464,ATC48,100
+79a3928b5394b745,"5-(1,4-DIAZEPAN-1-SULFONYL)ISOQUINOLINE",shared_ligand,6/6,0.5,2,all,0.9888179491234509,0.9999999999999999,3,15,0.011182050876548999,ATC48,100
+79a3928b5394b745,"5-(1,4-DIAZEPAN-1-SULFONYL)ISOQUINOLINE",individual_interaction,4/4,0.5,1,single_pose,0.999999977642624,1.0,6,8,2.2357375950576852e-08,ATC48,100
+79a3928b5394b745,"5-(1,4-DIAZEPAN-1-SULFONYL)ISOQUINOLINE",shared_ligand,4/4,0.5,2,all,0.9998687760549462,1.0,3,15,0.00013122394505382662,ATC48,100
+79a3928b5394b745,"5-(1,4-DIAZEPAN-1-SULFONYL)ISOQUINOLINE",individual_ligand,4/4,0.5,1,single_pose,0.9978185445537265,1.0,6,30,0.0021814554462734614,ATC48,100
+79a3928b5394b745,"5-(1,4-DIAZEPAN-1-SULFONYL)ISOQUINOLINE",shared_protein,4/4,0.5,2,all,0.9999999998855494,1.0,1,2,1.1445056014025567e-10,ATC48,100
+7a62945bd2c985c8,"N-[2-(diethylamino)ethyl]-5-[(Z)-(5-fluoro-2-oxo-1,2-dihydro-3H-indol-3-ylidene)methyl]-2,4-dimethyl-1H-pyrrole-3-carbo
+xamide",individual_interaction,6/6,0.5,1,single_pose,0.8934140526831292,0.8934140526831292,6,22,0.0,ATC48,1000
+7a62945bd2c985c8,"N-[2-(diethylamino)ethyl]-5-[(Z)-(5-fluoro-2-oxo-1,2-dihydro-3H-indol-3-ylidene)methyl]-2,4-dimethyl-1H-pyrrole-3-carbo
+xamide",individual_interaction,4/4,0.5,1,single_pose,0.9999240342496876,0.9999240342496876,6,30,0.0,ATC48,1000
+7a62945bd2c985c8,"N-[2-(diethylamino)ethyl]-5-[(Z)-(5-fluoro-2-oxo-1,2-dihydro-3H-indol-3-ylidene)methyl]-2,4-dimethyl-1H-pyrrole-3-carbo
+xamide",individual_ligand,4/4,0.5,1,single_pose,0.926524940282523,0.926524940282523,6,30,0.0,ATC48,1000
+7a62945bd2c985c8,"N-[2-(diethylamino)ethyl]-5-[(Z)-(5-fluoro-2-oxo-1,2-dihydro-3H-indol-3-ylidene)methyl]-2,4-dimethyl-1H-pyrrole-3-carbo
+xamide",individual_ligand,5/5,0.5,1,single_pose,0.7966493800351068,0.7966493800351068,6,30,0.0,ATC48,1000
+7a62945bd2c985c8,"N-[2-(diethylamino)ethyl]-5-[(Z)-(5-fluoro-2-oxo-1,2-dihydro-3H-indol-3-ylidene)methyl]-2,4-dimethyl-1H-pyrrole-3-carbo
+xamide",individual_ligand,6/6,0.5,1,single_pose,0.6582968708388617,0.6582968708388617,6,30,0.0,ATC48,1000
+7a62945bd2c985c8,"N-[2-(diethylamino)ethyl]-5-[(Z)-(5-fluoro-2-oxo-1,2-dihydro-3H-indol-3-ylidene)methyl]-2,4-dimethyl-1H-pyrrole-3-carbo
+xamide",individual_interaction,5/5,0.5,1,single_pose,0.9309828661612419,0.9309828661612419,6,30,0.0,ATC48,1000
+81ad0cf415641c5d,"(1R,5S)-8-METHYL-8-AZABICYCLO[3.2.1]OCT-3-YL (2R)-3-HYDROXY-2-PHENYLPROPANOATE",individual_ligand,5/5,0.5,1,single_pose,0.9166594896109457,0.9166594896109457,6,24,0.0,ATC48,1000
+81ad0cf415641c5d,"(1R,5S)-8-METHYL-8-AZABICYCLO[3.2.1]OCT-3-YL (2R)-3-HYDROXY-2-PHENYLPROPANOATE",individual_ligand,4/4,0.5,1,single_pose,0.8999957134312669,0.8999957134312669,6,30,0.0,ATC48,1000
+81ad0cf415641c5d,"(1R,5S)-8-METHYL-8-AZABICYCLO[3.2.1]OCT-3-YL (2R)-3-HYDROXY-2-PHENYLPROPANOATE",shared_ligand,4/4,0.5,2,all,0.9999933906282613,0.9999933906282613,3,15,0.0,ATC48,1000
+81ad0cf415641c5d,"(1R,5S)-8-METHYL-8-AZABICYCLO[3.2.1]OCT-3-YL (2R)-3-HYDROXY-2-PHENYLPROPANOATE",shared_ligand,5/5,0.5,2,all,0.9999882057561095,0.9999882057561095,3,12,0.0,ATC48,1000
+87e42b89784b2fe5,"2,4-THIAZOLIDIINEDIONE, 5-[[4-[2-(METHYL-2-PYRIDINYLAMINO)ETHOXY]PHENYL]METHYL]-(9CL)",individual_interaction,6/6,0.5,1,single_pose,0.6143772454145867,0.6143772454145867,3,11,0.0,ATC48,1000
+87e42b89784b2fe5,"2,4-THIAZOLIDIINEDIONE, 5-[[4-[2-(METHYL-2-PYRIDINYLAMINO)ETHOXY]PHENYL]METHYL]-(9CL)",individual_ligand,5/5,0.5,1,single_pose,0.9035947551468523,0.9035947551468523,6,30,0.0,ATC48,1000
+87e42b89784b2fe5,"2,4-THIAZOLIDIINEDIONE, 5-[[4-[2-(METHYL-2-PYRIDINYLAMINO)ETHOXY]PHENYL]METHYL]-(9CL)",shared_ligand,4/4,0.5,2,all,0.9998712356166517,0.9998712356166517,6,30,0.0,ATC48,1000
+87e42b89784b2fe5,"2,4-THIAZOLIDIINEDIONE, 5-[[4-[2-(METHYL-2-PYRIDINYLAMINO)ETHOXY]PHENYL]METHYL]-(9CL)",individual_interaction,4/4,0.5,1,single_pose,0.9915285399281949,0.9915285399281949,6,30,0.0,ATC48,1000
+87e42b89784b2fe5,"2,4-THIAZOLIDIINEDIONE, 5-[[4-[2-(METHYL-2-PYRIDINYLAMINO)ETHOXY]PHENYL]METHYL]-(9CL)",individual_interaction,5/5,0.5,1,single_pose,0.8734894132455909,0.8734894132455909,6,18,0.0,ATC48,1000
+87e42b89784b2fe5,"2,4-THIAZOLIDIINEDIONE, 5-[[4-[2-(METHYL-2-PYRIDINYLAMINO)ETHOXY]PHENYL]METHYL]-(9CL)",individual_ligand,6/6,0.5,1,single_pose,0.7354071972702722,0.7354071972702722,6,30,0.0,ATC48,1000
+87e42b89784b2fe5,"2,4-THIAZOLIDIINEDIONE, 5-[[4-[2-(METHYL-2-PYRIDINYLAMINO)ETHOXY]PHENYL]METHYL]-(9CL)",individual_ligand,4/4,0.5,1,single_pose,0.9989599044119579,0.9989599044119579,6,30,0.0,ATC48,1000
+87e42b89784b2fe5,"2,4-THIAZOLIDIINEDIONE, 5-[[4-[2-(METHYL-2-PYRIDINYLAMINO)ETHOXY]PHENYL]METHYL]-(9CL)",shared_ligand,6/6,0.5,2,all,0.9994190900223199,0.9994190900223199,5,21,0.0,ATC48,1000
+87e42b89784b2fe5,"2,4-THIAZOLIDIINEDIONE, 5-[[4-[2-(METHYL-2-PYRIDINYLAMINO)ETHOXY]PHENYL]METHYL]-(9CL)",shared_ligand,5/5,0.5,2,all,0.999346722947052,0.999346722947052,6,27,0.0,ATC48,1000
+8c989074bc36c962,L-DOPAMINE,individual_interaction,4/4,0.5,1,single_pose,0.9999566046714191,1.0,5,20,4.339532858088635e-05,ATC48,100
+8c989074bc36c962,L-DOPAMINE,individual_ligand,4/4,0.5,1,single_pose,0.999961842706598,1.0,6,30,3.815729340195251e-05,ATC48,100
+8d90ea19ad50e57b,"5-(4-CHLORO-PHENYL)-6-ETHYL-PYRIMIDINE-2,4-DIAMINE",individual_interaction,5/5,0.5,1,single_pose,0.9999999999938608,1.0,6,30,6.139200259269728e-12,ATC48,100
+8d90ea19ad50e57b,"5-(4-CHLORO-PHENYL)-6-ETHYL-PYRIMIDINE-2,4-DIAMINE",individual_interaction,6/6,0.5,1,single_pose,0.9999999999870411,1.0,6,22,1.2958856210332215e-11,ATC48,100
+8d90ea19ad50e57b,"5-(4-CHLORO-PHENYL)-6-ETHYL-PYRIMIDINE-2,4-DIAMINE",individual_interaction,4/4,0.5,1,single_pose,0.999999999987054,1.0,6,30,1.2945977623246563e-11,ATC48,100
+8d90ea19ad50e57b,"5-(4-CHLORO-PHENYL)-6-ETHYL-PYRIMIDINE-2,4-DIAMINE",individual_ligand,4/4,0.5,1,single_pose,0.9999999999999739,1.0,6,30,2.609024107869118e-14,ATC48,100
+8d90ea19ad50e57b,"5-(4-CHLORO-PHENYL)-6-ETHYL-PYRIMIDINE-2,4-DIAMINE",individual_ligand,6/6,0.5,1,single_pose,0.9999999999532262,1.0,6,30,4.677380704976031e-11,ATC48,100
+8d90ea19ad50e57b,"5-(4-CHLORO-PHENYL)-6-ETHYL-PYRIMIDINE-2,4-DIAMINE",individual_ligand,5/5,0.5,1,single_pose,1.0,1.0,6,30,0.0,ATC48,100
+90a316955dd2236d,"(-)-6-CHLORO-4-CYCLOPROPYLETHYNYL-4-TRIFLUOROMETHYL-1,4-DIHYDRO-2H-3,1-BENZOXAZIN-2-ONE",individual_ligand,5/5,0.5,1,single_pose,0.9283311028026316,0.9333333333333332,6,30,0.00500223053070159,ATC48,100
+90a316955dd2236d,"(-)-6-CHLORO-4-CYCLOPROPYLETHYNYL-4-TRIFLUOROMETHYL-1,4-DIHYDRO-2H-3,1-BENZOXAZIN-2-ONE",individual_interaction,4/4,0.5,1,single_pose,0.97672964988678,0.9997450301316674,6,30,0.023015380244887362,ATC48,100
+90a316955dd2236d,"(-)-6-CHLORO-4-CYCLOPROPYLETHYNYL-4-TRIFLUOROMETHYL-1,4-DIHYDRO-2H-3,1-BENZOXAZIN-2-ONE",shared_ligand,4/4,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,100
+90a316955dd2236d,"(-)-6-CHLORO-4-CYCLOPROPYLETHYNYL-4-TRIFLUOROMETHYL-1,4-DIHYDRO-2H-3,1-BENZOXAZIN-2-ONE",individual_interaction,5/5,0.5,1,single_pose,0.9333161214593447,0.9333333333333332,6,30,1.721187398850965e-05,ATC48,100
+90a316955dd2236d,"(-)-6-CHLORO-4-CYCLOPROPYLETHYNYL-4-TRIFLUOROMETHYL-1,4-DIHYDRO-2H-3,1-BENZOXAZIN-2-ONE",shared_ligand,5/5,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,100
+90a316955dd2236d,"(-)-6-CHLORO-4-CYCLOPROPYLETHYNYL-4-TRIFLUOROMETHYL-1,4-DIHYDRO-2H-3,1-BENZOXAZIN-2-ONE",individual_ligand,4/4,0.5,1,single_pose,0.9160951981369786,0.9499846039723052,6,30,0.033889405835326625,ATC48,100
+90a316955dd2236d,"(-)-6-CHLORO-4-CYCLOPROPYLETHYNYL-4-TRIFLUOROMETHYL-1,4-DIHYDRO-2H-3,1-BENZOXAZIN-2-ONE",individual_interaction,6/6,0.5,1,single_pose,0.8333333333333334,0.8333333333333334,6,19,0.0,ATC48,100
+90a316955dd2236d,"(-)-6-CHLORO-4-CYCLOPROPYLETHYNYL-4-TRIFLUOROMETHYL-1,4-DIHYDRO-2H-3,1-BENZOXAZIN-2-ONE",individual_ligand,6/6,0.5,1,single_pose,0.8972499531175696,0.8999999999999999,6,30,0.0027500468824303015,ATC48,100
+90a316955dd2236d,"(-)-6-CHLORO-4-CYCLOPROPYLETHYNYL-4-TRIFLUOROMETHYL-1,4-DIHYDRO-2H-3,1-BENZOXAZIN-2-ONE",shared_protein,5/5,0.5,2,all,1.0,1.0,1,5,0.0,ATC48,100
+90a316955dd2236d,"(-)-6-CHLORO-4-CYCLOPROPYLETHYNYL-4-TRIFLUOROMETHYL-1,4-DIHYDRO-2H-3,1-BENZOXAZIN-2-ONE",shared_protein,4/4,0.5,2,all,1.0,1.0,2,6,0.0,ATC48,100
+90a316955dd2236d,"(-)-6-CHLORO-4-CYCLOPROPYLETHYNYL-4-TRIFLUOROMETHYL-1,4-DIHYDRO-2H-3,1-BENZOXAZIN-2-ONE",shared_ligand,6/6,0.5,2,all,1.0,1.0,3,9,0.0,ATC48,100
+90a316955dd2236d,"(-)-6-CHLORO-4-CYCLOPROPYLETHYNYL-4-TRIFLUOROMETHYL-1,4-DIHYDRO-2H-3,1-BENZOXAZIN-2-ONE",shared_protein,6/6,0.5,2,all,1.0,1.0,1,1,0.0,ATC48,100
+90c4c0c15e5fda6f,BIOTIN,individual_ligand,6/6,0.5,1,single_pose,0.9988349311218889,0.9988349311218889,6,30,0.0,ATC48,1000
+90c4c0c15e5fda6f,BIOTIN,individual_interaction,5/5,0.5,1,single_pose,0.9999996284584742,0.9999996284584742,5,25,0.0,ATC48,1000
+90c4c0c15e5fda6f,BIOTIN,individual_ligand,5/5,0.5,1,single_pose,0.9958333438225866,0.9958333438225866,6,30,0.0,ATC48,1000
+90c4c0c15e5fda6f,BIOTIN,individual_interaction,4/4,0.5,1,single_pose,0.9999999994350004,0.9999999994350004,5,25,0.0,ATC48,1000
+90c4c0c15e5fda6f,BIOTIN,individual_interaction,6/6,0.5,1,single_pose,0.9999706034095421,0.9999706034095421,5,25,0.0,ATC48,1000
+90c4c0c15e5fda6f,BIOTIN,individual_ligand,4/4,0.5,1,single_pose,0.9999998818141282,0.9999998818141282,6,30,0.0,ATC48,1000
+90c4c0c15e5fda6f,BIOTIN,shared_ligand,6/6,0.5,2,all,0.9999999572326939,0.9999999572326939,3,15,0.0,ATC48,1000
+90c4c0c15e5fda6f,BIOTIN,shared_protein,4/4,0.5,2,all,0.9999999999999994,0.9999999999999994,3,15,0.0,ATC48,1000
+90c4c0c15e5fda6f,BIOTIN,shared_protein,5/5,0.5,2,all,0.9999999834536255,0.9999999834536255,3,15,0.0,ATC48,1000
+90c4c0c15e5fda6f,BIOTIN,shared_ligand,4/4,0.5,2,all,0.9999999999999956,0.9999999999999956,3,15,0.0,ATC48,1000
+90c4c0c15e5fda6f,BIOTIN,shared_ligand,5/5,0.5,2,all,0.9999995049654151,0.9999995049654151,3,15,0.0,ATC48,1000
+90c4c0c15e5fda6f,BIOTIN,shared_protein,6/6,0.5,2,all,0.9999986959771974,0.9999986959771974,3,15,0.0,ATC48,1000
+921e8c8807fd807f,"4-[(2,4-dichloro-5-methoxyphenyl)amino]-6-methoxy-7-[3-(4-methylpiperazin-1-yl)propoxy]quinoline-3-carbonitrile",individual_interaction,4/4,0.5,1,single_pose,0.9664099171919514,0.9664099171919514,6,30,0.0,ATC48,1000
+921e8c8807fd807f,"4-[(2,4-dichloro-5-methoxyphenyl)amino]-6-methoxy-7-[3-(4-methylpiperazin-1-yl)propoxy]quinoline-3-carbonitrile",individual_ligand,4/4,0.5,1,single_pose,0.9833333066272661,0.9833333066272661,6,30,0.0,ATC48,1000
+921e8c8807fd807f,"4-[(2,4-dichloro-5-methoxyphenyl)amino]-6-methoxy-7-[3-(4-methylpiperazin-1-yl)propoxy]quinoline-3-carbonitrile",individual_ligand,6/6,0.5,1,single_pose,0.8416740710215788,0.8416740710215788,6,30,0.0,ATC48,1000
+921e8c8807fd807f,"4-[(2,4-dichloro-5-methoxyphenyl)amino]-6-methoxy-7-[3-(4-methylpiperazin-1-yl)propoxy]quinoline-3-carbonitrile",shared_ligand,6/6,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,1000
+921e8c8807fd807f,"4-[(2,4-dichloro-5-methoxyphenyl)amino]-6-methoxy-7-[3-(4-methylpiperazin-1-yl)propoxy]quinoline-3-carbonitrile",individual_interaction,6/6,0.5,1,single_pose,0.8333333333333334,0.8333333333333334,6,30,0.0,ATC48,1000
+921e8c8807fd807f,"4-[(2,4-dichloro-5-methoxyphenyl)amino]-6-methoxy-7-[3-(4-methylpiperazin-1-yl)propoxy]quinoline-3-carbonitrile",individual_ligand,5/5,0.5,1,single_pose,0.8810006404022959,0.8810006404022959,6,30,0.0,ATC48,1000
+921e8c8807fd807f,"4-[(2,4-dichloro-5-methoxyphenyl)amino]-6-methoxy-7-[3-(4-methylpiperazin-1-yl)propoxy]quinoline-3-carbonitrile",shared_ligand,5/5,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,1000
+921e8c8807fd807f,"4-[(2,4-dichloro-5-methoxyphenyl)amino]-6-methoxy-7-[3-(4-methylpiperazin-1-yl)propoxy]quinoline-3-carbonitrile",individual_interaction,5/5,0.5,1,single_pose,0.8333333333333334,0.8333333333333334,6,30,0.0,ATC48,1000
+921e8c8807fd807f,"4-[(2,4-dichloro-5-methoxyphenyl)amino]-6-methoxy-7-[3-(4-methylpiperazin-1-yl)propoxy]quinoline-3-carbonitrile",shared_ligand,4/4,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,1000
+921e8c8807fd807f,"4-[(2,4-dichloro-5-methoxyphenyl)amino]-6-methoxy-7-[3-(4-methylpiperazin-1-yl)propoxy]quinoline-3-carbonitrile",shared_protein,4/4,0.5,2,all,1.0,1.0,1,1,0.0,ATC48,1000
+94c0eb1ab8231a68,Repaglinide,individual_interaction,4/4,0.5,1,single_pose,0.8535239908576756,0.8535239908576756,6,30,0.0,ATC48,1000
+94c0eb1ab8231a68,Repaglinide,individual_interaction,6/6,0.5,1,single_pose,0.3364666965239027,0.3364666965239027,6,30,0.0,ATC48,1000
+94c0eb1ab8231a68,Repaglinide,shared_protein,5/5,0.5,2,all,0.9689375935615123,0.9689375935615123,1,1,0.0,ATC48,1000
+94c0eb1ab8231a68,Repaglinide,shared_ligand,5/5,0.5,2,all,0.9747585902262178,0.9747585902262178,3,11,0.0,ATC48,1000
+94c0eb1ab8231a68,Repaglinide,individual_ligand,6/6,0.5,1,single_pose,0.448744947560153,0.448744947560153,6,30,0.0,ATC48,1000
+94c0eb1ab8231a68,Repaglinide,individual_ligand,5/5,0.5,1,single_pose,0.6544457949173262,0.6544457949173262,6,30,0.0,ATC48,1000
+94c0eb1ab8231a68,Repaglinide,individual_interaction,5/5,0.5,1,single_pose,0.5552386900866408,0.5552386900866408,6,30,0.0,ATC48,1000
+94c0eb1ab8231a68,Repaglinide,shared_ligand,4/4,0.5,2,all,0.9998718669086387,0.9998718669086387,3,15,0.0,ATC48,1000
+94c0eb1ab8231a68,Repaglinide,individual_ligand,4/4,0.5,1,single_pose,0.8655902557450768,0.8655902557450768,6,30,0.0,ATC48,1000
+94c0eb1ab8231a68,Repaglinide,shared_ligand,6/6,0.5,2,all,0.7589824443700233,0.7589824443700233,2,10,0.0,ATC48,1000
+94c0eb1ab8231a68,Repaglinide,shared_protein,4/4,0.5,2,all,0.9969062342181754,0.9969062342181754,1,5,0.0,ATC48,1000
+a0ad0e77c6ef3973,5-chloro-N-(2-{4-[(cyclohexylcarbamoyl)sulfamoyl]phenyl}ethyl)-2-methoxybenzamide,shared_ligand,5/5,0.5,2,all,0.4083674293129156,0.4083674293129156,3,15,0.0,ATC48,1000
+a0ad0e77c6ef3973,5-chloro-N-(2-{4-[(cyclohexylcarbamoyl)sulfamoyl]phenyl}ethyl)-2-methoxybenzamide,individual_interaction,4/4,0.5,1,single_pose,0.7968721183295165,0.7968721183295165,4,20,0.0,ATC48,1000
+a0ad0e77c6ef3973,5-chloro-N-(2-{4-[(cyclohexylcarbamoyl)sulfamoyl]phenyl}ethyl)-2-methoxybenzamide,shared_protein,6/6,0.5,2,all,0.22920831229100416,0.22920831229100416,3,15,0.0,ATC48,1000
+a0ad0e77c6ef3973,5-chloro-N-(2-{4-[(cyclohexylcarbamoyl)sulfamoyl]phenyl}ethyl)-2-methoxybenzamide,individual_ligand,6/6,0.5,1,single_pose,0.07084584584586275,0.07084584584586275,6,30,0.0,ATC48,1000
+a0ad0e77c6ef3973,5-chloro-N-(2-{4-[(cyclohexylcarbamoyl)sulfamoyl]phenyl}ethyl)-2-methoxybenzamide,individual_ligand,5/5,0.5,1,single_pose,0.21967459866392078,0.21967459866392078,6,30,0.0,ATC48,1000
+a0ad0e77c6ef3973,5-chloro-N-(2-{4-[(cyclohexylcarbamoyl)sulfamoyl]phenyl}ethyl)-2-methoxybenzamide,individual_ligand,4/4,0.5,1,single_pose,0.6474727909664564,0.6474727909664564,6,30,0.0,ATC48,1000
+a0ad0e77c6ef3973,5-chloro-N-(2-{4-[(cyclohexylcarbamoyl)sulfamoyl]phenyl}ethyl)-2-methoxybenzamide,individual_interaction,5/5,0.5,1,single_pose,0.48572482541226986,0.48572482541226986,4,20,0.0,ATC48,1000
+a0ad0e77c6ef3973,5-chloro-N-(2-{4-[(cyclohexylcarbamoyl)sulfamoyl]phenyl}ethyl)-2-methoxybenzamide,shared_ligand,4/4,0.5,2,all,0.6956199591339649,0.6956199591339649,3,15,0.0,ATC48,1000
+a0ad0e77c6ef3973,5-chloro-N-(2-{4-[(cyclohexylcarbamoyl)sulfamoyl]phenyl}ethyl)-2-methoxybenzamide,individual_interaction,6/6,0.5,1,single_pose,0.2859531171092753,0.2859531171092753,4,16,0.0,ATC48,1000
+a0ad0e77c6ef3973,5-chloro-N-(2-{4-[(cyclohexylcarbamoyl)sulfamoyl]phenyl}ethyl)-2-methoxybenzamide,shared_protein,5/5,0.5,2,all,0.5270191032792838,0.5270191032792838,3,15,0.0,ATC48,1000
+a0ad0e77c6ef3973,5-chloro-N-(2-{4-[(cyclohexylcarbamoyl)sulfamoyl]phenyl}ethyl)-2-methoxybenzamide,shared_ligand,6/6,0.5,2,all,0.06564059359329649,0.06564059359329649,3,15,0.0,ATC48,1000
+a0ad0e77c6ef3973,5-chloro-N-(2-{4-[(cyclohexylcarbamoyl)sulfamoyl]phenyl}ethyl)-2-methoxybenzamide,shared_protein,4/4,0.5,2,all,0.9332386399165206,0.9332386399165206,3,15,0.0,ATC48,1000
+a1ec01b3e472d011,5-ALPHA-DIHYDROTESTOSTERONE,individual_ligand,4/4,0.5,1,single_pose,1.0,1.0,6,12,0.0,ATC48,100
+a1ec01b3e472d011,5-ALPHA-DIHYDROTESTOSTERONE,individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,3,4,0.0,ATC48,100
+a1ec01b3e472d011,5-ALPHA-DIHYDROTESTOSTERONE,shared_ligand,4/4,0.5,2,all,1.0,1.0,3,6,0.0,ATC48,100
+a1ec01b3e472d011,5-ALPHA-DIHYDROTESTOSTERONE,shared_protein,4/4,0.5,2,all,1.0,1.0,1,1,0.0,ATC48,100
+a37ca13233bbcaac,"4-{[4-({4-[(E)-2-cyanoethenyl]-2,6-dimethylphenyl}amino)pyrimidin-2-yl]amino}benzonitrile",shared_ligand,4/4,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,1000
+a37ca13233bbcaac,"4-{[4-({4-[(E)-2-cyanoethenyl]-2,6-dimethylphenyl}amino)pyrimidin-2-yl]amino}benzonitrile",individual_interaction,6/6,0.5,1,single_pose,1.0,1.0,6,30,0.0,ATC48,1000
+a37ca13233bbcaac,"4-{[4-({4-[(E)-2-cyanoethenyl]-2,6-dimethylphenyl}amino)pyrimidin-2-yl]amino}benzonitrile",individual_ligand,5/5,0.5,1,single_pose,0.9999999999999988,0.9999999999999988,6,30,0.0,ATC48,1000
+a37ca13233bbcaac,"4-{[4-({4-[(E)-2-cyanoethenyl]-2,6-dimethylphenyl}amino)pyrimidin-2-yl]amino}benzonitrile",shared_ligand,5/5,0.5,2,all,0.9999999999999999,0.9999999999999999,3,15,0.0,ATC48,1000
+a37ca13233bbcaac,"4-{[4-({4-[(E)-2-cyanoethenyl]-2,6-dimethylphenyl}amino)pyrimidin-2-yl]amino}benzonitrile",shared_ligand,6/6,0.5,2,all,0.9999999995780842,0.9999999995780842,3,15,0.0,ATC48,1000
+a37ca13233bbcaac,"4-{[4-({4-[(E)-2-cyanoethenyl]-2,6-dimethylphenyl}amino)pyrimidin-2-yl]amino}benzonitrile",shared_protein,5/5,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,1000
+a37ca13233bbcaac,"4-{[4-({4-[(E)-2-cyanoethenyl]-2,6-dimethylphenyl}amino)pyrimidin-2-yl]amino}benzonitrile",individual_ligand,6/6,0.5,1,single_pose,0.9999999963880959,0.9999999963880959,6,30,0.0,ATC48,1000
+a37ca13233bbcaac,"4-{[4-({4-[(E)-2-cyanoethenyl]-2,6-dimethylphenyl}amino)pyrimidin-2-yl]amino}benzonitrile",individual_ligand,4/4,0.5,1,single_pose,1.0,1.0,6,30,0.0,ATC48,1000
+a37ca13233bbcaac,"4-{[4-({4-[(E)-2-cyanoethenyl]-2,6-dimethylphenyl}amino)pyrimidin-2-yl]amino}benzonitrile",individual_interaction,5/5,0.5,1,single_pose,1.0,1.0,6,30,0.0,ATC48,1000
+a37ca13233bbcaac,"4-{[4-({4-[(E)-2-cyanoethenyl]-2,6-dimethylphenyl}amino)pyrimidin-2-yl]amino}benzonitrile",shared_protein,6/6,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,1000
+a37ca13233bbcaac,"4-{[4-({4-[(E)-2-cyanoethenyl]-2,6-dimethylphenyl}amino)pyrimidin-2-yl]amino}benzonitrile",shared_protein,4/4,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,1000
+a37ca13233bbcaac,"4-{[4-({4-[(E)-2-cyanoethenyl]-2,6-dimethylphenyl}amino)pyrimidin-2-yl]amino}benzonitrile",individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,6,30,0.0,ATC48,1000
+a5280134dc4adf0a,PYRIDOXAL-5'-PHOSPHATE,individual_ligand,4/4,0.5,1,single_pose,1.0,1.0,6,30,0.0,ATC48,1000
+a5280134dc4adf0a,PYRIDOXAL-5'-PHOSPHATE,individual_interaction,5/5,0.5,1,single_pose,0.9999682211092639,0.9999682211092639,6,30,0.0,ATC48,1000
+a5280134dc4adf0a,PYRIDOXAL-5'-PHOSPHATE,individual_ligand,6/6,0.5,1,single_pose,0.9999960665818173,0.9999960665818173,6,30,0.0,ATC48,1000
+a5280134dc4adf0a,PYRIDOXAL-5'-PHOSPHATE,individual_interaction,6/6,0.5,1,single_pose,0.9998411223793425,0.9998411223793425,6,20,0.0,ATC48,1000
+a5280134dc4adf0a,PYRIDOXAL-5'-PHOSPHATE,individual_interaction,4/4,0.5,1,single_pose,0.9999999999940753,0.9999999999940753,6,30,0.0,ATC48,1000
+a5280134dc4adf0a,PYRIDOXAL-5'-PHOSPHATE,individual_ligand,5/5,0.5,1,single_pose,0.9999999856622016,0.9999999856622016,6,30,0.0,ATC48,1000
+adb37b2065c961b6,cannabidiol,shared_ligand,4/4,0.5,2,all,0.9989624204675019,0.9989624204675019,6,30,0.0,ATC48,1000
+adb37b2065c961b6,cannabidiol,shared_ligand,6/6,0.5,2,all,0.5688000309477498,0.5688000309477498,6,30,0.0,ATC48,1000
+adb37b2065c961b6,cannabidiol,individual_interaction,4/4,0.5,1,single_pose,0.9829883934906248,0.9829883934906248,6,30,0.0,ATC48,1000
+adb37b2065c961b6,cannabidiol,shared_protein,6/6,0.5,2,all,0.5999999999998178,0.5999999999998178,2,9,0.0,ATC48,1000
+adb37b2065c961b6,cannabidiol,individual_ligand,5/5,0.5,1,single_pose,0.7265387847448109,0.7265387847448109,6,30,0.0,ATC48,1000
+adb37b2065c961b6,cannabidiol,shared_ligand,5/5,0.5,2,all,0.7958511813421736,0.7958511813421736,6,30,0.0,ATC48,1000
+adb37b2065c961b6,cannabidiol,individual_ligand,6/6,0.5,1,single_pose,0.3662833617394865,0.3662833617394865,6,30,0.0,ATC48,1000
+adb37b2065c961b6,cannabidiol,individual_ligand,4/4,0.5,1,single_pose,0.9979131687591538,0.9979131687591538,6,30,0.0,ATC48,1000
+adb37b2065c961b6,cannabidiol,individual_interaction,5/5,0.5,1,single_pose,0.7037774025606959,0.7037774025606959,6,30,0.0,ATC48,1000
+adb37b2065c961b6,cannabidiol,shared_protein,4/4,0.5,2,all,0.9999999947910003,0.9999999947910003,4,20,0.0,ATC48,1000
+adb37b2065c961b6,cannabidiol,individual_interaction,6/6,0.5,1,single_pose,0.47113659054191653,0.47113659054191653,6,30,0.0,ATC48,1000
+adb37b2065c961b6,cannabidiol,shared_protein,5/5,0.5,2,all,0.8749966230699868,0.8749966230699868,4,13,0.0,ATC48,1000
+af948137250823d5,"(11alpha,14beta)-11,17,21-trihydroxypregn-4-ene-3,20-dione",individual_ligand,6/6,0.5,1,single_pose,0.7665323218631636,0.8164090829512665,6,30,0.049876761088102906,ATC48,100
+af948137250823d5,"(11alpha,14beta)-11,17,21-trihydroxypregn-4-ene-3,20-dione",individual_interaction,4/4,0.5,1,single_pose,0.9267415075362654,0.9666666666665487,3,15,0.03992515913028327,ATC48,100
+af948137250823d5,"(11alpha,14beta)-11,17,21-trihydroxypregn-4-ene-3,20-dione",individual_ligand,5/5,0.5,1,single_pose,0.8129306043866568,0.9493482104162555,6,30,0.13641760602959874,ATC48,100
+af948137250823d5,"(11alpha,14beta)-11,17,21-trihydroxypregn-4-ene-3,20-dione",individual_interaction,6/6,0.5,1,single_pose,0.6833333333337412,0.8333333333335137,3,10,0.14999999999977243,ATC48,100
+af948137250823d5,"(11alpha,14beta)-11,17,21-trihydroxypregn-4-ene-3,20-dione",individual_ligand,4/4,0.5,1,single_pose,0.8679408642714388,0.9894046361037291,6,30,0.12146377183229029,ATC48,100
+af948137250823d5,"(11alpha,14beta)-11,17,21-trihydroxypregn-4-ene-3,20-dione",individual_interaction,5/5,0.5,1,single_pose,0.7701284463249886,0.8999362554024269,3,15,0.12980780907743839,ATC48,100
+b8025009eb13a494,"N-[2(R)-HYDROXY-1(S)-INDANYL]-5-[(2(S)-TERTIARY
+BUTYLAMINOCARBONYL)-4(3-PYRIDYLMETHYL)PIPERAZINO]-4(S)-HYDROXY-2(R)-PHENYLMETHYLPENTANAMIDE",individual_ligand,6/6,0.5,1,single_pose,0.047920835416680733,0.047920835416680733,6,30,0.0,ATC48,1000
+b8025009eb13a494,"N-[2(R)-HYDROXY-1(S)-INDANYL]-5-[(2(S)-TERTIARY
+BUTYLAMINOCARBONYL)-4(3-PYRIDYLMETHYL)PIPERAZINO]-4(S)-HYDROXY-2(R)-PHENYLMETHYLPENTANAMIDE",individual_interaction,4/4,0.5,1,single_pose,0.8831324129681116,0.8831324129681116,6,30,0.0,ATC48,1000
+b8025009eb13a494,"N-[2(R)-HYDROXY-1(S)-INDANYL]-5-[(2(S)-TERTIARY
+BUTYLAMINOCARBONYL)-4(3-PYRIDYLMETHYL)PIPERAZINO]-4(S)-HYDROXY-2(R)-PHENYLMETHYLPENTANAMIDE",individual_ligand,4/4,0.5,1,single_pose,0.843640131070408,0.843640131070408,6,30,0.0,ATC48,1000
+b8025009eb13a494,"N-[2(R)-HYDROXY-1(S)-INDANYL]-5-[(2(S)-TERTIARY
+BUTYLAMINOCARBONYL)-4(3-PYRIDYLMETHYL)PIPERAZINO]-4(S)-HYDROXY-2(R)-PHENYLMETHYLPENTANAMIDE",individual_interaction,6/6,0.5,1,single_pose,0.0,0.0,6,24,0.0,ATC48,1000
+b8025009eb13a494,"N-[2(R)-HYDROXY-1(S)-INDANYL]-5-[(2(S)-TERTIARY
+BUTYLAMINOCARBONYL)-4(3-PYRIDYLMETHYL)PIPERAZINO]-4(S)-HYDROXY-2(R)-PHENYLMETHYLPENTANAMIDE",individual_interaction,5/5,0.5,1,single_pose,0.26512864159465727,0.26512864159465727,6,30,0.0,ATC48,1000
+b8025009eb13a494,"N-[2(R)-HYDROXY-1(S)-INDANYL]-5-[(2(S)-TERTIARY
+BUTYLAMINOCARBONYL)-4(3-PYRIDYLMETHYL)PIPERAZINO]-4(S)-HYDROXY-2(R)-PHENYLMETHYLPENTANAMIDE",shared_protein,4/4,0.5,2,all,0.9847504299453669,0.9847504299453669,3,15,0.0,ATC48,1000
+b8025009eb13a494,"N-[2(R)-HYDROXY-1(S)-INDANYL]-5-[(2(S)-TERTIARY
+BUTYLAMINOCARBONYL)-4(3-PYRIDYLMETHYL)PIPERAZINO]-4(S)-HYDROXY-2(R)-PHENYLMETHYLPENTANAMIDE",shared_ligand,4/4,0.5,2,all,0.9405397674165544,0.9405397674165544,3,15,0.0,ATC48,1000
+b8025009eb13a494,"N-[2(R)-HYDROXY-1(S)-INDANYL]-5-[(2(S)-TERTIARY
+BUTYLAMINOCARBONYL)-4(3-PYRIDYLMETHYL)PIPERAZINO]-4(S)-HYDROXY-2(R)-PHENYLMETHYLPENTANAMIDE",shared_protein,6/6,0.5,2,all,0.0,0.0,3,9,0.0,ATC48,1000
+b8025009eb13a494,"N-[2(R)-HYDROXY-1(S)-INDANYL]-5-[(2(S)-TERTIARY
+BUTYLAMINOCARBONYL)-4(3-PYRIDYLMETHYL)PIPERAZINO]-4(S)-HYDROXY-2(R)-PHENYLMETHYLPENTANAMIDE",individual_ligand,5/5,0.5,1,single_pose,0.2393384358129366,0.2393384358129366,6,30,0.0,ATC48,1000
+b8025009eb13a494,"N-[2(R)-HYDROXY-1(S)-INDANYL]-5-[(2(S)-TERTIARY
+BUTYLAMINOCARBONYL)-4(3-PYRIDYLMETHYL)PIPERAZINO]-4(S)-HYDROXY-2(R)-PHENYLMETHYLPENTANAMIDE",shared_ligand,6/6,0.5,2,all,0.06666666666673879,0.06666666666673879,3,15,0.0,ATC48,1000
+b8025009eb13a494,"N-[2(R)-HYDROXY-1(S)-INDANYL]-5-[(2(S)-TERTIARY
+BUTYLAMINOCARBONYL)-4(3-PYRIDYLMETHYL)PIPERAZINO]-4(S)-HYDROXY-2(R)-PHENYLMETHYLPENTANAMIDE",shared_protein,5/5,0.5,2,all,0.4625750123243761,0.4625750123243761,3,15,0.0,ATC48,1000
+b8025009eb13a494,"N-[2(R)-HYDROXY-1(S)-INDANYL]-5-[(2(S)-TERTIARY
+BUTYLAMINOCARBONYL)-4(3-PYRIDYLMETHYL)PIPERAZINO]-4(S)-HYDROXY-2(R)-PHENYLMETHYLPENTANAMIDE",shared_ligand,5/5,0.5,2,all,0.33167161351487734,0.33167161351487734,3,15,0.0,ATC48,1000
+bebdfb480821a248,"3-[(1R)-1-(2,6-dichloro-3-fluorophenyl)ethoxy]-5-(1-piperidin-4-yl-1H-pyrazol-4-yl)pyridin-2-amine",individual_interaction,5/5,0.5,1,single_pose,0.9833333333333515,0.9833333333333515,6,30,0.0,ATC48,1000
+bebdfb480821a248,"3-[(1R)-1-(2,6-dichloro-3-fluorophenyl)ethoxy]-5-(1-piperidin-4-yl-1H-pyrazol-4-yl)pyridin-2-amine",individual_interaction,4/4,0.5,1,single_pose,0.9979229229229271,0.9979229229229271,6,30,0.0,ATC48,1000
+bebdfb480821a248,"3-[(1R)-1-(2,6-dichloro-3-fluorophenyl)ethoxy]-5-(1-piperidin-4-yl-1H-pyrazol-4-yl)pyridin-2-amine",shared_ligand,6/6,0.5,2,all,0.7990406226888505,0.7990406226888505,3,15,0.0,ATC48,1000
+bebdfb480821a248,"3-[(1R)-1-(2,6-dichloro-3-fluorophenyl)ethoxy]-5-(1-piperidin-4-yl-1H-pyrazol-4-yl)pyridin-2-amine",individual_ligand,4/4,0.5,1,single_pose,0.9931758984043357,0.9931758984043357,6,30,0.0,ATC48,1000
+bebdfb480821a248,"3-[(1R)-1-(2,6-dichloro-3-fluorophenyl)ethoxy]-5-(1-piperidin-4-yl-1H-pyrazol-4-yl)pyridin-2-amine",shared_protein,5/5,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,1000
+bebdfb480821a248,"3-[(1R)-1-(2,6-dichloro-3-fluorophenyl)ethoxy]-5-(1-piperidin-4-yl-1H-pyrazol-4-yl)pyridin-2-amine",individual_interaction,6/6,0.5,1,single_pose,0.9250083416749199,0.9250083416749199,6,30,0.0,ATC48,1000
+bebdfb480821a248,"3-[(1R)-1-(2,6-dichloro-3-fluorophenyl)ethoxy]-5-(1-piperidin-4-yl-1H-pyrazol-4-yl)pyridin-2-amine",individual_ligand,6/6,0.5,1,single_pose,0.8651695815880959,0.8651695815880959,6,30,0.0,ATC48,1000
+bebdfb480821a248,"3-[(1R)-1-(2,6-dichloro-3-fluorophenyl)ethoxy]-5-(1-piperidin-4-yl-1H-pyrazol-4-yl)pyridin-2-amine",shared_ligand,5/5,0.5,2,all,0.8958420966565511,0.8958420966565511,3,15,0.0,ATC48,1000
+bebdfb480821a248,"3-[(1R)-1-(2,6-dichloro-3-fluorophenyl)ethoxy]-5-(1-piperidin-4-yl-1H-pyrazol-4-yl)pyridin-2-amine",individual_ligand,5/5,0.5,1,single_pose,0.8529125825514884,0.8529125825514884,6,30,0.0,ATC48,1000
+bebdfb480821a248,"3-[(1R)-1-(2,6-dichloro-3-fluorophenyl)ethoxy]-5-(1-piperidin-4-yl-1H-pyrazol-4-yl)pyridin-2-amine",shared_protein,4/4,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,1000
+bebdfb480821a248,"3-[(1R)-1-(2,6-dichloro-3-fluorophenyl)ethoxy]-5-(1-piperidin-4-yl-1H-pyrazol-4-yl)pyridin-2-amine",shared_ligand,4/4,0.5,2,all,0.9997290067384471,0.9997290067384471,3,15,0.0,ATC48,1000
+bebdfb480821a248,"3-[(1R)-1-(2,6-dichloro-3-fluorophenyl)ethoxy]-5-(1-piperidin-4-yl-1H-pyrazol-4-yl)pyridin-2-amine",shared_protein,6/6,0.5,2,all,1.0,1.0,3,12,0.0,ATC48,1000
+c711596f7b721941,"3-(2-chloro-10H-phenothiazin-10-yl)-N,N-dimethylpropan-1-amine",individual_interaction,5/5,0.5,1,single_pose,0.9999999417495791,0.9999999417495791,3,12,0.0,ATC48,1000
+c711596f7b721941,"3-(2-chloro-10H-phenothiazin-10-yl)-N,N-dimethylpropan-1-amine",individual_ligand,5/5,0.5,1,single_pose,0.9997433166701845,0.9997433166701845,6,30,0.0,ATC48,1000
+c711596f7b721941,"3-(2-chloro-10H-phenothiazin-10-yl)-N,N-dimethylpropan-1-amine",individual_ligand,6/6,0.5,1,single_pose,0.9991979919764384,0.9991979919764384,6,30,0.0,ATC48,1000
+c711596f7b721941,"3-(2-chloro-10H-phenothiazin-10-yl)-N,N-dimethylpropan-1-amine",individual_interaction,6/6,0.5,1,single_pose,0.999999899093744,0.999999899093744,2,7,0.0,ATC48,1000
+c711596f7b721941,"3-(2-chloro-10H-phenothiazin-10-yl)-N,N-dimethylpropan-1-amine",individual_ligand,4/4,0.5,1,single_pose,0.9999999999999915,0.9999999999999915,6,30,0.0,ATC48,1000
+c711596f7b721941,"3-(2-chloro-10H-phenothiazin-10-yl)-N,N-dimethylpropan-1-amine",individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,5,18,0.0,ATC48,1000
+c711596f7b721941,"3-(2-chloro-10H-phenothiazin-10-yl)-N,N-dimethylpropan-1-amine",shared_ligand,4/4,0.5,2,all,1.0,1.0,2,6,0.0,ATC48,1000
+ce6cfb53d72bb2e0,(2S)-2-(6-methoxynaphthalen-2-yl)propanoic acid,individual_ligand,5/5,0.5,1,single_pose,0.9962934934192895,0.9999999999999996,6,30,0.003706506580710034,ATC48,100
+ce6cfb53d72bb2e0,(2S)-2-(6-methoxynaphthalen-2-yl)propanoic acid,individual_interaction,4/4,0.5,1,single_pose,0.9999827019221693,1.0,6,30,1.7298077830685266e-05,ATC48,100
+ce6cfb53d72bb2e0,(2S)-2-(6-methoxynaphthalen-2-yl)propanoic acid,individual_ligand,6/6,0.5,1,single_pose,0.9635822749340236,0.9989687447393907,6,30,0.03538646980536708,ATC48,100
+ce6cfb53d72bb2e0,(2S)-2-(6-methoxynaphthalen-2-yl)propanoic acid,individual_interaction,6/6,0.5,1,single_pose,0.9908976126009819,1.0,3,11,0.009102387399018141,ATC48,100
+ce6cfb53d72bb2e0,(2S)-2-(6-methoxynaphthalen-2-yl)propanoic acid,individual_ligand,4/4,0.5,1,single_pose,0.9998713689033459,1.0,6,30,0.0001286310966540638,ATC48,100
+ce6cfb53d72bb2e0,(2S)-2-(6-methoxynaphthalen-2-yl)propanoic acid,individual_interaction,5/5,0.5,1,single_pose,0.9955626020533046,1.0,6,18,0.004437397946695398,ATC48,100
+d4030381944ba4b0,OCTANEDIOIC ACID HYDROXYAMIDE PHENYLAMIDE,individual_interaction,5/5,0.5,1,single_pose,0.8160074735472561,0.8160074735472561,6,21,0.0,ATC48,1000
+d4030381944ba4b0,OCTANEDIOIC ACID HYDROXYAMIDE PHENYLAMIDE,individual_interaction,4/4,0.5,1,single_pose,0.9479030472423912,0.9479030472423912,6,30,0.0,ATC48,1000
+d4030381944ba4b0,OCTANEDIOIC ACID HYDROXYAMIDE PHENYLAMIDE,shared_ligand,6/6,0.5,2,all,0.9281371785533757,0.9281371785533757,3,15,0.0,ATC48,1000
+d4030381944ba4b0,OCTANEDIOIC ACID HYDROXYAMIDE PHENYLAMIDE,shared_ligand,5/5,0.5,2,all,0.9983254762392266,0.9983254762392266,3,15,0.0,ATC48,1000
+d4030381944ba4b0,OCTANEDIOIC ACID HYDROXYAMIDE PHENYLAMIDE,individual_ligand,6/6,0.5,1,single_pose,0.737535592311711,0.737535592311711,6,30,0.0,ATC48,1000
+d4030381944ba4b0,OCTANEDIOIC ACID HYDROXYAMIDE PHENYLAMIDE,individual_interaction,6/6,0.5,1,single_pose,0.8812875061621596,0.8812875061621596,3,12,0.0,ATC48,1000
+d4030381944ba4b0,OCTANEDIOIC ACID HYDROXYAMIDE PHENYLAMIDE,individual_ligand,4/4,0.5,1,single_pose,0.9968319174281147,0.9968319174281147,6,30,0.0,ATC48,1000
+d4030381944ba4b0,OCTANEDIOIC ACID HYDROXYAMIDE PHENYLAMIDE,individual_ligand,5/5,0.5,1,single_pose,0.9035703781095155,0.9035703781095155,6,30,0.0,ATC48,1000
+d4030381944ba4b0,OCTANEDIOIC ACID HYDROXYAMIDE PHENYLAMIDE,shared_ligand,4/4,0.5,2,all,0.9999999992060036,0.9999999992060036,3,15,0.0,ATC48,1000
+dc12fa2a93aa9f45,2-[2-HYDROXY-3-(3-HYDROXY-2-METHYL-BENZOYLAMINO)-4-PHENYL SULFANYL-BUTYL]-DECAHYDRO-ISOQUINOLINE-3-CARBOXYLIC ACID TERT-BUTYLAMIDE,shared_ligand,5/5,0.5,2,all,0.6800273460817654,0.6800273460817654,6,30,0.0,ATC48,1000
+dc12fa2a93aa9f45,2-[2-HYDROXY-3-(3-HYDROXY-2-METHYL-BENZOYLAMINO)-4-PHENYL SULFANYL-BUTYL]-DECAHYDRO-ISOQUINOLINE-3-CARBOXYLIC ACID TERT-BUTYLAMIDE,individual_interaction,4/4,0.5,1,single_pose,0.9133866811115577,0.9133866811115577,6,30,0.0,ATC48,1000
+dc12fa2a93aa9f45,2-[2-HYDROXY-3-(3-HYDROXY-2-METHYL-BENZOYLAMINO)-4-PHENYL SULFANYL-BUTYL]-DECAHYDRO-ISOQUINOLINE-3-CARBOXYLIC ACID TERT-BUTYLAMIDE,shared_ligand,4/4,0.5,2,all,0.9741936018769998,0.9741936018769998,6,30,0.0,ATC48,1000
+dc12fa2a93aa9f45,2-[2-HYDROXY-3-(3-HYDROXY-2-METHYL-BENZOYLAMINO)-4-PHENYL SULFANYL-BUTYL]-DECAHYDRO-ISOQUINOLINE-3-CARBOXYLIC ACID TERT-BUTYLAMIDE,individual_ligand,5/5,0.5,1,single_pose,0.4634221168502119,0.4634221168502119,6,30,0.0,ATC48,1000
+dc12fa2a93aa9f45,2-[2-HYDROXY-3-(3-HYDROXY-2-METHYL-BENZOYLAMINO)-4-PHENYL SULFANYL-BUTYL]-DECAHYDRO-ISOQUINOLINE-3-CARBOXYLIC ACID TERT-BUTYLAMIDE,shared_protein,4/4,0.5,2,all,0.9422427500731148,0.9422427500731148,2,10,0.0,ATC48,1000
+dc12fa2a93aa9f45,2-[2-HYDROXY-3-(3-HYDROXY-2-METHYL-BENZOYLAMINO)-4-PHENYL SULFANYL-BUTYL]-DECAHYDRO-ISOQUINOLINE-3-CARBOXYLIC ACID TERT-BUTYLAMIDE,individual_ligand,4/4,0.5,1,single_pose,0.9192991504875726,0.9192991504875726,6,30,0.0,ATC48,1000
+dc12fa2a93aa9f45,2-[2-HYDROXY-3-(3-HYDROXY-2-METHYL-BENZOYLAMINO)-4-PHENYL SULFANYL-BUTYL]-DECAHYDRO-ISOQUINOLINE-3-CARBOXYLIC ACID TERT-BUTYLAMIDE,individual_ligand,6/6,0.5,1,single_pose,0.2541874362805098,0.2541874362805098,6,30,0.0,ATC48,1000
+dc12fa2a93aa9f45,2-[2-HYDROXY-3-(3-HYDROXY-2-METHYL-BENZOYLAMINO)-4-PHENYL SULFANYL-BUTYL]-DECAHYDRO-ISOQUINOLINE-3-CARBOXYLIC ACID TERT-BUTYLAMIDE,shared_protein,5/5,0.5,2,all,0.5407063025111271,0.5407063025111271,2,10,0.0,ATC48,1000
+dc12fa2a93aa9f45,2-[2-HYDROXY-3-(3-HYDROXY-2-METHYL-BENZOYLAMINO)-4-PHENYL SULFANYL-BUTYL]-DECAHYDRO-ISOQUINOLINE-3-CARBOXYLIC ACID TERT-BUTYLAMIDE,individual_interaction,5/5,0.5,1,single_pose,0.4638601287440578,0.4638601287440578,6,30,0.0,ATC48,1000
+dc12fa2a93aa9f45,2-[2-HYDROXY-3-(3-HYDROXY-2-METHYL-BENZOYLAMINO)-4-PHENYL SULFANYL-BUTYL]-DECAHYDRO-ISOQUINOLINE-3-CARBOXYLIC ACID TERT-BUTYLAMIDE,individual_interaction,6/6,0.5,1,single_pose,0.1416750083417524,0.1416750083417524,6,30,0.0,ATC48,1000
+dc12fa2a93aa9f45,2-[2-HYDROXY-3-(3-HYDROXY-2-METHYL-BENZOYLAMINO)-4-PHENYL SULFANYL-BUTYL]-DECAHYDRO-ISOQUINOLINE-3-CARBOXYLIC ACID TERT-BUTYLAMIDE,shared_ligand,6/6,0.5,2,all,0.3250101994900415,0.3250101994900415,6,30,0.0,ATC48,1000
+dc12fa2a93aa9f45,2-[2-HYDROXY-3-(3-HYDROXY-2-METHYL-BENZOYLAMINO)-4-PHENYL SULFANYL-BUTYL]-DECAHYDRO-ISOQUINOLINE-3-CARBOXYLIC ACID TERT-BUTYLAMIDE,shared_protein,6/6,0.5,2,all,0.22502361927132983,0.22502361927132983,2,10,0.0,ATC48,1000
+de3612fc0f969c21,"5-{2-[1-(5-HYDROXY-1,5-DIMETHYL-HEXYL)-7A-METHYL-OCTAHYDRO-INDEN-4-YLIDENE]-ETHYLIDENE}-4-METHYLENE-CYCLOHEXANE-1,3-DIOL",shared_ligand,4/4,0.5,2,all,0.9999921497011881,0.9999921497011881,3,15,0.0,ATC48,1000
+de3612fc0f969c21,"5-{2-[1-(5-HYDROXY-1,5-DIMETHYL-HEXYL)-7A-METHYL-OCTAHYDRO-INDEN-4-YLIDENE]-ETHYLIDENE}-4-METHYLENE-CYCLOHEXANE-1,3-DIOL",individual_interaction,5/5,0.5,1,single_pose,0.9776323340354486,0.9776323340354486,6,30,0.0,ATC48,1000
+de3612fc0f969c21,"5-{2-[1-(5-HYDROXY-1,5-DIMETHYL-HEXYL)-7A-METHYL-OCTAHYDRO-INDEN-4-YLIDENE]-ETHYLIDENE}-4-METHYLENE-CYCLOHEXANE-1,3-DIOL",shared_protein,5/5,0.5,2,all,0.9847561487168908,0.9847561487168908,3,15,0.0,ATC48,1000
+de3612fc0f969c21,"5-{2-[1-(5-HYDROXY-1,5-DIMETHYL-HEXYL)-7A-METHYL-OCTAHYDRO-INDEN-4-YLIDENE]-ETHYLIDENE}-4-METHYLENE-CYCLOHEXANE-1,3-DIOL",individual_interaction,6/6,0.5,1,single_pose,0.9473020687109625,0.9473020687109625,6,30,0.0,ATC48,1000
+de3612fc0f969c21,"5-{2-[1-(5-HYDROXY-1,5-DIMETHYL-HEXYL)-7A-METHYL-OCTAHYDRO-INDEN-4-YLIDENE]-ETHYLIDENE}-4-METHYLENE-CYCLOHEXANE-1,3-DIOL",shared_ligand,6/6,0.5,2,all,0.883398125533176,0.883398125533176,3,15,0.0,ATC48,1000
+de3612fc0f969c21,"5-{2-[1-(5-HYDROXY-1,5-DIMETHYL-HEXYL)-7A-METHYL-OCTAHYDRO-INDEN-4-YLIDENE]-ETHYLIDENE}-4-METHYLENE-CYCLOHEXANE-1,3-DIOL",shared_ligand,5/5,0.5,2,all,0.9812850853267547,0.9812850853267547,3,15,0.0,ATC48,1000
+de3612fc0f969c21,"5-{2-[1-(5-HYDROXY-1,5-DIMETHYL-HEXYL)-7A-METHYL-OCTAHYDRO-INDEN-4-YLIDENE]-ETHYLIDENE}-4-METHYLENE-CYCLOHEXANE-1,3-DIOL",individual_interaction,4/4,0.5,1,single_pose,0.9999989254281215,0.9999989254281215,6,30,0.0,ATC48,1000
+de3612fc0f969c21,"5-{2-[1-(5-HYDROXY-1,5-DIMETHYL-HEXYL)-7A-METHYL-OCTAHYDRO-INDEN-4-YLIDENE]-ETHYLIDENE}-4-METHYLENE-CYCLOHEXANE-1,3-DIOL",shared_protein,6/6,0.5,2,all,0.8809848655084775,0.8809848655084775,3,15,0.0,ATC48,1000
+de3612fc0f969c21,"5-{2-[1-(5-HYDROXY-1,5-DIMETHYL-HEXYL)-7A-METHYL-OCTAHYDRO-INDEN-4-YLIDENE]-ETHYLIDENE}-4-METHYLENE-CYCLOHEXANE-1,3-DIOL",individual_ligand,4/4,0.5,1,single_pose,0.9999740711180284,0.9999740711180284,6,30,0.0,ATC48,1000
+de3612fc0f969c21,"5-{2-[1-(5-HYDROXY-1,5-DIMETHYL-HEXYL)-7A-METHYL-OCTAHYDRO-INDEN-4-YLIDENE]-ETHYLIDENE}-4-METHYLENE-CYCLOHEXANE-1,3-DIOL",individual_ligand,6/6,0.5,1,single_pose,0.9230819923515138,0.9230819923515138,6,30,0.0,ATC48,1000
+de3612fc0f969c21,"5-{2-[1-(5-HYDROXY-1,5-DIMETHYL-HEXYL)-7A-METHYL-OCTAHYDRO-INDEN-4-YLIDENE]-ETHYLIDENE}-4-METHYLENE-CYCLOHEXANE-1,3-DIOL",individual_ligand,5/5,0.5,1,single_pose,0.9804988018483471,0.9804988018483471,6,30,0.0,ATC48,1000
+de3612fc0f969c21,"5-{2-[1-(5-HYDROXY-1,5-DIMETHYL-HEXYL)-7A-METHYL-OCTAHYDRO-INDEN-4-YLIDENE]-ETHYLIDENE}-4-METHYLENE-CYCLOHEXANE-1,3-DIOL",shared_protein,4/4,0.5,2,all,0.9999837997836661,0.9999837997836661,3,15,0.0,ATC48,1000
+f56034f4a0ff088e,IBUPROFEN,individual_ligand,5/5,0.5,1,single_pose,1.0,1.0,6,12,0.0,ATC48,1000
+f56034f4a0ff088e,IBUPROFEN,individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,5,18,0.0,ATC48,1000
+f56034f4a0ff088e,IBUPROFEN,individual_ligand,4/4,0.5,1,single_pose,1.0,1.0,6,30,0.0,ATC48,1000
+f56034f4a0ff088e,IBUPROFEN,individual_interaction,5/5,0.5,1,single_pose,1.0,1.0,3,5,0.0,ATC48,1000
+f773a2297c91c786,CHOLIC ACID,individual_ligand,4/4,0.5,1,single_pose,1.0,1.0,1,5,0.0,ATC48,1000
+f773a2297c91c786,CHOLIC ACID,individual_ligand,5/5,0.5,1,single_pose,1.0,1.0,1,5,0.0,ATC48,1000
+f773a2297c91c786,CHOLIC ACID,individual_ligand,6/6,0.5,1,single_pose,1.0,1.0,1,5,0.0,ATC48,1000
+fd047bcd77d5460f,"[4-(4-HYDROXY-3-IODO-PHENOXY)-3,5-DIIODO-PHENYL]-ACETIC ACID",shared_protein,5/5,0.5,2,all,1.0,1.0,3,14,0.0,ATC48,1000
+fd047bcd77d5460f,"[4-(4-HYDROXY-3-IODO-PHENOXY)-3,5-DIIODO-PHENYL]-ACETIC ACID",individual_ligand,4/4,0.5,1,single_pose,0.9999998293838642,0.9999998293838642,6,30,0.0,ATC48,1000
+fd047bcd77d5460f,"[4-(4-HYDROXY-3-IODO-PHENOXY)-3,5-DIIODO-PHENYL]-ACETIC ACID",shared_ligand,5/5,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,1000
+fd047bcd77d5460f,"[4-(4-HYDROXY-3-IODO-PHENOXY)-3,5-DIIODO-PHENYL]-ACETIC ACID",individual_interaction,4/4,0.5,1,single_pose,0.9999999999998787,0.9999999999998787,6,30,0.0,ATC48,1000
+fd047bcd77d5460f,"[4-(4-HYDROXY-3-IODO-PHENOXY)-3,5-DIIODO-PHENYL]-ACETIC ACID",individual_interaction,5/5,0.5,1,single_pose,0.9996182223127249,0.9996182223127249,6,26,0.0,ATC48,1000
+fd047bcd77d5460f,"[4-(4-HYDROXY-3-IODO-PHENOXY)-3,5-DIIODO-PHENYL]-ACETIC ACID",shared_ligand,6/6,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,1000
+fd047bcd77d5460f,"[4-(4-HYDROXY-3-IODO-PHENOXY)-3,5-DIIODO-PHENYL]-ACETIC ACID",individual_ligand,6/6,0.5,1,single_pose,0.9924470846376496,0.9924470846376496,6,30,0.0,ATC48,1000
+fd047bcd77d5460f,"[4-(4-HYDROXY-3-IODO-PHENOXY)-3,5-DIIODO-PHENYL]-ACETIC ACID",individual_ligand,5/5,0.5,1,single_pose,0.9916738415972747,0.9916738415972747,6,30,0.0,ATC48,1000
+fd047bcd77d5460f,"[4-(4-HYDROXY-3-IODO-PHENOXY)-3,5-DIIODO-PHENYL]-ACETIC ACID",individual_interaction,6/6,0.5,1,single_pose,0.9942955232547309,0.9942955232547309,5,25,0.0,ATC48,1000
+fd047bcd77d5460f,"[4-(4-HYDROXY-3-IODO-PHENOXY)-3,5-DIIODO-PHENYL]-ACETIC ACID",shared_protein,4/4,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,1000
+fd047bcd77d5460f,"[4-(4-HYDROXY-3-IODO-PHENOXY)-3,5-DIIODO-PHENYL]-ACETIC ACID",shared_protein,6/6,0.5,2,all,1.0,1.0,2,9,0.0,ATC48,1000
+fd047bcd77d5460f,"[4-(4-HYDROXY-3-IODO-PHENOXY)-3,5-DIIODO-PHENYL]-ACETIC ACID",shared_ligand,4/4,0.5,2,all,1.0,1.0,3,15,0.0,ATC48,1000
+fd8926639e328dcd,"N-(2-CHLORO-6-METHYLPHENYL)-2-({6-[4-(2-HYDROXYETHYL)PIPERAZIN-1-YL]-2-METHYLPYRIMIDIN-4-YL}AMINO)-1,3-THIAZOLE-5-CARBOXAMIDE",individual_interaction,6/6,0.5,1,single_pose,0.9955876310671502,0.9955876310671502,6,30,0.0,ATC48,1000
+fd8926639e328dcd,"N-(2-CHLORO-6-METHYLPHENYL)-2-({6-[4-(2-HYDROXYETHYL)PIPERAZIN-1-YL]-2-METHYLPYRIMIDIN-4-YL}AMINO)-1,3-THIAZOLE-5-CARBOXAMIDE",individual_ligand,4/4,0.5,1,single_pose,0.9944189018489049,0.9944189018489049,6,30,0.0,ATC48,1000
+fd8926639e328dcd,"N-(2-CHLORO-6-METHYLPHENYL)-2-({6-[4-(2-HYDROXYETHYL)PIPERAZIN-1-YL]-2-METHYLPYRIMIDIN-4-YL}AMINO)-1,3-THIAZOLE-5-CARBOXAMIDE",individual_interaction,4/4,0.5,1,single_pose,0.9979291727911086,0.9979291727911086,6,30,0.0,ATC48,1000
+fd8926639e328dcd,"N-(2-CHLORO-6-METHYLPHENYL)-2-({6-[4-(2-HYDROXYETHYL)PIPERAZIN-1-YL]-2-METHYLPYRIMIDIN-4-YL}AMINO)-1,3-THIAZOLE-5-CARBOXAMIDE",individual_interaction,5/5,0.5,1,single_pose,0.9999998855391459,0.9999998855391459,6,30,0.0,ATC48,1000
+fd8926639e328dcd,"N-(2-CHLORO-6-METHYLPHENYL)-2-({6-[4-(2-HYDROXYETHYL)PIPERAZIN-1-YL]-2-METHYLPYRIMIDIN-4-YL}AMINO)-1,3-THIAZOLE-5-CARBOXAMIDE",individual_ligand,6/6,0.5,1,single_pose,0.7344353196117622,0.7344353196117622,6,30,0.0,ATC48,1000
+fd8926639e328dcd,"N-(2-CHLORO-6-METHYLPHENYL)-2-({6-[4-(2-HYDROXYETHYL)PIPERAZIN-1-YL]-2-METHYLPYRIMIDIN-4-YL}AMINO)-1,3-THIAZOLE-5-CARBOXAMIDE",individual_ligand,5/5,0.5,1,single_pose,0.8515598234249246,0.8515598234249246,6,30,0.0,ATC48,1000
+fe5b6c5c5c483407,LIPOIC ACID,individual_ligand,6/6,0.5,1,single_pose,0.9999921044812593,0.9999921044812593,6,30,0.0,ATC48,1000
+fe5b6c5c5c483407,LIPOIC ACID,individual_ligand,4/4,0.5,1,single_pose,1.0,1.0,6,30,0.0,ATC48,1000
+fe5b6c5c5c483407,LIPOIC ACID,individual_ligand,5/5,0.5,1,single_pose,0.9999921469697141,0.9999921469697141,6,30,0.0,ATC48,1000
+fe5b6c5c5c483407,LIPOIC ACID,individual_interaction,5/5,0.5,1,single_pose,1.0,1.0,3,15,0.0,ATC48,1000
+fe5b6c5c5c483407,LIPOIC ACID,individual_interaction,4/4,0.5,1,single_pose,1.0,1.0,4,16,0.0,ATC48,1000
+fe5b6c5c5c483407,LIPOIC ACID,individual_interaction,6/6,0.5,1,single_pose,1.0,1.0,3,3,0.0,ATC48,1000

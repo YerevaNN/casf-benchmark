@@ -1,0 +1,50 @@
+{
+  "analysis": "casf-geometric-saturation-v2",
+  "interpretation": "Observed-pool proxy; not complete physical conformational space",
+  "selected_ligands": 1044,
+  "mixture": {
+    "qwen_fraction": 0.75,
+    "loqi_fraction": 0.25
+  },
+  "budgets": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    125,
+    150,
+    175,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000
+  ],
+  "next_batch_attempts": 100,
+  "thresholds_angstrom": [
+    0.5,
+    0.75,
+    1.0
+  ],
+  "seed": 20261125,
+  "workers": 48,
+  "rdkit_version": "2026.03.5",
+  "rotatable_bond_definition": "rdMolDescriptors.CalcNumRotatableBonds(strict=True)",
+  "qwen_root": "/mnt/weka/vtarasov/outputs/casf_benchmark_runs/qwen_1p7b_fsq_bigdata_step47023_ref/generation/qwen_1p7b_fsq_bigdata_step47023_fixed",
+  "loqi_root": "/mnt/weka/mbedrosian/codex_dir/loqi/generations/casf16_ref_loqi_1k/generation/loqi_raw_fixed",
+  "manifest": "/mnt/weka/mbedrosian/code/casf-benchmark/data/mapping/casf16_ref_dedup_selection_v1.csv",
+  "elapsed_seconds": 2165.3093888685107
+}
