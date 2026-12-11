@@ -188,3 +188,12 @@ bundled as new release data. The broader paper-analysis inventory above remains
 a snapshot against the original release base; missing pharmacophore and other
 analysis code has not yet been migrated. No manuscript or generated ensembles
 were changed, and no full workspace backup was made.
+
+The final-dataset structural-validation code, six CPU launchers, two frozen
+configs, five test files, protocol and dated results report are now committed
+on both branches. See [structural validation](../B200_GENERATION.md#structural-validation-after-generation).
+The source snapshot is preserved with per-file hashes; its profile hashes match
+the report. The full test suite passed 737 tests with 13 skipped. No production
+validation jobs were rerun. The recorded results cover full Qwen validation and
+the LoQI >=128-total-atom subset, not the complete LoQI population. Large
+validation outputs remain external at the documented locations.
