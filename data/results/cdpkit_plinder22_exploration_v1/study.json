@@ -1,0 +1,9 @@
+{
+  "backend": "CDPKit/CDPL Python bindings",
+  "config_path": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/config/pharmacophore_exploration_plinder22.yaml",
+  "config_sha256": "8b0cd81c32fbfe2c8faf36ddf5bb6ef5a5556d4077e4300df91d4015ba18dd01",
+  "new_conformer_generation": false,
+  "old_queries_or_hits_reused": false,
+  "panel": "plinder22",
+  "study_id": "cdpkit_plinder22_exploration_v1"
+}

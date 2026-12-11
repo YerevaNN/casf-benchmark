@@ -195,9 +195,10 @@ runs:
     cohorts:
       druglike: /mnt/weka/vtarasov/code/flowr_root/gen_results/flowr_druglike
 
-  # CASF raw baselines (rdkit_random_raw / torsion_raw fixed tier) re-run on the
-  # druglike set by scripts/run_baseline_druglike.py; the torsion seed is each
-  # molecule's first crystal conformer.
+  # RDKit raw is an ETKDG baseline. The PLINDER torsion baselines are the
+  # reference-independent pools from scripts/run_plinder_independent_torsion.py.
+  # torsion_raw_druglike is the older experimental-coordinate seed, kept only as
+  # an oracle and excluded from primary rankings.
   - label: rdkit_random_raw_druglike
     generator: RDKit
     display_label: "RDKit random (raw)"
@@ -205,9 +206,23 @@ runs:
     cohorts:
       druglike: /mnt/weka/vtarasov/outputs/casf_benchmark_runs/druglike_baselines/gen_results/rdkit_random_raw_druglike
 
-  - label: torsion_raw_druglike
+  - label: torsion_independent_raw_druglike
     generator: Torsion perturb
     display_label: "Torsion perturb (raw)"
-    recipe: "crystal seed, +/-120 deg, DG clash 0.7"
+    recipe: "one RDKit ETKDGv3 seed from isomeric SMILES, 1000 accepted conformers, +/-120 deg, DG clash 0.7, no experimental coordinates"
+    cohorts:
+      druglike: /home/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/torsion_independent_raw_druglike
+
+  - label: torsion_independent_minimized_druglike
+    generator: Torsion perturb
+    display_label: "Torsion perturb (minimized)"
+    recipe: "fresh torsion sample from the same ETKDGv3 seed, MMFF94s, DG clash 0.7 before and after, 1000 survivors"
+    cohorts:
+      druglike: /home/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/torsion_independent_minimized_druglike
+
+  - label: torsion_raw_druglike
+    generator: Torsion perturb
+    display_label: "Torsion perturb (raw, reference-seeded oracle)"
+    recipe: "reference-seeded oracle; first experimental conformer, +/-120 deg, DG clash 0.7; excluded from primary rankings"
     cohorts:
       druglike: /mnt/weka/vtarasov/outputs/casf_benchmark_runs/druglike_baselines/gen_results/torsion_raw_druglike

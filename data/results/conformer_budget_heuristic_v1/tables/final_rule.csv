@@ -1,0 +1,3 @@
+rotatable_bond_interval,total_budget,qwen_50_50,loqi_50_50,qwen_75_25,loqi_75_25,casf_ligands,recovery_selected,recovery_uniform_1000
+0-3,100,50,50,75,25,523,0.9541381566202919,0.9655694135080651
+>3,1000,500,500,750,250,521,0.848234631968946,0.848234631968946

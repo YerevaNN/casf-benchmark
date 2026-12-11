@@ -180,6 +180,7 @@ def score_label(
         ground_truth=ground_truth,
         cache_dir=cache_dir,
         workers=num_workers,
+        force=force,
     )
     existing = destination / "per_molecule.csv"
     reused = None if force or not existing.is_file() else pool_frame_for_reference(pd.read_csv(existing), ground_truth)

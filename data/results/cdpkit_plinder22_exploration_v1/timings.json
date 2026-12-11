@@ -1,0 +1,19 @@
+{
+  "distance_caches_reused": true,
+  "diversity_shard_seconds_max_parallel_wall_proxy": 10.325229473412037,
+  "diversity_shard_seconds_sum": 110.30932575836778,
+  "feature_perception_materialization_seconds": 54.44180679321289,
+  "feature_perception_timing_method": "wall span from 364 atomic feature-file mtimes",
+  "final_hypothesis_construction_seconds": 39.29256949201226,
+  "installation_command": "uv pip install --python .venv/bin/python --offline data/results/cdpkit_plinder22_exploration_v1/provenance/install/cdpkit-1.3.0-cp310-cp310-manylinux_2_28_x86_64.whl",
+  "installation_seconds": 0.473025,
+  "inventory_preflight_seconds": 7.634727265685797,
+  "reference_preparation_seconds": 42.11008143797517,
+  "reporting_seconds": 244.61873284727335,
+  "rmsd_workers_if_recomputation_needed": 8,
+  "screening_default_cpus_per_shard": 1,
+  "screening_max_workers_within_shard": 32,
+  "screening_shard_seconds_max_parallel_wall_proxy": 1159.8955931439996,
+  "screening_shard_seconds_sum": 12871.144398454857,
+  "validation_gate_seconds": 239.25710130110383
+}

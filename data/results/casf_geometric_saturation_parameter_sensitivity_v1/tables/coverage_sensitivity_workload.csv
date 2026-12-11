@@ -1,0 +1,11 @@
+method,coverage_target,production_cap,total_generation_attempts,reduction_vs_cap_for_every_ligand
+direct_ligand_coverage,0.5,1000,364630,0.6507375478927203
+direct_ligand_coverage,0.75,1000,512830,0.5087835249042145
+direct_ligand_coverage,0.8,1000,555930,0.4675
+direct_ligand_coverage,0.9,1000,610740,0.41500000000000004
+direct_ligand_coverage,0.95,1000,725895,0.304698275862069
+interpolated_percentile,0.5,1000,364630,0.6507375478927203
+interpolated_percentile,0.75,1000,521830,0.5001628352490421
+interpolated_percentile,0.8,1000,555930,0.4675
+interpolated_percentile,0.9,1000,610740,0.41500000000000004
+interpolated_percentile,0.95,1000,725895,0.304698275862069
