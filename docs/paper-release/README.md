@@ -176,7 +176,15 @@ where they are; they do not need to be promoted into the release workflow.
 
 ## Completion status
 
-Created the normal `paper-release` checkout and this inventory. No scientific code,
-data or manuscript was changed, no data was copied, no full backup was made, and no
-analysis was rerun. Portability, end-to-end reproduction and publication remain
-the next steps; the inherited branch still contains the existing main-tree files.
+The B200 optimization and production sources have now been consolidated on `main`
+and merged into `paper-release`. Start with the [four-part generation guide](../B200_GENERATION.md).
+It distinguishes Qwen optimization, Qwen production, compiled LoQI optimization,
+and the exact archived custom LoQI production runtime. Imported source identities
+are recorded in `docs/reproducibility/consolidated-source-manifest.json`.
+
+Validation passed 723 tests, with 13 skipped; no GPU jobs or scientific analyses
+were rerun. Existing dashboard assets were linked for local test coverage, not
+bundled as new release data. The broader paper-analysis inventory above remains
+a snapshot against the original release base; missing pharmacophore and other
+analysis code has not yet been migrated. No manuscript or generated ensembles
+were changed, and no full workspace backup was made.
