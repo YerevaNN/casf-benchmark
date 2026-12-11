@@ -1,0 +1,84 @@
+{
+  "format_version": 1,
+  "experiment_id": "loqi-coordinate-fusion-compile-screen-v1",
+  "purpose": "Measure coordinate-head fusion and correctly targeted compilation on the quality-passing homogeneous-coordinate LoQI path, separating first-pass compilation from steady state",
+  "workload_sha256": "bae1fece90d607ca2ac0654e9d55ff65665c9e0b1623c06cf222892f43487f58",
+  "attempts_per_ligand": 200,
+  "repetitions": 2,
+  "warmup_target_index": 0,
+  "maximum_failures": 0,
+  "allow_candidate_failures": true,
+  "panel": {
+    "algorithm": "all_workload_target_indexes_v1",
+    "size": 100,
+    "target_indexes_sha256": "3aab9a67460ed56a43667fd52a997d2b01e90e52589c44b1f138c7b6fb4a1c4d"
+  },
+  "required_config": {
+    "precision": "float32",
+    "n_steps": 25,
+    "graph_preparation": "invariant_reuse",
+    "reference_batch_size": 1024,
+    "reference_size": 50,
+    "max_batch_size": 1024,
+    "sampler_implementation": "coordinate_only_cached",
+    "dynamics_dispatch": "direct_ema",
+    "dynamics_wrapper": "coordinate_only",
+    "dynamics_layout": "flattened_edges",
+    "self_conditioning_dispatch": "upstream",
+    "attention_implementation": "homogeneous_batched",
+    "dit_message_aggregation": "source_sorted_reshape",
+    "egnn_coordinate_aggregation": "target_major_reshape",
+    "coordinate_normalization_implementation": "homogeneous_reshape",
+    "static_embedding_cache": "upstream",
+    "egnn_graph_reduction": "upstream_flat_nodes",
+    "normalization_implementation": "homogeneous_reshape",
+    "postprocess": "none",
+    "post_generation_minimization": false
+  },
+  "candidates": [
+    {
+      "slot": 0,
+      "candidate_id": "loqi-coordinate-control",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_opt_norm_complete_coordinate_v1.yaml",
+      "generator_config_sha256": "45c51e2f987947aaf9074b2134321ee9c02fc80a1d6cd999c5101e5c4340524d",
+      "required_config": {
+        "coordinate_head_implementation": "upstream_separate",
+        "execution": "eager"
+      }
+    },
+    {
+      "slot": 1,
+      "candidate_id": "loqi-coordinate-fused-heads",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_opt_norm_complete_coordinate_fused_v1.yaml",
+      "generator_config_sha256": "9841692e7956ddb80381b093f37f48e4a869878c88f3c613b8950a5061f079b6",
+      "required_config": {
+        "coordinate_head_implementation": "fused_first_projection",
+        "execution": "eager"
+      }
+    },
+    {
+      "slot": 2,
+      "candidate_id": "loqi-coordinate-fused-compile",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_opt_norm_complete_coordinate_fused_compile_v1.yaml",
+      "generator_config_sha256": "48df71b169a18fe601ba15d09bcb8583f7194076ed4df312fcc978bf67c6bdb3",
+      "required_config": {
+        "coordinate_head_implementation": "fused_first_projection",
+        "execution": "compile_dynamics"
+      }
+    },
+    {
+      "slot": 3,
+      "candidate_id": "loqi-coordinate-fused-cudagraph",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_opt_norm_complete_coordinate_fused_cudagraph_v1.yaml",
+      "generator_config_sha256": "ebf4ae0b1fc7a0f7e2251c4499d4a108ea32e05cd473a3c43042b2c2c2d70871",
+      "required_config": {
+        "coordinate_head_implementation": "fused_first_projection",
+        "execution": "cuda_graph"
+      }
+    }
+  ]
+}

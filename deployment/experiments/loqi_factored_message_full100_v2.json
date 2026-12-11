@@ -1,0 +1,77 @@
+{
+  "format_version": 1,
+  "experiment_id": "loqi-factored-message-full100-v2",
+  "purpose": "Retest the strict-FP32 factored EGNN projection after repairing and regression-testing active homogeneous dispatch; v1 exercised the upstream projection and is not optimization evidence",
+  "workload_sha256": "bae1fece90d607ca2ac0654e9d55ff65665c9e0b1623c06cf222892f43487f58",
+  "attempts_per_ligand": 200,
+  "repetitions": 2,
+  "warmup_target_index": 0,
+  "maximum_failures": 0,
+  "allow_candidate_failures": false,
+  "panel": {
+    "algorithm": "all_workload_target_indexes_v1",
+    "size": 100,
+    "target_indexes_sha256": "3aab9a67460ed56a43667fd52a997d2b01e90e52589c44b1f138c7b6fb4a1c4d"
+  },
+  "reference_quality_baseline": {
+    "experiment_id": "loqi-throughput-screen-v2",
+    "job_id": "10470",
+    "candidate_id": "loqi-upstream-control",
+    "repetition": 0
+  },
+  "required_config": {
+    "precision": "float32",
+    "n_steps": 25,
+    "reference_batch_size": 1024,
+    "max_batch_size": 1024,
+    "execution": "compile_dynamics",
+    "compile_dynamic": false,
+    "compile_recompile_limit": 64,
+    "sampler_implementation": "coordinate_only_cached",
+    "dynamics_dispatch": "direct_ema",
+    "dynamics_wrapper": "coordinate_only",
+    "dynamics_layout": "flattened_edges",
+    "self_conditioning_dispatch": "upstream",
+    "attention_implementation": "homogeneous_batched",
+    "egnn_coordinate_aggregation": "target_major_reshape",
+    "egnn_message_projection": "factored_invariant_fp32",
+    "coordinate_normalization_implementation": "homogeneous_reshape",
+    "coordinate_head_implementation": "fused_first_projection",
+    "postprocess": "none",
+    "post_generation_minimization": false
+  },
+  "candidates": [
+    {
+      "slot": 0,
+      "candidate_id": "loqi-factored-message-slot0",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_opt_factored_message_compile_v1.yaml",
+      "generator_config_sha256": "70cd6a3a502f97ee7ca1cb54c244e4e268b8d62aa0d12963568435deb97b1a38",
+      "panel_shard": {"count": 4, "index": 0, "strategy": "group_total_atom_count_v1"}
+    },
+    {
+      "slot": 1,
+      "candidate_id": "loqi-factored-message-slot1",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_opt_factored_message_compile_v1.yaml",
+      "generator_config_sha256": "70cd6a3a502f97ee7ca1cb54c244e4e268b8d62aa0d12963568435deb97b1a38",
+      "panel_shard": {"count": 4, "index": 1, "strategy": "group_total_atom_count_v1"}
+    },
+    {
+      "slot": 2,
+      "candidate_id": "loqi-factored-message-slot2",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_opt_factored_message_compile_v1.yaml",
+      "generator_config_sha256": "70cd6a3a502f97ee7ca1cb54c244e4e268b8d62aa0d12963568435deb97b1a38",
+      "panel_shard": {"count": 4, "index": 2, "strategy": "group_total_atom_count_v1"}
+    },
+    {
+      "slot": 3,
+      "candidate_id": "loqi-factored-message-slot3",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_opt_factored_message_compile_v1.yaml",
+      "generator_config_sha256": "70cd6a3a502f97ee7ca1cb54c244e4e268b8d62aa0d12963568435deb97b1a38",
+      "panel_shard": {"count": 4, "index": 3, "strategy": "group_total_atom_count_v1"}
+    }
+  ]
+}

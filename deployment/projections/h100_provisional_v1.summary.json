@@ -1,0 +1,135 @@
+{
+  "format_version": 1,
+  "status": "provisional_runtime_evidence_incomplete",
+  "selection_metric": "valid decoded coordinate sets per GPU-second",
+  "source_projection": {
+    "path": "/mnt/weka/mbedrosian/data/chembl34_conformer_pilot/benchmarks/projections/h100_provisional_v1.json",
+    "sha256": "19f4db99e3c5af16d526fa264e22c53651edb0d38de925eda4f9a0e4b2712569"
+  },
+  "workload": {
+    "sha256": "e20e869d58d9c9752ff99ee86e1dc909943a7155b43882e8b07ff08ed181670e",
+    "sample_targets": 1000,
+    "tier_counts": {
+      "small_simple": 89,
+      "medium": 606,
+      "large_flexible": 305
+    }
+  },
+  "measurement_limitations": [
+    "Each measured tier/method rate is currently a single observation.",
+    "Large/flexible Qwen uses the method-global median fallback from target indexes 11 and 532 until the queued large-target benchmark completes.",
+    "The split is an H100 tier projection and is not a measured GB200 optimum."
+  ],
+  "benchmark_evidence": {
+    "qwen-vllm-repeat-a256-fsq128-n192": {
+      "git_commit": "bcd3d36e15bb60639b13c2a6f725d3024f6a3b13",
+      "report_sha256": "de980c960810683433e79e36e587b674bf95db403ddccd7a84768e17bad9c125"
+    },
+    "qwen-vllm-repeat-median-a256-fsq128-n750": {
+      "git_commit": "f52117a0abfb242d6ec3df476588739792de6e92",
+      "report_sha256": "e9961a4c2021f981f093210593b8d1d143257080ec80072f3e283f40d744e89b"
+    },
+    "loqi-small-ref1024-max2048-reuse-eager-fp32-n2048": {
+      "git_commit": "f52117a0abfb242d6ec3df476588739792de6e92",
+      "report_sha256": "b0e71b57713b746943f181e0e19c0151db2200de5221a35d1b3249ef8390c972"
+    },
+    "loqi-ref512-max2048-reuse-eager-fp32-n250": {
+      "git_commit": "bcd3d36e15bb60639b13c2a6f725d3024f6a3b13",
+      "report_sha256": "d2eb5ac824a4605665e49cfa15b8c8a82fc8be9b271ae6869284b61f192fe68c"
+    },
+    "loqi-stress-ref512-max2048-reuse-eager-fp32-n250": {
+      "git_commit": "f52117a0abfb242d6ec3df476588739792de6e92",
+      "report_sha256": "b21f6436f24eab3cbb94ae8b64106e880a589ca021d612b4e7adfee2fffc7f6d"
+    }
+  },
+  "measurement_rates": {
+    "small_simple": {
+      "qwen_1p7b_fsq": {
+        "scheduled_attempts_per_gpu_second": 413.987951697498,
+        "valid_sets_per_gpu_second": 413.987951697498,
+        "success_rate": 1.0,
+        "bytes_per_attempt": 128.59895833333334,
+        "source": "tier"
+      },
+      "loqi": {
+        "scheduled_attempts_per_gpu_second": 96.9137163445085,
+        "valid_sets_per_gpu_second": 96.9137163445085,
+        "success_rate": 1.0,
+        "bytes_per_attempt": 209.48193359375,
+        "source": "tier"
+      }
+    },
+    "medium": {
+      "qwen_1p7b_fsq": {
+        "scheduled_attempts_per_gpu_second": 177.70815531370528,
+        "valid_sets_per_gpu_second": 141.4556916297094,
+        "success_rate": 0.796,
+        "bytes_per_attempt": 278.764,
+        "source": "tier"
+      },
+      "loqi": {
+        "scheduled_attempts_per_gpu_second": 14.272138180954995,
+        "valid_sets_per_gpu_second": 14.272138180954995,
+        "success_rate": 1.0,
+        "bytes_per_attempt": 723.476,
+        "source": "tier"
+      }
+    },
+    "large_flexible": {
+      "qwen_1p7b_fsq": {
+        "scheduled_attempts_per_gpu_second": 295.8480535056016,
+        "valid_sets_per_gpu_second": 277.7218216636037,
+        "success_rate": 0.898,
+        "bytes_per_attempt": 203.6814791666667,
+        "source": "method_global_fallback"
+      },
+      "loqi": {
+        "scheduled_attempts_per_gpu_second": 2.797045595917164,
+        "valid_sets_per_gpu_second": 2.797045595917164,
+        "success_rate": 1.0,
+        "bytes_per_attempt": 1607.924,
+        "source": "tier"
+      }
+    }
+  },
+  "populations": {
+    "parent_compounds": {
+      "targets": 2409000,
+      "tier_target_allocation": {
+        "small_simple": 214401,
+        "medium": 1459854,
+        "large_flexible": 734745
+      },
+      "total_attempts": 1519558656,
+      "qwen_gpu_hours": 1400.7395367881354,
+      "loqi_gpu_hours": 21833.05131719963,
+      "total_storage_bytes": 700391401184.5781,
+      "temporary_storage_bytes_with_25pct_margin": 875489251480.7227,
+      "projected_three_gb_offload_cadence_seconds": 32648.013396864077,
+      "provisional_eight_gpu_split": {
+        "qwen_gpus": 1,
+        "loqi_gpus": 7,
+        "projected_wall_hours": 3119.007331028519
+      }
+    },
+    "enumerated_topology_states": {
+      "targets": 3565748,
+      "tier_target_allocation": {
+        "small_simple": 317352,
+        "medium": 2160843,
+        "large_flexible": 1087553
+      },
+      "total_attempts": 2249216612,
+      "qwen_gpu_hours": 2073.343167487995,
+      "loqi_gpu_hours": 32316.790865925603,
+      "total_storage_bytes": 1036703592739.8594,
+      "temporary_storage_bytes_with_25pct_margin": 1295879490924.8242,
+      "projected_three_gb_offload_cadence_seconds": 32648.01330711652,
+      "provisional_eight_gpu_split": {
+        "qwen_gpus": 1,
+        "loqi_gpus": 7,
+        "projected_wall_hours": 4616.684409417943
+      }
+    }
+  }
+}

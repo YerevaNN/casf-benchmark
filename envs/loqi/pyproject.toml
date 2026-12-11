@@ -1,0 +1,23 @@
+[project]
+name = "casf-inference-loqi"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "casf-benchmark[production]",
+    "megalodon @ git+https://github.com/isayevlab/LoQI.git@3f1c3fe015ca07b0d7f907d8f6ebc4b5dea7ba83",
+    "torch==2.12.0",
+    "torch-geometric==2.8.0",
+    "pyg-lib==0.7.0+pt212cu132",
+    "torch-scatter==2.1.2+pt212cu132",
+    "torch-sparse==0.6.18+pt212cu132",
+    "rdkit==2026.3.3",
+    "lightning==2.6.5",
+]
+
+[tool.uv]
+package = false
+required-version = "==0.11.3"
+find-links = ["https://data.pyg.org/whl/torch-2.12.0+cu132.html"]
+
+[tool.uv.sources]
+casf-benchmark = { path = "../..", editable = false }

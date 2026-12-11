@@ -1,0 +1,57 @@
+{
+  "format_version": 1,
+  "experiment_id": "loqi-200-full1k-confirmation-v1",
+  "purpose": "Confirm the selected isolated eager FP32 LoQI method on all 1,000 pilot ligands at 200 attempts each",
+  "workload_sha256": "9ef7033c8d2b4363fc35d9bc1a891841ffe587a4e218861f966f02fd5e4ecb4b",
+  "attempts_per_ligand": 200,
+  "warmup_target_index": 532,
+  "maximum_failures": 0,
+  "allow_candidate_failures": false,
+  "panel": {
+    "algorithm": "all_workload_target_indexes_v1",
+    "size": 1000,
+    "target_indexes_sha256": "a1002f575c7074b1212021044bde2d1b870f8120e8b4e8d95052ab7e37c4cf79",
+    "explicit_atom_range": [15, 135]
+  },
+  "required_config": {
+    "precision": "float32",
+    "n_steps": 25,
+    "execution": "eager",
+    "graph_preparation": "invariant_reuse",
+    "reference_batch_size": 1024,
+    "reference_size": 50,
+    "max_batch_size": 1024,
+    "postprocess": "none",
+    "post_generation_minimization": false
+  },
+  "candidates": [
+    {
+      "slot": 0,
+      "candidate_id": "loqi200-full1k-slot0",
+      "generator_config": "configs/firebird_loqi_200_isolated_v1.yaml",
+      "generator_config_sha256": "76dcf7b01e5c408b79334da5b7d41446d7a2ffe9b8d56c9e34977dfee7063817",
+      "panel_shard": {"index": 0, "count": 4}
+    },
+    {
+      "slot": 1,
+      "candidate_id": "loqi200-full1k-slot1",
+      "generator_config": "configs/firebird_loqi_200_isolated_v1.yaml",
+      "generator_config_sha256": "76dcf7b01e5c408b79334da5b7d41446d7a2ffe9b8d56c9e34977dfee7063817",
+      "panel_shard": {"index": 1, "count": 4}
+    },
+    {
+      "slot": 2,
+      "candidate_id": "loqi200-full1k-slot2",
+      "generator_config": "configs/firebird_loqi_200_isolated_v1.yaml",
+      "generator_config_sha256": "76dcf7b01e5c408b79334da5b7d41446d7a2ffe9b8d56c9e34977dfee7063817",
+      "panel_shard": {"index": 2, "count": 4}
+    },
+    {
+      "slot": 3,
+      "candidate_id": "loqi200-full1k-slot3",
+      "generator_config": "configs/firebird_loqi_200_isolated_v1.yaml",
+      "generator_config_sha256": "76dcf7b01e5c408b79334da5b7d41446d7a2ffe9b8d56c9e34977dfee7063817",
+      "panel_shard": {"index": 3, "count": 4}
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+schema_version: 1
+policy_version: chembl34-ceiling-750qwen-250loqi-v1
+method_ratio:
+  qwen: 3
+  loqi: 1
+tiers:
+  - name: ceiling
+    match:
+      all: []
+    total_attempts: 1000
+    qwen_attempts: 750
+    loqi_attempts: 250

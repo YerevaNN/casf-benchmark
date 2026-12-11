@@ -1,0 +1,18 @@
+schema_version: 1
+policy_version: firebird-b200-time-bounded-shards-v1
+target_shard_bytes: 1000000000
+minimum_shard_bytes: 1000000000
+maximum_shard_bytes: 5000000000
+methods:
+  qwen_1p7b_fsq:
+    expected_bytes_per_attempt: 600
+    max_items_per_shard: 400
+    max_attempts_per_shard: 50000
+    measurement_source: h100_qwen_upper_rounded_with_parquet_zarr_sidecars
+    bounded_chunk_reason: finish-or-release within the ten-minute Slurm USR1 window
+  loqi:
+    expected_bytes_per_attempt: 2200
+    max_items_per_shard: 32
+    max_attempts_per_shard: 4000
+    measurement_source: h100_loqi_upper_rounded_with_parquet_zarr_sidecars
+    bounded_chunk_reason: finish-or-release within the ten-minute Slurm USR1 window

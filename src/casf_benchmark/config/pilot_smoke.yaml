@@ -1,0 +1,9 @@
+# Smoke run. Ten primary-manifest molecules, 20 attempts each, both methods.
+# This is a prefix test of the same seeds as a 20-attempt run. It is not a
+# substitute for pilot-v1 and does not refill failures.
+run_id: smoke-v1
+n_attempts: 20
+molecules_per_shard: 10
+batch_size: 20
+reference_batch_size: 64
+manifest: data/pilot/chembl34_v1/manifest_smoke.csv

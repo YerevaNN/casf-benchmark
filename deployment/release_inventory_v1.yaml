@@ -1,0 +1,47 @@
+format_version: 1
+release_name: chembl34-mixed-inference
+release_version: 1
+files:
+  - deployment/release_inventory_v1.yaml
+  - envs
+  - deployment/artifact_manifests/chembl34_inference_artifacts_v1.json
+  - deployment/source_manifests/molgen3d_inference_v1.json
+  - deployment/configs/qwen_vllm_candidate_v1.yaml
+  - deployment/configs/qwen_vllm_double_buffer_v1.yaml
+  - deployment/configs/qwen_vllm_split_pinned_v1.yaml
+  - deployment/configs/qwen_vllm_split_peer_v1.yaml
+  - deployment/configs/loqi_candidate_v1.yaml
+  - deployment/configs/loqi_resolved_inference_v1.yaml
+  - deployment/configs/offload_100gb_v1.yaml
+  - deployment/configs/shard_sizing_1gb_v1.yaml
+  - deployment/projections/h100_provisional_v1.summary.json
+  - deployment/benchmarks/storage_format_v1.summary.json
+  - deployment/rehearsals/clean_clone_install_dc15f6bfc.summary.json
+  - src/casf_benchmark/config/budget_policy_ceiling_v1.yaml
+  - src/casf_benchmark/config/budget_policy_tiered_v1.yaml
+  - data/pilot/chembl34_v1/manifest_smoke.csv
+  - data/pilot/chembl34_v1/manifest_stress.csv
+  - data/pilot/chembl34_v1/population_summary.json
+  - data/pilot/chembl34_v1/workload_smoke_tiered_v1.csv
+  - data/pilot/chembl34_v1/workload_smoke_tiered_v1.summary.json
+  - data/pilot/chembl34_v1/workload_stress_tiered_v1.csv
+  - data/pilot/chembl34_v1/workload_stress_tiered_v1.summary.json
+  - data/pilot/chembl34_v1/workload_primary_ceiling_v1.csv
+  - data/pilot/chembl34_v1/workload_primary_ceiling_v1.summary.json
+  - data/pilot/chembl34_v1/workload_primary_tiered_v1.csv
+  - data/pilot/chembl34_v1/workload_primary_tiered_v1.summary.json
+  - scripts/inference_one_gpu_smoke.sbatch
+  - scripts/inference_two_gpu_validation.sbatch
+  - scripts/inference_two_gpu_ceiling_pilot.sbatch
+  - scripts/inference_eight_gpu_production.sbatch
+  - scripts/inference_qwen_layout_validation.sbatch
+  - scripts/inference_qwen_finalist_validation.sbatch
+  - scripts/inference_loqi_scaling_validation.sbatch
+  - scripts/inference_stress_memory_validation.sbatch
+  - scripts/inference_release_rehearsal.sbatch
+  - scripts/inference_production_node.sh
+  - scripts/inference_worker_slot.sh
+  - docs/chembl34_1k_conformer_pilot/H100_PILOT_RUNBOOK.md
+  - docs/chembl34_1k_conformer_pilot/H100_OPTIMIZATION_RESULTS.md
+  - docs/chembl34_1k_conformer_pilot/GB200_BOOTSTRAP_RUNBOOK.md
+  - docs/chembl34_1k_conformer_pilot/RELEASE_CHECKLIST.md

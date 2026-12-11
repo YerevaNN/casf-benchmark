@@ -1,0 +1,63 @@
+{
+  "format_version": 1,
+  "experiment_id": "loqi-200-process-screen-v1",
+  "purpose": "Select resident LoQI process count per B200 for 200 attempts per ligand",
+  "workload_sha256": "9ef7033c8d2b4363fc35d9bc1a891841ffe587a4e218861f966f02fd5e4ecb4b",
+  "attempts_per_ligand": 200,
+  "warmup_target_index": 532,
+  "maximum_failures": 0,
+  "panel": {
+    "algorithm": "sort(total_atom_count,selection_rank,target_index); nearest 64 inclusive quantiles v1",
+    "size": 64,
+    "target_indexes": [
+      71, 454, 299, 859, 41, 173, 325, 738,
+      479, 410, 63, 677, 555, 155, 996, 771,
+      404, 137, 654, 232, 814, 398, 975, 626,
+      361, 727, 139, 559, 186, 989, 811, 266,
+      737, 517, 998, 548, 964, 523, 286, 21,
+      762, 271, 843, 637, 377, 2, 563, 414,
+      485, 978, 106, 872, 520, 292, 288, 970,
+      583, 932, 773, 370, 110, 34, 724, 651
+    ],
+    "explicit_atom_range": [15, 135]
+  },
+  "required_config": {
+    "precision": "float32",
+    "n_steps": 25,
+    "execution": "eager",
+    "graph_preparation": "invariant_reuse",
+    "reference_batch_size": 1024,
+    "reference_size": 50,
+    "max_batch_size": 1024
+  },
+  "candidates": [
+    {
+      "slot": 0,
+      "candidate_id": "loqi200-eager-p1",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_ref1024_cap1024_v1.yaml",
+      "generator_config_sha256": "bb33ba650804c081a67eb830df8bc3c9f3ddf43b77c4835d6bfd231aaa359ece"
+    },
+    {
+      "slot": 1,
+      "candidate_id": "loqi200-eager-p2",
+      "process_count": 2,
+      "generator_config": "configs/firebird_loqi_ref1024_cap1024_v1.yaml",
+      "generator_config_sha256": "bb33ba650804c081a67eb830df8bc3c9f3ddf43b77c4835d6bfd231aaa359ece"
+    },
+    {
+      "slot": 2,
+      "candidate_id": "loqi200-eager-p4",
+      "process_count": 4,
+      "generator_config": "configs/firebird_loqi_ref1024_cap1024_v1.yaml",
+      "generator_config_sha256": "bb33ba650804c081a67eb830df8bc3c9f3ddf43b77c4835d6bfd231aaa359ece"
+    },
+    {
+      "slot": 3,
+      "candidate_id": "loqi200-eager-p8",
+      "process_count": 8,
+      "generator_config": "configs/firebird_loqi_ref1024_cap1024_v1.yaml",
+      "generator_config_sha256": "bb33ba650804c081a67eb830df8bc3c9f3ddf43b77c4835d6bfd231aaa359ece"
+    }
+  ]
+}

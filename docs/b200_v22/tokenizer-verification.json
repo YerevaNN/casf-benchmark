@@ -1,0 +1,117 @@
+{
+  "accepted": 992301,
+  "accepted_missing_markers": 0,
+  "accepted_with_legacy_binned_ids": 0,
+  "attempts": 1000000,
+  "audit_backend_version": "0.22.2",
+  "audit_source_sha256": "55dc2b9a9cc7fa16658782a2a0df353f21a23810c675652a568a5f96cec79778",
+  "byte_identical_tokenizer_files": {
+    "added_tokens.json": {
+      "current_firebird": "6834c7a75da0abbef03dc590551b19edf2f4ce324ee5b4e69f96f39c6ee02832",
+      "local_deployment": "6834c7a75da0abbef03dc590551b19edf2f4ce324ee5b4e69f96f39c6ee02832",
+      "original_export": "6834c7a75da0abbef03dc590551b19edf2f4ce324ee5b4e69f96f39c6ee02832",
+      "original_v22_preflight": "6834c7a75da0abbef03dc590551b19edf2f4ce324ee5b4e69f96f39c6ee02832",
+      "training": "6834c7a75da0abbef03dc590551b19edf2f4ce324ee5b4e69f96f39c6ee02832",
+      "training_manifest": "6834c7a75da0abbef03dc590551b19edf2f4ce324ee5b4e69f96f39c6ee02832"
+    },
+    "chat_template.jinja": {
+      "current_firebird": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+      "local_deployment": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+      "original_export": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+      "original_v22_preflight": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+      "training": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+      "training_manifest": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5"
+    },
+    "merges.txt": {
+      "current_firebird": "fb738472f7be920a55d5f93d3fd23788d1510d5df737a139fa0b0abb4c0a3a7e",
+      "local_deployment": "fb738472f7be920a55d5f93d3fd23788d1510d5df737a139fa0b0abb4c0a3a7e",
+      "original_export": "fb738472f7be920a55d5f93d3fd23788d1510d5df737a139fa0b0abb4c0a3a7e",
+      "original_v22_preflight": "fb738472f7be920a55d5f93d3fd23788d1510d5df737a139fa0b0abb4c0a3a7e",
+      "training": "fb738472f7be920a55d5f93d3fd23788d1510d5df737a139fa0b0abb4c0a3a7e",
+      "training_manifest": "fb738472f7be920a55d5f93d3fd23788d1510d5df737a139fa0b0abb4c0a3a7e"
+    },
+    "special_tokens_map.json": {
+      "current_firebird": "6676f091c8bc4d1b50146427cfde92073402866b87b6e39223227931b70083e9",
+      "local_deployment": "6676f091c8bc4d1b50146427cfde92073402866b87b6e39223227931b70083e9",
+      "original_export": "6676f091c8bc4d1b50146427cfde92073402866b87b6e39223227931b70083e9",
+      "original_v22_preflight": "6676f091c8bc4d1b50146427cfde92073402866b87b6e39223227931b70083e9",
+      "training": "6676f091c8bc4d1b50146427cfde92073402866b87b6e39223227931b70083e9",
+      "training_manifest": "6676f091c8bc4d1b50146427cfde92073402866b87b6e39223227931b70083e9"
+    },
+    "tokenizer.json": {
+      "current_firebird": "66984970ac8929f6c4234bbb2844020ee7bbabda70c5baec23710850ae44de67",
+      "local_deployment": "66984970ac8929f6c4234bbb2844020ee7bbabda70c5baec23710850ae44de67",
+      "original_export": "66984970ac8929f6c4234bbb2844020ee7bbabda70c5baec23710850ae44de67",
+      "original_v22_preflight": "66984970ac8929f6c4234bbb2844020ee7bbabda70c5baec23710850ae44de67",
+      "training": "66984970ac8929f6c4234bbb2844020ee7bbabda70c5baec23710850ae44de67",
+      "training_manifest": "66984970ac8929f6c4234bbb2844020ee7bbabda70c5baec23710850ae44de67"
+    },
+    "tokenizer_config.json": {
+      "current_firebird": "a336a87f6d0419103caec2eb0e2b32d53434e7450aa7ad49ecf8e83c36290ec0",
+      "local_deployment": "a336a87f6d0419103caec2eb0e2b32d53434e7450aa7ad49ecf8e83c36290ec0",
+      "original_export": "a336a87f6d0419103caec2eb0e2b32d53434e7450aa7ad49ecf8e83c36290ec0",
+      "original_v22_preflight": "a336a87f6d0419103caec2eb0e2b32d53434e7450aa7ad49ecf8e83c36290ec0",
+      "training": "a336a87f6d0419103caec2eb0e2b32d53434e7450aa7ad49ecf8e83c36290ec0",
+      "training_manifest": "a336a87f6d0419103caec2eb0e2b32d53434e7450aa7ad49ecf8e83c36290ec0"
+    },
+    "vocab.json": {
+      "current_firebird": "069c4a8fdac954d9ba51331dcb89077fb22ab563164ee362313144b8498d00f7",
+      "local_deployment": "069c4a8fdac954d9ba51331dcb89077fb22ab563164ee362313144b8498d00f7",
+      "original_export": "069c4a8fdac954d9ba51331dcb89077fb22ab563164ee362313144b8498d00f7",
+      "original_v22_preflight": "069c4a8fdac954d9ba51331dcb89077fb22ab563164ee362313144b8498d00f7",
+      "training": "069c4a8fdac954d9ba51331dcb89077fb22ab563164ee362313144b8498d00f7",
+      "training_manifest": "069c4a8fdac954d9ba51331dcb89077fb22ab563164ee362313144b8498d00f7"
+    }
+  },
+  "current_firebird_artifacts_sha256": "4f0d06cf6512feadab0a5fe1d13b21194c8b4e606e152506c6a4f5f683fae773",
+  "date": "2026-11-30",
+  "decoded_text_mismatches": 0,
+  "decoder_hash_in_original_job_receipt": "37e5aa88c6e3de1dc04e87797b24ee1289eabc05b629719e3963301711390b32",
+  "evidence": {
+    "audit_source": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/tokenizer-recheck-v22-20261130/check.py",
+      "sha256": "55dc2b9a9cc7fa16658782a2a0df353f21a23810c675652a568a5f96cec79778"
+    },
+    "current_firebird_file_hashes": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/tokenizer-recheck-v22-20261130/ACTIVE_ARTIFACTS.json",
+      "sha256": "4f0d06cf6512feadab0a5fe1d13b21194c8b4e606e152506c6a4f5f683fae773"
+    },
+    "full_report": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/tokenizer-recheck-v22-20261130/REPORT.json",
+      "sha256": "49760316b7c70136db36a5dce854ced15896d2a13614712eb637aaf073134220"
+    },
+    "original_v22_job_receipt": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/tokenizer-recheck-v22-20261130/JOB_VERIFIED-10498.json",
+      "sha256": "e566b0846fa86d24a17cbb44f508c9294f49442ef934171b42dda28ec26c74fa"
+    },
+    "training_resolved_config": {
+      "path": "/mnt/weka/mbedrosian/pretraining-runs/20261028-qwen17b-pair-v2/coordtoken/training/resolved_config.json",
+      "sha256": "56c120bf055579ccea807b4803f8483dadbf94e285302dc1ad6f3510785272e3"
+    },
+    "training_tokenizer_manifest": {
+      "path": "/mnt/weka/mbedrosian/data/pretraining_v2/coordtoken_atom12_reg1_casf/tokenizers/final-compat-v1/molgen3d_tokenizer_manifest.json",
+      "sha256": "0420f570b0da5036d68dfdfc4c905e2c779bcc0598a364f2ba3af5b77dfcee72"
+    }
+  },
+  "full_vocabulary_entries_checked": 151929,
+  "geometry_token_ids_checked": 4096,
+  "gpu_jobs": 0,
+  "historical_preflight_receipt_sha256": "e566b0846fa86d24a17cbb44f508c9294f49442ef934171b42dda28ec26c74fa",
+  "ligands": 1000,
+  "method": "Independent original training tokenizer and deployed tokenizer decode every saved token sequence using tokenizers Rust backend, with special tokens retained. Every original NPZ checksum and attempt index was checked.",
+  "negative_control_swapped_id_mismatches_detected": 2,
+  "new_qwen_attempts": 0,
+  "old_release_shares_all_geometry_ids": true,
+  "original_source_vocabulary_entries_preserved": 151673,
+  "original_training_source_tokenizer": "/mnt/weka/fgeikyan/CoordToken/research/coordtoken_encoding_20261019/source/src/molgen3D/training/tokenizers/Qwen3_tokenizer_coordtoken_atom12_reg1",
+  "recorded_training_backend_version": "0.22.2",
+  "scope": "Tokenizer identity and token interpretation for the saved V22 run; decoder identity and coordinate reproduction are established by the separate decoder replay. This is not a guarantee of physical validity.",
+  "state": "passed",
+  "training_config_path": "/mnt/weka/mbedrosian/pretraining-runs/20261028-qwen17b-pair-v2/coordtoken/training/resolved_config.json",
+  "training_config_sha256": "56c120bf055579ccea807b4803f8483dadbf94e285302dc1ad6f3510785272e3",
+  "training_tokenizer_decoder_hash": "37e5aa88c6e3de1dc04e87797b24ee1289eabc05b629719e3963301711390b32",
+  "training_tokenizer_path": "/mnt/weka/mbedrosian/data/pretraining_v2/coordtoken_atom12_reg1_casf/tokenizers/final-compat-v1",
+  "training_tokenizer_sha256": "66984970ac8929f6c4234bbb2844020ee7bbabda70c5baec23710850ae44de67",
+  "training_wrapper_append_only_tokens": 256,
+  "wall_seconds": 59.68407520279288
+}

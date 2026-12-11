@@ -1,0 +1,16 @@
+{
+  "format_version": 1,
+  "name": "casf-molgen3d-inference",
+  "upstream_repository": "https://github.com/YerevaNN/3DMolGen.git",
+  "upstream_commit": "8c5bb57063c607354648ecc3b2565bab1b7fcbbe",
+  "upstream_license_declaration": "MIT (upstream pyproject.toml)",
+  "wheel_version": "0.1.0+8c5bb570",
+  "files": {
+    "src/molgen3D/data_processing/fsq.py": "5e0c12d82353c67195488379101fae19ee0b3e30285c37d8e529f54755bc1118",
+    "src/molgen3D/data_processing/smiles_encoder_decoder.py": "71c41d6e9c71158e3bbea4a0aaefd6b853da1fce907bdefca0063af9121bf7e5",
+    "src/molgen3D/data_processing/smiles_encoder_decoder_fsq.py": "7b32bbf8634d7155c087f432a12f05609aefa8cc6596dc5e8a2f869e58f09408"
+  },
+  "local_modifications": [
+    "Remove the two historical absolute FSQ checkpoint fallback paths; the deployment must pass the checksummed checkpoint explicitly."
+  ]
+}

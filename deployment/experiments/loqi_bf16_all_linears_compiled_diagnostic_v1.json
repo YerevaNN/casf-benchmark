@@ -1,0 +1,88 @@
+{
+  "format_version": 1,
+  "experiment_id": "loqi-bf16-all-linears-compiled-diagnostic-v1",
+  "purpose": "Compare BF16 products with FP32 activation/output/geometry state across all dynamics Linear modules, including coordinate projections, against the matching unfused FP32 control",
+  "workload_sha256": "bae1fece90d607ca2ac0654e9d55ff65665c9e0b1623c06cf222892f43487f58",
+  "attempts_per_ligand": 200,
+  "repetitions": 2,
+  "warmup_target_index": 0,
+  "maximum_failures": 0,
+  "allow_candidate_failures": true,
+  "baseline_candidate": "precision-fp32-control",
+  "panel": {
+    "algorithm": "sort(total_atom_count,selection_rank,target_index); nearest 3 inclusive quantiles v1",
+    "size": 3,
+    "target_indexes": [
+      53,
+      75,
+      14
+    ]
+  },
+  "required_config": {
+    "n_steps": 25,
+    "execution": "compile_dynamics",
+    "compile_dynamic": false,
+    "compile_recompile_limit": 64,
+    "coordinate_head_implementation": "upstream_separate",
+    "reference_batch_size": 1024,
+    "max_batch_size": 1024,
+    "sampler_implementation": "coordinate_only_cached",
+    "dynamics_dispatch": "direct_ema",
+    "dynamics_wrapper": "coordinate_only",
+    "self_conditioning_dispatch": "upstream",
+    "attention_implementation": "homogeneous_batched",
+    "postprocess": "none",
+    "post_generation_minimization": false
+  },
+  "candidates": [
+    {
+      "slot": 0,
+      "candidate_id": "precision-fp32-control",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_precision_all_fp32_compile_v1.yaml",
+      "generator_config_sha256": "0c94376147e60e99795d688d16003654fb68ce6c400c6d214576480b936a6070",
+      "required_config": {
+        "precision": "float32"
+      }
+    },
+    {
+      "slot": 1,
+      "candidate_id": "precision-bf16-all-single-compiled",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_precision_all_single_compile_v1.yaml",
+      "generator_config_sha256": "2fbbb8b713df65b9276750d4e242f7914886cbfe8ea3f4e63e637c5e72d7d01c",
+      "required_config": {
+        "precision": "bfloat16",
+        "precision_scope": "all_dynamics_linears",
+        "precision_linear_implementation": "bf16_fp32_output",
+        "bf16_reduced_precision_reduction": false
+      }
+    },
+    {
+      "slot": 2,
+      "candidate_id": "precision-bf16-all-three-compiled",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_precision_all_three_compile_v1.yaml",
+      "generator_config_sha256": "41bbe8750b2128a0188cadf8d870bf867d1b800d681bc490983c589331ed1e1a",
+      "required_config": {
+        "precision": "bfloat16",
+        "precision_scope": "all_dynamics_linears",
+        "precision_linear_implementation": "bf16x3_fp32_output",
+        "bf16_reduced_precision_reduction": false
+      }
+    },
+    {
+      "slot": 3,
+      "candidate_id": "precision-bf16-all-six-compiled",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_precision_all_six_compile_v1.yaml",
+      "generator_config_sha256": "cbddc76dfcfc1fc2b896cfacc753a72ce48c7f30e18a40e8c619467d4ce5f98b",
+      "required_config": {
+        "precision": "bfloat16",
+        "precision_scope": "all_dynamics_linears",
+        "precision_linear_implementation": "bf16x6_fp32_output",
+        "bf16_reduced_precision_reduction": false
+      }
+    }
+  ]
+}

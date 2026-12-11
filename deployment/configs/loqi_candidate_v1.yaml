@@ -1,0 +1,23 @@
+# H100 production candidate. The resolved upstream LoQI model configuration is
+# the separately checksummed loqi/config.yaml artifact.
+method: loqi
+run_id: deployment-v1
+selection_version: chembl34-pilot-v1
+reference_batch_size: 512
+reference_size: 50
+max_batch_size: 2048
+n_steps: 25
+atom_bucket_width: 1
+graph_preparation: invariant_reuse
+execution: eager
+precision: float32
+compile_failure_policy: fail
+oom_fallback_policy: fail_attempts
+add_hs: true
+use_stereo_bonds: true
+atom_aware_random_window: false
+postprocess: none
+post_generation_minimization: false
+config_path: loqi/config.yaml
+ckpt_path: loqi/loqi.ckpt
+node_distribution_path: loqi/node_distribution.pickle

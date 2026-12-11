@@ -1,0 +1,63 @@
+{
+  "format_version": 1,
+  "experiment_id": "loqi-bf16-scoped-diagnostic-v1",
+  "purpose": "Reassess BF16 on one B200 with FP32 geometry boundaries, rejecting numerical or quality regressions before a full 100-ligand screen",
+  "workload_sha256": "bae1fece90d607ca2ac0654e9d55ff65665c9e0b1623c06cf222892f43487f58",
+  "attempts_per_ligand": 200,
+  "warmup_target_index": 0,
+  "maximum_failures": 0,
+  "allow_candidate_failures": true,
+  "baseline_candidate": "precision-fp32-control",
+  "panel": {
+    "algorithm": "sort(total_atom_count,selection_rank,target_index); nearest 3 inclusive quantiles v1",
+    "size": 3,
+    "target_indexes": [53, 75, 14]
+  },
+  "required_config": {
+    "n_steps": 25,
+    "execution": "eager",
+    "reference_batch_size": 1024,
+    "max_batch_size": 1024,
+    "sampler_implementation": "coordinate_only_cached",
+    "dynamics_dispatch": "direct_ema",
+    "dynamics_wrapper": "coordinate_only",
+    "self_conditioning_dispatch": "upstream",
+    "attention_implementation": "homogeneous_batched",
+    "postprocess": "none",
+    "post_generation_minimization": false
+  },
+  "candidates": [
+    {
+      "slot": 0,
+      "candidate_id": "precision-fp32-control",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_opt_coordinate_fused_eager_time_cache_v1.yaml",
+      "generator_config_sha256": "b216efd4782896d6dae6c2dbffeff58fc3886af960456147682b5cac4e6c9770",
+      "required_config": {"precision": "float32"}
+    },
+    {
+      "slot": 1,
+      "candidate_id": "precision-bf16-full",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_bf16_full_eager_v1.yaml",
+      "generator_config_sha256": "724ca3c5db537db3ff909a0f74b3b6edf18a16f19cb93a5233b82932c863694a",
+      "required_config": {"precision": "bfloat16", "precision_scope": "full_model"}
+    },
+    {
+      "slot": 2,
+      "candidate_id": "precision-bf16-ffn",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_bf16_ffn_eager_v1.yaml",
+      "generator_config_sha256": "8904a63ccf242a4a47741ebd83dcd03c65cb1c0e23a362008d2c339146041a50",
+      "required_config": {"precision": "bfloat16", "precision_scope": "dit_ffn"}
+    },
+    {
+      "slot": 3,
+      "candidate_id": "precision-bf16-features",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_bf16_features_eager_v1.yaml",
+      "generator_config_sha256": "c386bc8451c284693d5edbea21bd5ef46ae21f0b8e450d8467e6f3420efce134",
+      "required_config": {"precision": "bfloat16", "precision_scope": "dit_features"}
+    }
+  ]
+}

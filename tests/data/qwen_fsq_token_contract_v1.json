@@ -1,0 +1,9 @@
+{
+  "contract_version": "qwen-fsq-token-contract-v1",
+  "prompt_text": "[SMILES]CCO[/SMILES]",
+  "prompt_token_ids": [151669, 3706, 46, 151671],
+  "stop_token": "[/CONFORMER]",
+  "stop_token_id": 151672,
+  "full_text": "[SMILES]CCO[/SMILES][CONFORMER][C]<0>[C]<0>[O]<0>[/CONFORMER]",
+  "full_token_ids": [151669, 3706, 46, 151671, 151670, 43504, 60, 147547, 43504, 60, 147547, 58, 46, 60, 147547, 151672]
+}

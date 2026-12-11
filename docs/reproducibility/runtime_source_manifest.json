@@ -1,0 +1,395 @@
+{
+  "files": {
+    "loqi/base/envs/loqi/.python-version": {
+      "bytes": 7,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:envs/loqi/.python-version",
+      "sha256": "fa682ae9d943f5c8076e68335c9ba3ab4d063ad035c07ac6928653dd4ac50af7"
+    },
+    "loqi/base/envs/loqi/pyproject.toml": {
+      "bytes": 646,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:envs/loqi/pyproject.toml",
+      "sha256": "0dde760017c2da84bafa1291cbe5cecc533f659245aed9129eca77bdcba194d1"
+    },
+    "loqi/base/envs/loqi/uv.lock": {
+      "bytes": 159571,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:envs/loqi/uv.lock",
+      "sha256": "b031fdca1d3bb848dc01d98b58450468dae02717ec3d866746456726e064ff8e"
+    },
+    "loqi/base/pyproject.toml": {
+      "bytes": 1863,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:pyproject.toml",
+      "sha256": "ddc269aafbc10afd4ea2a10b560e2c5780b3016bf71046ef84e2cd296e8efe6b"
+    },
+    "loqi/base/scripts/inference_firebird_toolchain_env.sh": {
+      "bytes": 2169,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:scripts/inference_firebird_toolchain_env.sh",
+      "sha256": "d8dc603c53f62add1e7b867d8a1982ef2641c649f2b422466c3d4efd60f4a732"
+    },
+    "loqi/base/src/casf_benchmark/__init__.py": {
+      "bytes": 75,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/__init__.py",
+      "sha256": "1cd0349ffc5f8ca049d420418c950541747fa233b1c143a0c0f9d3d4e061c4f5"
+    },
+    "loqi/base/src/casf_benchmark/pilot/__init__.py": {
+      "bytes": 209,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/__init__.py",
+      "sha256": "1a03608403adb272f501d336913dd2e10c88eae6d4836a4fb18f303853197187"
+    },
+    "loqi/base/src/casf_benchmark/pilot/artifacts.py": {
+      "bytes": 11913,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/artifacts.py",
+      "sha256": "6a0e59a2d4d3b146eb5f96b3e61708dfc8f5c01a5ed6160ae3c20c4352e36efc"
+    },
+    "loqi/base/src/casf_benchmark/pilot/benchmark.py": {
+      "bytes": 31860,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/benchmark.py",
+      "sha256": "653fd3801d2be9528d6aad6dd42234bc2c08a140cc8998d36efc124173d24407"
+    },
+    "loqi/base/src/casf_benchmark/pilot/descriptors.py": {
+      "bytes": 6438,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/descriptors.py",
+      "sha256": "5214c2950bc92b00bef81cad537678da953e7ae48d2c6214ab9dc7a762f06ddd"
+    },
+    "loqi/base/src/casf_benchmark/pilot/diversity.py": {
+      "bytes": 4858,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/diversity.py",
+      "sha256": "d2d165f9a601acfa1cb4a7525ba79df32b11c0033c8c72225b1be7b534c6021a"
+    },
+    "loqi/base/src/casf_benchmark/pilot/execute.py": {
+      "bytes": 8579,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/execute.py",
+      "sha256": "d29e17719db15ab099cd2680eb36d80e1e3c5b6e8a326d5a367f325d86a52f98"
+    },
+    "loqi/base/src/casf_benchmark/pilot/firebird_selection.py": {
+      "bytes": 18323,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/firebird_selection.py",
+      "sha256": "a5a67dc6c79c478506aa47436abc469cc123238ed34952889d62de7d14827825"
+    },
+    "loqi/base/src/casf_benchmark/pilot/firebird_transfer.py": {
+      "bytes": 8621,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/firebird_transfer.py",
+      "sha256": "662b25d99770d8a14bf9cb3460259b6c230d528866e9d566eddd5e66127065ee"
+    },
+    "loqi/base/src/casf_benchmark/pilot/fsq_batch.py": {
+      "bytes": 11540,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/fsq_batch.py",
+      "sha256": "5750ef9edf1925d359653bbcf36c920681564cd5aeec7341fb2198f7a9823493"
+    },
+    "loqi/base/src/casf_benchmark/pilot/identity.py": {
+      "bytes": 4194,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/identity.py",
+      "sha256": "5ae09071b243bf56bbf705383d615de93fe7b148ab91ed0c88b863a071b15784"
+    },
+    "loqi/base/src/casf_benchmark/pilot/loqi.py": {
+      "bytes": 122316,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/loqi.py",
+      "sha256": "7b606818e5511f6d5ad4da4bff3ad162bbd229a6cdffbcea95b817302e1994c7"
+    },
+    "loqi/base/src/casf_benchmark/pilot/loqi_graph.py": {
+      "bytes": 8012,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/loqi_graph.py",
+      "sha256": "ddcc6b95f9840d43c228ad47c02b9dd2e8f61c15cafb18cf98df788843a014fe"
+    },
+    "loqi/base/src/casf_benchmark/pilot/loqi_matmul.py": {
+      "bytes": 2849,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/loqi_matmul.py",
+      "sha256": "4b62730a82e9ed028f9dfbe9b00e40181655defc301cdf8622def0be015935c1"
+    },
+    "loqi/base/src/casf_benchmark/pilot/manifest.py": {
+      "bytes": 20534,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/manifest.py",
+      "sha256": "3cec02e33ca063961fa53cd00d8bd7af97f8f48247281c55ba7b7369397ccfd5"
+    },
+    "loqi/base/src/casf_benchmark/pilot/offload.py": {
+      "bytes": 19422,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/offload.py",
+      "sha256": "4f96a9678ad317ce885cce9c0ec3e0d5899427adc9a8b8ac7d6c4fe9e0a8793b"
+    },
+    "loqi/base/src/casf_benchmark/pilot/prefix_analysis.py": {
+      "bytes": 25382,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/prefix_analysis.py",
+      "sha256": "dbc3f7a28504085cd890228ebf505f87a8b25f20996486ac33bcf37f6b7f0e5a"
+    },
+    "loqi/base/src/casf_benchmark/pilot/preflight.py": {
+      "bytes": 5722,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/preflight.py",
+      "sha256": "17f5491ece41e41c9cac216ba9dc0ed0f817ee59e77a4fb10e8932a926a6bddc"
+    },
+    "loqi/base/src/casf_benchmark/pilot/production_audit.py": {
+      "bytes": 14589,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/production_audit.py",
+      "sha256": "d955b01821edb64e43915c723724fdb92a219c5dc9d281f29da6955b255bac63"
+    },
+    "loqi/base/src/casf_benchmark/pilot/production_storage.py": {
+      "bytes": 14409,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/production_storage.py",
+      "sha256": "eca2d53ca520a05a2ca0d8e8a2fe194a9c93b5337cf7503d99a05ca854477dd3"
+    },
+    "loqi/base/src/casf_benchmark/pilot/projection.py": {
+      "bytes": 17875,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/projection.py",
+      "sha256": "253cb5cf043af3593949acdc827651a62297dc33a25134b7ac73a8a381a6182f"
+    },
+    "loqi/base/src/casf_benchmark/pilot/qc.py": {
+      "bytes": 8425,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/qc.py",
+      "sha256": "762a756719aee7ccba253a7bdaff782790e9a3474ad4b175d689b8a4d3580db4"
+    },
+    "loqi/base/src/casf_benchmark/pilot/qwen.py": {
+      "bytes": 27928,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/qwen.py",
+      "sha256": "1cb7ca403e97a74e7b25776624d0aa92768cf6c9c183f08924aeeb1e416324a9"
+    },
+    "loqi/base/src/casf_benchmark/pilot/qwen_backends.py": {
+      "bytes": 19736,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/qwen_backends.py",
+      "sha256": "757227a075076376dd9d66504c121d855361e3db421408d68b20123cbde3521f"
+    },
+    "loqi/base/src/casf_benchmark/pilot/qwen_contract.py": {
+      "bytes": 2130,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/qwen_contract.py",
+      "sha256": "5a710c9334f366f0fb413ba2698ab13205557e5ecf790e9ab80935dff02dde42"
+    },
+    "loqi/base/src/casf_benchmark/pilot/release.py": {
+      "bytes": 15552,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/release.py",
+      "sha256": "32437411fde346f14bbc7961224abf5424f8bca019a22febb3f4500580b4f7d1"
+    },
+    "loqi/base/src/casf_benchmark/pilot/scheduler.py": {
+      "bytes": 30838,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/scheduler.py",
+      "sha256": "5fa1c1d616d1382f0408b053b5a662859cf759cd6d22031226150fa7f9cc9ec5"
+    },
+    "loqi/base/src/casf_benchmark/pilot/schema.py": {
+      "bytes": 5507,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/schema.py",
+      "sha256": "222afcc7fb950584d6ab11744c5c848b0d8be8f199b4e864326a7f442ba87aec"
+    },
+    "loqi/base/src/casf_benchmark/pilot/shard_sizing.py": {
+      "bytes": 2406,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/shard_sizing.py",
+      "sha256": "7c3f5788c81c88788500ee024c0a5656a9ebd59a175e37cb230679d1089992b1"
+    },
+    "loqi/base/src/casf_benchmark/pilot/storage.py": {
+      "bytes": 22791,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/storage.py",
+      "sha256": "d92e7c3606331ae0b54bb6780b2c3cb26630028f167527b4edf8f8880ace46bd"
+    },
+    "loqi/base/src/casf_benchmark/pilot/storage_benchmark.py": {
+      "bytes": 9630,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/storage_benchmark.py",
+      "sha256": "b6f2bc6eb98ced2bef032d1422923ce7ce38e0352626a557c9608d738d1b8d3c"
+    },
+    "loqi/base/src/casf_benchmark/pilot/token_replay.py": {
+      "bytes": 9478,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/token_replay.py",
+      "sha256": "cbfa4445fda3623b3cb8c386804b8b366b7cc4d9ed7a39c412322e877fee6ddc"
+    },
+    "loqi/base/src/casf_benchmark/pilot/worker.py": {
+      "bytes": 12153,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/worker.py",
+      "sha256": "501ff535b1ccf595f27434a7f1cc1408f947eea321b0916f078ac4d6f87c3a29"
+    },
+    "loqi/base/src/casf_benchmark/pilot/workload.py": {
+      "bytes": 18531,
+      "origin": "git:2b4861c38c1a364fcd9045f2ca44e0d4c3bfa84d:src/casf_benchmark/pilot/workload.py",
+      "sha256": "a7ed4d5207b3931f86c6d3f2140db0bd7c6a79fbfce96c85e790d3259d7fba14"
+    },
+    "loqi/loqi-qwen10-ge128-v1/HANDOVER_MENUA.md": {
+      "bytes": 1951,
+      "origin": "Firebird:/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-ge128-v1/HANDOVER_MENUA.md",
+      "sha256": "59f95e0a8974a68ceb04ce0a7a9712c3b74545071fa5aa3e731cd339d70a7227"
+    },
+    "loqi/loqi-qwen10-ge128-v1/config.yaml": {
+      "bytes": 1348,
+      "origin": "Firebird:/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-ge128-v1/config.yaml",
+      "sha256": "a2592d018b01266c3e9e439fd7520b2ea83b2198746417dae435de8e7c5d752f"
+    },
+    "loqi/loqi-qwen10-ge128-v1/engine/loqi_mk_adapter.py": {
+      "bytes": 10684,
+      "origin": "Firebird:/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-ge128-v1/engine/loqi_mk_adapter.py",
+      "sha256": "6ddacf9ab5add1998dff54c2cbedd6a883f3acd8f95dffe4dc119752f9c0edf5"
+    },
+    "loqi/loqi-qwen10-ge128-v1/engine/loqi_mk_engine_v7.py": {
+      "bytes": 55157,
+      "origin": "Firebird:/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-ge128-v1/engine/loqi_mk_engine_v7.py",
+      "sha256": "9478af16790b2ae27eb68cdfb43765cc68c7613b8d39e3c15396bdf0f1c60649"
+    },
+    "loqi/loqi-qwen10-ge128-v1/engine/loqi_mk_kernels_v7.py": {
+      "bytes": 47915,
+      "origin": "Firebird:/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-ge128-v1/engine/loqi_mk_kernels_v7.py",
+      "sha256": "2fc2afa15337d1e04cb7dd88d0f137559827d194ac68df4bf9ef3c595787cc60"
+    },
+    "loqi/loqi-qwen10-ge128-v1/generate.py": {
+      "bytes": 1744,
+      "origin": "Firebird:/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-ge128-v1/generate.py",
+      "sha256": "965e830b7ae46fcff477a307c77b1155adb4086c185c7e6b7716de0455876b46"
+    },
+    "loqi/loqi-qwen10-ge128-v1/prepare.py": {
+      "bytes": 6919,
+      "origin": "Firebird:/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-ge128-v1/prepare.py",
+      "sha256": "0bd4e1ddf6b122d6cc7ac5706c11ae5ca3b8f281df6b3aad5d8ad4c7a06b0197"
+    },
+    "loqi/loqi-qwen10-ge128-v1/verification-summary.json": {
+      "bytes": 770,
+      "origin": "Firebird:/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-ge128-v1/verification-summary.json",
+      "sha256": "4abcc92d15eb5b4c8b760041c12f38062bb29176680e863046089273a7591b3b"
+    },
+    "loqi/loqi-qwen10-ge128-v1/verify_task.py": {
+      "bytes": 2020,
+      "origin": "Firebird:/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-ge128-v1/verify_task.py",
+      "sha256": "ed8fbd17f55f9c2074a7831b536a37047141774cc66d74358cc950a45250c4d2"
+    },
+    "loqi/loqi-qwen10-lt128-v1/HANDOVER_MENUA.md": {
+      "bytes": 4309,
+      "origin": "Firebird:/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-lt128-v1/HANDOVER_MENUA.md",
+      "sha256": "bb831f4a5657ad2167ee98a36907ad8869cb1cd14b740ddff51020d839f8f926"
+    },
+    "loqi/loqi-qwen10-lt128-v1/config.yaml": {
+      "bytes": 1348,
+      "origin": "Firebird:/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-lt128-v1/config.yaml",
+      "sha256": "a2592d018b01266c3e9e439fd7520b2ea83b2198746417dae435de8e7c5d752f"
+    },
+    "loqi/loqi-qwen10-lt128-v1/engine/loqi_mk_adapter.py": {
+      "bytes": 10492,
+      "origin": "Firebird:/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-lt128-v1/engine/loqi_mk_adapter.py",
+      "sha256": "d2f978a3e86e2f1618e4c1c931e4168ed021c95c242547f02e917fff96072f37"
+    },
+    "loqi/loqi-qwen10-lt128-v1/engine/loqi_mk_engine_v7.py": {
+      "bytes": 52481,
+      "origin": "Firebird:/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-lt128-v1/engine/loqi_mk_engine_v7.py",
+      "sha256": "9ba3c1c66e4e93b3a1e573c1e7c560ff2b51d2d1f0a15796a3af76cb7dd06f69"
+    },
+    "loqi/loqi-qwen10-lt128-v1/engine/loqi_mk_kernels_v7.py": {
+      "bytes": 47915,
+      "origin": "Firebird:/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-lt128-v1/engine/loqi_mk_kernels_v7.py",
+      "sha256": "2fc2afa15337d1e04cb7dd88d0f137559827d194ac68df4bf9ef3c595787cc60"
+    },
+    "loqi/loqi-qwen10-lt128-v1/generate.py": {
+      "bytes": 1432,
+      "origin": "Firebird:/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-lt128-v1/generate.py",
+      "sha256": "3b79ef7467c8abffa35f735b3b05dba18637c6b1224ffdbfed84e48a9e3c6698"
+    },
+    "loqi/loqi-qwen10-lt128-v1/prepare.py": {
+      "bytes": 2655,
+      "origin": "Firebird:/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-lt128-v1/prepare.py",
+      "sha256": "bb49c721fff3908658af9a4680fbe3341ee91bf1d8ab786f03cd52541c8be596"
+    },
+    "loqi/loqi-qwen10-lt128-v1/verification-summary.json": {
+      "bytes": 837,
+      "origin": "Firebird:/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-lt128-v1/verification-summary.json",
+      "sha256": "327cd8586d44b37610d395ee1fd5fb8a25376cfb37bd835ce22c28294e13b339"
+    },
+    "loqi/loqi-qwen10-lt128-v1/verify_task.py": {
+      "bytes": 1944,
+      "origin": "Firebird:/mnt/fs2/casf-chembl34/experiments/loqi-qwen10-lt128-v1/verify_task.py",
+      "sha256": "60be2d798a70804ae28ca81c3be3373850a377d159a28a3b781df6475f3b36b0"
+    },
+    "qwen/model-metadata/added_tokens.json": {
+      "bytes": 5411,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/model-metadata/added_tokens.json",
+      "sha256": "6834c7a75da0abbef03dc590551b19edf2f4ce324ee5b4e69f96f39c6ee02832"
+    },
+    "qwen/model-metadata/config.json": {
+      "bytes": 893,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/model-metadata/config.json",
+      "sha256": "fffb0fd7c87dbbbeef341bf28b635f633d1805e93418e545ec206b6fb777400d"
+    },
+    "qwen/model-metadata/coordtoken_contract.json": {
+      "bytes": 50226,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/model-metadata/coordtoken_contract.json",
+      "sha256": "a248e19de1503e3efee0db64249bfe420a93eaaa2bab6b7607d28d4699227cdb"
+    },
+    "qwen/model-metadata/generation_config.json": {
+      "bytes": 202,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/model-metadata/generation_config.json",
+      "sha256": "22142fd6879e093640be92bea3b11ddc1edd8c7ffc94cb1162cb9fbcc7807a38"
+    },
+    "qwen/model-metadata/merges.txt": {
+      "bytes": 1638319,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/model-metadata/merges.txt",
+      "sha256": "fb738472f7be920a55d5f93d3fd23788d1510d5df737a139fa0b0abb4c0a3a7e"
+    },
+    "qwen/model-metadata/model.safetensors.index.json": {
+      "bytes": 25546,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/model-metadata/model.safetensors.index.json",
+      "sha256": "ffc0001dd58a84aeadc373578ab5b889a21decc031aabecfaca235d6204a86f2"
+    },
+    "qwen/model-metadata/molgen3d_export_manifest.json": {
+      "bytes": 2350259,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/model-metadata/molgen3d_export_manifest.json",
+      "sha256": "064446b35b4b2308c82a8efc71493b8b17fff4879cf6f08ef80a03c9b58a3999"
+    },
+    "qwen/model-metadata/molgen3d_tokenizer_manifest.json": {
+      "bytes": 13683,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/model-metadata/molgen3d_tokenizer_manifest.json",
+      "sha256": "0420f570b0da5036d68dfdfc4c905e2c779bcc0598a364f2ba3af5b77dfcee72"
+    },
+    "qwen/model-metadata/special_tokens_map.json": {
+      "bytes": 616,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/model-metadata/special_tokens_map.json",
+      "sha256": "6676f091c8bc4d1b50146427cfde92073402866b87b6e39223227931b70083e9"
+    },
+    "qwen/model-metadata/tokenizer.json": {
+      "bytes": 12031491,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/model-metadata/tokenizer.json",
+      "sha256": "66984970ac8929f6c4234bbb2844020ee7bbabda70c5baec23710850ae44de67"
+    },
+    "qwen/model-metadata/tokenizer_config.json": {
+      "bytes": 761741,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/model-metadata/tokenizer_config.json",
+      "sha256": "a336a87f6d0419103caec2eb0e2b32d53434e7450aa7ad49ecf8e83c36290ec0"
+    },
+    "qwen/model-metadata/vocab.json": {
+      "bytes": 2774957,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/model-metadata/vocab.json",
+      "sha256": "069c4a8fdac954d9ba51331dcb89077fb22ab563164ee362313144b8498d00f7"
+    },
+    "qwen/molgen-runtime/molgen3D/__init__.py": {
+      "bytes": 0,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/molgen-runtime/molgen3D/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qwen/molgen-runtime/molgen3D/data_processing/__init__.py": {
+      "bytes": 0,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/molgen-runtime/molgen3D/data_processing/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qwen/molgen-runtime/molgen3D/data_processing/coordtoken.py": {
+      "bytes": 10231,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/molgen-runtime/molgen3D/data_processing/coordtoken.py",
+      "sha256": "e51063c0fbd81ef357a8923617014d38019e4d85e0a7d723d1b715af60d9cde5"
+    },
+    "qwen/molgen-runtime/molgen3D/data_processing/coordtoken_contract.py": {
+      "bytes": 3155,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/molgen-runtime/molgen3D/data_processing/coordtoken_contract.py",
+      "sha256": "72ff350bb795718352f204c110ae1254e060f39db66cd2061f41593ccaac1298"
+    },
+    "qwen/molgen-runtime/molgen3D/data_processing/coordtoken_model.py": {
+      "bytes": 5987,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/molgen-runtime/molgen3D/data_processing/coordtoken_model.py",
+      "sha256": "38f2d4399857250eeb148c18dc2e71c91680b1802eb908f890e4bf8c9f23d837"
+    },
+    "qwen/molgen-runtime/molgen3D/data_processing/coordtoken_quantizer.py": {
+      "bytes": 10925,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/molgen-runtime/molgen3D/data_processing/coordtoken_quantizer.py",
+      "sha256": "b520f0468c752e8de91c387ece1c6d964833f6c659a6fb12aa1793e3bd10a979"
+    },
+    "qwen/molgen-runtime/molgen3D/data_processing/fsq.py": {
+      "bytes": 6878,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/molgen-runtime/molgen3D/data_processing/fsq.py",
+      "sha256": "5e0c12d82353c67195488379101fae19ee0b3e30285c37d8e529f54755bc1118"
+    },
+    "qwen/molgen-runtime/molgen3D/data_processing/smiles_encoder_decoder.py": {
+      "bytes": 34672,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/molgen-runtime/molgen3D/data_processing/smiles_encoder_decoder.py",
+      "sha256": "71c41d6e9c71158e3bbea4a0aaefd6b853da1fce907bdefca0063af9121bf7e5"
+    },
+    "qwen/molgen-runtime/molgen3D/data_processing/smiles_encoder_decoder_fsq.py": {
+      "bytes": 21474,
+      "origin": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/provenance/molgen-runtime/molgen3D/data_processing/smiles_encoder_decoder_fsq.py",
+      "sha256": "7b32bbf8634d7155c087f432a12f05609aefa8cc6596dc5e8a2f869e58f09408"
+    }
+  },
+  "scope": "Retained source/tokenizer copies; not historical per-process execution attestation. No model or decoder weights, SSH keys, environments or molecular coordinate payloads."
+}

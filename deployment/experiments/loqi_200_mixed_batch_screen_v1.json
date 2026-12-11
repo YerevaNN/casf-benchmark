@@ -1,0 +1,62 @@
+{
+  "format_version": 1,
+  "experiment_id": "loqi-200-mixed-batch-screen-v1",
+  "purpose": "Test true multi-topology batching for 200-attempt LoQI inference",
+  "workload_sha256": "9ef7033c8d2b4363fc35d9bc1a891841ffe587a4e218861f966f02fd5e4ecb4b",
+  "attempts_per_ligand": 200,
+  "warmup_target_index": 532,
+  "maximum_failures": 0,
+  "allow_candidate_failures": true,
+  "panel": {
+    "algorithm": "sort(total_atom_count,selection_rank,target_index); nearest 64 inclusive quantiles v1",
+    "size": 64,
+    "target_indexes": [
+      71, 454, 299, 859, 41, 173, 325, 738,
+      479, 410, 63, 677, 555, 155, 996, 771,
+      404, 137, 654, 232, 814, 398, 975, 626,
+      361, 727, 139, 559, 186, 989, 811, 266,
+      737, 517, 998, 548, 964, 523, 286, 21,
+      762, 271, 843, 637, 377, 2, 563, 414,
+      485, 978, 106, 872, 520, 292, 288, 970,
+      583, 932, 773, 370, 110, 34, 724, 651
+    ],
+    "explicit_atom_range": [15, 135]
+  },
+  "required_config": {
+    "precision": "float32",
+    "n_steps": 25,
+    "execution": "eager",
+    "graph_preparation": "invariant_reuse",
+    "reference_batch_size": 1024,
+    "reference_size": 50,
+    "max_batch_size": 1024,
+    "postprocess": "none",
+    "post_generation_minimization": false
+  },
+  "candidates": [
+    {
+      "slot": 0,
+      "candidate_id": "loqi200-isolated-control",
+      "generator_config": "configs/firebird_loqi_200_isolated_v1.yaml",
+      "generator_config_sha256": "76dcf7b01e5c408b79334da5b7d41446d7a2ffe9b8d56c9e34977dfee7063817"
+    },
+    {
+      "slot": 1,
+      "candidate_id": "loqi200-mixed512",
+      "generator_config": "configs/firebird_loqi_200_mixed512_v1.yaml",
+      "generator_config_sha256": "3d43e31e07cff573c75fb303787cddc5201296bbe26fe37f0cfd9f18373d0b27"
+    },
+    {
+      "slot": 2,
+      "candidate_id": "loqi200-mixed768",
+      "generator_config": "configs/firebird_loqi_200_mixed768_v1.yaml",
+      "generator_config_sha256": "5dd502120f63b8bcb553d0670eac7e434f408433f0311ce181191608e678f1d6"
+    },
+    {
+      "slot": 3,
+      "candidate_id": "loqi200-mixed1024",
+      "generator_config": "configs/firebird_loqi_200_mixed1024_v1.yaml",
+      "generator_config_sha256": "90f9f053df72ee28f1411d0cf397ec2f09cffc92665cb8aaaf7a53128c11ac4b"
+    }
+  ]
+}

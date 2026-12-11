@@ -1,0 +1,39 @@
+{
+  "exclusion_counts": {
+    "alternate_schema_duplicate": 1868379,
+    "malformed_index_row": 1
+  },
+  "generator_prompt": "original_topology_smiles",
+  "index_schema_note": "The index file concatenates a 7-column enumerated-state table and an 18-column export of the same states for groups 050-157. Eighteen-column rows whose group|mol_id|original_topology_smiles was already seen are alternate_schema_duplicate exclusions, not extra targets. A row with any other field count is malformed_index_row. One such row is a SMILES split by a raw newline; the intact record follows it. Candidate rows with a blank or delimiter-bearing id still fail the build.",
+  "index_sha256": "f0d5b8dadeb53c220ed95e6d8b1bc41aa85dd54286db37b78a67334af0109a06",
+  "macrocycle_definition": "SSSR ring with 12 or more atoms",
+  "malformed_line_numbers": [
+    3565750
+  ],
+  "manifest_primary_sha256": "beb14a4b1905a1c6642b38fab2afb7be1dba2304d74834371ec19d34d10bad6e",
+  "manifest_smoke_sha256": "8d1f3778770a88dc8e023544703db8ce7a0bb08627b55e717f42d295da00b346",
+  "manifest_stress_sha256": "15e15a26a29b827c932b9e02fd27b13f2314738a6613163a95c67d1c91e147e4",
+  "n_eligible": 3565748,
+  "n_excluded": 1868380,
+  "n_index_rows": 5434128,
+  "n_primary": 1000,
+  "n_smoke": 10,
+  "n_stress": 30,
+  "rdkit_version": "2026.09.2",
+  "rotatable_bond_definition": "unique bonds matched by SMARTS [!$(*#*)&!D1]-!@[!$(*#*)&!D1] via casf_benchmark.generation.conformer_sets.get_rotatable_torsions on the heavy-atom RDKit molecule",
+  "schema_counts": {
+    "eighteen_column": 1868379,
+    "malformed": 1,
+    "seven_column": 3565748
+  },
+  "score_encoding": "hex(SHA256(UTF-8(\"chembl34-pilot-v1|\" + topology_id)))",
+  "selection_version": "chembl34-pilot-v1",
+  "smoke_note": "Smoke targets are a labeled subset of the primary manifest. They are not additional sampled molecules.",
+  "source_release": "ChEMBL34",
+  "stress_note": "Stress targets are eligible molecules outside the primary 1,000. Primary metrics must not include them.",
+  "topology_id_encoding": "UTF-8 group|mol_id|original_topology_smiles",
+  "topology_sdf_sha256": {},
+  "topology_size_manifest_sha256": "89ced822a13653f76ac85c091704b4951daa80a423c0a846552537dd9bb944ba",
+  "upper_bound_chembl_v34_structured_compounds": 2409270,
+  "upper_bound_note": "About 2.409 million structured ChEMBL v34 compounds is a labeled compound-count comparison, not the sampling population. The eligible enumerated-state count is larger, so that comparison is not an upper bound on topology-level compute. Scaling uses n_eligible from this scan."
+}
