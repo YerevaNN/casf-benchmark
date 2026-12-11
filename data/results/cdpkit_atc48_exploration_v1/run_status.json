@@ -1,0 +1,14 @@
+{
+  "completed_diversity_shards": 48,
+  "completed_screening_shards": 48,
+  "coverage_summary_sha256": "06fd60503494ce250b29688436b7355ba81552d173d10e8719106c8e5899d4e5",
+  "diversity_molecules": 48,
+  "diversity_summary_sha256": "438c27e6ee17e928f61c1682a5c4949e4debb8bac400259504ae9370608d9f20",
+  "elapsed_seconds": 814.4302441105247,
+  "expected_diversity_shards": 48,
+  "expected_screening_shards": 48,
+  "queries": 65589,
+  "query_molecules": 48,
+  "report_sha256": "d58a4a3679575dfbadbbd109be3c3ead88258fe681e49ee860484c93289a1b19",
+  "status": "complete"
+}

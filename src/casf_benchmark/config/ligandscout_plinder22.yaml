@@ -1,0 +1,67 @@
+# Independent of the existing Pharmit experiments. Inputs below are read-only.
+study_id: ligandscout_plinder22_v1
+panel: plinder22
+expected_molecules: 22
+expected_references: 1067
+output_dir: /mnt/weka/mbedrosian/code/casf-benchmark/data/results/ligandscout_plinder22_v1
+reference_audit: /mnt/weka/mbedrosian/code/casf-benchmark/docs/plinder22_audit/reference_audit.csv
+site_membership: /mnt/weka/mbedrosian/code/casf-benchmark/docs/plinder22_audit/pocket_site_membership.csv
+pdb_cache: /mnt/weka/mbedrosian/code/casf-benchmark/docs/plinder23_audit/cache
+# Set to an expert-reviewed copy of site_review_template.csv. Blank = no approved folds.
+site_review: null
+protected_output_dirs:
+  - /mnt/weka/mbedrosian/code/casf-benchmark/data/results/pharmacophore_plinder22
+  - /mnt/weka/mbedrosian/code/casf-benchmark/data/results/pharmacophore_plinder_atc48
+
+ligandscout:
+  bin_dir: null  # Absolute installation directory, otherwise look on PATH.
+  help_timeout_seconds: 20
+  tools: [espresso, ialign, ipharmgen, idbgen, idbextract, iscreen]
+
+methods:
+  qwen:
+    path: /mnt/weka/mbedrosian/code/casf-benchmark/data/results/pharmacophore_plinder22/qwen_topup/qwen_completed_1000.pickle
+    pb_dir: /mnt/weka/mbedrosian/code/casf-benchmark/data/results/pharmacophore_plinder22/posebusters/qwen_1p7b_v2_coordtoken_step41054
+    pb_records_dir: /mnt/weka/mbedrosian/code/casf-benchmark/data/results/pharmacophore_plinder22/candidate_libraries/qwen_1p7b_v2_coordtoken_step41054
+    pb_manifest: /mnt/weka/mbedrosian/code/casf-benchmark/data/results/pharmacophore_plinder22/posebusters/manifest.json
+  loqi:
+    path: /mnt/weka/mbedrosian/codex_dir/druglike_off_the_shelf/gen_results/loqi_druglike/generation_results.pickle
+    pb_dir: /mnt/weka/mbedrosian/code/casf-benchmark/data/results/pharmacophore_plinder22/posebusters/loqi_druglike
+    pb_records_dir: /mnt/weka/mbedrosian/code/casf-benchmark/data/results/pharmacophore_plinder22/candidate_libraries/loqi_druglike
+    pb_manifest: /mnt/weka/mbedrosian/code/casf-benchmark/data/results/pharmacophore_plinder22/posebusters/manifest.json
+  rdkit_raw:
+    path: /mnt/weka/vtarasov/outputs/casf_benchmark_runs/druglike_baselines/gen_results/rdkit_random_raw_druglike/generation_results.pickle
+    pb_dir: /mnt/weka/mbedrosian/code/casf-benchmark/data/results/pharmacophore_plinder22/posebusters/rdkit_random_raw_druglike
+    pb_records_dir: /mnt/weka/mbedrosian/code/casf-benchmark/data/results/pharmacophore_plinder22/candidate_libraries/rdkit_random_raw_druglike
+    pb_manifest: /mnt/weka/mbedrosian/code/casf-benchmark/data/results/pharmacophore_plinder22/posebusters/manifest.json
+  rdkit_minimized:
+    path: /mnt/weka/vtarasov/outputs/casf_benchmark_runs/druglike_baselines/gen_results/rdkit_random_minimized_22_druglike/generation_results.pickle
+    pb_dir: /mnt/weka/mbedrosian/code/casf-benchmark/data/results/pharmacophore_plinder22/posebusters/rdkit_random_minimized_22_druglike
+    pb_records_dir: /mnt/weka/mbedrosian/code/casf-benchmark/data/results/pharmacophore_plinder22/candidate_libraries/rdkit_random_minimized_22_druglike
+    pb_manifest: /mnt/weka/mbedrosian/code/casf-benchmark/data/results/pharmacophore_plinder22/posebusters/manifest.json
+
+query:
+  families: [ligand_based, protein_aligned]
+  primary_radius_angstrom: 0.5
+  radii_angstrom: [0.5, 0.75, 1.0]
+  minimum_distinct_centers: 3
+  minimum_center_separation: 0.1
+  minimum_triangle_area: 0.1
+  four_center_sensitivity: true
+  all_features_required: true
+  directions: false
+  exclusion_volumes: false
+  additional_conformers: false
+  minimize: false
+  protein_contact_cutoff: 6.0
+  native_copy_max_rmsd: 0.01
+  # Initial protein input: contacting polypeptide chains, no water/cofactor/metal.
+  protein_context: contacting_protein_only
+
+sampling:
+  budgets: [100, 500, 1000]
+  repeats: 20
+  seed: 20261118
+  cluster_radii_angstrom: [0.5, 1.0]
+  source_pool_size: 1000
+  sdf_coordinate_tolerance: 0.0001

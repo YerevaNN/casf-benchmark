@@ -358,9 +358,15 @@ def cached_rmsd_matrices(
     ground_truth: dict,
     cache_dir: Path,
     workers: int,
+    force: bool = False,
 ) -> dict[str, np.ndarray]:
     cache_path = cache_dir / f"{label}.npz"
-    if cache_path.is_file():
+    cache_current = (
+        cache_path.is_file()
+        and not force
+        and cache_path.stat().st_mtime >= gen_pickle.stat().st_mtime
+    )
+    if cache_current:
         print(f"{label}: loading cached RMSD matrices from {cache_path}", flush=True)
         return load_rmsd_matrices(cache_path)
     print(f"{label}: computing RMSD matrices from {gen_pickle}", flush=True)

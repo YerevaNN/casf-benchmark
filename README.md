@@ -9,6 +9,9 @@ For B200 optimization and the final Qwen/LoQI dataset runs, start with the
 [final-dataset structural validation](docs/B200_GENERATION.md#structural-validation-after-generation)
 code, protocol and recorded results.
 
+For the pharmacophore, adaptive-budget and independent-torsion work, use the
+[experiment guide](docs/EXPERIMENTS.md), which links code, reports and the full local results archive.
+
 ## Quick start (dashboard)
 
 ```bash

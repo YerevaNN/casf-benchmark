@@ -1,0 +1,13 @@
+{
+  "archive_root": "/mnt/weka/mbedrosian/release-artifacts/casf-benchmark/experiments-2026-12-11",
+  "files": 29862,
+  "bytes": 10685705826,
+  "manifest_sha256": "c22aa3251c9d3d5e8c048d465547fcd6f484ee6d9f9691952557d51c1726cf87",
+  "scope": "Complete selected CDPKit, budget, recipe, independent-torsion result trees and supporting input/audit records; no manuscript selection implied.",
+  "excluded": [
+    "Rebuildable Pharmit search indexes (pharmit_databases/) remain in original research directories; CDPKit databases are included.",
+    "Python bytecode caches."
+  ],
+  "limits": "This is a verified local snapshot, not a published downloadable release or a claim that every external generator/model/benchmark input is bundled.",
+  "checksums_sha256": "9f8213d3e4c735c68792c9fce5a994952de77a77ae453ab554efd372b9302eeb"
+}

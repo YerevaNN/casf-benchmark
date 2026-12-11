@@ -1,0 +1,108 @@
+analysis_version: conformer-budget-heuristic-v1
+selection_version: casf-ref-dedup-v1
+seed: 20261124
+inputs:
+  cohort_manifest: data/mapping/casf16_ref_dedup_selection_v1.csv
+  cohort_provenance: data/mapping/casf16_ref_dedup_selection_v1.json
+  rmsd_cache_root: data/results/extended_analysis/cache/per_conformer_casf_rmsd_parts/ref
+  qwen_source: qwen_1p7b_fsq_bigdata_step47023_fixed
+  loqi_source: loqi_raw_fixed
+  qwen_generation_manifest_root: /mnt/weka/vtarasov/outputs/casf_benchmark_runs/qwen_1p7b_fsq_bigdata_step47023_ref/generation/manifest_parts_normalized
+  loqi_generation_manifest_root: /mnt/weka/mbedrosian/codex_dir/loqi/generations/casf16_ref_loqi_1k/generation/manifest_parts
+  plinder22_root: data/results/cdpkit_plinder22_exploration_v1
+  atc48_root: data/results/cdpkit_atc48_exploration_v1
+output_dir: data/results/conformer_budget_heuristic_v1
+candidate_pool:
+  cached_candidate_slots: 1000
+  invalid_slots_are_non_hits: true
+  missing_pools_are_all_non_hits: true
+endpoints:
+  primary_rmsd_angstrom: 0.75
+  sensitivity_rmsd_angstrom:
+  - 0.5
+  - 1.0
+  noninferiority_margin: 0.01
+  sensitivity_margins:
+  - 0.005
+  - 0.02
+  one_sided_confidence: 0.95
+allocations:
+  primary:
+    name: qwen50_loqi50
+    qwen_fraction: 0.5
+  sensitivity:
+  - name: qwen75_loqi25
+    qwen_fraction: 0.75
+  single_sources:
+  - qwen
+  - loqi
+  status: The paper/configuration freezes the production sources but not a unique
+    cross-source allocation; 50:50 is the primary continuity analysis and 75:25 is
+    sensitivity only.
+policy:
+  maximum_budget: 1000
+  maximum_tiers: 3
+  minimum_ligands_per_interval: 20
+  highest_interval_budget: 1000
+  operational_rounding_multiple: 100
+  simplicity_tie_candidates: 25
+  require_integer_split_for:
+  - qwen50_loqi50
+  - qwen75_loqi25
+  prefer_two_tiers_when_three_tier_cross_validated_loss_exceeds_margin: true
+  intuitive_comparator:
+    cutpoints:
+    - 4
+    - 9
+    budgets:
+    - 100
+    - 500
+    - 1000
+cross_validation:
+  folds: 5
+  grouping: bemis_murcko_scaffold
+  fold_seed: 20261124
+bootstrap:
+  ligand_replicates: 5000
+  cross_validation_replicates: 5000
+  stability_replicates: 200
+  external_replicates: 5000
+monte_carlo:
+  replicates: 20000
+  ligand_count: 6
+external_validation:
+  radius_angstrom: 0.5
+  primary_condition: 4/4
+  hard_conditions:
+  - 5/5
+  - 6/6
+  diversity_cluster_radius_angstrom: 0.5
+  diversity_repeats: 20
+  qwen_source: qwen_1p7b_v2_coordtoken_step41054
+  loqi_source: loqi_druglike_or_atc48
+  exact_production_qwen_match: false
+  source_provenance: The retained PLINDER22 and ATC48 pharmacophore tables use Qwen
+    v2 CoordToken step41054 plus their panel-specific LoQI pools, whereas the primary
+    CASF analysis uses Qwen FSQ step47023 plus loqi_raw_fixed. No step47023 slot-level
+    external pharmacophore cache is available.
+descriptor_definition:
+  rotatable_bonds: RDKit CalcNumRotatableBonds strict=true
+  heavy_atoms: RDKit molecule GetNumHeavyAtoms
+  rings: RDKit CalcNumRings
+  macrocycle: any RDKit ring with at least 12 atoms
+  scaffold: achiral Bemis-Murcko scaffold; acyclic ligands share the <acyclic> label
+input_hashes:
+  config: c5dd4cdaa22cc85181a1917a974859ede2bbf937e09a79d2b719065e4d405972
+  cohort_manifest: 991d9565e87b8a5601fd55e8cc73c7f0337951c59a81204f91063d1bfa367e4f
+  cohort_provenance: 04610a9d2de555c4bc2387a26c5eea289870bd3b262498fc29f9eb88d92a631c
+  selected_rmsd_cache_digest: a812a956634da2d5da940006d795c1b21a1bdbcd04825a06e99e9d5f0b924109
+  qwen_generation_manifest_digest: b6791ca60cb02404f622e45737838d289335430319cad4494434bcb42ac0ffbe
+  loqi_generation_manifest_digest: 8e36e521d3ab0f50c841b046d5c09b334889d1c53c8310c99c6ee09c825692dd
+  plinder22_root_candidate_axes_digest: eccd33519dee70cd02a13ef4e7b2a3fd912c52633f400aecf6d8fc1934ebfaed
+  plinder22_root_per_query_recipe_coverage: 504dd960a7c102d3b3f25f53545372e2c46c969280f97c95dc9be0e9e644509a
+  plinder22_root_validity_decomposition: d5e04c4aa122d3694af8c5812d93993e8644254d70827adefdb169d99f746265
+  plinder22_root_per_molecule_diversity: daf8dff5d94c588c8f14e7127bceb2d251a4c34a1f2185e80b6ff424cdc3e049
+  atc48_root_candidate_axes_digest: 7572250fcb8a0b1e076c0fbf3f774ba2600183831f67a4ae1a4c28e4e5d0d6ad
+  atc48_root_per_query_recipe_coverage: 96853f1439c8d3f08a46fceb5a20ba209177207742cea535d563f04fab587777
+  atc48_root_validity_decomposition: 2e04ee57d4303e0d4c113219f7c960a2a06fcb3cb1a7effbb09fb33d8128b232
+  atc48_root_per_molecule_diversity: 66329db7b23cf2ab77db346a782e0c29d8c0b234da4bb10f7b332b09ee3973b6

@@ -1,0 +1,10 @@
+{
+  "backend": "CDPKit/CDPL Python bindings",
+  "config_path": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/config/pharmacophore_exploration_atc48.yaml",
+  "config_sha256": "6f522c9446b44e86433053911cc81ef1c5adf00cff397db5a7b6b6d9dfcafc30",
+  "new_conformer_generation": false,
+  "old_queries_or_hits_reused": false,
+  "panel": "atc48",
+  "shared_fold_adapter": "exact ligand identity plus exact UniProt accession; no PLINDER pocket bucket available",
+  "study_id": "cdpkit_atc48_exploration_v1"
+}

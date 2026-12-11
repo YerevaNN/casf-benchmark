@@ -1,0 +1,1874 @@
+{
+  "source_checkout": "/mnt/weka/mbedrosian/code/casf-benchmark",
+  "source_head": "269d1e59a5c0c679be3ed1d1d2c81be9c62cfda7",
+  "budget_source_commit": "1e01bfd01",
+  "note": "Source snapshots and saved results; inclusion does not select a manuscript experiment or prove executed-source equivalence.",
+  "files": [
+    {
+      "path": "docs/pharmacophore_pilot/README.txt",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/docs/pharmacophore_pilot/README.txt",
+      "sha256": "2c4ff7f3f09452a5935c800d75ab37d4060f6c352f2afdf55096e96206f3fe23",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/pharmacophore_pilot/REPRODUCING.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/docs/pharmacophore_pilot/REPRODUCING.md",
+      "sha256": "94718126cc8995a233a353728a5a91b81f9679d35eae18883f6848fd20ec661d",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/pharmacophore_pilot/audit_available_inputs.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/docs/pharmacophore_pilot/audit_available_inputs.py",
+      "sha256": "70654cb230c909221baf7a03d7d050719285ae54a419b98c4743f102458f784e",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/pharmacophore_pilot/expert_audit_2026-11-17/matching_limitation_check.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/docs/pharmacophore_pilot/expert_audit_2026-11-17/matching_limitation_check.json",
+      "sha256": "c52bb397d8247cf83f0c40c41f3e0bd1b6bd26c8161d50ee5e5b7a7c74c8f5cc",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/pharmacophore_pilot/expert_audit_2026-11-17/matching_limitation_check.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/docs/pharmacophore_pilot/expert_audit_2026-11-17/matching_limitation_check.py",
+      "sha256": "0f2f2002a11f9a1fd32e1a7af2f1db150538c59cdb9c015ff2464dcc6c794264",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/pharmacophore_pilot/expert_audit_2026-11-17/parameters.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/docs/pharmacophore_pilot/expert_audit_2026-11-17/parameters.csv",
+      "sha256": "f905e419ca60dd0ecb2c2be4cc5eb04bd16dea01eb9d35ab1c99ee78c057a71c",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/pharmacophore_pilot/expert_audit_2026-11-17/pharmacophore_methods_en_ru.html",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/docs/pharmacophore_pilot/expert_audit_2026-11-17/pharmacophore_methods_en_ru.html",
+      "sha256": "181a735498e0915c34f7d5afd02dd3cf5392b189447ae404a76644fc0278946c",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/pharmacophore_pilot/expert_audit_2026-11-17/posebusters_configuration.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/docs/pharmacophore_pilot/expert_audit_2026-11-17/posebusters_configuration.json",
+      "sha256": "a6e2cc55b29992426391758ba61d23f83537fbf398a20c9c0cebf6b3bb22675e",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/pharmacophore_pilot/expert_audit_2026-11-17/query_extraction_matching_audit.html",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/docs/pharmacophore_pilot/expert_audit_2026-11-17/query_extraction_matching_audit.html",
+      "sha256": "826dda6be5705d490ec3f6197190d9814c0dc67f549564adaa86eea13137b730",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/pharmacophore_pilot/expert_audit_2026-11-17/query_extraction_matching_audit.txt",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/docs/pharmacophore_pilot/expert_audit_2026-11-17/query_extraction_matching_audit.txt",
+      "sha256": "fe807755bb0aecacaaa08826bb2eec1a712da383c56e24fdb2c868f560c3af56",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/pharmacophore_pilot/expert_audit_2026-11-17/query_extraction_matching_audit_ru.html",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/docs/pharmacophore_pilot/expert_audit_2026-11-17/query_extraction_matching_audit_ru.html",
+      "sha256": "192e7c249034ae6492ee39d44eaa03cc7fe81b8503edf4a1492276efa6510e03",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/pharmacophore_pilot/expert_audit_2026-11-17/query_extraction_matching_audit_ru.txt",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/docs/pharmacophore_pilot/expert_audit_2026-11-17/query_extraction_matching_audit_ru.txt",
+      "sha256": "136b1bb6fdb11aba28e2821ac935296202e4e82b3695de8f6a2e8770166ba701",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/audit_pharmacophore_loqi_generation.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/audit_pharmacophore_loqi_generation.py",
+      "sha256": "809dd087e033df2d17820dbce9a7676e9c06308196b1c03a923384cecadfeb48",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/audit_pharmacophore_training_overlap.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/audit_pharmacophore_training_overlap.py",
+      "sha256": "81e01c41526c2afdbfa5a707d6ec75edeffaf72c95dbf942ee5568c78c8ca6c7",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/audit_pharmacophore_training_overlap.sbatch",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/audit_pharmacophore_training_overlap.sbatch",
+      "sha256": "2a1fb4d8ee96d02bd9481840e3fc2ef02e524e2ba46dc1f6fd30375553c08450",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/build_pharmacophore_atc48.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/build_pharmacophore_atc48.py",
+      "sha256": "3acc3880b028df3b25c6e4b657f2f7fc3d3cc817240e3591fc5bf2bdc69d019c",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/build_pharmit_pilot.sh",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/build_pharmit_pilot.sh",
+      "sha256": "ab64988e7f4623c28430892314b7f8c514fe7160390fb9b6b9b0275202cc11a7",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/generate_pharmacophore_baselines.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/generate_pharmacophore_baselines.py",
+      "sha256": "94601f9878aa0dfae7bf0d013318df980d9ddd94262da65b93e96e5d301732c0",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/generate_pharmacophore_baselines.sbatch",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/generate_pharmacophore_baselines.sbatch",
+      "sha256": "d6fc63b03c1b8a6d1c509ca02dcd764c7df2380957f110e0f8a019a05826a187",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/pharmit_exact_search.patch",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/pharmit_exact_search.patch",
+      "sha256": "4fbd9f72eea2ab45a5ac40a48350416f4a15a68ad72478d2adab56e3a06f1991",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/report_dataset_recipe_status.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/report_dataset_recipe_status.py",
+      "sha256": "1e17552f27c018299488aa5d19b90233a80d37a86a6233171edf9bd31a8e7c01",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/run_dataset_recipes.sbatch",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/run_dataset_recipes.sbatch",
+      "sha256": "b075841c510b6f6c4ccc57239c34ace6570b5ba5ae09e9998543b2e63cacdaa2",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/run_off_the_shelf_druglike.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/run_off_the_shelf_druglike.py",
+      "sha256": "9c4ecfd707b26ee80a6afd0659985539f802a0055b3e6725f848fae59539ce6a",
+      "previous_sha256": "217ddd7534145d42fa6a165a3222c51ee0a4e060927b1e241ee5b4755b378de8"
+    },
+    {
+      "path": "scripts/run_pharmacophore_loqi_cpu_shard.sbatch",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/run_pharmacophore_loqi_cpu_shard.sbatch",
+      "sha256": "e0d1f8b136737b664d765d40f2eb0a15236b2f867b95e2e0bc387ee4079d5be1",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/run_pharmacophore_posebusters.sbatch",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/run_pharmacophore_posebusters.sbatch",
+      "sha256": "168792ddcc744a2b6acd074e6b1627f96f2d3c5ddb9517b5da687e7a99cd80bb",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/submit_dataset_recipe_analysis.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/submit_dataset_recipe_analysis.py",
+      "sha256": "58aed1e0391483ec100ba4976a60c16d90c063dd5c2d2fcd7b580e9ddf5b511e",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/topup_pharmacophore_qwen.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/topup_pharmacophore_qwen.py",
+      "sha256": "123210e64163af3554ac99c89a63a8f701bdd87def7078b05380d593243de576",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/topup_pharmacophore_qwen.sbatch",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/topup_pharmacophore_qwen.sbatch",
+      "sha256": "a9e2e06179c8d73a0e7c715cb6b92b2ab8601d7e01db80875ebe36880ad292db",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/analysis/dataset_recipes.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/analysis/dataset_recipes.py",
+      "sha256": "f9a521299a8b75aa8e1e0deda2efdc7fe993dd6eaa22daf1be826379d3c72792",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/analysis/pharmacophore.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/analysis/pharmacophore.py",
+      "sha256": "681033a8ea6faed7f6f3bbf5e85834e3c7a23ed13766cff225ebd542059719e6",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/cli/analyze_dataset_recipes.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/cli/analyze_dataset_recipes.py",
+      "sha256": "620b5d74b1ec70f3e097a5e1d1c29ffc3f0df463f2936fe77144b3adb8870ff5",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/cli/analyze_pharmacophores.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/cli/analyze_pharmacophores.py",
+      "sha256": "6bb43f916e0d74f3f271305ea93e1d383f0047377f74e6e21b6250f303e5fe2b",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/cli/report_dataset_recipes.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/cli/report_dataset_recipes.py",
+      "sha256": "0380b004808f8c3b893ef3b3c33e897e718892393113deff1b7dad7883fbfc85",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/config/dataset_recipe_experiment.yaml",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/config/dataset_recipe_experiment.yaml",
+      "sha256": "79fa176ae4f5d811dcd9fe40efe57eab5581702568c0c70ef19cddc307140e62",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/config/dataset_recipe_experiment_flowr_v1.yaml",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/config/dataset_recipe_experiment_flowr_v1.yaml",
+      "sha256": "27adeabb2a1877b73645067890b9fb13c8edc26ece8167e7983e5e3d8b2d2019",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/config/pharmacophore_plinder22.yaml",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/config/pharmacophore_plinder22.yaml",
+      "sha256": "292da2b311f8c548a07bf0c5604e1aeac110cd223f804303aaa8291bb691977c",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/config/pharmacophore_plinder_atc48.yaml",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/config/pharmacophore_plinder_atc48.yaml",
+      "sha256": "eb83ff6e0b3bb77a1fc44dca4a8699572cddf7638cd047b7612ce3b9ec431b9a",
+      "previous_sha256": null
+    },
+    {
+      "path": "tests/test_dataset_recipe_report.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/tests/test_dataset_recipe_report.py",
+      "sha256": "738c24c7cf53ccfb6ce20517d4f5e6bc0487ccd1958952dec10e34b41a4efbcc",
+      "previous_sha256": null
+    },
+    {
+      "path": "tests/test_dataset_recipes.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/tests/test_dataset_recipes.py",
+      "sha256": "0429b4e398277dcf350a7565f2435f8dbb92e6f59d940347dcb41b07612a1996",
+      "previous_sha256": null
+    },
+    {
+      "path": "tests/test_off_the_shelf_druglike.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/tests/test_off_the_shelf_druglike.py",
+      "sha256": "5f9decf9f71a43489003db55fa441544a097a77148309b92aee38b542ea3bdb1",
+      "previous_sha256": "9b085ac859265a72cfb74abb5fe8b9c6b97825f614bd92b3ae846c12cb235b75"
+    },
+    {
+      "path": "tests/test_pharmacophore.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/tests/test_pharmacophore.py",
+      "sha256": "f29a1f55565cc6521c7ce14c245ba19429b62874cd74ff9033823e3bc3327f40",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/analysis/plinder22_cdpkit.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/analysis/plinder22_cdpkit.py",
+      "sha256": "6e182bc9049a250d4c3f799dcb275ee123cf78d8ae93820f2ef4fa0a028f5665",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/analysis/plinder22_ligandscout.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/analysis/plinder22_ligandscout.py",
+      "sha256": "4331c418aef04b4880d51d87772a67825aad6d545d737d99af788fa3a1750c63",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/cli/cdpkit_plinder22_exploration.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/cli/cdpkit_plinder22_exploration.py",
+      "sha256": "889c1b9e323653c00cb54a0631a9757e5911602af36fb3ac023ad6f45a8ae2fd",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/cli/cdpkit_atc48_exploration.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/cli/cdpkit_atc48_exploration.py",
+      "sha256": "c2ae8263b88570e4590aa3f0cad3704cc4424b574961965f40df68ca09ec0a33",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/cli/ligandscout_plinder22.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/cli/ligandscout_plinder22.py",
+      "sha256": "8f18c72ad0973e90a227fc2c9757fec016bde87ca2fe799429abf9c6e09165ab",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/config/pharmacophore_exploration_plinder22.yaml",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/config/pharmacophore_exploration_plinder22.yaml",
+      "sha256": "8b0cd81c32fbfe2c8faf36ddf5bb6ef5a5556d4077e4300df91d4015ba18dd01",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/config/pharmacophore_exploration_atc48.yaml",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/config/pharmacophore_exploration_atc48.yaml",
+      "sha256": "6f522c9446b44e86433053911cc81ef1c5adf00cff397db5a7b6b6d9dfcafc30",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/config/ligandscout_plinder22.yaml",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/config/ligandscout_plinder22.yaml",
+      "sha256": "b3d5ed0b631514e2991cbefdfec5bb83846b2fb8d0e313d2c43347e8e496b589",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/run_cdpkit_atc48_range_recovery.sbatch",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/run_cdpkit_atc48_range_recovery.sbatch",
+      "sha256": "7a35c2f50c131703462226506284a8e77bcb6f8481fb8c1b5881eac355e90e7a",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/run_cdpkit_atc48_source_recovery.sbatch",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/run_cdpkit_atc48_source_recovery.sbatch",
+      "sha256": "81eabc7e7b9db1520b6b7af8d4ec3431cde323a47f36da11e7fdf6000a6ccbe1",
+      "previous_sha256": null
+    },
+    {
+      "path": "tests/test_plinder22_cdpkit.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/tests/test_plinder22_cdpkit.py",
+      "sha256": "d89ef551ddb8fdeea80915eb3ef46fdfff3024fdab50dec62edfc030339816a3",
+      "previous_sha256": null
+    },
+    {
+      "path": "tests/test_plinder22_ligandscout.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/tests/test_plinder22_ligandscout.py",
+      "sha256": "d64bb3adcd0534b73f7463298d4671c132dd4b26faaa3beceea85c1a1fc26377",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/generation/plinder_independent_torsion.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/generation/plinder_independent_torsion.py",
+      "sha256": "0dde9854d5f521f7e6a6b7000026520f26364829884d4e2be7deb6088f44f873",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/run_plinder_independent_torsion.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/run_plinder_independent_torsion.py",
+      "sha256": "8c2f28e395906543d383b04f8461895375dc233c1cbad2a365de8924dcfa9ad5",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/run_plinder_independent_torsion.sbatch",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/run_plinder_independent_torsion.sbatch",
+      "sha256": "fdb410142f2e1459a7e0d347d22e52962ac9156dca3c60b433ae3a8f4fe79e0e",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/compare_plinder_torsion_independence.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/compare_plinder_torsion_independence.py",
+      "sha256": "e8766f1715fb6792c0144f6073709dce88085f4bc6b60f81be6682c08498b482",
+      "previous_sha256": null
+    },
+    {
+      "path": "tests/test_plinder_independent_torsion.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/tests/test_plinder_independent_torsion.py",
+      "sha256": "a90f1ba702c6e1118c95c0052a39d2d729e54b88434f8c172a4884632a7ec3a4",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/analysis/plinder_panel.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/analysis/plinder_panel.py",
+      "sha256": "3ccfd8253debf060744da2db062bb2fa7d8a3d254b5c79ce5e2692020b245a51",
+      "previous_sha256": "7a929eeeb322ed65c4429d9dea8632a44c2aba8dbbb46159c40527f136f8d957"
+    },
+    {
+      "path": "src/casf_benchmark/cli/analyze_plinder.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/cli/analyze_plinder.py",
+      "sha256": "f77b4d5824ad0e1610e1e1edfa0c72cefb8c9f2b437ab619607839d21109a835",
+      "previous_sha256": "3a849404c47345d71c45257679399a9c3687c3d6874487ca1418c1698714b810"
+    },
+    {
+      "path": "src/casf_benchmark/config/generation_runs.yaml",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/config/generation_runs.yaml",
+      "sha256": "cd2bf6a3ce1f1d053dcb5fed7b5ca07be985dee4e66ad016f9d6aefb0a407919",
+      "previous_sha256": "645886a860c0f2f73f878441fba82036763a906e4e5960fc6ee492116f0fc83d"
+    },
+    {
+      "path": "scripts/analyze_casf_geometric_saturation.py",
+      "source": "git:1e01bfd01:scripts/analyze_casf_geometric_saturation.py",
+      "sha256": "07bba2d12e54f336825e578b1876c87e1d5b88d516c29610da29d46098de07b4",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/analyze_casf_saturation_coverage_sensitivity.py",
+      "source": "git:1e01bfd01:scripts/analyze_casf_saturation_coverage_sensitivity.py",
+      "sha256": "f7c7fe801b4b7108c1d5e66946d29d20691aa4566460f21ef57d1464e769a6ab",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/analyze_casf_saturation_parameter_sensitivity.py",
+      "source": "git:1e01bfd01:scripts/analyze_casf_saturation_parameter_sensitivity.py",
+      "sha256": "c697150b2f15713faa12f5bf60d010e74ec897babe416ddd4a5f98b8442ce1da",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/analyze_casf_saturation_source_policies.py",
+      "source": "git:1e01bfd01:scripts/analyze_casf_saturation_source_policies.py",
+      "sha256": "56360cfd268eb5f399fbf67cea8145b7f25d0319b0116014042c03cd0b7e34b0",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/build_casf_saturation_meeting_figures.py",
+      "source": "git:1e01bfd01:scripts/build_casf_saturation_meeting_figures.py",
+      "sha256": "9549dda3dede7b0b4a194af222f6527aeb5bd51514a8227c8c20e4b0a797bac9",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/cli/analyze_conformer_budget_policy.py",
+      "source": "git:1e01bfd01:src/casf_benchmark/cli/analyze_conformer_budget_policy.py",
+      "sha256": "8d7189ffbc5ba12d26f584986575076f36fc5f010a0cb28aa5679ca21c7f5936",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/cli/analyze_conformer_budget_retention.py",
+      "source": "git:1e01bfd01:src/casf_benchmark/cli/analyze_conformer_budget_retention.py",
+      "sha256": "8fd20e7046029aeecef0ef62080a861a9765c76740605d4ea1d1e22be2f12540",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/config/conformer_budget_policy.yaml",
+      "source": "git:1e01bfd01:src/casf_benchmark/config/conformer_budget_policy.yaml",
+      "sha256": "c5dd4cdaa22cc85181a1917a974859ede2bbf937e09a79d2b719065e4d405972",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/casf_benchmark/config/conformer_budget_retention.yaml",
+      "source": "git:1e01bfd01:src/casf_benchmark/config/conformer_budget_retention.yaml",
+      "sha256": "53ba6d015f7f4f4897295512252370770b70cd678baadcac7454b68ba07fdec5",
+      "previous_sha256": null
+    },
+    {
+      "path": "tests/test_conformer_budget_policy.py",
+      "source": "git:1e01bfd01:tests/test_conformer_budget_policy.py",
+      "sha256": "3902de35995cbea9ffcb2b10a5f5a4a6e4aa5a8f9d56aebf68a7ce0c508b0fa0",
+      "previous_sha256": null
+    },
+    {
+      "path": "tests/test_conformer_budget_retention.py",
+      "source": "git:1e01bfd01:tests/test_conformer_budget_retention.py",
+      "sha256": "0960729e2a972df0e649f88fdea82444b685d69761841f8d492857dabfcf179b",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/REPORT.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/REPORT.md",
+      "sha256": "344def95c87b1d65acad3cc4c0482d5b57856dc440c463a42a5a4c1214006c7d",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/figures/external_validation.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/figures/external_validation.pdf",
+      "sha256": "1ec1fb72484f7fbf1e86d51194307452d32fa7041fcdf5ccbddf250c51d91b45",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/figures/external_validation.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/figures/external_validation.png",
+      "sha256": "b1264756b41d6a967325cc84a859e3b28ba13172ad98150a9e6a1f66eaae2042",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/figures/learned_budget_rule.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/figures/learned_budget_rule.pdf",
+      "sha256": "046baa75580e33348de31fb5f2d73035e81d7177475d71c1173a327c52b9612b",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/figures/learned_budget_rule.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/figures/learned_budget_rule.png",
+      "sha256": "b1e28b0712b58db9dc27ca417b0346209b349077275a8931a80b5f295d8263c9",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/figures/recovery_loss_by_rotatable_bonds.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/figures/recovery_loss_by_rotatable_bonds.pdf",
+      "sha256": "58e9633dd3769271359d3fc1fb29f85b2ecd64dca514e6356fad7065656d4f2d",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/figures/recovery_loss_by_rotatable_bonds.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/figures/recovery_loss_by_rotatable_bonds.png",
+      "sha256": "e3a98b138752d30d9809c0b07d421f5dd6e1693092f3e69ef053b0d265709f07",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/figures/recovery_vs_mean_candidates.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/figures/recovery_vs_mean_candidates.pdf",
+      "sha256": "5809005fe8b69b8a5b9821e7af06d042ae4f6879ec0f0f43f55bf4ea33fb8fab",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/figures/recovery_vs_mean_candidates.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/figures/recovery_vs_mean_candidates.png",
+      "sha256": "5ad666baeaf0ef034ac8d394c61e70679d8ce6aed04e064c02203ad7d74fda27",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/frozen_config.yaml",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/frozen_config.yaml",
+      "sha256": "19a955e1d5536161c26d5cbc4f1c176bfcc541447eb8808b677ef065af679ab1",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/run_status.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/run_status.json",
+      "sha256": "f067d6fd8fd231088c3699a882f86240aa4f723a8029f8cc7b49d898a71b5ffa",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/tables/bootstrap_policy_stability.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/tables/bootstrap_policy_stability.csv",
+      "sha256": "d8c150b8604afbb9cb80e2c1f4c4701a71d2f647c34148ad2868c25809357a6c",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/tables/candidate_pool_audit.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/tables/candidate_pool_audit.csv",
+      "sha256": "88db209f4e8d12fc936d4d97cbdd9a8b2c54a0dadcbc655bced4f4bef2b82df6",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/tables/casf_ligand_descriptors.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/tables/casf_ligand_descriptors.csv",
+      "sha256": "6089c1ece7784dd12f394c854481ee09e42de660a3d0086058b9664367355af8",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/tables/cohort_audit.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/tables/cohort_audit.csv",
+      "sha256": "28f516dbd4941d62888f1b1c0bf583ae7ac0bcffb95da5cf363cf4e68e5653bd",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/tables/continuous_budget_recovery.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/tables/continuous_budget_recovery.csv",
+      "sha256": "93c3d31195921770f9d09426d176f75065aa1e09099c43fec34e6efae0d4bba5",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/tables/cross_validation_folds.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/tables/cross_validation_folds.csv",
+      "sha256": "6fc3e48f844409f3a0a059161db40343a3f16b410dfb9f64bb1bf5311e1829c6",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/tables/cross_validation_summary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/tables/cross_validation_summary.csv",
+      "sha256": "090fff12407520c23bb689512770b679b29f2cfd50e4a4acc45e944a1ec5c82b",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/tables/external_validation.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/tables/external_validation.csv",
+      "sha256": "ef8a2d97be2e9fdb133389a968d3b4e94df0bde06d66006b3856a83e43006460",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/tables/external_validation_per_ligand.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/tables/external_validation_per_ligand.csv",
+      "sha256": "9903cde1b66948ecefaf03dc791e4c797b0d4485808260eba05bfadc2ee25784",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/tables/external_validity_diversity.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/tables/external_validity_diversity.csv",
+      "sha256": "d23a59a1f109a73be073b3d4d9ce61d2ca4c590d35eebc6e8f6c67c063326984",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/tables/final_rule.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/tables/final_rule.csv",
+      "sha256": "343a94f768dabb71c3b502028c8071425505edc52f3f8f1f532d43f4698dc80d",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/tables/monte_carlo_spot_checks.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/tables/monte_carlo_spot_checks.csv",
+      "sha256": "c50174b8f63b6fae25dd040072c6b5492d5d70515281d64959793ed06986e4fc",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/tables/policy_frontier.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/tables/policy_frontier.csv",
+      "sha256": "54dccd5d66e0f2e3ba1563d59ba64b43845271b1aa4d5475a84f9b3d2f70c8fe",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/tables/recovery_loss_by_rotatable_bonds.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/tables/recovery_loss_by_rotatable_bonds.csv",
+      "sha256": "c413b044d1b945d4ff45f9a2d3d7470db8a9eff73e18db0e319521457cd9817a",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/tables/scaffold_folds.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/tables/scaffold_folds.csv",
+      "sha256": "42dffbd2ae84d083edcb699dbebc3667bb905e8ccef69a8d692eacaef3932fd8",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_heuristic_v1/tables/sensitivity.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_heuristic_v1/tables/sensitivity.csv",
+      "sha256": "a3e28fe6047607d314a2577a5aca623907922712fcdbd12daee793d21c71220d",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v1/REPORT.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v1/REPORT.md",
+      "sha256": "3b3fec2fedbf038194e08c2e34bb9e3713d66e6f9c854d139d76dbed775cdece",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v1/figures/full_pool_recovery_by_rotatable_bonds.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v1/figures/full_pool_recovery_by_rotatable_bonds.pdf",
+      "sha256": "629a030418803f9bfe7ad2387082762bc58e651f4941fe7e862fca19743c554a",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v1/figures/full_pool_recovery_by_rotatable_bonds.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v1/figures/full_pool_recovery_by_rotatable_bonds.png",
+      "sha256": "b00c9c82da1c1c3421f2261858e5fbef29ea542f2a40604be22ecfdf6a11d71d",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v1/figures/minimum_budget_by_rotatable_bonds.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v1/figures/minimum_budget_by_rotatable_bonds.pdf",
+      "sha256": "83ae12f3ca901b16d930745698549d967a3bda4c09a0d2631f05d9929a0793ea",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v1/figures/minimum_budget_by_rotatable_bonds.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v1/figures/minimum_budget_by_rotatable_bonds.png",
+      "sha256": "63486f638d8e1495eea459198fbd5332546e311959ce4825993779e2fe5bceeb",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v1/figures/retention_curves_0p75.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v1/figures/retention_curves_0p75.pdf",
+      "sha256": "8d25ffc0a348d5235b124f6b47b32b4fd003cff086ae5e7b024087194417d7d9",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v1/figures/retention_curves_0p75.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v1/figures/retention_curves_0p75.png",
+      "sha256": "9ca5c83e3df09a810bbecd227bb01c5a2b17f4bf72e9edf77096430b4df050e7",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v1/frozen_config.yaml",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v1/frozen_config.yaml",
+      "sha256": "3487499e539f287f90b5d492cb8f1ad699e1ecbec83e419b4ef9567d439f1155",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v1/run_status.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v1/run_status.json",
+      "sha256": "dd4fd92dc2a1f1d5c14da0cdf3c44b95c17387b6f43f77eed21b13a6db32141a",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v1/tables/candidate_pool_audit.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v1/tables/candidate_pool_audit.csv",
+      "sha256": "1eaa1da164986f313910f686de4d3cb7199d23d7c4afa50f39c7f32803c46995",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v1/tables/casf_ligand_descriptors.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v1/tables/casf_ligand_descriptors.csv",
+      "sha256": "7c7ea605c49b52b08d9cceb3770ee3bd75f164a451b7942053b7cc9fda61549d",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v1/tables/hit_counts_by_exact_rb.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v1/tables/hit_counts_by_exact_rb.csv",
+      "sha256": "0c2fb79e271ff3b6215f7d3f108edd56e3ed6015f731bc0c1f909846516b6bfe",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v1/tables/minimum_budget_by_band.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v1/tables/minimum_budget_by_band.csv",
+      "sha256": "5bfb60bf81609f732676a549f036a23edfc0badd744ced20eb9d0f608e36970c",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v1/tables/minimum_budget_by_exact_rb.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v1/tables/minimum_budget_by_exact_rb.csv",
+      "sha256": "6e819dd9a04372369a1f6379b13f7008bad0aaa1cbbf410e44553fdfd231db0d",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v1/tables/recovery_at_checkpoint_budgets.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v1/tables/recovery_at_checkpoint_budgets.csv",
+      "sha256": "f6536a097450a8ce9131ecab0eb32968fe7703f35e797a08e66bdbe0402d71f3",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v1/tables/retention_curves_by_band.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v1/tables/retention_curves_by_band.csv",
+      "sha256": "5a9d38f26549bb9acf043dce85c4febd4365747abb864a7edc24c86f145bce87",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v1/tables/retention_curves_by_exact_rb.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v1/tables/retention_curves_by_exact_rb.csv",
+      "sha256": "7604d28ff0d2e1a32c6656f12001f5b90eee9feff9ea16babbbbcaf5a8de1b88",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/REPORT.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/REPORT.md",
+      "sha256": "af0d5ac96b0de06dcd5c3c018ef657fcdf60f23ce6a862d36b71051279e63413",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/figures/full_pool_recovery_by_rotatable_bonds.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/figures/full_pool_recovery_by_rotatable_bonds.pdf",
+      "sha256": "ec59e9dd9578a36473a69c6e9f30885433efccb61112d7a96f16a0c859f448bf",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/figures/full_pool_recovery_by_rotatable_bonds.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/figures/full_pool_recovery_by_rotatable_bonds.png",
+      "sha256": "72f668f84dde14949bef9da94b2fa862ab1e7e42a0d6a8015f8a9a551de81068",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/figures/minimum_budget_by_exact_rotatable_bonds_k90.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/figures/minimum_budget_by_exact_rotatable_bonds_k90.pdf",
+      "sha256": "77b92e1b06bb74c25faf6b9a2696c522b9efa6aa7eb521c9553c6ecd4054e7bb",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/figures/minimum_budget_by_exact_rotatable_bonds_k90.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/figures/minimum_budget_by_exact_rotatable_bonds_k90.png",
+      "sha256": "826a9ac2efc1ccbe5fc75772dd9905840a97a9a3dec801971b8d8735a7aa31cf",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/figures/minimum_budget_by_exact_rotatable_bonds_k95.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/figures/minimum_budget_by_exact_rotatable_bonds_k95.pdf",
+      "sha256": "738dcb4bf117a3ee3aeac9318f12a2eb59beda1fc74e2e821f4ba1bbb4536180",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/figures/minimum_budget_by_exact_rotatable_bonds_k95.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/figures/minimum_budget_by_exact_rotatable_bonds_k95.png",
+      "sha256": "3d2efe1cfd5176e1af7b769bed83415148b892ac514f1aea07092398aea18ff7",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/figures/minimum_budget_by_exact_rotatable_bonds_k99.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/figures/minimum_budget_by_exact_rotatable_bonds_k99.pdf",
+      "sha256": "95f990c71edd305bea322b207376bff60a0a51288b4e5599345b292235de2130",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/figures/minimum_budget_by_exact_rotatable_bonds_k99.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/figures/minimum_budget_by_exact_rotatable_bonds_k99.png",
+      "sha256": "28da7574543ffd62f3ec73a1bfd21373f6161e0dfc6a9162af579ace08ea112a",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/figures/retention_curves_0p5.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/figures/retention_curves_0p5.pdf",
+      "sha256": "12140916b46406111065f2a9aa3ae34bc70fffcea973743ca161d687add43603",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/figures/retention_curves_0p5.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/figures/retention_curves_0p5.png",
+      "sha256": "f5483d18d54dd2b732f238519aa55112ec0f442d1c94baf4a0085d420aed3679",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/figures/retention_curves_0p75.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/figures/retention_curves_0p75.pdf",
+      "sha256": "a345fcb7573f0f69a2a856cdec87d2eba28002b848b541e48b283223a31852b2",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/figures/retention_curves_0p75.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/figures/retention_curves_0p75.png",
+      "sha256": "6ce8ec423e94950d26c1b8cc8c4169f770d22b3bd8aed0ca4e7eb076b964b5b9",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/figures/retention_curves_1p0.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/figures/retention_curves_1p0.pdf",
+      "sha256": "a348ee4112da5234a63d15507023044c05217cb1f391b56dfb1655e768140678",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/figures/retention_curves_1p0.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/figures/retention_curves_1p0.png",
+      "sha256": "f18d8b210c571f140b9715218a1665e9fe45a4da4392a781fbac710b659fa52a",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/frozen_config.yaml",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/frozen_config.yaml",
+      "sha256": "da31ba36e55a9be30d14cfbdb839e72d2c97891eb17ee2cd0aee7f8ad1a60bff",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/run_status.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/run_status.json",
+      "sha256": "e9c55eed4aed1248e5ed0dae4ca061f228960d8f5be5fda9547a6973aeb9b6a7",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/tables/candidate_pool_audit.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/tables/candidate_pool_audit.csv",
+      "sha256": "1eaa1da164986f313910f686de4d3cb7199d23d7c4afa50f39c7f32803c46995",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/tables/casf_ligand_descriptors.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/tables/casf_ligand_descriptors.csv",
+      "sha256": "bd702144e25eb41211c75ea661d9b676f55ccf41e93a0dd393c49befdc2ea1d0",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/tables/hit_counts_by_exact_rb.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/tables/hit_counts_by_exact_rb.csv",
+      "sha256": "04cc21d8a7e18377f980d8a265d19b17d790a7580c2f9e1cfa12bd84d512e431",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/tables/minimum_budget_by_band.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/tables/minimum_budget_by_band.csv",
+      "sha256": "5bfb60bf81609f732676a549f036a23edfc0badd744ced20eb9d0f608e36970c",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/tables/minimum_budget_by_exact_rb.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/tables/minimum_budget_by_exact_rb.csv",
+      "sha256": "b684a6aad8f3228dc82441a8d6fc9f1e4610fd07f53ce433cebc569c1f6e6090",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/tables/recovery_at_checkpoint_budgets.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/tables/recovery_at_checkpoint_budgets.csv",
+      "sha256": "6298e9b112801a31f00ee8c5f1cc812caf159753dc8f21e6d0a46909ceaf8cf0",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/tables/retention_curves_by_band.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/tables/retention_curves_by_band.csv",
+      "sha256": "5a9d38f26549bb9acf043dce85c4febd4365747abb864a7edc24c86f145bce87",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_raw_v2/tables/retention_curves_by_exact_rb.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_raw_v2/tables/retention_curves_by_exact_rb.csv",
+      "sha256": "0921d1227e3d8b0b5307e187c98ef1fc9c6f38c2e8781a1eb04a344422185ba3",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/REPORT.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/REPORT.md",
+      "sha256": "6c076614f6f4174123dc80107b0a6eb84765a2fcb4f675f441ccb4a152971fdd",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/figures/full_pool_recovery_by_rotatable_bonds.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/figures/full_pool_recovery_by_rotatable_bonds.pdf",
+      "sha256": "df87ca0793160ccf49a0468967a60386173d5dc60ccce73e71eca0337c78fb24",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/figures/full_pool_recovery_by_rotatable_bonds.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/figures/full_pool_recovery_by_rotatable_bonds.png",
+      "sha256": "b00c9c82da1c1c3421f2261858e5fbef29ea542f2a40604be22ecfdf6a11d71d",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/figures/minimum_budget_by_rotatable_bonds.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/figures/minimum_budget_by_rotatable_bonds.pdf",
+      "sha256": "ca1bea51ecc22cf62aa9af67f14369871a951f399dc14c5a6485e2321d565787",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/figures/minimum_budget_by_rotatable_bonds.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/figures/minimum_budget_by_rotatable_bonds.png",
+      "sha256": "63486f638d8e1495eea459198fbd5332546e311959ce4825993779e2fe5bceeb",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/figures/retention_curves_0p75.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/figures/retention_curves_0p75.pdf",
+      "sha256": "0e9b6cd93776017b504b47274dd73c1c55967c9305d375e549c0d59a22c32dbc",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/figures/retention_curves_0p75.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/figures/retention_curves_0p75.png",
+      "sha256": "2b97c7995c21e9966ed9f68918e1f5e4a74ac5878025808e05e6d7802a58efe8",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/frozen_config.yaml",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/frozen_config.yaml",
+      "sha256": "9c6e82597440b48532b423b272528aa67c1d19e3e0555b9f5936f09954dd152d",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/run_status.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/run_status.json",
+      "sha256": "764c009da2071143a7889eb615a0c6018d7cceb6a198a7e9c55b09ddc4ec865c",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/tables/band_recommendations.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/tables/band_recommendations.csv",
+      "sha256": "49064d24c6f37b7701035b14d50438f3d8026c51c12dea8c6b79d2eb40b74e41",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/tables/candidate_pool_audit.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/tables/candidate_pool_audit.csv",
+      "sha256": "1eaa1da164986f313910f686de4d3cb7199d23d7c4afa50f39c7f32803c46995",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/tables/casf_ligand_descriptors.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/tables/casf_ligand_descriptors.csv",
+      "sha256": "7c7ea605c49b52b08d9cceb3770ee3bd75f164a451b7942053b7cc9fda61549d",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/tables/hit_counts_by_exact_rb.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/tables/hit_counts_by_exact_rb.csv",
+      "sha256": "0c2fb79e271ff3b6215f7d3f108edd56e3ed6015f731bc0c1f909846516b6bfe",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/tables/minimum_budget_by_band.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/tables/minimum_budget_by_band.csv",
+      "sha256": "5bfb60bf81609f732676a549f036a23edfc0badd744ced20eb9d0f608e36970c",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/tables/minimum_budget_by_exact_rb.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/tables/minimum_budget_by_exact_rb.csv",
+      "sha256": "6e819dd9a04372369a1f6379b13f7008bad0aaa1cbbf410e44553fdfd231db0d",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/tables/recommendation_evaluation.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/tables/recommendation_evaluation.csv",
+      "sha256": "ac419a6221f9322f58d29ad61b4482fe20bf077bfb3e6fda4e636541bdae5b51",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/tables/recovery_at_checkpoint_budgets.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/tables/recovery_at_checkpoint_budgets.csv",
+      "sha256": "f6536a097450a8ce9131ecab0eb32968fe7703f35e797a08e66bdbe0402d71f3",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/tables/retention_curves_by_band.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/tables/retention_curves_by_band.csv",
+      "sha256": "5a9d38f26549bb9acf043dce85c4febd4365747abb864a7edc24c86f145bce87",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/conformer_budget_retention_v1/tables/retention_curves_by_exact_rb.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/conformer_budget_retention_v1/tables/retention_curves_by_exact_rb.csv",
+      "sha256": "7604d28ff0d2e1a32c6656f12001f5b90eee9feff9ea16babbbbcaf5a8de1b88",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_parameter_sensitivity_v1/REPORT.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_parameter_sensitivity_v1/REPORT.md",
+      "sha256": "b99e79f0ff5b40fc3a2d7d74490ab7ee14b49ebcda6257a7ba4b6a98fd1e7327",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_parameter_sensitivity_v1/figures/coverage_sensitivity_heatmap.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_parameter_sensitivity_v1/figures/coverage_sensitivity_heatmap.png",
+      "sha256": "3265dbd830ce42afdfdb8da97e8b5944568027717ca5c3a43ad8a40db417a254",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_parameter_sensitivity_v1/figures/parameter_sensitivity_heatmap.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_parameter_sensitivity_v1/figures/parameter_sensitivity_heatmap.png",
+      "sha256": "ae18810fc302618610dac143baf43d47835e0e6ea37bb25298ecc44ea6c851f7",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_parameter_sensitivity_v1/metadata.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_parameter_sensitivity_v1/metadata.json",
+      "sha256": "37f8cf77233b5fd4dce9cf59621e5422a056aa27eeac5f9fa61d78057424e52d",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_parameter_sensitivity_v1/tables/coverage_sensitivity_rules.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_parameter_sensitivity_v1/tables/coverage_sensitivity_rules.csv",
+      "sha256": "4fa1ca06c59289ec5f4334870eb7f7865ead68cb421db349b823068aa43f7084",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_parameter_sensitivity_v1/tables/coverage_sensitivity_workload.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_parameter_sensitivity_v1/tables/coverage_sensitivity_workload.csv",
+      "sha256": "a12995d32a29f4eef23b7a9951af9560be4d4fb1c320d2f0e00f94187c7a05cb",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_parameter_sensitivity_v1/tables/parameter_sensitivity_rules.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_parameter_sensitivity_v1/tables/parameter_sensitivity_rules.csv",
+      "sha256": "84ad5097d9ee2a56f115b94030eaff96883d0d3201b914987005c570ab247972",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_parameter_sensitivity_v1/tables/parameter_sensitivity_summary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_parameter_sensitivity_v1/tables/parameter_sensitivity_summary.csv",
+      "sha256": "bea0c803d0772ab6c89e14d9efe9052cfdfc7f3fbccbbb01b6c52aa30badb360",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_parameter_sensitivity_v1/tables/per_ligand_parameter_sensitivity.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_parameter_sensitivity_v1/tables/per_ligand_parameter_sensitivity.csv",
+      "sha256": "578fe0fb9f968fb415e792f47edd43d902efd82a0644c0d1a00f730607e5e3f2",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v1/REPORT.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v1/REPORT.md",
+      "sha256": "be62196e5dde7c71a8055e137ae1978cf525aaec09dc3bf5e12198e88d9799f2",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v1/figures/novelty_heatmap.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v1/figures/novelty_heatmap.png",
+      "sha256": "d0ed9360477ef61d779e9b67c7f7a7415d5fc01a9f41e7e06680f52099d60910",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v1/metadata.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v1/metadata.json",
+      "sha256": "03083c22809d8862bfdf013cf8b443dec587f8b9fb5d6b103911e3afb7fb0414",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v1/tables/budget_rules_by_rotatable_bond.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v1/tables/budget_rules_by_rotatable_bond.csv",
+      "sha256": "8451dd69d3861d64f9ea87d62756cf0ac48907db7f31a85f068b18d9ff5b9f92",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v1/tables/novelty_by_rotatable_bond.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v1/tables/novelty_by_rotatable_bond.csv",
+      "sha256": "8f942e038375223c5d265c41c683c02d147da67a4f2facbcbd65bdb0d6fbf9bf",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v1/tables/per_ligand_novelty.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v1/tables/per_ligand_novelty.csv",
+      "sha256": "d2556b1b1b1034473b510239a0abe0e2de51f4b7d3bf554cc07987fe17f97a93",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v2/INTERNAL_MEETING_REPORT.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v2/INTERNAL_MEETING_REPORT.md",
+      "sha256": "8eb282875d0bbc35daefa7604f8897be4ae090309bc19b50c9fef1710497854a",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v2/MEETING_BRIEF.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v2/MEETING_BRIEF.md",
+      "sha256": "a347dbb7d4e4759e54b17f760d19c90e2008842006497fb524144e59876714de",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v2/REPORT.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v2/REPORT.md",
+      "sha256": "6cc7f4fb0f1b961dac1e011b6651c4cb85b611afcc498298b173af948279b466",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v2/figures/meeting_00_budget_method.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v2/figures/meeting_00_budget_method.png",
+      "sha256": "e353be82cdda9c6e95035e5b246fa7df7df38b0bd7dbd0538211041402fdc61a",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v2/figures/meeting_01_exact_stopping_budgets.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v2/figures/meeting_01_exact_stopping_budgets.png",
+      "sha256": "fffa8d8e49aa953d06a9043e6ce54210446261b7674b1358f4640d9ec7f47467",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v2/figures/meeting_02_0p75_budget_derivation.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v2/figures/meeting_02_0p75_budget_derivation.png",
+      "sha256": "3020234cbff04b785b1f606922668d021b88e76964c92cab4ca3f89cf3de5397",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v2/figures/meeting_03_0p75_tier_table.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v2/figures/meeting_03_0p75_tier_table.png",
+      "sha256": "b3cb862f0761ac7ac885ab05543c9f8c1cd83779cb6aa16b4b1de335415859dd",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v2/figures/meeting_04_workload_comparison.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v2/figures/meeting_04_workload_comparison.png",
+      "sha256": "926fa4ca86427e4ef7f312508096975f0df011c3bb282643be31efe3f4fa01eb",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v2/figures/novelty_heatmap.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v2/figures/novelty_heatmap.png",
+      "sha256": "d427d56c91084188ad49d1222afee87e01c713f1aecc9b76bba7c52eb0bccc10",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v2/metadata.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v2/metadata.json",
+      "sha256": "400bedf33378caa90ae49f275e6c90dc0140bfe02ce12a219530de432c0af5de",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v2/tables/budget_rules_by_rotatable_bond.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v2/tables/budget_rules_by_rotatable_bond.csv",
+      "sha256": "7698c263605bad365f62462727fd6a28504a229ea05784ba6898c51f2555baf0",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v2/tables/meeting_0p75_tier_derivation.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v2/tables/meeting_0p75_tier_derivation.csv",
+      "sha256": "31606cbacdbf32f25d017c346ea831d9995f8e9c14c322cc1b4e198c264a1e5c",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v2/tables/meeting_exact_stopping_budgets.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v2/tables/meeting_exact_stopping_budgets.csv",
+      "sha256": "d98a5a9407e38335ca5c5ade047150e8ee1d5362e05cd131e8700953f854d1ef",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v2/tables/merged_budget_rules.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v2/tables/merged_budget_rules.csv",
+      "sha256": "4a97910645ebd2e36243bfde2a4cc4830f88a4b9c3f4f39e98697b0095483751",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v2/tables/novelty_by_rotatable_bond.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v2/tables/novelty_by_rotatable_bond.csv",
+      "sha256": "d7d939c76b49d0e5e667394d8def9bd7aef889f40cb9958d8ca338300ac5f74a",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_v2/tables/per_ligand_novelty.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_geometric_saturation_v2/tables/per_ligand_novelty.csv",
+      "sha256": "51c4f9f43cb1b1f4d28dc1de9076ac77cbd3c251137ea4c67a9da3eb10189324",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_source_policies_v1/figures/source_policy_passing_curves.png",
+      "source": "git:1e01bfd01:data/results/casf_geometric_saturation_source_policies_v1/figures/source_policy_passing_curves.png",
+      "sha256": "a63205728262efcfc1fab96492e0e01317b870d1190f8f5c4de0f1f4e8f06e5b",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_source_policies_v1/figures/source_policy_state_yield_at_900.png",
+      "source": "git:1e01bfd01:data/results/casf_geometric_saturation_source_policies_v1/figures/source_policy_state_yield_at_900.png",
+      "sha256": "70d37ca7f8725255bfe2e75a290c2564e0851b46a1dab0363794e5297e5ef093",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_source_policies_v1/figures/source_policy_stopping_budgets.png",
+      "source": "git:1e01bfd01:data/results/casf_geometric_saturation_source_policies_v1/figures/source_policy_stopping_budgets.png",
+      "sha256": "3df36f2b54dc1b88704f932cc7b06432e16fc69d947f1f4107f291c00fab94a7",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_source_policies_v1/metadata.json",
+      "source": "git:1e01bfd01:data/results/casf_geometric_saturation_source_policies_v1/metadata.json",
+      "sha256": "654c4fbcad1026e33896c7fcf39a212ffe34a4150597f2f9b9a899bb1416721c",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_source_policies_v1/tables/per_ligand_source_policy.csv",
+      "source": "git:1e01bfd01:data/results/casf_geometric_saturation_source_policies_v1/tables/per_ligand_source_policy.csv",
+      "sha256": "fe136e385c6a1b656efa6a297453eb64173e66f5fbfa886b439e7e14cc027d4e",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_source_policies_v1/tables/source_policy_coverage_rules.csv",
+      "source": "git:1e01bfd01:data/results/casf_geometric_saturation_source_policies_v1/tables/source_policy_coverage_rules.csv",
+      "sha256": "dd2846b380c849da1350a466028255ef721b57f27882f17642a71644244c66ec",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_source_policies_v1/tables/source_policy_retention_at_900.csv",
+      "source": "git:1e01bfd01:data/results/casf_geometric_saturation_source_policies_v1/tables/source_policy_retention_at_900.csv",
+      "sha256": "818ecd2a167cdd1edaa940444025b88f3e8f47844ddd611c1b62158086bf7f89",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_source_policies_v1/tables/source_policy_state_yield_at_900.csv",
+      "source": "git:1e01bfd01:data/results/casf_geometric_saturation_source_policies_v1/tables/source_policy_state_yield_at_900.csv",
+      "sha256": "212b86ef57f5e472745d9bee2c74902312353e39d543a608f5c8163ea33ff128",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_source_policies_v1/tables/source_policy_summary.csv",
+      "source": "git:1e01bfd01:data/results/casf_geometric_saturation_source_policies_v1/tables/source_policy_summary.csv",
+      "sha256": "7e99907efd4c997ccf2df2c08126fb5292a16f78b1ea0ae87f5bb1b7736ce836",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_source_policies_v1/tables/source_policy_workload.csv",
+      "source": "git:1e01bfd01:data/results/casf_geometric_saturation_source_policies_v1/tables/source_policy_workload.csv",
+      "sha256": "10ded56aef9d55bf1e8685508f3f0119065f29946df824d2a7c3a96b774f8fc1",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/REPORT.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/REPORT.md",
+      "sha256": "06b49c6ba62180806180a3419ddc98d99fa9eaee957837ef8c72bcae563c58c7",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/figures/coverage_budget.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/coverage_budget.pdf",
+      "sha256": "268bc2bbeb2e2080ac2c153d98c5c06b7ba04229e181030bd2446acc11e12da4",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/figures/coverage_budget.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/coverage_budget.png",
+      "sha256": "3837883dccf6721b181aba85e9c89cfe82de278f9184c675cbe5b1e00d6676f9",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/figures/coverage_diversity_tradeoff.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/coverage_diversity_tradeoff.pdf",
+      "sha256": "753ad18216a9fedf843934ddfe344f92b5aa1e3446097d780156fe13121c2fd6",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/figures/coverage_diversity_tradeoff.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/coverage_diversity_tradeoff.png",
+      "sha256": "46908af56783f7b4cd0cb45857a5921945730422e550ef8a7794acdab2f3717a",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/figures/diversity_budget.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/diversity_budget.pdf",
+      "sha256": "0d5f4a58c53d6a8c9e18cca591a7eec6cfef3661feee137ea78b9026059fdebc",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/figures/diversity_budget.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/diversity_budget.png",
+      "sha256": "868bd819fe075197e840fbfbbbcdfe62ae43dc8bad076b0496d0c9023705f9ba",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/figures/generator_separation_heatmap.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/generator_separation_heatmap.pdf",
+      "sha256": "45a107a758be5cdfabebee47b58d365d31c5faf5d21b47eb669715dfe05d2946",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/figures/generator_separation_heatmap.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/generator_separation_heatmap.png",
+      "sha256": "5854d633dda5bd37a26b4b6f55aaa623fd6e80a9dc2fbb4e7d16e9639cca0f08",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/figures/hard_6of6_budget_coverage.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/hard_6of6_budget_coverage.pdf",
+      "sha256": "51d89cac748a8c2453cff5b2ee6c6c2b4551e80e9bac9024ff13919f8d1c7ee5",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/figures/hard_6of6_budget_coverage.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/hard_6of6_budget_coverage.png",
+      "sha256": "4972c23bc43391cfe174c05339fed3fcc7eaacc22890f8cc9401b7c5b71f5aae",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/figures/hard_6of6_budget_coverage.svg",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/hard_6of6_budget_coverage.svg",
+      "sha256": "60159f56a350a15bd672e2bf75101b329f5d97cd980ec1e404866462f2292f25",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/figures/ligand_led_story_preview.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/ligand_led_story_preview.pdf",
+      "sha256": "3346d93831f674ef8371c1c45af50124eacd3b29d07d4f83e448ceb83f6812ac",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/figures/ligand_led_story_preview.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/ligand_led_story_preview.png",
+      "sha256": "34663967548dc2ed18e00a0440cfd42404497f67ece32d52651f87024a79633e",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/figures/query_family_examples.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/query_family_examples.pdf",
+      "sha256": "dfb61f99520d0c5aaa95130c7eb2bb7fa58507c1d62e856a6a63f4aaf7189439",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/figures/query_family_examples.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/query_family_examples.png",
+      "sha256": "ae6bc2e1b5234f2028d7dc35f0b88be426768fd7e1e9a118be45b09dcf49c970",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/figures/query_tolerance_heatmap.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/query_tolerance_heatmap.pdf",
+      "sha256": "1dd289f01090260b8927f508b4160745e4e5420abbb9a10794db15981496c9b0",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/figures/query_tolerance_heatmap.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/query_tolerance_heatmap.png",
+      "sha256": "83ed2e541a8e390183efd78b1115d6c81db5284e0099eebdb85d0a942aa8f970",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/figures/render_ligand_led_story_preview.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/render_ligand_led_story_preview.py",
+      "sha256": "a2fabdbbe3bc0cd913e367fd27dc59d298211a2634fef1bf8097ab66bf4a90c2",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/frozen_protocol.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/frozen_protocol.json",
+      "sha256": "b14b56b7c7a5c06e67a1768685a8906a86f3124d984c7e6c06a3115ec52f01e3",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/protocol.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/protocol.json",
+      "sha256": "706d99f4a597c57c53299c601eaf24c84987fcc0852738308d26454d8d891c00",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/run_status.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/run_status.json",
+      "sha256": "52a9ceeb1ea22b00164f2bd896a73c822bbdbefcec1b53e4b49a9d61c824b53c",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/study.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/study.json",
+      "sha256": "79e40fa4a017a0ca8b1b20b8de8309de8a9b9bc56decca1960f245a016dc7d07",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/tables/checkpoint.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/tables/checkpoint.json",
+      "sha256": "91a8d1a25c9f2175cf5c9e685ac5a0925d58adee5b75954d3bf55335a0ef402d",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/tables/common_cohort_coverage_summary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/tables/common_cohort_coverage_summary.csv",
+      "sha256": "b5ec5b8582d8973d203a66f2424ab5b2da0da8cf12d2ead5ab402c4c67c53728",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/tables/coverage_summary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/tables/coverage_summary.csv",
+      "sha256": "119939f8e8dca2048c7a6c6c28b89a68778a1f85cb607ec88fb80bb1265966ce",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/tables/diversity_summary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/tables/diversity_summary.csv",
+      "sha256": "74d3f7aa82e66c14178627bc1cdb6bdb6064042741a64b8d4dd4d75d18433801",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/tables/hard_6of6_coverage.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/tables/hard_6of6_coverage.csv",
+      "sha256": "d9d422639cbe08e2b6e518ec1128b28421ee16a286ec588b7c950322625fca1c",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/tables/hard_6of6_rdkit_gaps.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/tables/hard_6of6_rdkit_gaps.csv",
+      "sha256": "b6fc53dd126d4edab7b8e17aaa1a990a3c6d397ba4a6e3b0b5f5c16f803a016e",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/tables/per_molecule_diversity.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/tables/per_molecule_diversity.csv",
+      "sha256": "a5e751fe32bb6316e7c52a9e296c3e4843fb229103a5f7371a4404b78cfadf70",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/tables/validity_decomposition.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/tables/validity_decomposition.csv",
+      "sha256": "d5e04c4aa122d3694af8c5812d93993e8644254d70827adefdb169d99f746265",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_plinder22_exploration_v1/timings.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/timings.json",
+      "sha256": "d5d06f91615c501ff75eca538d0e61b7b0b1c8dff199f59cfb1aa5482c8554aa",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/REPORT.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/REPORT.md",
+      "sha256": "d58a4a3679575dfbadbbd109be3c3ead88258fe681e49ee860484c93289a1b19",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/figures/coverage_budget.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/figures/coverage_budget.pdf",
+      "sha256": "2bd47403b4a0578ec177cf44234030af8d222a782cbfa71a149a9bd819e6e74e",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/figures/coverage_budget.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/figures/coverage_budget.png",
+      "sha256": "137013dc22db04bb00922f354d34967551e311af40a859788b679b759ff98df9",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/figures/coverage_diversity_tradeoff.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/figures/coverage_diversity_tradeoff.pdf",
+      "sha256": "de7ec1c9be7ef966fd789b60536c0923e7c38733ecf31af210dcc0896fff3af6",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/figures/coverage_diversity_tradeoff.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/figures/coverage_diversity_tradeoff.png",
+      "sha256": "ddce2a17b33000a81a948063287d4bab207d0e0fcbdd173b6a21c706977814c9",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/figures/diversity_budget.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/figures/diversity_budget.pdf",
+      "sha256": "edddbf065feb072f7f5fd27436488dd1195457e6f6c84c6ce6ed1d51128ed501",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/figures/diversity_budget.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/figures/diversity_budget.png",
+      "sha256": "9dc1e0be32b4dba78763f1b4ba91cce51f2c8d140cc1a5ef77162f28cd758fd6",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/figures/generator_separation_heatmap.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/figures/generator_separation_heatmap.pdf",
+      "sha256": "6a4dbcf7e7f913fdffbda86cbf420ed37b35b051dc2401df58d4debf5947fa0d",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/figures/generator_separation_heatmap.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/figures/generator_separation_heatmap.png",
+      "sha256": "9d5d843bc0354174199af0ae0257c81f066d0ce6e473efda37ebb1c7f57e56f0",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/figures/query_family_examples.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/figures/query_family_examples.pdf",
+      "sha256": "e6ee3556bdb1564508b99d8e9ff3fc1cd24979320b7d7f928674a7c728e79843",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/figures/query_family_examples.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/figures/query_family_examples.png",
+      "sha256": "a43641be178038a581612a0f167bd1f3a660f518d949458ee40c17f179414b0e",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/figures/query_tolerance_heatmap.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/figures/query_tolerance_heatmap.pdf",
+      "sha256": "5a4935f1aac1397162c47a428fe5de8272fcc9ec61250d21a2f548cf23a07c8a",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/figures/query_tolerance_heatmap.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/figures/query_tolerance_heatmap.png",
+      "sha256": "23109bb73bb6112fe31fe1bb7c48ca4d313e45b4c9bc624d89389a859ec72080",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/figures/runtime_estimate.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/figures/runtime_estimate.pdf",
+      "sha256": "e0005aa033a6869939004e47b1564c0d3955537d28f2f21dafce9aaec6450b04",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/figures/runtime_estimate.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/figures/runtime_estimate.png",
+      "sha256": "2c67fdde07e86340ceb908c62fa5d484d39daf6dad0de7a5dee547092ad6addd",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/frozen_protocol.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/frozen_protocol.json",
+      "sha256": "8ed52849c531e79d1fc292ccfea4f9664083ab48306bfba11c9295c618be87b0",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/protocol.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/protocol.json",
+      "sha256": "6729d66e7a212f6fa0da53c02a3f493408efecc43779fb7d96bccb4f18f40a89",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/run_status.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/run_status.json",
+      "sha256": "a515b18acf7a47ad025f812248ac9931f33f1449bc7d8185623a65f0ab8ccd34",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/study.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/study.json",
+      "sha256": "4220e64694d9edecabdad634381e125bbadeea769ab177da2cb38010805b6b8e",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/tables/common_cohort_coverage_summary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/tables/common_cohort_coverage_summary.csv",
+      "sha256": "02978a87c0dada3998c7dab97f895e5a0e451cb91e6db1bcac953e5aad23c027",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/tables/coverage_summary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/tables/coverage_summary.csv",
+      "sha256": "06fd60503494ce250b29688436b7355ba81552d173d10e8719106c8e5899d4e5",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/tables/diversity_summary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/tables/diversity_summary.csv",
+      "sha256": "438c27e6ee17e928f61c1682a5c4949e4debb8bac400259504ae9370608d9f20",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/tables/native_compatible_coverage_summary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/tables/native_compatible_coverage_summary.csv",
+      "sha256": "e9acc7a7601d9976f0df9ba12528946b56b3158606662297af7a3e227a296566",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/tables/per_molecule_diversity.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/tables/per_molecule_diversity.csv",
+      "sha256": "0da49a956cb8d57a6d0a996f9b1fd681aae5953c9d7930657cc9230e4d1afebd",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/cdpkit_atc48_exploration_v1/tables/validity_decomposition.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_atc48_exploration_v1/tables/validity_decomposition.csv",
+      "sha256": "2e04ee57d4303e0d4c113219f7c960a2a06fcb3cb1a7effbb09fb33d8128b232",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/plinder_panel/torsion_independent_raw_druglike/k_efficiency.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/plinder_panel/torsion_independent_raw_druglike/k_efficiency.csv",
+      "sha256": "7cf675fe160736839a7d9cf265b9ef645a273aee292f982a2b8cce3e1d8022e0",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/plinder_panel/torsion_independent_raw_druglike/per_molecule.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/plinder_panel/torsion_independent_raw_druglike/per_molecule.csv",
+      "sha256": "efc7658020d3c1bcfad7f4ef4f8f4977b491d751f6a3fe14ae00fed429adbaca",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/plinder_panel/torsion_independent_raw_druglike/recovery.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/plinder_panel/torsion_independent_raw_druglike/recovery.csv",
+      "sha256": "7334ca4983f5ed3eec2b0fbbd9eef95e1ea870d2877a0721ca1a36ccbbe8f7c2",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/plinder_panel/torsion_independent_raw_druglike/summary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/plinder_panel/torsion_independent_raw_druglike/summary.csv",
+      "sha256": "4d0382ec2b69a0f6973e7ccddbe0fac80327e95ec47c061c5e1660be35db3153",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/plinder_panel/torsion_independent_minimized_druglike/k_efficiency.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/plinder_panel/torsion_independent_minimized_druglike/k_efficiency.csv",
+      "sha256": "569aac5ea1b202a8e40c16ea4a35e61c194c5c1e53aa8d76b0088112ed7a7f18",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/plinder_panel/torsion_independent_minimized_druglike/per_molecule.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/plinder_panel/torsion_independent_minimized_druglike/per_molecule.csv",
+      "sha256": "7323d572a34ba541f8da75eb29f1e60bf9f7afbb342568c2e2530e6fb3c7da9f",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/plinder_panel/torsion_independent_minimized_druglike/recovery.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/plinder_panel/torsion_independent_minimized_druglike/recovery.csv",
+      "sha256": "346fdd933fc8e5bd1c715e13b21d7383a2c2d83cd578904a20d2039edcfb1c35",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/plinder_panel/torsion_independent_minimized_druglike/summary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/plinder_panel/torsion_independent_minimized_druglike/summary.csv",
+      "sha256": "5460adfc4e7a5d28eef94d905e5e0e88a2ebf23c0188f26358ff64a45f2dffd3",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/README.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/README.md",
+      "sha256": "0210106c9bfb9587a805bafe8819c43b7d3df395b218135573999aa0f8a84574",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/casf-seed-audit.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/casf-seed-audit.csv",
+      "sha256": "205e675497511d4db7f8f9061958f17f114f9da71591950e1bd959a5bd25e232",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/check_published_scope.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/check_published_scope.py",
+      "sha256": "3f19e2a4db813e3191e1815b2c86aaaf4fe4d7708e0895aa6daebc5799b1c793",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/conformer_sets.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/conformer_sets.py",
+      "sha256": "4f765dc4a55c3ef3ff9ac1153e321dfbfba6e3483545c3ac4128f9f7e1869e5a",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/plinder_independent_torsion.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/plinder_independent_torsion.py",
+      "sha256": "0dde9854d5f521f7e6a6b7000026520f26364829884d4e2be7deb6088f44f873",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/provenance.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/provenance.json",
+      "sha256": "40b47e4ef331983e755f8159f0aaeddc0bec88ba551e636568cf149f6d6a05e6",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/published-scope.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/published-scope.json",
+      "sha256": "2dce3a46f77eaa48c2a822cb498470f27488a86ede108f24e61f7a728799148d",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/run_plinder_independent_torsion.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/run_plinder_independent_torsion.py",
+      "sha256": "8c2f28e395906543d383b04f8461895375dc233c1cbad2a365de8924dcfa9ad5",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/seed-provenance.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/seed-provenance.json",
+      "sha256": "2e2b775bfcf22ddd93f79d873bf0cc8d48c571e58126bd00b203c49514151b84",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/torsion_independent_minimized_druglike-generation.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/torsion_independent_minimized_druglike-generation.json",
+      "sha256": "7cb56c191350e5843c75d7e40b734d60ffcbd92db7d596d2079004ca99ee62ee",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/torsion_independent_minimized_druglike-per_molecule.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/torsion_independent_minimized_druglike-per_molecule.csv",
+      "sha256": "7323d572a34ba541f8da75eb29f1e60bf9f7afbb342568c2e2530e6fb3c7da9f",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/torsion_independent_minimized_druglike-recovery.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/torsion_independent_minimized_druglike-recovery.csv",
+      "sha256": "346fdd933fc8e5bd1c715e13b21d7383a2c2d83cd578904a20d2039edcfb1c35",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/torsion_independent_minimized_druglike-summary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/torsion_independent_minimized_druglike-summary.csv",
+      "sha256": "5460adfc4e7a5d28eef94d905e5e0e88a2ebf23c0188f26358ff64a45f2dffd3",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/torsion_independent_raw_druglike-generation.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/torsion_independent_raw_druglike-generation.json",
+      "sha256": "f3d7afaaf1eed6a005c5daef63e92da12d090ecabd2a90fc6acacfd673336d24",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/torsion_independent_raw_druglike-per_molecule.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/torsion_independent_raw_druglike-per_molecule.csv",
+      "sha256": "efc7658020d3c1bcfad7f4ef4f8f4977b491d751f6a3fe14ae00fed429adbaca",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/torsion_independent_raw_druglike-recovery.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/torsion_independent_raw_druglike-recovery.csv",
+      "sha256": "7334ca4983f5ed3eec2b0fbbd9eef95e1ea870d2877a0721ca1a36ccbbe8f7c2",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/torsion_independent_raw_druglike-summary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/torsion_independent_raw_druglike-summary.csv",
+      "sha256": "4d0382ec2b69a0f6973e7ccddbe0fac80327e95ec47c061c5e1660be35db3153",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/update.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/update.py",
+      "sha256": "59446c3a4377768dbde5439aef12c4807438ea8be054f2dd30e0fb820577e854",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/validation.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/validation.json",
+      "sha256": "1b9e934c8914154894679b6e6d2280cd6e932575652dfbcd3f4e0ab82ff79512",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/independent-torsion/evidence/verify.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/independent-torsion/verify.py",
+      "sha256": "8d0b9fbf2dc324b66a42d7d4f58102044fd239bdb4cbfcbc2878b85e12c3c52f",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_step41054/metadata.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/casf-saturation-policy/metadata.json",
+      "sha256": "1019fba810d9e69a006941757a7e1a950459126257f6eb9d0831f39550ec7fec",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_step41054/coverage-rules.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/casf-saturation-policy/coverage-rules.csv",
+      "sha256": "327b4ba394caab1c1b0814af8042c3b2cb001c97775049bb4346a82cc9a1d6fb",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_step41054/state-yield-at-900.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/casf-saturation-policy/state-yield-at-900.csv",
+      "sha256": "ab362a2fe9f58401c668bae19cd4ffe0f96999c8062901bc58bcd0ba8a2a1315",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_step41054/policy-summary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/casf-saturation-policy/policy-summary.csv",
+      "sha256": "d00b94e8f683214fcdf927673cad465e291209e195b9af73080446704b437300",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_step41054/README.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/casf-saturation-policy/README.md",
+      "sha256": "6f4659cea9b2809e413d5bd42ee9a7b9c9ee921a687713bfbe96b95dd236a46c",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_step41054/source-files.sha256",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/casf-saturation-policy/source-files.sha256",
+      "sha256": "b66e6c2590935c0e7372a64051a5f03bb7923c26a11d2315f67e31ccc0f74517",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_step41054/workload.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/casf-saturation-policy/workload.csv",
+      "sha256": "5ac8c97a45315cb8454dc998f69a4bb383809fdb90d4520ebf95b4e1f9eb5991",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_step41054/retention-at-900.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/casf-saturation-policy/retention-at-900.csv",
+      "sha256": "50a4b2644ccfbdc2b79a3ca2f23e0d58a4d1ccff6a26d65ed68bbd3cd0dc8a10",
+      "previous_sha256": null
+    },
+    {
+      "path": "data/results/casf_geometric_saturation_step41054/per-ligand.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/casf-saturation-policy/per-ligand.csv",
+      "sha256": "d1e1b1bcf0147ac3dd6c6dd98fa9df5fff4493fec8a151636ca1afa392076b54",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/cdpkit-presentation-snapshot/paired-ligand-only.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/paired-ligand-only.csv",
+      "sha256": "8385eec4fc55466e842ad99f4662493c07aa866ceec1f4bf5af31b05f3fa6522",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/cdpkit-presentation-snapshot/verify.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/verify.py",
+      "sha256": "8d0f43c897606f930011f347408b33eda0362841dda1bc89bc32ab5c029222d4",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/cdpkit-presentation-snapshot/paired-k20.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/paired-k20.csv",
+      "sha256": "043098a54f50d340d324176104e1e69166d6104ca803ea0fe196ba501df0fcca",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/cdpkit-presentation-snapshot/query-scope.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/query-scope.csv",
+      "sha256": "43e93227eb0a998a5c773b51d244a85476d7e3fcc2dd24a46655a1536620546f",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/cdpkit-presentation-snapshot/render.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/render.py",
+      "sha256": "4a51c88434804f3c648f82332ff19acede3aa70a1cbe5f242007ef46583d0180",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/cdpkit-presentation-snapshot/generator-separation-grid.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/generator-separation-grid.pdf",
+      "sha256": "45a107a758be5cdfabebee47b58d365d31c5faf5d21b47eb669715dfe05d2946",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/cdpkit-presentation-snapshot/protocol.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/protocol.json",
+      "sha256": "706d99f4a597c57c53299c601eaf24c84987fcc0852738308d26454d8d891c00",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/cdpkit-presentation-snapshot/archive.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/archive.py",
+      "sha256": "639989c7ed607f437941c02e207d954c0ee8e819c644494df12c7296c26333ea",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/cdpkit-presentation-snapshot/validity-method-counts.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/validity-method-counts.csv",
+      "sha256": "b6e2bdef08936f975748a19dbfc8c550b7e1ebdfe126c3302d082ff1b2b37123",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/cdpkit-presentation-snapshot/query-family-examples.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/query-family-examples.pdf",
+      "sha256": "dfb61f99520d0c5aaa95130c7eb2bb7fa58507c1d62e856a6a63f4aaf7189439",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/cdpkit-presentation-snapshot/README.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/README.md",
+      "sha256": "e14ca6722327468ed801d73d3b64a62a4c34ed3635fd1b8045d3e82c02f8380a",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/cdpkit-presentation-snapshot/rendered-files.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/rendered-files.json",
+      "sha256": "2488998c141a7d8883059e8e647a94ef645cdfea7147d70a017450cc066d7419",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/cdpkit-presentation-snapshot/provenance.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/provenance.json",
+      "sha256": "fa4dd18cf42f2e154d634865ad2988b6c8be4f137bd91f633deb27105cd1fbd9",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/cdpkit-presentation-snapshot/diversity-summary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/diversity-summary.csv",
+      "sha256": "416e2a161bb436b7f9f508f62bcb22f5c29d2e1ea615ec3fde638cc2a61a2817",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/cdpkit-presentation-snapshot/coverage-primary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/coverage-primary.csv",
+      "sha256": "4da527b7d50926b7ab42e1897b4c760a78c724cda69115b992c2864f2df3d2b8",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/experiments/cdpkit-presentation-snapshot/run-status.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/run-status.json",
+      "sha256": "52a9ceeb1ea22b00164f2bd896a73c822bbdbefcec1b53e4b49a9d61c824b53c",
+      "previous_sha256": null
+    }
+  ]
+}

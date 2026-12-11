@@ -1,0 +1,13 @@
+family,method,best_rdkit_control,coverage_difference_pp,ci_low_pp,ci_high_pp,molecules
+individual_ligand,qwen,rdkit_raw,23.650794,13.333333,34.920635,21
+individual_ligand,loqi,rdkit_raw,18.095238,8.571429,28.888889,21
+individual_ligand,qwen50_loqi50,rdkit_raw,25.036084,14.689076,36.017195,21
+individual_interaction,qwen,rdkit_minimized,24.851852,10.165741,41.148148,18
+individual_interaction,loqi,rdkit_minimized,18.814815,7.500000,32.723611,18
+individual_interaction,qwen50_loqi50,rdkit_minimized,26.334048,13.065826,41.733016,18
+shared_ligand,qwen,rdkit_minimized,23.863826,11.403509,37.782581,19
+shared_ligand,loqi,rdkit_minimized,21.015038,8.148601,35.512218,19
+shared_ligand,qwen50_loqi50,rdkit_minimized,24.867240,12.510437,38.717086,19
+shared_protein,qwen,rdkit_minimized,32.666667,11.030303,55.696970,11
+shared_protein,loqi,rdkit_minimized,20.454545,2.272727,42.121212,11
+shared_protein,qwen50_loqi50,rdkit_minimized,31.717729,13.395899,52.121287,11

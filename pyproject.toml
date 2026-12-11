@@ -25,13 +25,21 @@ analysis = [
     "matplotlib>=3.8.0",
     "scipy>=1.13.0",
 ]
-dev = [
+experiments = [
     "casf-benchmark[analysis,production]",
+    "cdpkit==1.3.0",
+    "gemmi>=0.7.0",
+]
+dev = [
+    "casf-benchmark[experiments]",
     "pytest>=8.0.0",
 ]
 
 [project.scripts]
 casf-analyze-conformer-sets = "casf_benchmark.cli.analyze_conformer_sets:main"
+casf-analyze-conformer-budget-policy = "casf_benchmark.cli.analyze_conformer_budget_policy:main"
+casf-analyze-conformer-budget-retention = "casf_benchmark.cli.analyze_conformer_budget_retention:main"
+casf-analyze-pharmacophores = "casf_benchmark.cli.analyze_pharmacophores:main"
 casf-analyze-plinder = "casf_benchmark.cli.analyze_plinder:main"
 casf-analyze-casf16-ligands = "casf_benchmark.cli.analyze_casf16_ligands:main"
 casf-build-dashboard-db = "casf_benchmark.cli.build_dashboard_db:main"

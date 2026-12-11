@@ -1,0 +1,24 @@
+{
+  "files": {
+    "common_cohort_coverage_summary.csv": "b5ec5b8582d8973d203a66f2424ab5b2da0da8cf12d2ead5ab402c4c67c53728",
+    "coverage_summary.csv": "119939f8e8dca2048c7a6c6c28b89a68778a1f85cb607ec88fb80bb1265966ce",
+    "diversity_summary.csv": "74d3f7aa82e66c14178627bc1cdb6bdb6064042741a64b8d4dd4d75d18433801",
+    "hard_6of6_coverage.csv": "d9d422639cbe08e2b6e518ec1128b28421ee16a286ec588b7c950322625fca1c",
+    "hard_6of6_rdkit_gaps.csv": "b6fc53dd126d4edab7b8e17aaa1a990a3c6d397ba4a6e3b0b5f5c16f803a016e",
+    "native_compatible_coverage_summary.csv": "6902ee718eeffade39ab16395e46f6e96aea63d94db3704b39b6cc4ef091a497",
+    "native_compatible_per_molecule_coverage.csv": "2d1db720a8e94b05095fea0130a244e9da9d12a7bb9ce6580d4befc30addf0c1",
+    "native_compatible_per_parent_coverage.csv": "e87ac9a4e5b7ebc4441429c62227cb8eff867f121c60fcdf6a6fee20fdde9029",
+    "paired_recipe_differences.csv": "7a115e3cb0fea9d6a00f8ede9788d746ff12b7e031b4dae62cf0c635e41dae38",
+    "per_molecule_coverage.csv": "fc0e1add1cdc5f521b73b3adb3f77f938e23de8506c3348656b6f577ece4a864",
+    "per_molecule_diversity.csv": "a5e751fe32bb6316e7c52a9e296c3e4843fb229103a5f7371a4404b78cfadf70",
+    "per_parent_coverage.csv": "2b07b0fe85260696373e7487d1a348e6b10a2b5c9440d9bfc290739ebf5388ea",
+    "per_query_recipe_coverage.csv": "13335bba9312715ffab8cc0ad1c2f1246105c070347d6117c282dbf93b862d7b",
+    "query_diagnostics.csv": "9ea401cbff07120c3ff9b30a2ada881fe87294e2619f55e4f8a499b1e871feb8",
+    "validity_decomposition.csv": "d5e04c4aa122d3694af8c5812d93993e8644254d70827adefdb169d99f746265"
+  },
+  "per_query_recipe_rows": 1838688,
+  "queries": 57459,
+  "query_diagnostic_rows": 57459,
+  "status": "complete_pre_render_tables",
+  "summary_schema_version": 2
+}
