@@ -1,0 +1,14 @@
+# Node-local paths and SSH site details are read from environment variables.
+local_spool_env: CASF_LOCAL_SPOOL
+ssh_destination_env: CASF_OFFLOAD_SSH_DESTINATION
+remote_run_root_env: CASF_OFFLOAD_REMOTE_RUN_ROOT
+
+# Decimal bytes. Generation pauses at 80 GB, leaving 20 GB for active partial
+# shards under a nominal 100 GB allocation, and resumes below 60 GB.
+spool_capacity_bytes: 100000000000
+transfer_start_watermark_bytes: 70000000000
+generation_pause_watermark_bytes: 80000000000
+generation_resume_watermark_bytes: 60000000000
+minimum_free_bytes: 20000000000
+target_batch_min_bytes: 1000000000
+target_batch_max_bytes: 5000000000

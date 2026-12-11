@@ -1,0 +1,36 @@
+schema_version: 1
+policy_version: chembl34-provisional-tiered-v1
+method_ratio:
+  qwen: 3
+  loqi: 1
+tiers:
+  - name: small_simple
+    match:
+      all:
+        - {field: heavy_atom_count, operator: le, value: 20}
+        - {field: rotatable_bond_count, operator: le, value: 3}
+        - {field: macrocycle, operator: eq, value: 0}
+    total_attempts: 256
+    qwen_attempts: 192
+    loqi_attempts: 64
+  - name: medium
+    match:
+      all:
+        - {field: heavy_atom_count, operator: le, value: 35}
+        - {field: rotatable_bond_count, operator: le, value: 8}
+        - {field: macrocycle, operator: eq, value: 0}
+      any:
+        - {field: heavy_atom_count, operator: gt, value: 20}
+        - {field: rotatable_bond_count, operator: gt, value: 3}
+    total_attempts: 500
+    qwen_attempts: 375
+    loqi_attempts: 125
+  - name: large_flexible
+    match:
+      any:
+        - {field: heavy_atom_count, operator: gt, value: 35}
+        - {field: rotatable_bond_count, operator: gt, value: 8}
+        - {field: macrocycle, operator: eq, value: 1}
+    total_attempts: 1000
+    qwen_attempts: 750
+    loqi_attempts: 250

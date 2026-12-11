@@ -1,0 +1,143 @@
+{
+  "compacted_batch_replay": {
+    "bitwise_equal_accepted_arrays": 789,
+    "different_accepted_arrays": 92,
+    "maximum_coordinate_component_difference_A": 0.0007905960083007812,
+    "raw_report_state": "failed",
+    "resolution": "All 23 affected ligands were replayed with their complete original 1000-attempt batch layout, alongside three long-ligand controls. The follow-up reproduced all outputs exactly. No thresholds were changed.",
+    "strict_coordinate_bound_A": 0.0001
+  },
+  "correct_decoder": {
+    "code_layout": "one molecular-code prefix, followed by one code per atom",
+    "codebook_size": 4096,
+    "fsq_levels": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "loaded_architecture": {
+      "bits": 12,
+      "dropout": 0.05,
+      "layers": 8,
+      "mode": "atom_only",
+      "parameters": 202013583,
+      "registers": 1,
+      "vocab_size": 192,
+      "width": 1024,
+      "workspace": 0
+    },
+    "molecular_registers": 1,
+    "name": "coordtoken-atom12-reg1-casf-epoch2-20261020",
+    "original_release_path": "/mnt/weka/fgeikyan/CoordToken/artifacts/releases/coordtoken-atom12-reg1-casf-epoch2-20261020/model.pt",
+    "preserve_symmetry": true,
+    "sha256": "37e5aa88c6e3de1dc04e87797b24ee1289eabc05b629719e3963301711390b32"
+  },
+  "date": "2026-11-30",
+  "evidence": {
+    "independent_training_link": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/decoder-recheck-v22-20261130/training-link-evidence.json",
+      "sha256": "aa2631391e473846059fe79aa677fe795c2bebb5dda03162405c56b82790d2bb"
+    },
+    "local_array_verification": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/decoder-recheck-layout-v22-20261130/LOCAL_VERIFICATION.json",
+      "sha256": "4d9f5b12de99e316da73b0e626e9b0d1cb8873f307f24c9569ec8edec7911030"
+    },
+    "native_decoded_examples_sdf": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/decoder-recheck-v22-20261130/decoded_examples.sdf",
+      "sha256": "45c5006f2e352efd19ae2dc4c3d9a945b827647661c84f040630bda3a5527a2c"
+    },
+    "native_input_manifest": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/decoder-recheck-v22-20261130/input_manifest.json",
+      "sha256": "9752ce50fb3b9eccbdf595ea22b89d03291277de03162b551411498e3617aca4"
+    },
+    "native_replay": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/decoder-recheck-v22-20261130/REPORT.json",
+      "sha256": "6e914e00058f1ff2468c33879d63e0822d775588e785e5156a1ecd43951a804a"
+    },
+    "native_replay_config": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/decoder-recheck-v22-20261130/verification-config.json",
+      "sha256": "a2d8d415715bffbfaaf3d063a362ff8259952079a46353c7257a04ddfb475b75"
+    },
+    "native_replay_source": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/decoder-recheck-v22-20261130/replay.py",
+      "sha256": "90fa7e94a61ef3ea1126d94f5f5a463f8bbac2585d31fe7144b33c74b0edcaf9"
+    },
+    "native_sdf_self_check": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/decoder-recheck-v22-20261130/SDF_SELF_CHECK.json",
+      "sha256": "6f100d233b2fe833dcbc43a99a12793d766b5fc68e3a97af6295a672edb75d80"
+    },
+    "original_layout_input_manifest": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/decoder-recheck-layout-v22-20261130/input_manifest.json",
+      "sha256": "7a6c27f95acdc6ada98ed0fee2fb03d572eeca5f8cbe36b3cbd675787991bb03"
+    },
+    "original_layout_replay": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/decoder-recheck-layout-v22-20261130/REPORT.json",
+      "sha256": "9ec0c998351727f0cd04f7f0853f07e9977ababfed699fae54132808ae4f6929"
+    },
+    "original_layout_replay_config": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/decoder-recheck-layout-v22-20261130/verification-config.json",
+      "sha256": "1b744d8e74aa45e63eba539b452e33a6a88c44780c359bdafae552e81b93d2ef"
+    },
+    "original_layout_replay_source": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/decoder-recheck-layout-v22-20261130/replay.py",
+      "sha256": "aca7a12240c82687a8746b61dbbd11e7b2f0c3415dc30d655f7b95c3dc9d4560"
+    },
+    "original_release_identity": {
+      "path": "/mnt/weka/mbedrosian/outputs/b200-throughput-pilot-20261127/decoder-recheck-v22-20261130/identity.json",
+      "sha256": "2101ee8d1aa0e88bb87f3b9f11e81b31f691ff78b3d91b6b4565afcb01d2e122"
+    }
+  },
+  "limits": "This confirms the decoder binding and coordinate replay, not physical validity for every output. Refer to the complete HF/V22 quality review for geometry and coordinate stereochemistry.",
+  "native_scalar_replay": {
+    "accepted_finite_decodes": 881,
+    "attempts": 896,
+    "authorized_bound_A": 0.05,
+    "charged_ligands": 11,
+    "job_id": 10536,
+    "ligands": 112,
+    "maximum_coordinate_component_difference_A": 0.006755053997039795,
+    "parser_reference_mismatches": 0,
+    "preferred_bound_A": 0.01,
+    "raw_slurm_result": "FAILED because compacted graph256 replay exceeded separate 0.0001 A criterion; native scalar and identity checks passed",
+    "replay_seconds": 6.624475865974091,
+    "status_mismatches": 0,
+    "unchanged_rejected_attempts": 15,
+    "within_both_bounds": true,
+    "worker_seconds": 84.04963960300665
+  },
+  "new_qwen_attempts": 0,
+  "old_mixed_default": {
+    "mismatched_hash_rejected": true,
+    "sha256": "29d487cf3783978c801c5a237e3c3c86cc23ab058aa7edea7eff0aa707c4bc4f",
+    "warning": "V22 explicitly supplies the CASF-filtered checkpoint path and expected hash; retain both arguments."
+  },
+  "original_batch_layout_replay": {
+    "accepted_finite_decodes": 25867,
+    "attempts": 26000,
+    "bitwise_equal_coordinate_arrays": 25867,
+    "job_id": 10537,
+    "ligands": 26,
+    "maximum_coordinate_component_difference_A": 0.0,
+    "replay_seconds": 2.159781660011504,
+    "slurm_result": "COMPLETED",
+    "status_mismatches": 0,
+    "unchanged_rejected_attempts": 133,
+    "worker_seconds": 63.601977702986915
+  },
+  "scope": "V22 decoder identity and saved-token coordinate reproduction",
+  "state": "passed",
+  "training_identity": {
+    "dataset_release_decoder_sha256": "37e5aa88c6e3de1dc04e87797b24ee1289eabc05b629719e3963301711390b32",
+    "note": "The original training dataset and tokenizer, not just the modified inference config, identify this decoder.",
+    "tokenizer_decoder_sha256": "37e5aa88c6e3de1dc04e87797b24ee1289eabc05b629719e3963301711390b32"
+  }
+}

@@ -1,0 +1,11 @@
+schema_version: 1
+policy_version: firebird-b200-1000-qwen-1000-loqi-v1
+method_ratio:
+  qwen: 1
+  loqi: 1
+tiers:
+  - name: fixed_1000_each
+    match: {}
+    total_attempts: 2000
+    qwen_attempts: 1000
+    loqi_attempts: 1000

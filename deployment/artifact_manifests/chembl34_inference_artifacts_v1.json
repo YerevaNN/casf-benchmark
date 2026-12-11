@@ -1,0 +1,183 @@
+{
+  "artifacts": [
+    {
+      "files": [
+        {
+          "path": "config.json",
+          "sha256": "c57de82bbfcadc615734142d48bac12b15efa2806a755a2df02d9b9a487e4b8f",
+          "size_bytes": 1359
+        },
+        {
+          "path": "generation_config.json",
+          "sha256": "367108df536dfd7402a6dc22f859a1cdda9f2fbab66b61d03648cf19c3116a87",
+          "size_bytes": 121
+        },
+        {
+          "path": "model.safetensors",
+          "sha256": "594caffb955112b39bf6cc580c2ae795db3e831fbc963206a90a3574040dec51",
+          "size_bytes": 3441185608
+        }
+      ],
+      "kind": "tree",
+      "logical_name": "qwen_model",
+      "relative_path": "qwen/model",
+      "sha256": "03c2471ef69c6c45f37a4f1e46151cffcf4ee9ed4d9a03acb5b5c6fd0d5715f1",
+      "size_bytes": 3441187088,
+      "source": {
+        "environment_variable": "CASF_SOURCE_QWEN_MODEL",
+        "immutable_revision": "qwen3-1.7b-fsq-bigdata-sft-6e-step-28320-hf",
+        "type": "local_checkpoint"
+      }
+    },
+    {
+      "files": [
+        {
+          "path": "added_tokens.json",
+          "sha256": "804a63d5bf75e11425a1b85957a4998d52ce92a377b48e8f4fabfd4cc8499e72",
+          "size_bytes": 803
+        },
+        {
+          "path": "chat_template.jinja",
+          "sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+          "size_bytes": 4116
+        },
+        {
+          "path": "merges.txt",
+          "sha256": "fb738472f7be920a55d5f93d3fd23788d1510d5df737a139fa0b0abb4c0a3a7e",
+          "size_bytes": 1638319
+        },
+        {
+          "path": "special_tokens_map.json",
+          "sha256": "6676f091c8bc4d1b50146427cfde92073402866b87b6e39223227931b70083e9",
+          "size_bytes": 616
+        },
+        {
+          "path": "tokenizer.json",
+          "sha256": "a4e26f78fd0fbee854bebedccdda6a2d1223e7e64ecafaeca5c7447e09c82e86",
+          "size_bytes": 11980802
+        },
+        {
+          "path": "tokenizer_config.json",
+          "sha256": "c1ae367d7c7ab5f1efca25f6e6ffac5a6df4a7bb0580fa58ef1dff6e49841dc5",
+          "size_bytes": 713613
+        },
+        {
+          "path": "vocab.json",
+          "sha256": "069c4a8fdac954d9ba51331dcb89077fb22ab563164ee362313144b8498d00f7",
+          "size_bytes": 2774957
+        }
+      ],
+      "kind": "tree",
+      "logical_name": "qwen_custom_fsq_tokenizer",
+      "relative_path": "qwen/tokenizer",
+      "sha256": "5818824a0e8f82a0b3753ffea5e965fd557906493fce924f3e5dccbbed0408be",
+      "size_bytes": 17113226,
+      "source": {
+        "environment_variable": "CASF_SOURCE_QWEN_TOKENIZER",
+        "immutable_revision": "3DMolGen@8c5bb57063c607354648ecc3b2565bab1b7fcbbe",
+        "type": "git_tree"
+      }
+    },
+    {
+      "files": [
+        {
+          "path": "",
+          "sha256": "270d4cab25f723662005163357f413338e2836c5ef08ae0a9aa3cca1d0c538ff",
+          "size_bytes": 2424309337
+        }
+      ],
+      "kind": "file",
+      "logical_name": "fsq_neural_decoder",
+      "relative_path": "qwen/fsq_decoder.ckpt",
+      "sha256": "c8e14bb3fdd82a66f0f457d778702978213278ea51957cf1293c94c3a8a27cef",
+      "size_bytes": 2424309337,
+      "source": {
+        "environment_variable": "CASF_SOURCE_FSQ_DECODER",
+        "immutable_revision": "full-d1024-v4096-b128-last-v2",
+        "type": "local_checkpoint"
+      }
+    },
+    {
+      "files": [
+        {
+          "path": "",
+          "sha256": "5ebf59836216a4249f5d856c6f3c750d86f9651acfb8745640f13ffaaeb0c007",
+          "size_bytes": 363786822
+        }
+      ],
+      "kind": "file",
+      "logical_name": "loqi_checkpoint",
+      "relative_path": "loqi/loqi.ckpt",
+      "sha256": "da8c3abe51db6d2a9093b1bd072bd4195d4fed14a37efbe73cbc9225045de926",
+      "size_bytes": 363786822,
+      "source": {
+        "environment_variable": "CASF_SOURCE_LOQI_CHECKPOINT",
+        "immutable_revision": "content-addressed-loqi-ckpt",
+        "type": "local_checkpoint"
+      }
+    },
+    {
+      "files": [
+        {
+          "path": "",
+          "sha256": "f0520209997ddbe94ad9d839d1c77ce15b07f5aea6c66722eef8d9bd1f49db16",
+          "size_bytes": 1365
+        }
+      ],
+      "kind": "file",
+      "logical_name": "loqi_resolved_inference_config",
+      "relative_path": "loqi/config.yaml",
+      "sha256": "d60afc4fb5e99731b66d35f2f33dee9d96d21a1b8e45b6c05a20b2263267183e",
+      "size_bytes": 1365,
+      "source": {
+        "environment_variable": "CASF_SOURCE_LOQI_CONFIG",
+        "immutable_revision": "LoQI@3f1c3fe015ca07b0d7f907d8f6ebc4b5dea7ba83",
+        "type": "derived_git_config"
+      }
+    },
+    {
+      "files": [
+        {
+          "path": "",
+          "sha256": "3ad948408cfedf293f0001caef3b8c3b2391e3ec44313a9c60a6d59d3e91c04e",
+          "size_bytes": 680
+        }
+      ],
+      "kind": "file",
+      "logical_name": "loqi_node_distribution",
+      "relative_path": "loqi/node_distribution.pickle",
+      "sha256": "52147451b0a96fe361fccfa4f2877f2cdc7b2a7084c6a7e3071b3843f50d9611",
+      "size_bytes": 680,
+      "source": {
+        "environment_variable": "CASF_SOURCE_LOQI_NODE_DISTRIBUTION",
+        "immutable_revision": "content-addressed-chembl3d-stereo-train-n-h",
+        "type": "local_dataset_statistic"
+      }
+    },
+    {
+      "files": [
+        {
+          "path": "",
+          "sha256": "1aa6b117072f349be096f447ce0a806ac7d5291227d5e466a0417b41693f0cab",
+          "size_bytes": 18259
+        }
+      ],
+      "kind": "file",
+      "logical_name": "molgen3d_inference_wheel",
+      "relative_path": "sources/casf_molgen3d_inference-0.1.0+8c5bb570-py3-none-any.whl",
+      "sha256": "538117a078cd93db439df78a0276ef306d774ba1eee4ec4d060f01f8fd8166af",
+      "size_bytes": 18259,
+      "source": {
+        "environment_variable": "CASF_SOURCE_MOLGEN3D_WHEEL",
+        "immutable_revision": "3DMolGen@8c5bb57063c607354648ecc3b2565bab1b7fcbbe",
+        "type": "derived_source_wheel"
+      }
+    }
+  ],
+  "bundle_name": "chembl34-mixed-conformer-inference",
+  "bundle_version": "v1",
+  "created_at": "2026-11-24T15:44:01.353945+00:00",
+  "format_version": 1,
+  "manifest_sha256": "db56e885b8367a1cfb4e6d2000292171e23756eedfd81212bb6c341d1cb2a72e",
+  "total_size_bytes": 6246416777
+}

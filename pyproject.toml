@@ -15,13 +15,18 @@ dependencies = [
 dashboard = [
     "streamlit>=1.42.0",
 ]
+production = [
+    "pyarrow>=26.0.1",
+    "zarr>=3.1.5",
+]
 analysis = [
     "casf-benchmark[dashboard]",
     "posebusters>=0.4.0",
     "matplotlib>=3.8.0",
+    "scipy>=1.13.0",
 ]
 dev = [
-    "casf-benchmark[analysis]",
+    "casf-benchmark[analysis,production]",
     "pytest>=8.0.0",
 ]
 
@@ -37,6 +42,10 @@ casf-launch-parallel = "casf_benchmark.cli.launch_parallel:main"
 casf-match-casf16-chembl3d = "casf_benchmark.cli.match_casf16_chembl3d:main"
 casf-materialize-generation-sets = "casf_benchmark.cli.materialize_generation_sets:main"
 casf-plot-conformer-report = "casf_benchmark.cli.plot_conformer_report:main"
+casf-inference = "casf_benchmark.inference.cli:main"
+casf-final-plan = "casf_benchmark.final_generation.campaign:main"
+casf-final-transfer = "casf_benchmark.final_generation.transfer:main"
+casf-final-audit = "casf_benchmark.final_generation.audit:main"
 
 [build-system]
 requires = ["setuptools>=61", "wheel"]

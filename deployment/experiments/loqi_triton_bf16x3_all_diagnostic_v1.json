@@ -1,0 +1,63 @@
+{
+  "format_version": 1,
+  "experiment_id": "loqi-triton-bf16x3-all-diagnostic-v1",
+  "purpose": "Test the numerically qualified fused BF16x3 kernel in compiled LoQI while retaining small conditioning matrices, activation state, geometry and diffusion updates in FP32",
+  "workload_sha256": "bae1fece90d607ca2ac0654e9d55ff65665c9e0b1623c06cf222892f43487f58",
+  "attempts_per_ligand": 200,
+  "repetitions": 2,
+  "warmup_target_index": 0,
+  "maximum_failures": 0,
+  "allow_candidate_failures": true,
+  "baseline_candidate": "precision-fp32-control",
+  "panel": {
+    "algorithm": "sort(total_atom_count,selection_rank,target_index); nearest 3 inclusive quantiles v1",
+    "size": 3,
+    "target_indexes": [
+      53,
+      75,
+      14
+    ]
+  },
+  "required_config": {
+    "n_steps": 25,
+    "execution": "compile_dynamics",
+    "compile_dynamic": false,
+    "compile_recompile_limit": 64,
+    "coordinate_head_implementation": "upstream_separate",
+    "reference_batch_size": 1024,
+    "max_batch_size": 1024,
+    "sampler_implementation": "coordinate_only_cached",
+    "dynamics_dispatch": "direct_ema",
+    "dynamics_wrapper": "coordinate_only",
+    "self_conditioning_dispatch": "upstream",
+    "attention_implementation": "homogeneous_batched",
+    "postprocess": "none",
+    "post_generation_minimization": false
+  },
+  "candidates": [
+    {
+      "slot": 0,
+      "candidate_id": "precision-fp32-control",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_precision_all_fp32_compile_v1.yaml",
+      "generator_config_sha256": "0c94376147e60e99795d688d16003654fb68ce6c400c6d214576480b936a6070",
+      "required_config": {
+        "precision": "float32"
+      }
+    },
+    {
+      "slot": 1,
+      "candidate_id": "precision-triton-bf16x3-all",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_triton_bf16x3_all_compile_v1.yaml",
+      "generator_config_sha256": "bc461d0053599d820af15957a9927cf1421e3aa06bfe520b44041367c78d72aa",
+      "required_config": {
+        "precision": "bfloat16",
+        "precision_scope": "all_dynamics_linears",
+        "precision_linear_implementation": "triton_bf16x3_fp32_output",
+        "precision_linear_minimum_rows": 1024,
+        "bf16_reduced_precision_reduction": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "format_version": 1,
+  "experiment_id": "loqi-million-benchmark-v2",
+  "purpose": "Validate the selected strict-FP32 compiled LoQI path on exactly 1,000,000 attempts using production-shaped 200-conformer requests and atom-count-grouped GPU shards",
+  "workload_sha256": "9ef7033c8d2b4363fc35d9bc1a891841ffe587a4e218861f966f02fd5e4ecb4b",
+  "attempts_per_ligand": 1000,
+  "warmup_target_index": 532,
+  "maximum_failures": 0,
+  "allow_candidate_failures": false,
+  "panel": {
+    "algorithm": "all_workload_target_indexes_v1",
+    "size": 1000,
+    "target_indexes_sha256": "a1002f575c7074b1212021044bde2d1b870f8120e8b4e8d95052ab7e37c4cf79"
+  },
+  "required_config": {
+    "precision": "float32",
+    "n_steps": 25,
+    "execution": "compile_dynamics",
+    "compile_dynamic": false,
+    "compile_recompile_limit": 64,
+    "compile_fullgraph": false,
+    "graph_preparation": "invariant_reuse",
+    "reference_batch_size": 1024,
+    "reference_size": 50,
+    "max_batch_size": 1024,
+    "benchmark_request_chunk_size": 200,
+    "sampler_implementation": "coordinate_only_cached",
+    "dynamics_dispatch": "direct_ema",
+    "dynamics_wrapper": "coordinate_only",
+    "dynamics_layout": "flattened_edges",
+    "self_conditioning_dispatch": "upstream",
+    "attention_implementation": "homogeneous_batched",
+    "dit_message_aggregation": "source_sorted_reshape",
+    "egnn_coordinate_aggregation": "target_major_reshape",
+    "coordinate_normalization_implementation": "homogeneous_reshape",
+    "coordinate_head_implementation": "fused_first_projection",
+    "static_embedding_cache": "upstream",
+    "time_embedding_cache": "batch_size",
+    "time_embedding_cache_entries": 4,
+    "egnn_graph_reduction": "upstream_flat_nodes",
+    "normalization_implementation": "homogeneous_reshape",
+    "postprocess": "none",
+    "post_generation_minimization": false,
+    "topology_batching": "isolated"
+  },
+  "candidates": [
+    {
+      "slot": 0,
+      "candidate_id": "loqi-million-v2-slot0",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_opt_compile_recompile64_prod200_v1.yaml",
+      "generator_config_sha256": "ab012f773534f17304cd477f26a87531e17efcff6c7649e1a216ea9957741fd0",
+      "panel_shard": {"index": 0, "count": 4, "strategy": "group_total_atom_count_v1"}
+    },
+    {
+      "slot": 1,
+      "candidate_id": "loqi-million-v2-slot1",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_opt_compile_recompile64_prod200_v1.yaml",
+      "generator_config_sha256": "ab012f773534f17304cd477f26a87531e17efcff6c7649e1a216ea9957741fd0",
+      "panel_shard": {"index": 1, "count": 4, "strategy": "group_total_atom_count_v1"}
+    },
+    {
+      "slot": 2,
+      "candidate_id": "loqi-million-v2-slot2",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_opt_compile_recompile64_prod200_v1.yaml",
+      "generator_config_sha256": "ab012f773534f17304cd477f26a87531e17efcff6c7649e1a216ea9957741fd0",
+      "panel_shard": {"index": 2, "count": 4, "strategy": "group_total_atom_count_v1"}
+    },
+    {
+      "slot": 3,
+      "candidate_id": "loqi-million-v2-slot3",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_opt_compile_recompile64_prod200_v1.yaml",
+      "generator_config_sha256": "ab012f773534f17304cd477f26a87531e17efcff6c7649e1a216ea9957741fd0",
+      "panel_shard": {"index": 3, "count": 4, "strategy": "group_total_atom_count_v1"}
+    }
+  ]
+}

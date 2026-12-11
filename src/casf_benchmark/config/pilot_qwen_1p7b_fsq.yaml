@@ -1,0 +1,37 @@
+# Frozen Qwen 1.7B FSQ pilot configuration.
+# Coordinates are raw generator output without post-generation
+# physical-energy minimization. max_new_tokens matches the historical
+# CASF inference call. Batch size may be replaced only by writing a new
+# run_id after the tuning grid.
+method: qwen_1p7b_fsq
+run_id: pilot-v1
+selection_version: chembl34-pilot-v1
+workload: data/pilot/chembl34_v1/workload_primary_ceiling_v1.csv
+molecules_per_shard: 50
+batch_size: 512
+# These paths are resolved below CASF_ARTIFACT_ROOT. The staging manifest owns
+# the mapping from the historical sources to this portable layout.
+model_path: qwen/model
+tokenizer_path: qwen/tokenizer
+fsq_ckpt_path: qwen/fsq_decoder.ckpt
+engine: hf_eager
+request_shape: repeated_prompts
+device: cuda
+fsq_device: cuda
+torch_dtype: bfloat16
+attention_implementation: sdpa
+temperature: 1.0
+top_p: 1.0
+do_sample: true
+max_new_tokens: 1000
+active_sequences: 512
+fsq_batch_size: 256
+fsq_decode_mode: batch
+# Optional checksummed JSONL capture for identical-stream FSQ replay benchmarks.
+token_capture_path: null
+compile_failure_policy: fail
+serialization_tag: fsq
+post_generation_minimization: false
+historical_comparison_conformers_per_gpu_second: 64.5
+historical_comparison_note: >
+  Comparison baseline only. The projector uses measured shard rates.

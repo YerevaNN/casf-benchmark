@@ -1,0 +1,53 @@
+# Resolved inference-only subset of LoQI scripts/conf/loqi/loqi.yaml.
+# Upstream: https://github.com/isayevlab/LoQI.git
+# Commit: 3f1c3fe015ca07b0d7f907d8f6ebc4b5dea7ba83
+# The node distribution is injected from CASF_ARTIFACT_ROOT at runtime.
+data:
+  aug_rotations: false
+  scale_coords: 1.0
+loss:
+  variables:
+    - variable_name: x
+      loss_scale: 3.0
+      aggregate: mean
+      continuous: true
+      use_distance: null
+      distance_scale: null
+interpolant:
+  timesteps: 25
+  time_type: discrete
+  scheduler_type: cosine_adaptive
+  sample_time_method: uniform
+  sample_time_mean: 0
+  sample_time_scale: 0.81
+  global_variable_name: x
+  min_t: 0
+  variables:
+    - variable_name: x
+      interpolant_type: continuous_diffusion
+      diffusion_type: vdm
+      prior_type: gaussian
+      timesteps: 25
+      num_classes: 3
+      scheduler_type: cosine_adaptive
+      scheduler_cut: false
+      time_type: discrete
+      nu: 2.5
+      com_free: true
+      min_t: 0
+    - variable_name: h
+      interpolant_type: discrete_null
+      num_classes: 17
+      prior_type: null
+    - variable_name: edge_attr
+      interpolant_type: discrete_null
+      num_classes: 9
+      prior_type: null
+    - variable_name: charges
+      interpolant_type: discrete_null
+      concat: h
+      num_classes: 6
+      offset: 2
+      prior_type: null
+sample:
+  node_distribution: null

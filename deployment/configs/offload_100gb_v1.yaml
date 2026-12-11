@@ -1,0 +1,11 @@
+schema_version: 1
+local_spool_env: CASF_LOCAL_SPOOL
+ssh_destination_env: CASF_OFFLOAD_SSH_DESTINATION
+remote_run_root_env: CASF_OFFLOAD_REMOTE_RUN_ROOT
+spool_capacity_bytes: 100000000000
+transfer_start_watermark_bytes: 40000000000
+generation_pause_watermark_bytes: 80000000000
+generation_resume_watermark_bytes: 30000000000
+minimum_free_bytes: 20000000000
+target_batch_min_bytes: 1000000000
+target_batch_max_bytes: 5000000000

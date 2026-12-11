@@ -1,0 +1,58 @@
+{
+  "format_version": 1,
+  "status": "complete",
+  "measurement_repetitions": 3,
+  "selected_format": "binary_v1",
+  "selection_reason": "The canonical zlib level-1 writer is incremental and bounded. Columnar NPZ was only 1.3-1.9% smaller, decompressed more slowly, and bulk-materializes all shard arrays.",
+  "raw_evidence_root": "/mnt/weka/mbedrosian/data/chembl34_conformer_pilot/benchmarks/storage_v1",
+  "measurements": {
+    "qwen_target_0011": {
+      "raw_report_sha256": "2b409e87ccc850391d5fd2975f19815b34f9a1b3e54b63fe45d69f5e5eeb534e",
+      "source_shard_metadata_sha256": "3d10c391440f4f1167789cda1f1c11fa0ee225e2025f455b4cbe7b2303cabb6d",
+      "attempts": 750,
+      "successes": 597,
+      "binary_v1": {
+        "bytes_total": 209073,
+        "bytes_per_attempt": 278.764,
+        "original_write_seconds": 0.006799235998187214,
+        "original_compression_seconds": 0.01710623317922,
+        "original_checksum_seconds": 0.0005564849852817133,
+        "decompression_bytes_per_second": 114524520.03318998
+      },
+      "columnar_npz_v1": {
+        "sha256": "37ffe27ff8c8bc5aec5a786b4a9439b80916c05d85a9bfc59ba5779664e4c9b3",
+        "bytes_total": 206428,
+        "bytes_per_attempt": 275.2373333333333,
+        "median_compression_and_write_seconds": 0.017228063195943832,
+        "median_checksum_seconds": 0.0007524453103542328,
+        "decompression_and_read_bytes_per_second": 79480817.10744171,
+        "bitwise_compatible": true,
+        "bounded_incremental_writer": false
+      }
+    },
+    "loqi_target_0031": {
+      "raw_report_sha256": "1b4a436640c286a906a21284019c45aa5f06b3c27cab637d45f2a25783d415e6",
+      "source_shard_metadata_sha256": "90aaaf6d9e6dd4b22ea1b819f2040a2e7b24e7d21a404f278b4663bca232cc94",
+      "attempts": 250,
+      "successes": 250,
+      "binary_v1": {
+        "bytes_total": 401981,
+        "bytes_per_attempt": 1607.924,
+        "original_write_seconds": 0.012899105015094392,
+        "original_compression_seconds": 0.020068411031388678,
+        "original_checksum_seconds": 0.00047430013364646584,
+        "decompression_bytes_per_second": 140671712.68470955
+      },
+      "columnar_npz_v1": {
+        "sha256": "cfba77ce00e50aeb5e23a9e76e664dee7c15577a505acead5cdb77b81bbf93d8",
+        "bytes_total": 394342,
+        "bytes_per_attempt": 1577.368,
+        "median_compression_and_write_seconds": 0.02684798091650009,
+        "median_checksum_seconds": 0.0011900439858436584,
+        "decompression_and_read_bytes_per_second": 101404904.66056176,
+        "bitwise_compatible": true,
+        "bounded_incremental_writer": false
+      }
+    }
+  }
+}

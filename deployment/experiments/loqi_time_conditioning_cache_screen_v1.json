@@ -1,0 +1,86 @@
+{
+  "format_version": 1,
+  "experiment_id": "loqi-time-conditioning-cache-screen-v1",
+  "purpose": "Measure exact timestep and DiT adaptive-normalization reuse on paired eager and accepted compiled LoQI paths while separating first-pass cache and compilation cost from steady state",
+  "workload_sha256": "bae1fece90d607ca2ac0654e9d55ff65665c9e0b1623c06cf222892f43487f58",
+  "attempts_per_ligand": 200,
+  "repetitions": 2,
+  "warmup_target_index": 0,
+  "maximum_failures": 0,
+  "allow_candidate_failures": true,
+  "panel": {
+    "algorithm": "all_workload_target_indexes_v1",
+    "size": 100,
+    "target_indexes_sha256": "3aab9a67460ed56a43667fd52a997d2b01e90e52589c44b1f138c7b6fb4a1c4d"
+  },
+  "required_config": {
+    "precision": "float32",
+    "n_steps": 25,
+    "graph_preparation": "invariant_reuse",
+    "reference_batch_size": 1024,
+    "reference_size": 50,
+    "max_batch_size": 1024,
+    "sampler_implementation": "coordinate_only_cached",
+    "dynamics_dispatch": "direct_ema",
+    "dynamics_wrapper": "coordinate_only",
+    "dynamics_layout": "flattened_edges",
+    "self_conditioning_dispatch": "upstream",
+    "attention_implementation": "homogeneous_batched",
+    "dit_message_aggregation": "source_sorted_reshape",
+    "egnn_coordinate_aggregation": "target_major_reshape",
+    "coordinate_normalization_implementation": "homogeneous_reshape",
+    "coordinate_head_implementation": "fused_first_projection",
+    "static_embedding_cache": "upstream",
+    "time_embedding_cache_entries": 4,
+    "egnn_graph_reduction": "upstream_flat_nodes",
+    "normalization_implementation": "homogeneous_reshape",
+    "postprocess": "none",
+    "post_generation_minimization": false
+  },
+  "candidates": [
+    {
+      "slot": 0,
+      "candidate_id": "loqi-fused-eager-time-control",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_opt_coordinate_fused_eager_time_upstream_v1.yaml",
+      "generator_config_sha256": "a59311bf57a09bfd60e4f2478403c8f79f4e34b9febae86014b29d8f728ded5b",
+      "required_config": {
+        "execution": "eager",
+        "time_embedding_cache": "upstream"
+      }
+    },
+    {
+      "slot": 1,
+      "candidate_id": "loqi-fused-eager-time-cache",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_opt_coordinate_fused_eager_time_cache_v1.yaml",
+      "generator_config_sha256": "b216efd4782896d6dae6c2dbffeff58fc3886af960456147682b5cac4e6c9770",
+      "required_config": {
+        "execution": "eager",
+        "time_embedding_cache": "batch_size"
+      }
+    },
+    {
+      "slot": 2,
+      "candidate_id": "loqi-fused-compile-time-control",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_opt_coordinate_fused_compile_time_upstream_v1.yaml",
+      "generator_config_sha256": "df4660bd805d566ef05140b199ba2fb2dd2d9d691f6c80a038beba658c60b24e",
+      "required_config": {
+        "execution": "compile_dynamics",
+        "time_embedding_cache": "upstream"
+      }
+    },
+    {
+      "slot": 3,
+      "candidate_id": "loqi-fused-compile-time-cache",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_opt_coordinate_fused_compile_time_cache_v1.yaml",
+      "generator_config_sha256": "f5c8edf4016e5af6d760377d2ce3ac22e82eac95056d601f5f7de4a20fc38904",
+      "required_config": {
+        "execution": "compile_dynamics",
+        "time_embedding_cache": "batch_size"
+      }
+    }
+  ]
+}

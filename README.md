@@ -4,6 +4,9 @@ CASF–ChEMBL3D exact-intersection conformer benchmark: data prep → generation
 
 Bundled results under `data/results/` let you run the dashboard without regenerating anything.
 
+For B200 optimization and the final Qwen/LoQI dataset runs, start with the
+[four-part generation guide](docs/B200_GENERATION.md).
+
 ## Quick start (dashboard)
 
 ```bash

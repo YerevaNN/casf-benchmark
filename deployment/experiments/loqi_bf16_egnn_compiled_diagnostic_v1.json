@@ -1,0 +1,87 @@
+{
+  "format_version": 1,
+  "experiment_id": "loqi-bf16-egnn-compiled-diagnostic-v1",
+  "purpose": "Measure compiled one/three/six-product BF16 invariant feature inference against compiled FP32, distinguishing compilation-charged and warm passes",
+  "workload_sha256": "bae1fece90d607ca2ac0654e9d55ff65665c9e0b1623c06cf222892f43487f58",
+  "attempts_per_ligand": 200,
+  "repetitions": 2,
+  "warmup_target_index": 0,
+  "maximum_failures": 0,
+  "allow_candidate_failures": true,
+  "baseline_candidate": "precision-fp32-control",
+  "panel": {
+    "algorithm": "sort(total_atom_count,selection_rank,target_index); nearest 3 inclusive quantiles v1",
+    "size": 3,
+    "target_indexes": [
+      53,
+      75,
+      14
+    ]
+  },
+  "required_config": {
+    "n_steps": 25,
+    "execution": "compile_dynamics",
+    "compile_dynamic": false,
+    "compile_recompile_limit": 64,
+    "reference_batch_size": 1024,
+    "max_batch_size": 1024,
+    "sampler_implementation": "coordinate_only_cached",
+    "dynamics_dispatch": "direct_ema",
+    "dynamics_wrapper": "coordinate_only",
+    "self_conditioning_dispatch": "upstream",
+    "attention_implementation": "homogeneous_batched",
+    "postprocess": "none",
+    "post_generation_minimization": false
+  },
+  "candidates": [
+    {
+      "slot": 0,
+      "candidate_id": "precision-fp32-control",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_opt_compile_recompile64_v1.yaml",
+      "generator_config_sha256": "d8b17bda58d27ec07ed1ff57fbd8d2314f3639165096aa7c2e86ef43af7c4c43",
+      "required_config": {
+        "precision": "float32"
+      }
+    },
+    {
+      "slot": 1,
+      "candidate_id": "precision-bf16-egnn-single-compiled",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_bf16_egnn_single_compile_v1.yaml",
+      "generator_config_sha256": "68d6f142f39981a9d338ede1acb5d574ed3e350404930a2c61d964c81fd451ad",
+      "required_config": {
+        "precision": "bfloat16",
+        "precision_scope": "dit_egnn_features",
+        "precision_linear_implementation": "bf16_fp32_output",
+        "bf16_reduced_precision_reduction": false
+      }
+    },
+    {
+      "slot": 2,
+      "candidate_id": "precision-bf16-egnn-three-compiled",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_bf16_egnn_three_compile_v1.yaml",
+      "generator_config_sha256": "94a5b3124c2962f8e28d0acf3a238069acea461e99a35377d1eae8993ee9d276",
+      "required_config": {
+        "precision": "bfloat16",
+        "precision_scope": "dit_egnn_features",
+        "precision_linear_implementation": "bf16x3_fp32_output",
+        "bf16_reduced_precision_reduction": false
+      }
+    },
+    {
+      "slot": 3,
+      "candidate_id": "precision-bf16-egnn-six-compiled",
+      "process_count": 1,
+      "generator_config": "configs/firebird_loqi_bf16_egnn_six_compile_v1.yaml",
+      "generator_config_sha256": "922793640af085ce09171d208a0c3427aaaf2d5caf85d29adf342450d6d7d5a2",
+      "required_config": {
+        "precision": "bfloat16",
+        "precision_scope": "dit_egnn_features",
+        "precision_linear_implementation": "bf16x6_fp32_output",
+        "bf16_reduced_precision_reduction": false
+      }
+    }
+  ]
+}

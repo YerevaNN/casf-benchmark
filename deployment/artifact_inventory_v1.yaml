@@ -1,0 +1,46 @@
+format_version: 1
+bundle_name: chembl34-mixed-conformer-inference
+bundle_version: v1
+artifacts:
+  - logical_name: qwen_model
+    relative_path: qwen/model
+    kind: tree
+    source_type: local_checkpoint
+    source_env: CASF_SOURCE_QWEN_MODEL
+    immutable_revision: qwen3-1.7b-fsq-bigdata-sft-6e-step-28320-hf
+  - logical_name: qwen_custom_fsq_tokenizer
+    relative_path: qwen/tokenizer
+    kind: tree
+    source_type: git_tree
+    source_env: CASF_SOURCE_QWEN_TOKENIZER
+    immutable_revision: 3DMolGen@8c5bb57063c607354648ecc3b2565bab1b7fcbbe
+  - logical_name: fsq_neural_decoder
+    relative_path: qwen/fsq_decoder.ckpt
+    kind: file
+    source_type: local_checkpoint
+    source_env: CASF_SOURCE_FSQ_DECODER
+    immutable_revision: full-d1024-v4096-b128-last-v2
+  - logical_name: loqi_checkpoint
+    relative_path: loqi/loqi.ckpt
+    kind: file
+    source_type: local_checkpoint
+    source_env: CASF_SOURCE_LOQI_CHECKPOINT
+    immutable_revision: content-addressed-loqi-ckpt
+  - logical_name: loqi_resolved_inference_config
+    relative_path: loqi/config.yaml
+    kind: file
+    source_type: derived_git_config
+    source_env: CASF_SOURCE_LOQI_CONFIG
+    immutable_revision: LoQI@3f1c3fe015ca07b0d7f907d8f6ebc4b5dea7ba83
+  - logical_name: loqi_node_distribution
+    relative_path: loqi/node_distribution.pickle
+    kind: file
+    source_type: local_dataset_statistic
+    source_env: CASF_SOURCE_LOQI_NODE_DISTRIBUTION
+    immutable_revision: content-addressed-chembl3d-stereo-train-n-h
+  - logical_name: molgen3d_inference_wheel
+    relative_path: sources/casf_molgen3d_inference-0.1.0+8c5bb570-py3-none-any.whl
+    kind: file
+    source_type: derived_source_wheel
+    source_env: CASF_SOURCE_MOLGEN3D_WHEEL
+    immutable_revision: 3DMolGen@8c5bb57063c607354648ecc3b2565bab1b7fcbbe

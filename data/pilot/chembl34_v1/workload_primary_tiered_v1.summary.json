@@ -1,0 +1,36 @@
+{
+  "budget_policy_path": "src/casf_benchmark/config/budget_policy_tiered_v1.yaml",
+  "budget_policy_sha256": "251ef63ea47342149e8337fa966dc85fb4b23d5bcc4bf7848446712b4e683902",
+  "budget_policy_version": "chembl34-provisional-tiered-v1",
+  "by_tier": {
+    "large_flexible": {
+      "loqi_attempts": 76250,
+      "qwen_attempts": 228750,
+      "targets": 305,
+      "total_attempts": 305000
+    },
+    "medium": {
+      "loqi_attempts": 75750,
+      "qwen_attempts": 227250,
+      "targets": 606,
+      "total_attempts": 303000
+    },
+    "small_simple": {
+      "loqi_attempts": 5696,
+      "qwen_attempts": 17088,
+      "targets": 89,
+      "total_attempts": 22784
+    }
+  },
+  "source_manifest_path": "data/pilot/chembl34_v1/manifest_primary.csv",
+  "source_manifest_sha256": "beb14a4b1905a1c6642b38fab2afb7be1dba2304d74834371ec19d34d10bad6e",
+  "totals": {
+    "loqi_attempts": 157696,
+    "qwen_attempts": 473088,
+    "targets": 1000,
+    "total_attempts": 630784
+  },
+  "workload_path": "data/pilot/chembl34_v1/workload_primary_tiered_v1.csv",
+  "workload_schema_version": 1,
+  "workload_sha256": "e20e869d58d9c9752ff99ee86e1dc909943a7155b43882e8b07ff08ed181670e"
+}

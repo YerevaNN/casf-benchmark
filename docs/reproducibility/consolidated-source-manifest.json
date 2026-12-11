@@ -1,0 +1,2115 @@
+{
+  "scope": "Committed B200 optimization and production files imported without scientific code changes. Existing uncommitted working-copy edits are not promoted.",
+  "files": [
+    {
+      "path": "data/pilot/chembl34_parent_random_1k_v1/manifest_parent_random_1k.csv",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "43cc028f624c05369c03a726c402324dda853d41beb4bc5c61a61e3affaf7b03"
+    },
+    {
+      "path": "data/pilot/chembl34_parent_random_1k_v1/parent_random_1k_summary.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "33ecdd5e1486dce71127b6b07a40fa676fe29e904fec04d1416c53710d39c872"
+    },
+    {
+      "path": "data/pilot/chembl34_parent_random_1k_v1/workload_parent_random_1k_ceiling_v1.csv",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "9e2b99cb7bae6c05623be68ee964281266249a0732f643ac93af956fe0719db2"
+    },
+    {
+      "path": "data/pilot/chembl34_parent_random_1k_v1/workload_parent_random_1k_ceiling_v1.summary.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "a0399b13cd90141fcf60ffc4a1347e97f42a081ac64a6722914947db3e8cf31d"
+    },
+    {
+      "path": "data/pilot/chembl34_v1/manifest_primary.csv",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "beb14a4b1905a1c6642b38fab2afb7be1dba2304d74834371ec19d34d10bad6e"
+    },
+    {
+      "path": "data/pilot/chembl34_v1/manifest_smoke.csv",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "8d1f3778770a88dc8e023544703db8ce7a0bb08627b55e717f42d295da00b346"
+    },
+    {
+      "path": "data/pilot/chembl34_v1/manifest_stress.csv",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "15e15a26a29b827c932b9e02fd27b13f2314738a6613163a95c67d1c91e147e4"
+    },
+    {
+      "path": "data/pilot/chembl34_v1/population_summary.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "d46152f29276e7360efa0ebc30b10d9e579c25e597898c912fc65a2ceefd2b71"
+    },
+    {
+      "path": "data/pilot/chembl34_v1/workload_primary_ceiling_v1.csv",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "91154c9195a3472ebcfacaba6cbdabe06e0a005469b0578fac419ba6fccff0f2"
+    },
+    {
+      "path": "data/pilot/chembl34_v1/workload_primary_ceiling_v1.summary.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "8877254b216e1624fea7d0e2a77348fbecd726d62d1ec2845ca4358ca0dc49f4"
+    },
+    {
+      "path": "data/pilot/chembl34_v1/workload_primary_tiered_v1.csv",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "e20e869d58d9c9752ff99ee86e1dc909943a7155b43882e8b07ff08ed181670e"
+    },
+    {
+      "path": "data/pilot/chembl34_v1/workload_primary_tiered_v1.summary.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "88874a84148c700af4fdeaca09f4f9d582fb0449d565215132d1e1878f3ff6f1"
+    },
+    {
+      "path": "data/pilot/chembl34_v1/workload_smoke_tiered_v1.csv",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "ad2fb08a954af37592719ce2c66483156084a7ad76f384290eb47d2652d39cd9"
+    },
+    {
+      "path": "data/pilot/chembl34_v1/workload_smoke_tiered_v1.summary.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "213c464ed8c3cc3325a95fdf4c099bec32785ac7f8d354e5147ebb79173dadd3"
+    },
+    {
+      "path": "data/pilot/chembl34_v1/workload_stress_tiered_v1.csv",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "abc8c51739c15c664725a198bbcd8cb78ed111d63dbe9e4a2895e6d854218b62"
+    },
+    {
+      "path": "data/pilot/chembl34_v1/workload_stress_tiered_v1.summary.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "b6ef5744f4af1b2d9b49c2f4364cc532cc361111d14464b5f272ca17fb6ce9ea"
+    },
+    {
+      "path": "deployment/artifact_inventory_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "2e30fb0e310fd1777f647a982d022bf32b865e34d4a43502caa1d176ed598ea1"
+    },
+    {
+      "path": "deployment/artifact_manifests/chembl34_inference_artifacts_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "63942d3168769b7a1e4778053362aab53e099b59a7e6e9911faf975d3c4e6608"
+    },
+    {
+      "path": "deployment/benchmarks/storage_format_v1.summary.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "c5b594677123f44470d0ec53246cb674d17aaab64a3ff3313918bfb09c005ec9"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_200_isolated_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "76dcf7b01e5c408b79334da5b7d41446d7a2ffe9b8d56c9e34977dfee7063817"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_200_mixed1024_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "90f9f053df72ee28f1411d0cf397ec2f09cffc92665cb8aaaf7a53128c11ac4b"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_200_mixed512_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "3d43e31e07cff573c75fb303787cddc5201296bbe26fe37f0cfd9f18373d0b27"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_200_mixed768_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "5dd502120f63b8bcb553d0670eac7e434f408433f0311ce181191608e678f1d6"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_bf16_egnn_single_compile_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "68d6f142f39981a9d338ede1acb5d574ed3e350404930a2c61d964c81fd451ad"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_bf16_egnn_single_fp32_output_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "e9dc2a2e1669dfacb7bcdbc5f2819a4ccc0694792b0213722b547f680bef6339"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_bf16_egnn_six_compile_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "922793640af085ce09171d208a0c3427aaaf2d5caf85d29adf342450d6d7d5a2"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_bf16_egnn_six_fp32_output_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "942e3eac2278d8ec89411e1620abe139298115850823c6f90c75c8dbdfd219fb"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_bf16_egnn_three_compile_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "94a5b3124c2962f8e28d0acf3a238069acea461e99a35377d1eae8993ee9d276"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_bf16_egnn_three_fp32_output_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "f192b4d28055c55269fd82676f172bfd9fbdc2e75e8262bca3ab6926ef5a6abe"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_bf16_features_eager_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "c386bc8451c284693d5edbea21bd5ef46ae21f0b8e450d8467e6f3420efce134"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_bf16_ffn_eager_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "8904a63ccf242a4a47741ebd83dcd03c65cb1c0e23a362008d2c339146041a50"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_bf16_full_eager_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "724ca3c5db537db3ff909a0f74b3b6edf18a16f19cb93a5233b82932c863694a"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_bf16_single_fp32_output_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "cda677328acf3d8a22ed99c515be787c5b3d71a449dc05b441e298ad63e157cb"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_bf16_six_fp32_output_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "ad810eefd84d6571f87ebd9edab3dd2e1df6e7af92078998f95e693746cb30a7"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_bf16_three_fp32_output_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "aeddd71bc27e9f39be1f596da8ebd2268de558b14355662d7d12256a6666e584"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_all_structural_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "4d1973567d2926456702211afb85dc382f7f7797e5d471aa2c63b5c0e7db287e"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_batched_attention_direct_selfcond_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "430a70ea4c4d20e6a4214b4de44fd5cb6b20516ac077e6a8ab3e06c02d498e59"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_batched_attention_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "142a473c289d786c6cde44f40ed69630a0cee7bef0e59d93acc679e9201ca375"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_cached_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "803c9ec28a7ce8eaa0ca766bb8724f024e35fb5ffb656a8e773f434f6ecdda9a"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_compile_dynamic_default_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "aa4923c7e210601020fb41f6015dc54574d151ea5d10b462257cedf37c3832bd"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_compile_dynamic_max_autotune_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "153f7e03638440b2a7bd0981c0841c332d2d34925e6a7b488a547ce74c0a51c8"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_compile_dynamic_reduce_overhead_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "598a364d8bea9973889b9fecb0783d99f23df30927fc6e536ecb7b2bbfaf01a2"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_compile_recompile128_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "ece76e696060c0f8d2e4a541a739451ea46c0cfb0416855a267c196c75fdc8ba"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_compile_recompile16_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "842b551d2e75168ee6de3ab81c06367723d542c4e2af9f9069c2ee381782c071"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_compile_recompile32_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "8a44fa4846407e31f913895a0d9a95a1786276e2c264069af0df158662a305d8"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_compile_recompile64_max_autotune_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "e206d0605c7785acf9c1b632364fe225aed651e30ba85acc80b9d2ff3bd5a071"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_compile_recompile64_prod200_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "ab012f773534f17304cd477f26a87531e17efcff6c7649e1a216ea9957741fd0"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_compile_recompile64_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "d8b17bda58d27ec07ed1ff57fbd8d2314f3639165096aa7c2e86ef43af7c4c43"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_compile_recompile8_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "1b5bdc9194343e2a05ffccd9f1292bcb29ef79b2f871ecab3c18aca65a7ebdb2"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_compile_static_default_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "f73d3ca6cab73be57788ff5324fb48b800ddb918f160a062b3a7d246085db92d"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_complete_control_v2.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "4b8d4abe2d7f62760d5cfb6be3540e14eac304d42ad2fbc3aa7fddda8ef9ab6c"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_complete_coordinate_static_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "99a005c67ca4be51215f14ad8f6f095170d4bed56fd4eaa0a988cf6d618e9e1a"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_coordinate_fused_compile_time_cache_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "f5c8edf4016e5af6d760377d2ce3ac22e82eac95056d601f5f7de4a20fc38904"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_coordinate_fused_compile_time_upstream_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "df4660bd805d566ef05140b199ba2fb2dd2d9d691f6c80a038beba658c60b24e"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_coordinate_fused_eager_time_cache_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "b216efd4782896d6dae6c2dbffeff58fc3886af960456147682b5cac4e6c9770"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_coordinate_fused_eager_time_upstream_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "a59311bf57a09bfd60e4f2478403c8f79f4e34b9febae86014b29d8f728ded5b"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_coordinate_only_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "56c1282f6d5a5515a42bae77dd1137140fdac7840438cf970032a70cc10ea4be"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_direct_ema_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "b4142b915e6d33267ac997ba25c0e2bd7c58c1307d36fd3575e6e9eceb5beada"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_explicit_control_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "9744bf7e92cbf108aa3c8afb9274f18067e7e90dc609e2885ee8dc47df34e264"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_factored_both_compile_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "ce83df4c7def93cdc405f6c1cfa643fa27984fe45ce31518e20ac0e3293a2e22"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_factored_both_prod200_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "c32cbbfa8e098927ff29a27cea85a5cd34de355f6ad8104e2eef9a71e9c25a2b"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_factored_dit_compile_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "509d8cf9a5954fcbda919fe9de5f9aaa79765057ad3345d2055435a4645e5a3d"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_factored_dit_prod200_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "9b58f7af2f4872e619b3971fe44a34eb00c4d91cf18d72c4ca9af19ff5514ff9"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_factored_message_compile_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "70cd6a3a502f97ee7ca1cb54c244e4e268b8d62aa0d12963568435deb97b1a38"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_graph_reduction_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "0133f0f643b29dc69e20f781df5b0893ce4d80c002b03d9face9411bad6278d0"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_homogeneous_dense_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "baf9c763ae5f8e9004756eb8b3997748c02df62827efe97480adfafc66b4b65d"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_homogeneous_norm_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "c4ff96504738291ba1af6607e27b28e0780d64078f33bde716533cd45707934e"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_norm_complete_aggregation_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "ceefa2fd2490d41e08c5dbc6388e0a7e45d2bbc04c96d9f5e0e06661a46c623d"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_norm_complete_coordinate_fused_compile_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "48df71b169a18fe601ba15d09bcb8583f7194076ed4df312fcc978bf67c6bdb3"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_norm_complete_coordinate_fused_cudagraph_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "ebf4ae0b1fc7a0f7e2251c4499d4a108ea32e05cd473a3c43042b2c2c2d70871"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_norm_complete_coordinate_fused_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "9841692e7956ddb80381b093f37f48e4a869878c88f3c613b8950a5061f079b6"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_norm_complete_coordinate_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "45c51e2f987947aaf9074b2134321ee9c02fc80a1d6cd999c5101e5c4340524d"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_norm_control_v2.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "04b3bdd4dc196fcd6698f091e4c12fd08659921441a691995efbb4c23ad01066"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_norm_dit_source_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "198926997a3b0c1a9da09b1db48224f1f6b6dd3716d061d6a5db30f7191c293f"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_norm_egnn_target_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "2a91bf32fd4abc52ab3c682ecf67cf40ea184be2bc0efb961da13becf839f26f"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_static_embeddings_graph_reduction_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "6829a52f405502bcac47366233e03efc948c2e4b2b441a6487ae7c6b88521e55"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_static_embeddings_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "0742136b7451500252b2bb0458dba423fd9fa58685497e42ebc189edd7f43e87"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_opt_upstream_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "6680be8625611c2c904ea90d2009bff1410dc3289a943559edb20b78d1bc00b8"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_precision_all_fp32_compile_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "0c94376147e60e99795d688d16003654fb68ce6c400c6d214576480b936a6070"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_precision_all_single_compile_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "2fbbb8b713df65b9276750d4e242f7914886cbfe8ea3f4e63e637c5e72d7d01c"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_precision_all_six_compile_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "cbddc76dfcfc1fc2b896cfacc753a72ce48c7f30e18a40e8c619467d4ce5f98b"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_precision_all_three_compile_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "41bbe8750b2128a0188cadf8d870bf867d1b800d681bc490983c589331ed1e1a"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_ref1024_cap1024_compile_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "a29beb926caf12c349a26dd2e4297d9e6d4fb4d592c7b710a82d3949f2143075"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_ref1024_cap1024_cuda_graph_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "222d2e9d9ef3561dcbcda3b0a89372ce6042656c2c1d7a671199010a5dafc474"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_ref1024_cap1024_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "bb33ba650804c081a67eb830df8bc3c9f3ddf43b77c4835d6bfd231aaa359ece"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_ref1024_cap2048_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "5d081ab81d06ad03b310ac0f2b6e71ec6bbd5904bc24b9e2000f47662eea2bde"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_ref512_cap1024_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "1c836c711bb81263bd88ec7724f9d36fbde710708e14b2798ec6d0ff747dcb4c"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_ref512_cap2048_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "2f2840a68674f51f2af805c67e55f678e81cdc968cef7e18806f7a6374518b69"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_triton_bf16x3_all_compile_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "bc461d0053599d820af15957a9927cf1421e3aa06bfe520b44041367c78d72aa"
+    },
+    {
+      "path": "deployment/configs/firebird_loqi_triton_bf16x3_dit_compile_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "cfd9c19af8b7d8b2487a42b4af2de5607c32a8cf0133bf0d44d4cc0a9fc59a07"
+    },
+    {
+      "path": "deployment/configs/firebird_qwen_a_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "0197d16e03580a1417b5af917a8967a685edca7fa1cc1804d25ceefd8b670254"
+    },
+    {
+      "path": "deployment/configs/firebird_qwen_b_limited_mixed_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "85a9a8f5dd8df4f52402ff362d23ce84728ffef754fc6e50b1362f6cad4f0e5d"
+    },
+    {
+      "path": "deployment/configs/firebird_qwen_b_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "5e38840abe640a9724ff02ff7b6d98e54bbdcb8e469f7ac8b06ae53d98c5585d"
+    },
+    {
+      "path": "deployment/configs/firebird_qwen_c_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "3564c7e9fa7eddc3ab2e5057fbbbf02f3f497167f682a36afa81f9330510fa1f"
+    },
+    {
+      "path": "deployment/configs/firebird_qwen_reference_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "5cf05d0530c84c1aa27f27f18cdb97bf64dd97dc4c2e2ee96e341af113b1928b"
+    },
+    {
+      "path": "deployment/configs/loqi_candidate_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "adcce39d38d004218142f21e53efc3ce6a5567ffd4cf7254e9134dbeaf3f24fe"
+    },
+    {
+      "path": "deployment/configs/loqi_resolved_inference_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "f0520209997ddbe94ad9d839d1c77ce15b07f5aea6c66722eef8d9bd1f49db16"
+    },
+    {
+      "path": "deployment/configs/offload_100gb_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "242b8eb1955b6bc6080126be85338d4ab8960d157a86ad7b7ac9b57947536e84"
+    },
+    {
+      "path": "deployment/configs/qwen_vllm_candidate_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "6bbc4b9f52ea534a4ccca649ab353002c0814ae0b3a425a571c0857a2690ddcd"
+    },
+    {
+      "path": "deployment/configs/qwen_vllm_double_buffer_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "0a00ef04fc2f36f5850beb521d37615bfa9c1f78e4011359138672a8e6220833"
+    },
+    {
+      "path": "deployment/configs/qwen_vllm_split_peer_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "6e1a50e1792261150df8c32851432382dfaa41ecf2688f9e77a3aeba3ac94cf2"
+    },
+    {
+      "path": "deployment/configs/qwen_vllm_split_pinned_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "5ff492522b90fb54d78f3f36ee6446304090be72ca4f9d19575ca09d26c65a25"
+    },
+    {
+      "path": "deployment/configs/shard_sizing_1gb_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "14a7abc223767444c8f539f883a6578418af4b379cfda14a5e66ea97e71adf87"
+    },
+    {
+      "path": "deployment/configs/shard_sizing_firebird_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "ae73c22165b73fa11b5194fbf8ffa9bcd870379e303f8c38cc5def760bc640cb"
+    },
+    {
+      "path": "deployment/experiments/loqi_200_execution_screen_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "aaa1cda11d39e3e0d46fe068d5259c2b99266ce6812fed77c1c02f004d46a45e"
+    },
+    {
+      "path": "deployment/experiments/loqi_200_execution_screen_v1.sha256",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "ef1f5c6dd21772feeb1193a09182fad6127707e7e003603bd1bf37f976f509a5"
+    },
+    {
+      "path": "deployment/experiments/loqi_200_full1k_confirmation_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "8feded41dccefb4532ab099f4dd7a75ceb2fc519ede5db8dcb5df3f89b3fb038"
+    },
+    {
+      "path": "deployment/experiments/loqi_200_full1k_confirmation_v1.sha256",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "72c882cf29b30a5d405787fd23d2ac068d3c2f0125a45514ad965658756a721f"
+    },
+    {
+      "path": "deployment/experiments/loqi_200_mixed_batch_screen_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "378260d5c3d4a2933a683a09c124cebad884f61dbe9ff6b85314b591e2673cd5"
+    },
+    {
+      "path": "deployment/experiments/loqi_200_mixed_batch_screen_v1.sha256",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "b313d6c69cff0a252f3e0a2e464aa309db48bedd87c511ff0b50b6e690519f3b"
+    },
+    {
+      "path": "deployment/experiments/loqi_200_mixed_batch_screen_v2.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "8ec537f5c8372e3dd7edc725149b5291a413b7e13fa23e167cfdf093a7c756ab"
+    },
+    {
+      "path": "deployment/experiments/loqi_200_mixed_batch_screen_v2.sha256",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "e5f4cc0c8e47657ffc32fd144fa7f42fda83070f20ce9bfc75335fa8d3c0b70e"
+    },
+    {
+      "path": "deployment/experiments/loqi_200_process_screen_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "4d371f5f883f5adf1643aaa8d724e0cfa120bc56b92551e2efa408d333a6b1b8"
+    },
+    {
+      "path": "deployment/experiments/loqi_200_process_screen_v1.sha256",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "c1b88939fc21b8f8b73f94122e2535eeddc4fa1c957cc53736564b00bf93623b"
+    },
+    {
+      "path": "deployment/experiments/loqi_attention_screen_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "8afda7fe52c043635a191945c0bd222e2a040586fc58b3f2e3be62219c45e5cf"
+    },
+    {
+      "path": "deployment/experiments/loqi_bf16_all_linears_compiled_diagnostic_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "646a4a88fd83d689e2f8999d093c25acf222a2091ab1da90ae90f33242f2b5a2"
+    },
+    {
+      "path": "deployment/experiments/loqi_bf16_egnn_compiled_diagnostic_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "0f19594add1fcf41f491cc0a5a884cd10a7c7b710e43009ad5a6cd8c86045a12"
+    },
+    {
+      "path": "deployment/experiments/loqi_bf16_egnn_fp32_output_diagnostic_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "d5ba0901a4d507f8e513fe926b98987b11d0f35f37981ad72068bbb59bdf142c"
+    },
+    {
+      "path": "deployment/experiments/loqi_bf16_fp32_output_diagnostic_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "6a6539a231b2894272d5778592e516148056d73dad8f7acc27845dc7e7c50d9f"
+    },
+    {
+      "path": "deployment/experiments/loqi_bf16_scoped_diagnostic_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "098b8add72810ad18abd838987ece01863e57b6ee0e343b8ff7122b4d58f1c24"
+    },
+    {
+      "path": "deployment/experiments/loqi_complete_aggregation_screen_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "bbb59dd1439ffef9eaba75e69550e95d39b77d42f0119559b8d9509f5c91f287"
+    },
+    {
+      "path": "deployment/experiments/loqi_coordinate_fusion_compile_screen_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "9fbb2af0ce123d479ecce7fd75f990101130c6379f6192134de3e8de35e18e30"
+    },
+    {
+      "path": "deployment/experiments/loqi_dense_structure_screen_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "ec73f8021f7329a1edd6ad21a06ec151bfbdda17f6127a20555f61e357ed1950"
+    },
+    {
+      "path": "deployment/experiments/loqi_dynamic_compile_screen_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "8a060cfd336460836d25a02f54be28880be824807fac41dfedb54ff082c08508"
+    },
+    {
+      "path": "deployment/experiments/loqi_factored_both_full100_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "b9d7aad623472a64660534d29ff88771bb534ed6e90cb2e442986947df568776"
+    },
+    {
+      "path": "deployment/experiments/loqi_factored_dit_full100_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "ba84aa35faf37cd32f663657ab71b518dc5e517b78cd29e8c507fd8549863dc2"
+    },
+    {
+      "path": "deployment/experiments/loqi_factored_message_full100_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "536b1c60de72c1485410013cad49f68fda120f16746f33c6821b65fa9e402a73"
+    },
+    {
+      "path": "deployment/experiments/loqi_factored_message_full100_v2.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "6f43110ad99651da44429a0bfe6dfdf3212dfb95bba8420c122d3908418e39d7"
+    },
+    {
+      "path": "deployment/experiments/loqi_million_benchmark_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "35bb4c5511af3cdb2a13d1307650d32995b78991ccc64c2d4192d4a22189820c"
+    },
+    {
+      "path": "deployment/experiments/loqi_million_benchmark_v2.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "6fd90417cada6566f83f787993898456ce3ea2e38befe01e237a34cfa1e9fee0"
+    },
+    {
+      "path": "deployment/experiments/loqi_million_benchmark_v3.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "afb1c4f622947fd496b5307ada356654c00ad21eea03d00e4209095f26262cdb"
+    },
+    {
+      "path": "deployment/experiments/loqi_million_benchmark_v4.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "c2e2d7b372f09e0fb6f63a05fb8b9f6bf7fa5a4cd5978973b59dbb98394148a2"
+    },
+    {
+      "path": "deployment/experiments/loqi_recompile_limit128_screen_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "bd0f753fd353151c78e6fce9d56c2f6766b5b353867070fab9e108fb0af7ed22"
+    },
+    {
+      "path": "deployment/experiments/loqi_recompile_limit_screen_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "c2479af765782f83fbedb80a90644fbdf759dc09436bffb7755dc5bd62490206"
+    },
+    {
+      "path": "deployment/experiments/loqi_static_work_screen_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "afc24827036babf9553b5a652034e4a45edc22f954cd084398f62264bacdc54a"
+    },
+    {
+      "path": "deployment/experiments/loqi_throughput_screen_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "833466d2f200ce534b9fe474c4566d3873e2f1a0e2da63b4f786b573dc55bbf1"
+    },
+    {
+      "path": "deployment/experiments/loqi_time_conditioning_cache_screen_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "3eb3656041e362beb5a1b6f5f3900f461897df151faa8af75ee18853103deed4"
+    },
+    {
+      "path": "deployment/experiments/loqi_triton_bf16x3_all_diagnostic_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "d32f60f7bb3d574cdcb98f3bef5b21392e7a65aaa77de7121f37013b2ccd465b"
+    },
+    {
+      "path": "deployment/experiments/loqi_triton_bf16x3_dit_diagnostic_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "3b628b3d0b86a22bee33c7c288e746dec4e2f06df3933672b164450f7d7bc82c"
+    },
+    {
+      "path": "deployment/final_generation/qwen_v22_8xb200.yaml",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "b3fbc7c5ea08709aca90cb9975f85ed3c10c5e79e8e7e09ef86d9328292a9509"
+    },
+    {
+      "path": "deployment/final_generation/ysu_pull_loop.sh",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "73edc65ad7a7da1fc3eb67775ff708153d2cc25cb024edc9ba01685395889099"
+    },
+    {
+      "path": "deployment/operations/firebird_loqi_recovery_4gpu.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "bf9d61ab14682553f4c91299c5b57bb7e2684409517825d28da1a71751c37ef5"
+    },
+    {
+      "path": "deployment/operations/ysu_continuous_firebird_pull.sh",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "eabc38a596467ecde50c24114aebf25fb656137dfee67fe29cb0a4b50ec4f930"
+    },
+    {
+      "path": "deployment/projections/h100_provisional_v1.summary.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "981766f7e24bf15f935cdf2b0a40bddc978183560e797a117adc847f11ad0bbd"
+    },
+    {
+      "path": "deployment/rehearsals/clean_clone_install_dc15f6bfc.summary.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "f5ba1b6d7360fd0c1067efaad0064f8f6c2429b312064de00f87eed4fa41fabe"
+    },
+    {
+      "path": "deployment/release_inventory_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "05ffd1f15436b1923661cd1d9b2cf20bf632d8ec04cb98ae85d849df34542050"
+    },
+    {
+      "path": "deployment/source_manifests/molgen3d_inference_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "811de1c511430d080bb18a94beded043946db9aebea16fe565cb374bf317994f"
+    },
+    {
+      "path": "docs/b200_v22/README.txt",
+      "source_commit": "3ce731392acc1db6149741595b83d12afa6b2ec0",
+      "sha256": "b4c91be19753286f9cb7f987510fc08b8e28ef750f940dd3a1c70a739ab50869"
+    },
+    {
+      "path": "docs/b200_v22/decoder-verification.json",
+      "source_commit": "3ce731392acc1db6149741595b83d12afa6b2ec0",
+      "sha256": "8e8df331fa68045fd8f2ad6e1d4a6f257324b99009f903af7ad68d5bc2c63740"
+    },
+    {
+      "path": "docs/b200_v22/provenance.json",
+      "source_commit": "3ce731392acc1db6149741595b83d12afa6b2ec0",
+      "sha256": "e364cfcc1e4a5a28dcbc0e746265283395e27f7be5bfb86e1e31d8e7775d9921"
+    },
+    {
+      "path": "docs/b200_v22/resolved-config.json",
+      "source_commit": "3ce731392acc1db6149741595b83d12afa6b2ec0",
+      "sha256": "fce9cb60848622443c51e87bfe4c09434e777fec08b38cfb677a6f4e3348a493"
+    },
+    {
+      "path": "docs/b200_v22/tokenizer-verification.json",
+      "source_commit": "3ce731392acc1db6149741595b83d12afa6b2ec0",
+      "sha256": "ec27787d5263f61e23ec12f3a5ad93702d376f66f1da89f8b5aea67b55a8c6f9"
+    },
+    {
+      "path": "docs/chembl34_1k_conformer_pilot/COMMANDS.md",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "fdbf7d215858aba39df42d6ccdba6118c57c607839acfff39583a73ff816913c"
+    },
+    {
+      "path": "docs/chembl34_1k_conformer_pilot/GB200_BOOTSTRAP_RUNBOOK.md",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "38f84d78694962250d23c5bc1241de5d809fd74393c78fc392c2f3ea951e7d55"
+    },
+    {
+      "path": "docs/chembl34_1k_conformer_pilot/GENERATION_DEPLOYMENT_PLAN.md",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "84ed4d07fd9ce40d3a6931d9d53bfb6b082b6441d5cee6bd11c24e14514b85f1"
+    },
+    {
+      "path": "docs/chembl34_1k_conformer_pilot/H100_OPTIMIZATION_RESULTS.md",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "5f0c05491003b70b7d10f369eb9a0a0f8d38804e32cbdd6f9c109307c8c6d22c"
+    },
+    {
+      "path": "docs/chembl34_1k_conformer_pilot/H100_PILOT_RUNBOOK.md",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "edfb66a7dd0055c353fa2956e508b406f05cfde7d661d1e1458d12d5234eb4c4"
+    },
+    {
+      "path": "docs/chembl34_1k_conformer_pilot/IMPLEMENTATION_NOTES.md",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "526c0c81abedf30b8b56678e17ef5c7bf10b4b9f5684a113bc211cbafd7cb404"
+    },
+    {
+      "path": "docs/chembl34_1k_conformer_pilot/LOQI_BF16_REASSESSMENT.md",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "013bf8d383644073509e639d41c0f40360f1da2324899cadbb83adba7c095190"
+    },
+    {
+      "path": "docs/chembl34_1k_conformer_pilot/RELEASE_CHECKLIST.md",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "ad6cb3e4d61d4e54fc40b62506f6af95c92c7036be3c88ece525150c84f5c6dc"
+    },
+    {
+      "path": "docs/chembl34_1k_conformer_pilot/firebird_execution/EXECUTION_LEDGER.md",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "987a079d69f093863d797e73ccd770b853c757c88d5b016b01d5884778bb8933"
+    },
+    {
+      "path": "docs/final_qwen_generation_reproducibility_report.md",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "cb718ee413eeaeb7920571ef7a6334baa0a74d688b02c64cd2f5dd527fd52f49"
+    },
+    {
+      "path": "docs/loqi_generation_evidence/observed_statistics_20261203.json",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "e426af6564f86161e0a582ea95682d5b7cde3095cbd619e673c085092c416343"
+    },
+    {
+      "path": "docs/loqi_generation_reproducibility_report.md",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "97621cb8a728d9c106c28b668ec148c720b9ff4963dc749d7fba27e27db91f15"
+    },
+    {
+      "path": "docs/reproducibility/README.md",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "ab3802874eb480ed256fafcecff1c426c5a6adb6cadf1228d96a5bd285fd1e37"
+    },
+    {
+      "path": "docs/reproducibility/benchmark_data.json",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "1ad1655a24626f1da5e09640ea2191cb62d3ff1561bb4cccf915410ed94b5054"
+    },
+    {
+      "path": "docs/reproducibility/build_figures.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "f0d8c701f5b4558726a87f3c6860d863a95338d63d53b8d86670728c32983e59"
+    },
+    {
+      "path": "docs/reproducibility/build_runtime_bundle.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "6e3c14329b87ad825ddb298782be69ae5d89976b44d12fb51249bbe691e22ea9"
+    },
+    {
+      "path": "docs/reproducibility/figures/loqi_production.png",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "a9b3001c1b45045e549b451d2e5250598cf1d7cd5409de1dd858a99cf92d4d32"
+    },
+    {
+      "path": "docs/reproducibility/figures/loqi_production.svg",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "e8c4a0ce8733343a3246cf93e755699f0b9bd545723d3dc96c66154ae3f6533d"
+    },
+    {
+      "path": "docs/reproducibility/figures/loqi_runtime.png",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "c305af2ff2d5a8795afbc0c5d2f6e0f61ef2d145cc8b66f4a0862bf6dd594e16"
+    },
+    {
+      "path": "docs/reproducibility/figures/loqi_runtime.svg",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "02f2d89129fb13375bc8f3025ebd9daa6c44db342759ab90068f6aa2bcbf7800"
+    },
+    {
+      "path": "docs/reproducibility/figures/manifest.json",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "94c461dcfe1366e4681621d201b7f0475f7abc781524046a7b1b459a4bf6c62b"
+    },
+    {
+      "path": "docs/reproducibility/figures/qwen_production.png",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "a57b13eea5dd2ca6bfd46289a41c17ccabe6552a3f0d3de5339bedd27d7b981b"
+    },
+    {
+      "path": "docs/reproducibility/figures/qwen_production.svg",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "fb7496662e773a20fef43bb9779f9254843ea6e1fc97b0dd601bc8057095af85"
+    },
+    {
+      "path": "docs/reproducibility/figures/qwen_runtime.png",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "7c73c2c8924b5b17666a6dfe63571dd2c16d7ec7032ad3de58f939718885dba0"
+    },
+    {
+      "path": "docs/reproducibility/figures/qwen_runtime.svg",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "53a4b03b8ecb986419a2c7dd11690157c7e389f42ff79bb56ebb0b4e64bea5fd"
+    },
+    {
+      "path": "docs/reproducibility/generation_runtime_sources.tar.gz",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "540e0f98eaa0b9fb9da11b72458c2aef13d4b074f2e2c33ceb5248a61218cda2"
+    },
+    {
+      "path": "docs/reproducibility/loqi_technical_appendix.md",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "99a9135275b9e0e6024b45f757c65b29e9d7bc02f2c810b2327b904f4bba7fe8"
+    },
+    {
+      "path": "docs/reproducibility/qwen_campaign_complete.json",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "1c20af1de8c7b0fb7fe5be340437e4638ed38e8535e35106c0fa9c202d7ce209"
+    },
+    {
+      "path": "docs/reproducibility/qwen_technical_appendix.md",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "376583c11b53f52ab02523495c45672570d71d9bafb37eb7fa5bb3a7ad52f117"
+    },
+    {
+      "path": "docs/reproducibility/runtime_source_manifest.json",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "39ca770a7444f6a540f06815967b005cdb6aea9b47e0379d83094729fe71684e"
+    },
+    {
+      "path": "envs/README.md",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "6e24e2e8149c6baae854ff5657b7a1f54abb2c0e9d5253e78d1aeda16aaee1ac"
+    },
+    {
+      "path": "envs/loqi/.python-version",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "fa682ae9d943f5c8076e68335c9ba3ab4d063ad035c07ac6928653dd4ac50af7"
+    },
+    {
+      "path": "envs/loqi/pyproject.toml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "0dde760017c2da84bafa1291cbe5cecc533f659245aed9129eca77bdcba194d1"
+    },
+    {
+      "path": "envs/loqi/uv.lock",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "b031fdca1d3bb848dc01d98b58450468dae02717ec3d866746456726e064ff8e"
+    },
+    {
+      "path": "envs/qwen-hf/.python-version",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "cceb67c37b42f24a65f2ec9083a02062a80b581910b3542576e9a220d1f35dc8"
+    },
+    {
+      "path": "envs/qwen-hf/pyproject.toml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "345140661dbf36d79391904692aa8e721a4249d00c4b0e340852e63564315222"
+    },
+    {
+      "path": "envs/qwen-hf/uv.lock",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "5ed88204e3e3b7dd6ad227786368b8f7d3b13d2c91f78893975208c426d0e63a"
+    },
+    {
+      "path": "envs/qwen-vllm/.python-version",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "fa682ae9d943f5c8076e68335c9ba3ab4d063ad035c07ac6928653dd4ac50af7"
+    },
+    {
+      "path": "envs/qwen-vllm/pyproject.toml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "3987d17ee2433d9900713dd670b46580cd5e2811eb1dd8adc28f25792d93ec11"
+    },
+    {
+      "path": "envs/qwen-vllm/uv.lock",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "27d2cd6c2c15caba0c1a45e4c2f66cebe622be82dc7181501212eec261071a6f"
+    },
+    {
+      "path": "scripts/audit_loqi_cache_reuse.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "f334c49d0ad82474b248909ef41617181152809fdd5b62fe14a2a47abcaae451"
+    },
+    {
+      "path": "scripts/audit_loqi_full1k_confirmation.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "0204ee722f384be11b67f1c3dff8d1cee2db13e43b827a727f83c94baedbf62e"
+    },
+    {
+      "path": "scripts/audit_loqi_million_benchmark.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "f66172daa13891fc92e9c41dcfe287b867ade91646341caa76a3307ca1c04bef"
+    },
+    {
+      "path": "scripts/audit_loqi_optimization_quality.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "3fe4c1f638bafe1047131f683c810e0cefaf0dca831bcd3c6c1edd4c0de6db9c"
+    },
+    {
+      "path": "scripts/audit_loqi_precision_full100.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "4c26365b26cc941ca565387260fe315acfc90a1abc6cd6c19655fee4910baefd"
+    },
+    {
+      "path": "scripts/audit_loqi_production_screen.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "14389bedef6503bf43288ad78683aaa64ffaaf56a7371c672d4b849083f5c052"
+    },
+    {
+      "path": "scripts/b200_final_generation/audit_qualification.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "f0f919f6e27d8be8758191b057d3729cb2e385a598050a4b64aba8accf62e2e0"
+    },
+    {
+      "path": "scripts/b200_final_generation/benchmark_offload.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "1fc5a4a45d6d358cd9bfa0acb174316e79dc1263dbd3436107d0fa99ea7bdde4"
+    },
+    {
+      "path": "scripts/b200_final_generation/bootstrap_firebird.sh",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "b1e7e42a24381e7ec1e8bc0facfdf9241b035f5eba7f7635616ce5eb1d43d6c8"
+    },
+    {
+      "path": "scripts/b200_final_generation/final_generation_8xb200.sbatch",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "e869d0e4a927744259ee1195462529a339584c9293c7274f388aef433640950f"
+    },
+    {
+      "path": "scripts/b200_final_generation/firebird_env.sh",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "b3b1b3e0dd20ca00798b9444f378822bf77b505fdec9c790c9a8936b5c5b8cc9"
+    },
+    {
+      "path": "scripts/b200_final_generation/preemption_probe.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "4d8b17ac8125f0579a9876cbf6955812dd33e1c452e88c8a3ce900c48d36d835"
+    },
+    {
+      "path": "scripts/b200_final_generation/preemption_recovery.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "8e00c2bffbe43f121ae660d0bc9cbf606aa331b299e5dd0275bc12a36cf0dce3"
+    },
+    {
+      "path": "scripts/b200_final_generation/preemption_recovery_8xb200.sbatch",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "05fd44b66dc33fc726574aca09a54ba0398ac2000baf67801eb661a2330de6b0"
+    },
+    {
+      "path": "scripts/b200_final_generation/preemption_recovery_slot.sh",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "3f7441223a420089b9e4a71a100838e7353bb3df66c90f31a463bef611d1cc21"
+    },
+    {
+      "path": "scripts/b200_final_generation/preflight.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "67aab3d87696a801bb577d41ba05db20a636cae7d74dfefa0cf557d0919d2d1d"
+    },
+    {
+      "path": "scripts/b200_final_generation/preflight_topologies.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "6d74d02df8a735f63ad9c9bde35218462756244732131d24d552e61e9906aaf5"
+    },
+    {
+      "path": "scripts/b200_final_generation/prepare.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "37fa67a23535ffd351071825477b5c757f19d89a79ea1737ec5f0c4101408ac7"
+    },
+    {
+      "path": "scripts/b200_final_generation/qualification_4xb200.sbatch",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "e0328d6a393445a0478a2bb18a9aee3af45bbf7d336b6d6a9d101bdf37de8382"
+    },
+    {
+      "path": "scripts/b200_final_generation/submit.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "8357e54bf175726da0259adbf09b2b3aa527fa71ca4a5f83aa0bdd5b23995f60"
+    },
+    {
+      "path": "scripts/b200_final_generation/v22_replay.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "442abe4d1091254e95ca01455c9e098cc2b16cea13e170f043989ded4fcb800e"
+    },
+    {
+      "path": "scripts/b200_final_generation/v22_replay_4xb200.sbatch",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "ca9963de8bcc384cce4e7a117545b4f3663e7370b2007705a401ca1ee8634640"
+    },
+    {
+      "path": "scripts/b200_final_generation/v22_replay_slot.sh",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "f3d05a50413cf02cd7be0e1b6ace21384b088c2827c43cc2aba52548efe80c1e"
+    },
+    {
+      "path": "scripts/b200_final_generation/worker.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "48eb95d7dea8b7173feda2953df7432ac4d2a682f3cae73c8eed5d9aded9d7a5"
+    },
+    {
+      "path": "scripts/b200_final_generation/worker_slot.sh",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "d96a877e60e64e9441280305c6c84e83923a25c14782c0b653ec919597271f89"
+    },
+    {
+      "path": "scripts/b200_throughput/README.txt",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "304326840528fce00151bdb1f2d98ae05f26182e031cafdf6b767b2119e37e9e"
+    },
+    {
+      "path": "scripts/b200_throughput/azure_tables.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "83cfb5f56b6268a803ca9847d64431551ee785736e28e636de7c1863122861f8"
+    },
+    {
+      "path": "scripts/b200_throughput/batch_request_updates.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "96b7886dce65e96e9c1d3ededeb3b0405cd4c75e68da1a3206110bc5d6143963"
+    },
+    {
+      "path": "scripts/b200_throughput/batched_scheduler.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "c3359a98339d32c6666141594f971408b497d2100ff27dad787eff5177df0fb8"
+    },
+    {
+      "path": "scripts/b200_throughput/campaign.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "fdee25ccb1ac19bd0b797695664665bbacc4148c39e3744c41b4697b2171f33b"
+    },
+    {
+      "path": "scripts/b200_throughput/compare_generated_tokens.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "4b95569903ea9857b3f7cd17b10830bca9b4d482f3ed4447147bc778318722d4"
+    },
+    {
+      "path": "scripts/b200_throughput/core.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "f54b22b1cc8e6f67cc84d70a25169992f8fd77894533deb91140a3a92c17e45e"
+    },
+    {
+      "path": "scripts/b200_throughput/decode_allocation.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "cf2ecd5ef8896bd7af796a38b4a27c0c5deea2476a1104eb5f7309e24433e5ad"
+    },
+    {
+      "path": "scripts/b200_throughput/execution_overhead.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "214aea67926061f1a6ade22d25cc92ac327d0f7c52abb9732546528975de96bc"
+    },
+    {
+      "path": "scripts/b200_throughput/final_only_scheduler.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "30dc26bca3fe7472341cc5beb717dc04b49cf2b76ad17fe713b7e2009e5aaf1d"
+    },
+    {
+      "path": "scripts/b200_throughput/gpu_profile.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "031c0031bcad64cc2cdbacac21d08f2b7699db29ce32c0bf356f1ef2173cc1e6"
+    },
+    {
+      "path": "scripts/b200_throughput/immutable_import_cache.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "17aaa3c70e26a2587b16c2da6c6f549b38e2183f88e6f56e8085513411faf14e"
+    },
+    {
+      "path": "scripts/b200_throughput/launch.sbatch",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "023db8e395f645a955633d64a2b3a797694609156a47c753c34c29bd03676cc1"
+    },
+    {
+      "path": "scripts/b200_throughput/masked_gumbel.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "42e38d75c46c1ae1f153d8fc75aad77527637e4cd8502bf68d390630faaaccfb"
+    },
+    {
+      "path": "scripts/b200_throughput/models.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "7b5ba3a969c9e0a3464a7c7755c56f40953b2ee09c759c23e03c2467327a653f"
+    },
+    {
+      "path": "scripts/b200_throughput/numerics.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "e209e625880c499b2863d9799071655271018b335e0a03424461159bf7418099"
+    },
+    {
+      "path": "scripts/b200_throughput/optimization_campaign.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "48b59f31cdfb9c9c306ada87cd4d1103b69c96806cf52dc55dbb430e448185c8"
+    },
+    {
+      "path": "scripts/b200_throughput/optimization_engine_campaign.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "9c5eab1508691e8f4dccce68a49e5671adbbb47132aae6b279ec2dfbdc31a477"
+    },
+    {
+      "path": "scripts/b200_throughput/optimization_engine_gate.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "f541abf1c38768f2324da8a4277268254d5c71a638612ce0363ba69548a86b6f"
+    },
+    {
+      "path": "scripts/b200_throughput/optimization_full.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "60e4b967ba24dd615fda4b36c04fffb5d37114c58bb205bdfd734e2df5475bd1"
+    },
+    {
+      "path": "scripts/b200_throughput/optimization_full_campaign.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "dad93daf1427207d2a5583152402a997710497df3d6d9cd0e3443299f9733d33"
+    },
+    {
+      "path": "scripts/b200_throughput/optimization_metrics.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "7cb03006f638cb3e09fe4573fa3a077da637ea321612ac5495c7a7fd02ab3a11"
+    },
+    {
+      "path": "scripts/b200_throughput/optimization_worker.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "290bcd68516956efa79368d1c9389ba1b756e028f334b57c48363d4ef5090a28"
+    },
+    {
+      "path": "scripts/b200_throughput/optimized_decoder.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "f8915acad21e2f5e43d95c54be49db6226c75d428904f6e7d02b80a2bdba79ab"
+    },
+    {
+      "path": "scripts/b200_throughput/orchestration.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "246f93f69ca2939d6b9724b705e7a6a9f8c454911ac319a58c946c8ca799686a"
+    },
+    {
+      "path": "scripts/b200_throughput/package_distribution_cache.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "fc39fb23194abc44fd7d9dbf76a0943b4ab7b4f27adf83dc6f404f5789009e50"
+    },
+    {
+      "path": "scripts/b200_throughput/prepare.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "77df7e76176ac41319c1aa756935fd491542a2fc9d728bd5d0ece43bd2024416"
+    },
+    {
+      "path": "scripts/b200_throughput/prepare_continuation.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "895101b61c5983372722fe8a3fab76bdb6a21e167d71d4130ec14862f842c2a5"
+    },
+    {
+      "path": "scripts/b200_throughput/prepare_engine_optimization.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "26e0b24191ac1507b4e46ea3bd6987d8d085705f23763eddb9f3c1b96f47a46b"
+    },
+    {
+      "path": "scripts/b200_throughput/prepare_full_optimization.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "8bdd95926dca8ecddff0ac9bae92b3016d30c9520ab389f0e3eec65c2296447e"
+    },
+    {
+      "path": "scripts/b200_throughput/prepare_optimization.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "a68bd762436fe1198aa990ba76880684ef4a7170b108877ba559aa5bd6ca4137"
+    },
+    {
+      "path": "scripts/b200_throughput/recover_engine_allocation.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "57e430dd6d40ad26accaa657ee7a807f92e9e32679cb68b6fb238945a8633ac8"
+    },
+    {
+      "path": "scripts/b200_throughput/resident_campaign.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "820a9c5a0ab2aa819bc6512315fc089e058a3ee4f84718c47fecedcf5e2b3889"
+    },
+    {
+      "path": "scripts/b200_throughput/resident_experiment.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "256ee03a9e24c9fa18bc6c670dba1ed42aeab3c5529074c6afddeeef113ea0da"
+    },
+    {
+      "path": "scripts/b200_throughput/run.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "7ad84f296d24023f5dde99ceca09a96711f9caf5636a7fa95dedae1d8a45b438"
+    },
+    {
+      "path": "scripts/b200_throughput/sampler_microbenchmark.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "abaa8aabed564ed490c947d7e5a0f1c4c4adf539caa3053600c859672a43a9c4"
+    },
+    {
+      "path": "scripts/b200_throughput/slot.sh",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "bb73135845da1c581c10550cc81ad3cf883de84547d43d08a36c242da69fc878"
+    },
+    {
+      "path": "scripts/b200_throughput/validate_campaign.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "4e462c10c172372e07079fa159cb5e3f3ea7c88b1b24d2f564eafe551ecfb1eb"
+    },
+    {
+      "path": "scripts/b200_throughput/validate_cpu.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "aef6623701a20ff1ff37eba93a9c73eb39984ea77a980e05ad3fecef2dc5abe5"
+    },
+    {
+      "path": "scripts/b200_throughput/validate_pipeline.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "b35da16f6e6115c2ac94007704bd314dae6c1628f142c04a360438261b074f17"
+    },
+    {
+      "path": "scripts/b200_throughput/validation.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "2e6211c1271b32c65a2d174d05e3ad1b8518b2b69dc925e9edcd88797bf33c04"
+    },
+    {
+      "path": "scripts/benchmark_loqi_bf16_matmul.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "a750224b6e11c5eb81dd06539015973656506a496249335177d7c893ea0cff47"
+    },
+    {
+      "path": "scripts/build_chembl34_parent_random_sample.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "1cbeff0abf962d502ef626164b0799c9fc9f346296909748b497fc62f6d01bc2"
+    },
+    {
+      "path": "scripts/build_firebird_chembl34_selection.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "b59064444b4c751449d3909f8a542459f4220d6129afe54ccf247e5409e18d25"
+    },
+    {
+      "path": "scripts/build_firebird_release.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "2f0310d680d9144fcc12f5b2ea2f33e787974709a973530d8133cb54883f0d51"
+    },
+    {
+      "path": "scripts/build_molgen3d_inference_wheel.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "228ceadca93e136db2d56c1ddceec124de48a07a81d664e9997013bd422b2c4e"
+    },
+    {
+      "path": "scripts/inference_benchmark.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "4a79d92e0876cf4063c15226d385c6b3aed2c67b78ddc71654cea52b10f9ebb0"
+    },
+    {
+      "path": "scripts/inference_eight_gpu_production.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "3916ceedc88c942eac86a85af3af0c6368428da48cc0fb6d2b910b56771f09d8"
+    },
+    {
+      "path": "scripts/inference_firebird_loqi_autotune_profile_4g.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "a824bf3fb6d48344441c5e0d3d4d57a2821b6b99029f7946fd14101311d7e5a0"
+    },
+    {
+      "path": "scripts/inference_firebird_loqi_autotune_profile_slot.sh",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "bd124a3ae1a2528921ce89e1d58f0029a4f30f769654c97cdc6c84763c654e94"
+    },
+    {
+      "path": "scripts/inference_firebird_loqi_bf16_matmul.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "af265a126bced4dabd7c24bbd7a5784428ae052d74b180c2394400514aad086e"
+    },
+    {
+      "path": "scripts/inference_firebird_loqi_compiled_profile_2g.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "935e4f5d1df4694c0fb1d39026623e843387bc29e8cbc4286f938028490db0bc"
+    },
+    {
+      "path": "scripts/inference_firebird_loqi_compiled_profile_slot.sh",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "e7ed5ac70dfb162362e64ff2fac86453ab99bee66fb8e1d21c4b7b87f55f128d"
+    },
+    {
+      "path": "scripts/inference_firebird_loqi_million_benchmark.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "53bb84db85762afe9a82081e39bdc0e55cb0ed3db5fb89cd76ac7a5e9e747191"
+    },
+    {
+      "path": "scripts/inference_firebird_loqi_mixed_batch_screen.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "0a97d1bf9f0682ed900bd1c2ce7a0bf3204807f5051daa47daf2611ac7f0e092"
+    },
+    {
+      "path": "scripts/inference_firebird_loqi_mixed_batch_slot.sh",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "be4117e154e84c4814503752bc9f1a6435def30f119f1c241a3b48e79ecbbc6c"
+    },
+    {
+      "path": "scripts/inference_firebird_loqi_precision_diagnostic.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "8b3508f35d0ef71701db615e903b00a1dd5b136065b3676d962f686d1fb4fd5b"
+    },
+    {
+      "path": "scripts/inference_firebird_loqi_process_screen.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "21ccfe33499da9fb5a9b25ca1af97479acf8b79f3e028438b026579bbff84d90"
+    },
+    {
+      "path": "scripts/inference_firebird_loqi_process_screen_slot.sh",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "2b83b68562fed02bea052c41be4d6f717a6ec03d7509dc43ea02c6bf8e6ee134"
+    },
+    {
+      "path": "scripts/inference_firebird_loqi_profile.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "807ff2f0cc11e500590a48032680f4c658f7aecf187f7c7f60a1eaf912959999"
+    },
+    {
+      "path": "scripts/inference_firebird_loqi_profile_slot.sh",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "61cf105fede28b117e88ab87da44530158b8301a5442f3a77470a7c14d9f87d3"
+    },
+    {
+      "path": "scripts/inference_firebird_loqi_throughput_screen.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "13f61ae3cf8db9d59d750d7260302c627c5e4edcaa7e85f57d2643d0d78d282a"
+    },
+    {
+      "path": "scripts/inference_firebird_loqi_throughput_screen_2g.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "0c7c57d79f4ed122dddc3dad2d95a88e597ca577521563f36a293aeb14fd5a19"
+    },
+    {
+      "path": "scripts/inference_firebird_shared_storage_env.sh",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "571a2272d556059009c27d5b1e0e49c6a958ebf49a9004fd6ed2fd7b2996602a"
+    },
+    {
+      "path": "scripts/inference_firebird_stage_release.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "c002f9098619c4bb163a0b69111833c91487ee0d3edcce1846f7c489fa1518ec"
+    },
+    {
+      "path": "scripts/inference_firebird_toolchain_env.sh",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "d8dc603c53f62add1e7b867d8a1982ef2641c649f2b422466c3d4efd60f4a732"
+    },
+    {
+      "path": "scripts/inference_firebird_tuning_slot.sh",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "9b13f912d6838bd9063ff18d47b93cd39785b3c29c2ca18f5332cbdd2084d586"
+    },
+    {
+      "path": "scripts/inference_firebird_tuning_stage.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "4fda929c9e343ab90729b50f5fc01e0571f3eab44635b1969a9429e546cd4bc9"
+    },
+    {
+      "path": "scripts/inference_loqi_scaling_validation.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "e7cf2c6b9b9e6861af51efb0906e58149150b972adac3909de21fa87deca1f11"
+    },
+    {
+      "path": "scripts/inference_one_gpu_smoke.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "8c5ad00da7a5571e47ca3844eac2932c3d1230ab931cb1de76369ace8bee8517"
+    },
+    {
+      "path": "scripts/inference_production_node.sh",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "2a356566f3f545f40c5da98b7e6c545868ad804e44683eae3f4127f6c763cb33"
+    },
+    {
+      "path": "scripts/inference_qwen_finalist_validation.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "0fe8ab21d97608dfbaf307267e327b08cfc3fd45b6c5b38d22552e5a36dd5474"
+    },
+    {
+      "path": "scripts/inference_qwen_layout_validation.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "ce8ede89ab4bb88094b043b22c444ce0b442aaf1c88163557e0f02815552477c"
+    },
+    {
+      "path": "scripts/inference_random_1k_batch_finalist.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "415fef4c55f36ed7617f7df29c022b339562aa943a2a507b38fd666a38b0ff10"
+    },
+    {
+      "path": "scripts/inference_random_1k_batch_screen.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "00f449970215e68a669855f14e5f26865d0faded0f80f423be86826ce9d43064"
+    },
+    {
+      "path": "scripts/inference_random_1k_batch_select.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "2ca0cb10ae8725dcc434559a9e052e1a30cc24df30eb88e65fd46cef1ad581ba"
+    },
+    {
+      "path": "scripts/inference_release_rehearsal.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "4178775b7096e44b2ed724a3a29c2841756f8d92c8cc6022c84201e2295c39b0"
+    },
+    {
+      "path": "scripts/inference_stress_memory_validation.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "dcb6be96caf5f9f567f22d6e3f0ba06a048924280aa23c0f5a4bcf10813c12b2"
+    },
+    {
+      "path": "scripts/inference_two_gpu_ceiling_pilot.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "48c8912f820530cc47e9284b5f4724ecf2ad6e23671f75326fff77a079cbd253"
+    },
+    {
+      "path": "scripts/inference_two_gpu_validation.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "4a6ba2388469c166f748a9f63597ca41170882dcca173c3c82f1ed9ed56360a9"
+    },
+    {
+      "path": "scripts/inference_worker_slot.sh",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "a3141e6094794ac13a5259e3f3897427df8d68f46f9368774068feb0bdbeebda"
+    },
+    {
+      "path": "scripts/pilot_analyze.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "6c44a23e08aa1b103df214bcea247cda5c7a7a731a14120fc85bb3ab9e87fd6f"
+    },
+    {
+      "path": "scripts/pilot_build_manifest.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "36e99f2bf5d6487eba3d1c532fbf36bee00639a9743c360dff1f442d6aafd940"
+    },
+    {
+      "path": "scripts/pilot_generate.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "0382d96c8e8035a89f48d050b64e49a89081eec5c35dccdff1c8ae1b746b707c"
+    },
+    {
+      "path": "scripts/pilot_generate.sbatch",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "bf1a150e963456e6503c6a09f142cb5cc92521c437cdfc8b097bf122791af2c5"
+    },
+    {
+      "path": "scripts/pilot_qc.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "c3c62a4ebc38a0b89b91bcb7364bb80252a0359a43c542d43201c60079d21559"
+    },
+    {
+      "path": "scripts/prepare_loqi_bf16_full100.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "0f063fe5e2b4d4a070fe355e9b523f71d8a9da484d46d94780f2d10c6b01bb3b"
+    },
+    {
+      "path": "scripts/prepare_loqi_cache_reuse.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "591e6812543b1e58a5e53e81a87e7aa5d4b3d36d9c7bd8ac5ccb23583b8a16ab"
+    },
+    {
+      "path": "scripts/prepare_loqi_million_production100.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "0a89b6c61c96bf732ca243c7ebb147e5c3b19c124f8a3c6732b856c0b8899ed1"
+    },
+    {
+      "path": "scripts/prepare_loqi_production_screen.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "6c7d1c0c5390b01b08ae2d2669e121babfd055bc7aec323a9b9efd1622a6f321"
+    },
+    {
+      "path": "scripts/profile_loqi_operator_mix.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "64e98d123883a962cf266c087d20916ddf9d3195ec563475d2575156c28229ec"
+    },
+    {
+      "path": "scripts/run_loqi_mixed_batch_screen.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "88d137253971d38fd5bc027c9a7588d54337a494b15392955114fb3b7b0d0935"
+    },
+    {
+      "path": "scripts/run_loqi_precision_diagnostic.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "7ff2c2489feace201d611d6eda5e94bc577df7696bbe5be62915f4f6cd334ddd"
+    },
+    {
+      "path": "scripts/run_loqi_process_screen.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "e9464b737bed6335354ac5b63054f6bd76f79cd6fc2db9fd176c75ea250ebce4"
+    },
+    {
+      "path": "scripts/run_loqi_production_screen.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "f7967d6c4d5452ae07cc5a90e4afbf2d7b552914c21fb2bbac6c63c15f413966"
+    },
+    {
+      "path": "scripts/seal_loqi_experiment.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "0295ac9601baa6e2fa72f40ddf3766bec5df4a9140ae216f45692d0f2b27977b"
+    },
+    {
+      "path": "scripts/select_firebird_tuning.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "1b0a95de9352762eeeaf6fc7dcaddfa9edd5e6c76c098f9f0754dfa71ae37583"
+    },
+    {
+      "path": "scripts/select_random_1k_batch_sweep.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "ada7b3f419373043673d9ae724d164bd8103164ed9e8abd4a1934cf71e4243b2"
+    },
+    {
+      "path": "src/casf_benchmark/config/budget_policy_ceiling_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "463d5361b0bf6ad2dac6570d27d9b48e0b9e83f011817c199895392854a8d1d1"
+    },
+    {
+      "path": "src/casf_benchmark/config/budget_policy_firebird_1000_each_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "20cd98494fd51e7818b7cc248a143a8c69979d5cd5c537b0ab6e7a1bbe323a21"
+    },
+    {
+      "path": "src/casf_benchmark/config/budget_policy_tiered_v1.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "251ef63ea47342149e8337fa966dc85fb4b23d5bcc4bf7848446712b4e683902"
+    },
+    {
+      "path": "src/casf_benchmark/config/inference_offload.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "d93d47440de7761167729291f8455f238c03660d39a1ada26284ebf75ebf7a13"
+    },
+    {
+      "path": "src/casf_benchmark/config/pilot_loqi.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "fda8e9a5543782fd122873faed025eb5a0e020de7b9ec6dc5dd44df873dca5a4"
+    },
+    {
+      "path": "src/casf_benchmark/config/pilot_qwen_1p7b_fsq.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "1864f08d6ff9d7d521ca2cf5fc671e24f0f806ca6f7fcbc8dcaad6f091f7f79d"
+    },
+    {
+      "path": "src/casf_benchmark/config/pilot_smoke.yaml",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "f2205b6671c11b558938f5bd33570a11ae8a5343f3918f50470b973104fb4e5f"
+    },
+    {
+      "path": "src/casf_benchmark/final_generation/__init__.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "07d78eb7313b0fec8ad6cde611530c976007028f575928eb0b14da8a677cc697"
+    },
+    {
+      "path": "src/casf_benchmark/final_generation/audit.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "d67e28b22f123f17dc29b55fbba7e6f9e8c36f9814c62f278956e6e5fd731b84"
+    },
+    {
+      "path": "src/casf_benchmark/final_generation/campaign.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "2c5862e2fa0d32b962c265c71bd5df8db7af6a7022076544fa9eb5c03b1f17d3"
+    },
+    {
+      "path": "src/casf_benchmark/final_generation/coordinate_audit.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "a196453c3b61d816b819bd832ac1a266ffb6edd1e50b6d1a9deafdc2026e3393"
+    },
+    {
+      "path": "src/casf_benchmark/final_generation/qualification.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "30577ce582fea0a2a49704d43ba548b094e5d3112e3fffec993f5b42422f0a65"
+    },
+    {
+      "path": "src/casf_benchmark/final_generation/storage.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "adc9bc0e768c9e8f34fc1aa933f6f38bd18961f0b823532abba5834d922aefb6"
+    },
+    {
+      "path": "src/casf_benchmark/final_generation/transfer.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "976a48c5d828306a7429361b35e0844a499cafa9dc5ae4b65dbed1d6941b9be4"
+    },
+    {
+      "path": "src/casf_benchmark/inference/__init__.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "2c949b0ad1a011d5154d619d724529f63653e22d69c30f7e4d6a09b4f61b420d"
+    },
+    {
+      "path": "src/casf_benchmark/inference/cli.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "7bcc5f70dc1490ae6a755aa76dc6eb495192760af070d3361a8d8aa023e9ba0d"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/__init__.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "1a03608403adb272f501d336913dd2e10c88eae6d4836a4fb18f303853197187"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/artifacts.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "6a0e59a2d4d3b146eb5f96b3e61708dfc8f5c01a5ed6160ae3c20c4352e36efc"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/benchmark.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "653fd3801d2be9528d6aad6dd42234bc2c08a140cc8998d36efc124173d24407"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/descriptors.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "5214c2950bc92b00bef81cad537678da953e7ae48d2c6214ab9dc7a762f06ddd"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/diversity.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "d2d165f9a601acfa1cb4a7525ba79df32b11c0033c8c72225b1be7b534c6021a"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/execute.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "d29e17719db15ab099cd2680eb36d80e1e3c5b6e8a326d5a367f325d86a52f98"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/firebird_selection.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "a5a67dc6c79c478506aa47436abc469cc123238ed34952889d62de7d14827825"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/firebird_transfer.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "662b25d99770d8a14bf9cb3460259b6c230d528866e9d566eddd5e66127065ee"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/fsq_batch.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "5750ef9edf1925d359653bbcf36c920681564cd5aeec7341fb2198f7a9823493"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/identity.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "5ae09071b243bf56bbf705383d615de93fe7b148ab91ed0c88b863a071b15784"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/loqi.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "0d75c050b7f40bc43730506dc11edc2223a285c311cd664f364799215ef3ccb5"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/loqi_graph.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "ddcc6b95f9840d43c228ad47c02b9dd2e8f61c15cafb18cf98df788843a014fe"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/loqi_matmul.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "4b62730a82e9ed028f9dfbe9b00e40181655defc301cdf8622def0be015935c1"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/manifest.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "3cec02e33ca063961fa53cd00d8bd7af97f8f48247281c55ba7b7369397ccfd5"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/offload.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "4f96a9678ad317ce885cce9c0ec3e0d5899427adc9a8b8ac7d6c4fe9e0a8793b"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/prefix_analysis.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "dbc3f7a28504085cd890228ebf505f87a8b25f20996486ac33bcf37f6b7f0e5a"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/preflight.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "17f5491ece41e41c9cac216ba9dc0ed0f817ee59e77a4fb10e8932a926a6bddc"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/production_audit.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "d955b01821edb64e43915c723724fdb92a219c5dc9d281f29da6955b255bac63"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/production_storage.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "eca2d53ca520a05a2ca0d8e8a2fe194a9c93b5337cf7503d99a05ca854477dd3"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/projection.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "253cb5cf043af3593949acdc827651a62297dc33a25134b7ac73a8a381a6182f"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/qc.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "762a756719aee7ccba253a7bdaff782790e9a3474ad4b175d689b8a4d3580db4"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/qwen.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "1cb7ca403e97a74e7b25776624d0aa92768cf6c9c183f08924aeeb1e416324a9"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/qwen_backends.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "757227a075076376dd9d66504c121d855361e3db421408d68b20123cbde3521f"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/qwen_contract.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "5a710c9334f366f0fb413ba2698ab13205557e5ecf790e9ab80935dff02dde42"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/release.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "32437411fde346f14bbc7961224abf5424f8bca019a22febb3f4500580b4f7d1"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/scheduler.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "5fa1c1d616d1382f0408b053b5a662859cf759cd6d22031226150fa7f9cc9ec5"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/schema.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "222afcc7fb950584d6ab11744c5c848b0d8be8f199b4e864326a7f442ba87aec"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/shard_sizing.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "7c3f5788c81c88788500ee024c0a5656a9ebd59a175e37cb230679d1089992b1"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/storage.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "d92e7c3606331ae0b54bb6780b2c3cb26630028f167527b4edf8f8880ace46bd"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/storage_benchmark.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "b6f2bc6eb98ced2bef032d1422923ce7ce38e0352626a557c9608d738d1b8d3c"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/token_replay.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "cbfa4445fda3623b3cb8c386804b8b366b7cc4d9ed7a39c412322e877fee6ddc"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/worker.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "501ff535b1ccf595f27434a7f1cc1408f947eea321b0916f078ac4d6f87c3a29"
+    },
+    {
+      "path": "src/casf_benchmark/pilot/workload.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "a7ed4d5207b3931f86c6d3f2140db0bd7c6a79fbfce96c85e790d3259d7fba14"
+    },
+    {
+      "path": "tests/b200_throughput/conftest.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "61fdc3b50c819982e7494749e1a12c62f24e752a8be438a21c78ad6e8a711fa9"
+    },
+    {
+      "path": "tests/b200_throughput/test_allocation_recovery.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "f430fd79f9c0cb0c7d3fcb1d30855ed614d3ce0adc0a49543c7bf88c3101d458"
+    },
+    {
+      "path": "tests/b200_throughput/test_azure_tables.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "ab4e591af0c534bd0333602a80cc79931a92e81363db1c7ec2bb9db576b79d8b"
+    },
+    {
+      "path": "tests/b200_throughput/test_baseline_replay.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "33eccb2b5ef66373f805dea43a3f3544f5f332cc09af657fd807929d485e6f6b"
+    },
+    {
+      "path": "tests/b200_throughput/test_batch_request_updates.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "28abd5b4602851a4088b56f8c2073ba3086ebae0f1d98329b8deacadb3a9706d"
+    },
+    {
+      "path": "tests/b200_throughput/test_contracts.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "b1f2c444c17ad5b18350a7e547b2f7cc2272a5fe548d981d27f5885e316dde66"
+    },
+    {
+      "path": "tests/b200_throughput/test_decode_allocation.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "87c6b9e03311f703d178109354d50f9660d1b9d9b7a2cbc87eaeba6565582c49"
+    },
+    {
+      "path": "tests/b200_throughput/test_decoder_buffers.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "8efabaf030be7eac5ab93282a6266e88af1d1df051eefa7f87c275b3f6ae8311"
+    },
+    {
+      "path": "tests/b200_throughput/test_decoder_memory_preflight.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "4990897461a0de592093b6fb94838ce0cb9b4442b20546574e9f01f0924ff971"
+    },
+    {
+      "path": "tests/b200_throughput/test_deferred_cuda.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "f16fd73e7b9682d2d71a81b98511cfeddc2e4f54c8e4a32d07c091919ed25792"
+    },
+    {
+      "path": "tests/b200_throughput/test_engine_campaign.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "c59f9a53e05a297d55b7a35f5c97bad1acdacdf3e817d4ade5a3da0863fdf7a5"
+    },
+    {
+      "path": "tests/b200_throughput/test_engine_gate.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "03c391c30bea2ac28a6cc6ffe2da34a5cba1a89eda3723e0d1d7905d4fa3083e"
+    },
+    {
+      "path": "tests/b200_throughput/test_engine_preparation.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "a4af1e9f398205d098a50691a571edab1357a7c85d89d30a219b083ec0587a3d"
+    },
+    {
+      "path": "tests/b200_throughput/test_final_only_scheduler.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "e21d2ef865701713e8c429c0b34c7c95f52e158e973240b82f30a8df0f37d8c1"
+    },
+    {
+      "path": "tests/b200_throughput/test_four_gpu.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "9534ed881f3cb636152f287c01f1bf45a70d6357a8c7f60bc89df780b0c22ed4"
+    },
+    {
+      "path": "tests/b200_throughput/test_grouped_generation.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "186a4f5899b462c0dd2bbb9b5f104747ca4e825f3b841a60cf5a2930335c6be6"
+    },
+    {
+      "path": "tests/b200_throughput/test_immutable_import_cache.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "0a61d32310ccf7fe58da365be7423b32bc95efc15879fc9e9c2dec31bcd6e45a"
+    },
+    {
+      "path": "tests/b200_throughput/test_ligand_order.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "b349865bf6bdd1775d309a381a93550d11554b3cacfa356792cbbbd789248b30"
+    },
+    {
+      "path": "tests/b200_throughput/test_numerics.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "298be9a4182fb86061abf389df6ca9f622cab0f6f12317c8bf600a8ddf63b434"
+    },
+    {
+      "path": "tests/b200_throughput/test_nvml_memory.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "7f0adeead1a2389ed172f73a296c52e8b1c13ee16ec22f212e45212c023b0adb"
+    },
+    {
+      "path": "tests/b200_throughput/test_optimization_metrics.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "325beaf5807e42cced28fb0f876daa8d2de4364f75c2ae520ed3ad1c5a30a883"
+    },
+    {
+      "path": "tests/b200_throughput/test_optimization_pipeline.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "2ad25d9071aa567867db8b61d84417dbea1e362b3b83303db1dd00342e8a04ff"
+    },
+    {
+      "path": "tests/b200_throughput/test_optimization_selection.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "3eef441cc6e1d110b61e3e2542a0ae100bd5cfc601a50d4824c124e800c8f011"
+    },
+    {
+      "path": "tests/b200_throughput/test_package_distribution_cache.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "3467cdca475ec9364d132c08a631d1914402482327177ae1da5ead0d5d057609"
+    },
+    {
+      "path": "tests/b200_throughput/test_profile_campaign.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "d334af3559be00fdb575c4ba0abb43747f069622423dee670b5bc8039db6b7c5"
+    },
+    {
+      "path": "tests/b200_throughput/test_resident_experiment.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "9c0fab7499b2587a52406d0f2772ddeccbf09da99829b4fcc31c8559a11b8559"
+    },
+    {
+      "path": "tests/b200_throughput/test_storage_modes.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "58fb5c7b28a42d8805d211e839d4c7c4ee2cd3cd36d83c9b54f61723472cb212"
+    },
+    {
+      "path": "tests/b200_throughput/test_token_comparison.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "c2f36dbd58090108070348fcd09123dec529c94fad18cbb297f4dfac96d4481a"
+    },
+    {
+      "path": "tests/data/qwen_fsq_token_contract_v1.json",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "45bc05a10145958b446512619b72b7de1d49c516818b79ba3daf86be90ca6ecd"
+    },
+    {
+      "path": "tests/final_generation/test_audit.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "58cb2c82b4352c608bc05751ce79d0eed6d610ca91349b648c7fc3342333af1c"
+    },
+    {
+      "path": "tests/final_generation/test_campaign.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "a6bfb051d77d822625ad99c669254cf345f951ae560fe3d5553aa558a2ada346"
+    },
+    {
+      "path": "tests/final_generation/test_offload_benchmark.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "a7f4b78ddb0237533791f0a4bf692fb076f6d3a5bf7a7eb9e8ce8d9b5e6ee08a"
+    },
+    {
+      "path": "tests/final_generation/test_preemption_recovery.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "9a7ab5040a9e21884e656494d5d4147ebc5d0ddbbcad441ff63257bf1427db91"
+    },
+    {
+      "path": "tests/final_generation/test_prepare.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "c37e7951af0860639185a8b3b51c6e59c357d962a1fb7bb3f885fc8f0e1965dc"
+    },
+    {
+      "path": "tests/final_generation/test_qualification.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "53a7c1991d1edec9282b004a0f78890a8348a2f3a10a5d6d8a2492f178a18c40"
+    },
+    {
+      "path": "tests/final_generation/test_storage.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "bfc77bf2efc56d813b779fd6c407b56780981e3322f5b285a919b20f6e250bc4"
+    },
+    {
+      "path": "tests/final_generation/test_transfer.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "d4e7384da42fdb15337139bcda840639dec7c4932be95886e7262b4386212a86"
+    },
+    {
+      "path": "tests/final_generation/test_v22_replay.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "da8831236cbeb34f26c7e0dfbd5e4549df3380425278c97e023737f2ae27f5b3"
+    },
+    {
+      "path": "tests/final_generation/test_worker.py",
+      "source_commit": "6f2393449857237827a97e3758679603c20e0e0f",
+      "sha256": "1db8361ee0df38b2cdec9a0056799e26b657b225fcfbb063672e7fdb0c6ed9b5"
+    },
+    {
+      "path": "tests/test_artifact_staging.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "a9e7a3e7184e72cddb5e333930d57a683305321f608c80885468226a2d8e0aac"
+    },
+    {
+      "path": "tests/test_firebird_release_assets.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "34bd269ffc942ef340113fb7cb341d0126fe4738a24573f0d26a52f4995e95fb"
+    },
+    {
+      "path": "tests/test_firebird_selection.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "dca67c98313f13b581c5dce602136e1d51117065457236da8fc787c8fe106337"
+    },
+    {
+      "path": "tests/test_firebird_tuning.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "e88a587176984566293a68cf77fa1c5b536bf138a9efd0d15ecc335652e09db1"
+    },
+    {
+      "path": "tests/test_inference_benchmark.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "329e8696d4cefbd72f55f55003d61543f75b0e4c58c1624a3054231447f08629"
+    },
+    {
+      "path": "tests/test_inference_environments.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "bd0c965cf2521b469396eb37b757cf25daddef4916622599e2ec2c71cf010bbe"
+    },
+    {
+      "path": "tests/test_loqi_inference.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "b6bcfe9b22d845e217ce534810c962969de263d0d35da3cc08a179dd5ce321f9"
+    },
+    {
+      "path": "tests/test_loqi_mixed_batch_screen.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "4ee4f7d12744f7d2ccffae6458697b6d72f83261dd5c5b389aa960b1235f74fc"
+    },
+    {
+      "path": "tests/test_loqi_precision_full100.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "b6a2f5b32b1c69f2ed3e015e2fc1e63d5fbf0f120dedc43aff2a0ae6fed4bee1"
+    },
+    {
+      "path": "tests/test_loqi_process_screen.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "c450d6b4b76b7fa42c2d20005339f2b8e9ca59368d481041424e4ed92f64c11e"
+    },
+    {
+      "path": "tests/test_loqi_production_screen.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "6d640f47bcbc054bccd00e8b64b5b9b794f57cfe1bb6f488216c64bb613b9c61"
+    },
+    {
+      "path": "tests/test_loqi_quality_audit.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "bf7ba91206cec5c3b47d04793981a6d651853887d3f0b951b4d7b1714b795731"
+    },
+    {
+      "path": "tests/test_mixed_scheduler_and_offload.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "8c9ba269a1e2df7adff8d049f34a330e8f63ccef1301ed72a6ea4929afb361d8"
+    },
+    {
+      "path": "tests/test_parent_random_sample.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "ca576cefca02fee1107f510baf36b50fa11c5181eb4943d3d956f11c31034f29"
+    },
+    {
+      "path": "tests/test_pilot_manifest.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "5bb30ff181e2162c67fdfb1cec6149f6a03fb0bfb18fafbc5602a14c03291735"
+    },
+    {
+      "path": "tests/test_pilot_prefix_analysis.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "5d4dd883113c199ff7b190951bbe28f0979aa284cef146eea2a0a5f4038104c9"
+    },
+    {
+      "path": "tests/test_pilot_release.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "aef2a08bd8e179c83217406d3bef90b9633f7e6a7b718f4d7d57900e1fbf641e"
+    },
+    {
+      "path": "tests/test_pilot_storage_and_analysis.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "3bc956e1864cb5dfafc01732325e723d55ccadeab9bb9b103cbebe094ae5b6ef"
+    },
+    {
+      "path": "tests/test_qwen_inference.py",
+      "source_commit": "94d9af37d69654ae09da3a4c643749a73af5cf53",
+      "sha256": "4bb32260928f675aefd4faab9765ba8604c97eb4c3afe181c25666499dde4f62"
+    }
+  ]
+}

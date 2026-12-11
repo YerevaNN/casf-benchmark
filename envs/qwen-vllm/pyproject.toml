@@ -1,0 +1,21 @@
+[project]
+name = "casf-inference-qwen-vllm"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "casf-benchmark[production]",
+    "vllm==0.34.0",
+    "torch==2.14.0",
+    "transformers==5.22.0",
+    "tokenizers==0.23.3",
+    "safetensors==0.8.0",
+    "numpy==2.3.5",
+    "rdkit==2026.9.2",
+]
+
+[tool.uv]
+package = false
+required-version = "==0.11.3"
+
+[tool.uv.sources]
+casf-benchmark = { path = "../..", editable = false }

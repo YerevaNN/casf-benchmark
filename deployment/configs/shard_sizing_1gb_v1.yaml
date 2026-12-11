@@ -1,0 +1,14 @@
+schema_version: 1
+policy_version: chembl34-shards-1gb-v1
+target_shard_bytes: 1000000000
+minimum_shard_bytes: 1000000000
+maximum_shard_bytes: 5000000000
+methods:
+  qwen_1p7b_fsq:
+    expected_bytes_per_attempt: 300
+    max_items_per_shard: 20000
+    measurement_source: h100_matrix_v2_qwen_target_0011_upper_rounded
+  loqi:
+    expected_bytes_per_attempt: 1700
+    max_items_per_shard: 20000
+    measurement_source: h100_matrix_v2_loqi_target_0031_upper_rounded
