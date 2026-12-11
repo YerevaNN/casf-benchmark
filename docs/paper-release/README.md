@@ -11,6 +11,22 @@ files remain untouched. No files were deleted. The manuscript audited here is
 `2826be9` (`jcim-overleaf/acs-template.tex`, its included Results, Discussion, Methods,
 and shared supporting content). Figure numbers below describe that snapshot.
 
+## Experiment consolidation status
+
+The CDPKit PLINDER-22 and ATC48 experiments, prerequisite pharmacophore/recipe
+workflows, budget-analysis variants and independent PLINDER torsion code are now
+committed on `main` and `paper-release`, with configs, tests, reports and compact
+results. The [experiment guide](../EXPERIMENTS.md) is the current entry point.
+A checksummed 10.7 GB local archive preserves the detailed results and supporting
+inputs. No experiment was selected for the manuscript, no production recipe was
+changed, and no scientific experiment was rerun.
+
+The inventory below predates this consolidation: its descriptions of these files
+as untracked or absent describe the original source checkout, not current release
+coverage. Source snapshots and result archives are preserved, but the CDPKit
+executed-source hash gap and remaining external-input/path-portability work are
+still explicit in the guide. Validation passed 813 tests with 13 skipped.
+
 ## Release scope
 
 The public workflow should be:
@@ -185,8 +201,9 @@ are recorded in `docs/reproducibility/consolidated-source-manifest.json`.
 Validation passed 723 tests, with 13 skipped; no GPU jobs or scientific analyses
 were rerun. Existing dashboard assets were linked for local test coverage, not
 bundled as new release data. The broader paper-analysis inventory above remains
-a snapshot against the original release base; missing pharmacophore and other
-analysis code has not yet been migrated. No manuscript or generated ensembles
+a snapshot against the original release base. Current pharmacophore, budget and
+torsion consolidation status is recorded in the experiment guide; unrelated
+landscape and other analysis migrations remain separate work. No manuscript or generated ensembles
 were changed, and no full workspace backup was made.
 
 The final-dataset structural-validation code, six CPU launchers, two frozen
