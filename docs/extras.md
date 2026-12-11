@@ -180,7 +180,7 @@ Optional auto-mirror: add `PERSONAL_MIRROR_PAT` secret → [`.github/workflows/m
 
 ## Extended analysis script (optional)
 
-[`scripts/extended_casf_analysis.py`](../scripts/extended_casf_analysis.py) computes K-efficiency, paired deltas, frontier ranks from the dashboard DB → `extended_analysis/` + [`extended_casf_analysis.sqlite`](../data/results/extended_casf_analysis.sqlite). Results: [casf16_hypothesis.md](casf16_hypothesis.md) · [casf16-core-hypothesis-assessment.md](casf16-core-hypothesis-assessment.md).
+[`scripts/extended_casf_analysis.py`](../scripts/extended_casf_analysis.py) computes K-efficiency, paired deltas, frontier ranks from the dashboard DB → `extended_analysis/` + [`extended_casf_analysis.sqlite`](../data/results/extended_casf_analysis.sqlite).
 
 ```bash
 casf-extended-analysis --skip-k-efficiency

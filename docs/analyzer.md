@@ -90,7 +90,7 @@ Cohort summary rates: **average per-ligand rates first**, then aggregate across 
 └── cache/
 ```
 
-Bundled per-run CSVs: [`data/results/runs/{run_id}/`](../data/results/runs/). Results vs hypothesis: [casf16-core-hypothesis-assessment.md](casf16-core-hypothesis-assessment.md).
+Bundled per-run CSVs: [`data/results/runs/{run_id}/`](../data/results/runs/).
 
 ## Commands
 
