@@ -14,6 +14,40 @@ The reports explain how the runs were performed; they are not additional
 generation implementations. The LoQI report covers two optimization campaigns
 because both happened, but identifies which engine produced the final data.
 
+## Structural validation after generation
+
+The final-dataset validation workflow is in
+[`src/casf_benchmark/validation/`](../src/casf_benchmark/validation/).
+The [protocol and launch commands](generated_dataset_validation_protocol_v1.md)
+describe the 16-check PoseBusters profile, storage normalization, restartable CPU
+jobs, sidecar outputs and statistical summaries. The
+[recorded results](generated_dataset_validation_results_2026-12-09.md) cover the
+full Qwen campaign and only the LoQI subset with at least 128 total atoms.
+That report is a dated execution record, not a live claim about transfer or job
+status. It does not establish full-population LoQI validity.
+
+The validation and statistics settings are frozen in
+[`generated_conformer_validation_v1.yaml`](../src/casf_benchmark/config/generated_conformer_validation_v1.yaml)
+and [`generated_conformer_statistics_v1.yaml`](../src/casf_benchmark/config/generated_conformer_statistics_v1.yaml).
+This structural profile excludes the energy-ratio test and receptor checks;
+it is separate from the CASF benchmark filtering protocol. Generation success,
+structural validity among successful outputs, and valid yield among all attempts
+have separate denominators.
+
+Qwen validation reads the production coordinates in place and writes external
+sidecars. LoQI's binary shards are normalized into a separate output tree.
+Large validation outputs remain outside Git; the report records their paths and
+checksum/receipt layout. Source identities for the imported implementation,
+launchers, configs, tests and documents are in the
+[validation source manifest](reproducibility/validation-source-manifest.json).
+This preserves the local source snapshot; it does not prove that every source
+file is identical to the version used during the recorded runs.
+
+The Slurm launchers require this checkout's `.venv` and the `research_cpu`
+partition. For local installation and tests, use the CPU environment below.
+The report records the executed software versions; installing current compatible
+dependencies is suitable for tests but does not reproduce that exact environment.
+
 ## Exact LoQI production code
 
 The source archive contains the actual copied adapter, engine, kernels, configs,
