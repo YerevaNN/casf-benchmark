@@ -1,0 +1,18 @@
+schema_version: 1
+profile_name: generated_conformer_statistics_v1
+
+bootstrap:
+  seed: 20261203
+  replicates: 2000
+  confidence_level: 0.95
+
+minimum_molecules_for_inference: 20
+
+bins:
+  total_atom_count: [32, 64, 96, 128, 192, 256]
+  heavy_atom_count: [16, 32, 48, 64, 96, 128]
+  rotatable_bond_count: [2, 5, 10, 20, 40]
+
+paired_comparison:
+  left_generator: loqi
+  right_generator: qwen_1p7b_fsq

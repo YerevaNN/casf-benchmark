@@ -1,0 +1,137 @@
+{
+  "source_checkout": "/mnt/weka/mbedrosian/code/casf-benchmark",
+  "source_head": "269d1e59a5c0c679be3ed1d1d2c81be9c62cfda7",
+  "scope": "Validation source snapshot imported without modifications; not an assertion that every file matches the version executed during the recorded runs.",
+  "files": [
+    {
+      "path": "docs/generated_dataset_validation_protocol_v1.md",
+      "sha256": "e27413002835da13301526c78d2da1a36fb12d61fce22efb00b4cec839036118",
+      "source_status": "untracked"
+    },
+    {
+      "path": "docs/generated_dataset_validation_results_2026-12-09.md",
+      "sha256": "2afdace2d3addcfbef68b5c019a71d0c3c2f125c5f93fecad322025f18b7ba27",
+      "source_status": "tracked"
+    },
+    {
+      "path": "scripts/reconcile_canonical_generated_dataset.sbatch",
+      "sha256": "81e4d5e29adcfb7899337710095830078df20eaf256bdf978505bf8a167f3c2f",
+      "source_status": "untracked"
+    },
+    {
+      "path": "scripts/reconcile_generated_dataset.sbatch",
+      "sha256": "25d26ff483d3531af345589467d1d517d8057c8f9dbefa72a53b9b134944108a",
+      "source_status": "untracked"
+    },
+    {
+      "path": "scripts/run_canonical_generated_dataset_shard.sbatch",
+      "sha256": "9f8c09b392d13108edc16bd518e3c5dffcb244c9a13c9d28568ffd9c48638755",
+      "source_status": "untracked"
+    },
+    {
+      "path": "scripts/run_generated_dataset_shard.sbatch",
+      "sha256": "37e48fe231bab13bc77b1b0f45cbcf6480f2be5707b971b0cb6db274449343ab",
+      "source_status": "untracked"
+    },
+    {
+      "path": "scripts/submit_canonical_generated_dataset_workflow.sh",
+      "sha256": "8cdc945dd007bbf7afc82e0c0456532c913c57d32d0dde0993656eb62fe5b13c",
+      "source_status": "untracked"
+    },
+    {
+      "path": "scripts/submit_generated_dataset_workflow.sh",
+      "sha256": "4c76bef187a75cb1dad5524252b26fccf11a594ad4635d39dd6953257d839354",
+      "source_status": "untracked"
+    },
+    {
+      "path": "src/casf_benchmark/config/generated_conformer_statistics_v1.yaml",
+      "sha256": "2b40628a37873cc755ee75509420a0f4cf3e322122b16f75233caaf1e7ca67bc",
+      "source_status": "untracked"
+    },
+    {
+      "path": "src/casf_benchmark/config/generated_conformer_validation_v1.yaml",
+      "sha256": "6a8d3610d083cfe7a3814ba072479232fd35c9d3609417a70b6a29428cf85f3a",
+      "source_status": "untracked"
+    },
+    {
+      "path": "src/casf_benchmark/validation/__init__.py",
+      "sha256": "578db640db5948a12580ceedfafd8a6b3c121329872fa2936c412b20f139ce85",
+      "source_status": "untracked"
+    },
+    {
+      "path": "src/casf_benchmark/validation/canonical_generated_dataset.py",
+      "sha256": "5ce079e7ce9cb22f9a7d72990d0a74ad7b428bd6b7351e8e1a601dc51a082707",
+      "source_status": "untracked"
+    },
+    {
+      "path": "src/casf_benchmark/validation/canonical_slurm_workflow.py",
+      "sha256": "219e3d3cacf256d608c5697974b5658434288b5bc65a4b49e5b76d297c2dcf7f",
+      "source_status": "untracked"
+    },
+    {
+      "path": "src/casf_benchmark/validation/finalize_canonical_generated_dataset.py",
+      "sha256": "7151c24d0197824bfbde52615b73ae07f29809141b899c2602eb6bc034b2f91b",
+      "source_status": "untracked"
+    },
+    {
+      "path": "src/casf_benchmark/validation/finalize_generated_dataset.py",
+      "sha256": "d91e4dc90ca087139487452b702fab5c5c3787ded5d5391594b37c88fe87ec72",
+      "source_status": "untracked"
+    },
+    {
+      "path": "src/casf_benchmark/validation/generated_conformer_statistics.py",
+      "sha256": "9d7c17d25bd40e6372e75abde4d8bbc80be8a4011c7f0a698f99d147ec724469",
+      "source_status": "untracked"
+    },
+    {
+      "path": "src/casf_benchmark/validation/generated_conformers.py",
+      "sha256": "9d2525d4dbf5f2be99c3d1906e1761d79f99d92cac93dbc5d25cd7e533e08167",
+      "source_status": "untracked"
+    },
+    {
+      "path": "src/casf_benchmark/validation/migrate_canonical_validation_descriptors.py",
+      "sha256": "abb923ef427f6c27fbbcff024fd591456dffcd8dfd5eddda0882e2a2857126f9",
+      "source_status": "untracked"
+    },
+    {
+      "path": "src/casf_benchmark/validation/normalize_generated_dataset.py",
+      "sha256": "97aa3e911b3080fad2df65d9c967d9ed1624eef9385682d1a425a1b36a1982a5",
+      "source_status": "untracked"
+    },
+    {
+      "path": "src/casf_benchmark/validation/slurm_workflow.py",
+      "sha256": "56f701ac9c4e8bb52e77e7ba9fad839dc4dd72079914677a506524b26d261f9b",
+      "source_status": "untracked"
+    },
+    {
+      "path": "src/casf_benchmark/validation/summarize_generated_conformers.py",
+      "sha256": "a4b50221596c77205840639962dabac9f4156904a285f3ecbbe4e2cf354af225",
+      "source_status": "untracked"
+    },
+    {
+      "path": "tests/test_canonical_generated_dataset_validation.py",
+      "sha256": "589dc7caaf63c3be0e49d57baae1982d6a29f5e05311bb94ef1daf109bf969b3",
+      "source_status": "untracked"
+    },
+    {
+      "path": "tests/test_generated_conformer_statistics.py",
+      "sha256": "078be156a41dffe325a4198cfb7c1940b5772e19780ed669c6b366a3a04f306b",
+      "source_status": "untracked"
+    },
+    {
+      "path": "tests/test_generated_conformer_validation.py",
+      "sha256": "1f1749b4c30fa4bd7eae258419fad29df21d80cf1f4ca5f787d9f8cffc94334a",
+      "source_status": "untracked"
+    },
+    {
+      "path": "tests/test_generated_dataset_normalization.py",
+      "sha256": "97b5c517d42260cfef3f5cff3f5a12b37c8e5bc9f506aead68eb60c2536a5c3f",
+      "source_status": "untracked"
+    },
+    {
+      "path": "tests/test_generated_dataset_slurm_workflow.py",
+      "sha256": "af57ec7e26e63c263bd32433b9ff6ca094b4d157a57ef795013c13e4d7c2ce50",
+      "source_status": "untracked"
+    }
+  ]
+}
