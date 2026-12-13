@@ -1,0 +1,6 @@
+{
+  "pools": 1138,
+  "conformers": 79362,
+  "failures": [],
+  "validation": "Every reconstructed source energy and retained energy checked against saved values; counts and order preserved. No new PB selection or minimization."
+}

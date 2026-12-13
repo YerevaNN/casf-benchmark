@@ -1,0 +1,8 @@
+{
+  "archived_evaluator_sha256": "6e4462c794d7f6d0d312455d8d4eccd0e70eabdfe9cf4418aaa759e783116671",
+  "current_evaluator_sha256": "7f6d6a6c49493d1d1129237db31b30e8ab9a4ba54d5ca5d84ed41b1a3dea97df",
+  "archived_call": "rdMolAlign.GetBestRMS(generated, reference)",
+  "current_call": "rdMolAlign.GetBestRMS(Chem.Mol(generated), reference)",
+  "fix_commit": "0cb55b191ed6a0d582f2edab0f8b2cbd5b0efa36",
+  "interpretation": "The archived evaluator aligned shared probe molecules in place in concurrent reference-row tasks. The current evaluator copies each probe. The archived implementation can therefore produce order-dependent RMSDs. Exact causal attribution of every observed delta has not been tested; do not restore unsafe shared mutation to force agreement."
+}

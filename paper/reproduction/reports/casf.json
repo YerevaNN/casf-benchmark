@@ -1,0 +1,16 @@
+{
+  "selected_molecules": {
+    "core": [
+      "4llx_4llx_conf0",
+      "4jxs_4jxs_conf0"
+    ],
+    "ref": [
+      "1lgw_1lgw_conf0",
+      "4rlu_4rlu_conf0"
+    ]
+  },
+  "pools": 80,
+  "checks": 520,
+  "mismatches": 0,
+  "total_cpu_task_seconds": 1043.8550816513598
+}

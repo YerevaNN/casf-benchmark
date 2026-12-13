@@ -1,0 +1,1 @@
+PASS: 535 imported files tracked and hash-verified; 14 experiment groups; 38 TeX files; 21 active figures; torsional arrays and production accounting.

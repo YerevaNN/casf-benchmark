@@ -1,0 +1,46 @@
+[
+  {
+    "panel": "pharmacophore_plinder22",
+    "method": "qwen",
+    "molecule": "",
+    "role": "generation",
+    "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/pharmacophore_plinder22/qwen_topup/qwen_completed_1000.pickle",
+    "relative_path": "pharmacophore/plinder22/qwen/qwen_completed_1000.pickle",
+    "exists": true,
+    "bytes": 14323174,
+    "sha256": "1b9f7a6629ac6368890968c7af489a2d9c6e7a9e8240f3b630c6765e4d9e49f9"
+  },
+  {
+    "panel": "pharmacophore_plinder22",
+    "method": "loqi",
+    "molecule": "",
+    "role": "generation",
+    "source": "/mnt/weka/mbedrosian/codex_dir/druglike_off_the_shelf/gen_results/loqi_druglike/generation_results.pickle",
+    "relative_path": "pharmacophore/plinder22/loqi/generation_results.pickle",
+    "exists": true,
+    "bytes": 15079365,
+    "sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  {
+    "panel": "pharmacophore_plinder22",
+    "method": "rdkit_raw",
+    "molecule": "",
+    "role": "generation",
+    "source": "/mnt/weka/vtarasov/outputs/casf_benchmark_runs/druglike_baselines/gen_results/rdkit_random_raw_druglike/generation_results.pickle",
+    "relative_path": "pharmacophore/plinder22/rdkit_raw/generation_results.pickle",
+    "exists": true,
+    "bytes": 15082374,
+    "sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  {
+    "panel": "pharmacophore_plinder22",
+    "method": "rdkit_minimized",
+    "molecule": "",
+    "role": "generation",
+    "source": "/mnt/weka/vtarasov/outputs/casf_benchmark_runs/druglike_baselines/gen_results/rdkit_random_minimized_22_druglike/generation_results.pickle",
+    "relative_path": "pharmacophore/plinder22/rdkit_minimized/generation_results.pickle",
+    "exists": true,
+    "bytes": 14326205,
+    "sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "panel": "dashboard",
+    "method": "",
+    "molecule": "",
+    "role": "test_asset",
+    "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_analysis_dashboard.sqlite",
+    "relative_path": "dashboard/casf_analysis_dashboard.sqlite",
+    "exists": true,
+    "bytes": 261742592,
+    "sha256": "9446fc81b8e5375b0d753e0951460c123ec59779dc348f36a58c45620b68075c"
+  },
+  {
+    "panel": "dashboard",
+    "method": "",
+    "molecule": "",
+    "role": "test_asset",
+    "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/extended_casf_analysis.sqlite",
+    "relative_path": "dashboard/extended_casf_analysis.sqlite",
+    "exists": true,
+    "bytes": 127279104,
+    "sha256": "40cd346997abba7daa59b45f38b377f5846afbcf7ea7261b0045177fd2294529"
+  },
+  {
+    "panel": "dashboard",
+    "method": "",
+    "molecule": "",
+    "role": "test_asset",
+    "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/casf_per_ligand_long.csv",
+    "relative_path": "dashboard/casf_per_ligand_long.csv",
+    "exists": true,
+    "bytes": 263068126,
+    "sha256": "1bb8f4181bc3ce010445b4483bcbb19512c80e2ef54a97546f331ef4adcf5765"
+  }
+]

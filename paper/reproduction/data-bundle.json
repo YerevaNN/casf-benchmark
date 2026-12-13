@@ -1,0 +1,13 @@
+{
+  "local_root": "/mnt/weka/mbedrosian/release-artifacts/casf-benchmark/paper-reproduction-2026-12-14",
+  "files": 54102,
+  "bytes": 49273996387,
+  "missing_files": 0,
+  "manifest_sha256": "b1c32af94e28f6b7764fa6d83630dbcffc9a5104245029f1a5e9aa1f5148d065",
+  "checksums_sha256": "eb8eb66e716908b28988d2ecde64fdb8017ad83f78ef873aa3b95c18b3c91912",
+  "tracked_manifest": "coordinate-inputs.json.gz",
+  "paper_commit": "aa2724bcc6bb090c54c597e8f704e9e5395100b6",
+  "scope": "Current paper benchmark coordinates and dashboard assets. CASF generated pools are post-PB. Production dataset and pre-PB rejected CASF coordinates are outside this bundle.",
+  "public_download": null,
+  "validation": "Every copied file SHA-256 checked, including reused files during completion."
+}

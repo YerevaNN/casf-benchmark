@@ -1,0 +1,15 @@
+{
+  "molecules": 2,
+  "methods": 10,
+  "rows": 20,
+  "checks": 520,
+  "mismatches": 5,
+  "posebusters": false,
+  "environment": {
+    "rdkit": "2025.9.6",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "posebusters": "0.6.5"
+  },
+  "input_manifest_sha256": "a407a450221d6d15b7596178aa11fc1f0c2f2e14ca1a8e356631c75fcaf20e75"
+}

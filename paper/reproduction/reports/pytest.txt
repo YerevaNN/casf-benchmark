@@ -1,0 +1,124 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/mbedrosian/.codex/worktrees/paper-reproduction/casf-benchmark
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, zarr-3.4.2
+collected 826 items
+
+tests/b200_throughput/test_allocation_recovery.py ....                   [  0%]
+tests/b200_throughput/test_azure_tables.py ...                           [  0%]
+tests/b200_throughput/test_baseline_replay.py .                          [  0%]
+tests/b200_throughput/test_batch_request_updates.py ...............      [  2%]
+tests/b200_throughput/test_contracts.py ....                             [  3%]
+tests/b200_throughput/test_decode_allocation.py ........................ [  6%]
+..                                                                       [  6%]
+tests/b200_throughput/test_decoder_buffers.py ..                         [  6%]
+tests/b200_throughput/test_decoder_memory_preflight.py ..                [  6%]
+tests/b200_throughput/test_deferred_cuda.py ..                           [  7%]
+tests/b200_throughput/test_engine_campaign.py .......................... [ 10%]
+..                                                                       [ 10%]
+tests/b200_throughput/test_engine_gate.py ..........                     [ 11%]
+tests/b200_throughput/test_engine_preparation.py ..                      [ 11%]
+tests/b200_throughput/test_final_only_scheduler.py ..........            [ 13%]
+tests/b200_throughput/test_four_gpu.py .........                         [ 14%]
+tests/b200_throughput/test_grouped_generation.py ....................... [ 17%]
+....................                                                     [ 19%]
+tests/b200_throughput/test_immutable_import_cache.py ...                 [ 19%]
+tests/b200_throughput/test_ligand_order.py ..                            [ 20%]
+tests/b200_throughput/test_numerics.py ...                               [ 20%]
+tests/b200_throughput/test_nvml_memory.py ....                           [ 20%]
+tests/b200_throughput/test_optimization_metrics.py ....                  [ 21%]
+tests/b200_throughput/test_optimization_pipeline.py .................... [ 23%]
+............                                                             [ 25%]
+tests/b200_throughput/test_optimization_selection.py ....                [ 25%]
+tests/b200_throughput/test_package_distribution_cache.py ...........     [ 27%]
+tests/b200_throughput/test_profile_campaign.py .....                     [ 27%]
+tests/b200_throughput/test_resident_experiment.py .................      [ 29%]
+tests/b200_throughput/test_storage_modes.py .                            [ 29%]
+tests/b200_throughput/test_token_comparison.py ..                        [ 30%]
+tests/final_generation/test_audit.py .....................               [ 32%]
+tests/final_generation/test_campaign.py ...........                      [ 34%]
+tests/final_generation/test_offload_benchmark.py ...                     [ 34%]
+tests/final_generation/test_preemption_recovery.py ........              [ 35%]
+tests/final_generation/test_prepare.py ...                               [ 35%]
+tests/final_generation/test_qualification.py ..                          [ 35%]
+tests/final_generation/test_storage.py ...............                   [ 37%]
+tests/final_generation/test_transfer.py .......                          [ 38%]
+tests/final_generation/test_v22_replay.py .                              [ 38%]
+tests/final_generation/test_worker.py ......                             [ 39%]
+tests/test_analyze_casf16_ligands.py ...                                 [ 39%]
+tests/test_analyze_casf_conformer_sets.py ....................           [ 42%]
+tests/test_artifact_staging.py ....                                      [ 42%]
+tests/test_canonical_generated_dataset_validation.py ....                [ 43%]
+tests/test_casf_analysis_dataset.py ........                             [ 44%]
+tests/test_casf_generation_normalizer.py ...                             [ 44%]
+tests/test_chembl3d_stereo_identity.py ................                  [ 46%]
+tests/test_common_protocol.py ....                                       [ 46%]
+tests/test_conformer_benchmark_metrics.py .........                      [ 48%]
+tests/test_conformer_budget_policy.py ........                           [ 49%]
+tests/test_conformer_budget_retention.py ..                              [ 49%]
+tests/test_dashboard_public_methods.py ....                              [ 49%]
+tests/test_dataset_recipe_report.py ......                               [ 50%]
+tests/test_dataset_recipes.py ...........                                [ 51%]
+tests/test_druglike_covmat_ingest.py ..                                  [ 52%]
+tests/test_druglike_k_charts.py ..                                       [ 52%]
+tests/test_extended_casf_analysis.py ........                            [ 53%]
+tests/test_firebird_release_assets.py .........                          [ 54%]
+tests/test_firebird_selection.py ..                                      [ 54%]
+tests/test_firebird_tuning.py .....                                      [ 55%]
+tests/test_generate_casf_smiles_conformer_sets.py .                      [ 55%]
+tests/test_generated_conformer_statistics.py .                           [ 55%]
+tests/test_generated_conformer_validation.py ......                      [ 56%]
+tests/test_generated_dataset_normalization.py .                          [ 56%]
+tests/test_generated_dataset_slurm_workflow.py ..                        [ 56%]
+tests/test_generation_runs_catalog.py ..................                 [ 58%]
+tests/test_inference_benchmark.py ............                           [ 60%]
+tests/test_inference_environments.py ....                                [ 60%]
+tests/test_loqi_inference.py .............................s....ssssssss. [ 65%]
+sss......s                                                               [ 67%]
+tests/test_loqi_mixed_batch_screen.py .....                              [ 67%]
+tests/test_loqi_precision_full100.py ......                              [ 68%]
+tests/test_loqi_process_screen.py ........................               [ 71%]
+tests/test_loqi_production_screen.py ..............                      [ 73%]
+tests/test_loqi_quality_audit.py ....                                    [ 73%]
+tests/test_mixed_scheduler_and_offload.py ................               [ 75%]
+tests/test_off_the_shelf_druglike.py ...........                         [ 76%]
+tests/test_parent_random_sample.py .                                     [ 76%]
+tests/test_paths.py ...........                                          [ 78%]
+tests/test_pharmacophore.py ................                             [ 80%]
+tests/test_pilot_manifest.py ..................                          [ 82%]
+tests/test_pilot_prefix_analysis.py ...                                  [ 82%]
+tests/test_pilot_release.py .....                                        [ 83%]
+tests/test_pilot_storage_and_analysis.py ..................              [ 85%]
+tests/test_plinder22_cdpkit.py .........                                 [ 86%]
+tests/test_plinder22_ligandscout.py .................                    [ 88%]
+tests/test_plinder_independent_torsion.py ......                         [ 89%]
+tests/test_plinder_panel.py ............                                 [ 90%]
+tests/test_qwen_inference.py ..................                          [ 92%]
+tests/test_ref_dedup_selection.py .......                                [ 93%]
+tests/test_release_data.py ..................                            [ 96%]
+tests/test_report_analysis_charts.py ..........                          [ 97%]
+tests/test_report_plots.py ......                                        [ 97%]
+tests/test_standalone_wiring.py ..........                               [ 99%]
+tests/test_threshold_charts.py ....                                      [ 99%]
+tests/test_v2_coordtoken_generation.py ...                               [100%]
+
+=============================== warnings summary ===============================
+tests/test_analyze_casf_conformer_sets.py::test_chembl_loader_roundtrip_with_fake_zarr
+  /home/mbedrosian/.codex/worktrees/paper-reproduction/casf-benchmark/.venv/lib/python3.13/site-packages/zarr/core/dtype/npy/bytes.py:386: UnstableSpecificationWarning: The data type (NullTerminatedBytes(length=10)) does not have a Zarr V3 specification. That means that the representation of arrays saved with this data type may change without warning in a future version of Zarr Python. Arrays stored with this data type may be unreadable by other Zarr libraries. Use this data type at your own risk! Check https://github.com/zarr-developers/zarr-extensions/tree/main/data-types for the status of data type specifications for Zarr V3.
+    v3_unstable_dtype_warning(self)
+
+tests/test_chembl3d_stereo_identity.py::test_zarr_filter_keeps_requested_isomer_only
+tests/test_chembl3d_stereo_identity.py::test_matching_filtered_conformer_count_uses_stereo
+  /home/mbedrosian/.codex/worktrees/paper-reproduction/casf-benchmark/.venv/lib/python3.13/site-packages/zarr/core/dtype/npy/bytes.py:386: UnstableSpecificationWarning: The data type (NullTerminatedBytes(length=20)) does not have a Zarr V3 specification. That means that the representation of arrays saved with this data type may change without warning in a future version of Zarr Python. Arrays stored with this data type may be unreadable by other Zarr libraries. Use this data type at your own risk! Check https://github.com/zarr-developers/zarr-extensions/tree/main/data-types for the status of data type specifications for Zarr V3.
+    v3_unstable_dtype_warning(self)
+
+tests/test_generated_conformer_validation.py: 2 warnings
+tests/test_plinder_independent_torsion.py: 7 warnings
+tests/test_plinder_panel.py: 1 warning
+  /mnt/weka/mbedrosian/data/enveda-casmi-2026/CASMI_Experiment_028/uvpython/cpython-3.13.12-linux-x86_64-gnu/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=1918842) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========== 813 passed, 13 skipped, 13 warnings in 136.90s (0:02:16) ===========

@@ -1,5 +1,8 @@
 # Current paper: experiment code and evidence
 
+For the data bundle, executable checks, and measured reproduction results, see
+[Reproducing the current paper](reproduction/README.md).
+
 Audited 14 December 2026 against [casf-benchmark-paper at aa2724b](https://github.com/YerevaNN/casf-benchmark-paper/tree/aa2724bcc6bb090c54c597e8f704e9e5395100b6).
 Both the main manuscript and its shared Supporting Information were checked.
 

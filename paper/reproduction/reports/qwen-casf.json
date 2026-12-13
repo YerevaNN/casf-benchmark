@@ -1,0 +1,13 @@
+{
+  "energy_only": false,
+  "selected_molecules": {
+    "ref": [
+      "1lgw_1lgw_conf0",
+      "4mo8_4mo8_conf0"
+    ]
+  },
+  "pools": 8,
+  "checks": 16,
+  "mismatches": 0,
+  "total_cpu_task_seconds": 3.4050366915762424
+}

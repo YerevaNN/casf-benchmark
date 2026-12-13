@@ -1,0 +1,23 @@
+{
+  "strict_mismatches": 81,
+  "checks": 5720,
+  "cluster_mismatches": 0,
+  "recall_mismatches": 0,
+  "largest_method_mean_mat_r_delta": 0.0001301713802479565,
+  "largest_method_mean_mat_p_delta": 5.0912558354987425e-05,
+  "largest_method_mean_precision_0p75_delta_percentage_points": 0.004545454545457073,
+  "mat_r_ranking_unchanged": true,
+  "mat_p_ranking_unchanged": true,
+  "qwen_primary_strict_mismatches": 0,
+  "changed_display_cells": [
+    {
+      "label": "torsional_diffusion_druglike",
+      "metric": "cov_p_1p0",
+      "expected": 0.5715,
+      "actual": 0.5715454545454546,
+      "delta": 4.545454545457073e-05,
+      "same_display_value": false
+    }
+  ],
+  "interpretation": "Small differences in older reference-matching caches; current evaluator copies alignment probes. No paper values were changed."
+}

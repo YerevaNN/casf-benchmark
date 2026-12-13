@@ -1,0 +1,297 @@
+{
+  "commands": [
+    {
+      "script": "results-data/three-dataset-tables/build_tables.py",
+      "exit_code": 0
+    },
+    {
+      "script": "results-data/build_druglike_table.py",
+      "exit_code": 0
+    },
+    {
+      "script": "results-data/diversity-combined/render.py",
+      "exit_code": 0
+    },
+    {
+      "script": "results-data/core-ref-protocol/build_figures.py",
+      "exit_code": 0
+    },
+    {
+      "script": "results-data/core-ref-protocol/build_energy_table.py",
+      "exit_code": 0
+    },
+    {
+      "script": "results-data/size-flexibility/build_figure.py",
+      "exit_code": 0
+    },
+    {
+      "script": "results-data/conformer-landscapes/build_figure.py",
+      "exit_code": 0
+    },
+    {
+      "script": "results-data/cdpkit-pharmacophore-mixture/render.py",
+      "exit_code": 0
+    },
+    {
+      "script": "results-data/qwen-size-representation/build_figures.py",
+      "exit_code": 0
+    },
+    {
+      "script": "plinder22-data/molecule-tracking/plot.py",
+      "exit_code": 0
+    },
+    {
+      "script": "appendix-data/build.py",
+      "exit_code": 0
+    },
+    {
+      "script": "results-data/torsional-diversity/render.py",
+      "exit_code": 0
+    },
+    {
+      "script": "results-data/generation-production/render.py",
+      "exit_code": 0
+    },
+    {
+      "script": "plinder22-data/plot_datasets.py",
+      "exit_code": 0
+    }
+  ],
+  "figures": [
+    {
+      "path": "figures/experimental-panels.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 3.214859767195767,
+      "mode": "rendered from saved data"
+    },
+    {
+      "path": "figures/figure-3-sampling-budget.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 3.1225327285829048,
+      "mode": "rendered from saved data"
+    },
+    {
+      "path": "figures/figure-4-size-flexibility.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 5.811508798070101,
+      "mode": "rendered from saved data"
+    },
+    {
+      "path": "figures/figure-budget-combined.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 3.2687579257491466,
+      "mode": "rendered from saved data"
+    },
+    {
+      "path": "figures/figure-conformer-landscapes.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 0.0,
+      "mode": "rendered from saved data"
+    },
+    {
+      "path": "figures/figure-diversity-proximity.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 2.2199606645652743,
+      "mode": "rendered from saved data"
+    },
+    {
+      "path": "figures/figure-energy-dispersion.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 3.2306862846872373,
+      "mode": "rendered from saved data"
+    },
+    {
+      "path": "figures/figure-generation-runtime.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 4.158897714826512,
+      "mode": "rendered from saved data"
+    },
+    {
+      "path": "figures/figure-pharmacophore-mixture.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 1.782241103848947,
+      "mode": "rendered from saved data"
+    },
+    {
+      "path": "figures/figure-plinder-molecule-tracking.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 2.02751559194282,
+      "mode": "rendered from saved data"
+    },
+    {
+      "path": "figures/figure-qwen-molecule-effects.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 2.987116935483871,
+      "mode": "rendered from saved data"
+    },
+    {
+      "path": "figures/figure-qwen-size-representation.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 3.1065289678539427,
+      "mode": "rendered from saved data"
+    },
+    {
+      "path": "figures/figure-torsional-diversity.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 0.0,
+      "mode": "rendered from saved data"
+    },
+    {
+      "path": "figures/supporting/cdpkit-all-family-coverage.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 2.0644512649904807,
+      "mode": "rendered from saved data"
+    },
+    {
+      "path": "figures/supporting/cdpkit-generator-separation-grid.pdf",
+      "rebuilt": true,
+      "mode": "copied archived illustration"
+    },
+    {
+      "path": "figures/supporting/cdpkit-query-family-examples.pdf",
+      "rebuilt": true,
+      "mode": "copied archived illustration"
+    },
+    {
+      "path": "figures/supporting/cohort-composition.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 3.9371007751937985,
+      "mode": "rendered from saved data"
+    },
+    {
+      "path": "figures/supporting/plinder-coverage-precision.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 3.253846787306583,
+      "mode": "rendered from saved data"
+    },
+    {
+      "path": "figures/supporting/plinder-thresholds.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 3.3635637944066517,
+      "mode": "rendered from saved data"
+    },
+    {
+      "path": "figures/supporting/plinder-validity.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 2.774625177025964,
+      "mode": "rendered from saved data"
+    },
+    {
+      "path": "figures/supporting/recovery-gains-losses.pdf",
+      "rebuilt": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 1.6865235238095238,
+      "mode": "rendered from saved data"
+    }
+  ],
+  "tables": [
+    {
+      "path": "tables/count-recovery.tex",
+      "identical": true,
+      "rebuilt": true,
+      "sha256": "e99fa1b838a1c6e57a294cdaa97fb709b97130a3c73de1a9a96603335ab98d88"
+    },
+    {
+      "path": "tables/supporting-pharmacophore-mixture.tex",
+      "identical": true,
+      "rebuilt": true,
+      "sha256": "5c87f38cc015882cce1837cdfa41e625b54a9283bdddf952ef32be391fb8d6ec"
+    },
+    {
+      "path": "tables/generation-methods.tex",
+      "identical": true,
+      "rebuilt": false,
+      "sha256": "9d9dc73dca69596a56911ac1d4cc58f9bc0182927981e19ede1ffc01b0706bf5"
+    },
+    {
+      "path": "tables/energy-summary.tex",
+      "identical": true,
+      "rebuilt": true,
+      "sha256": "4d822eb578d082c3a93580b0a2d6994a2a0c880006e98921a56d24b0b7d57abc"
+    },
+    {
+      "path": "tables/supporting-ensemble-counts.tex",
+      "identical": true,
+      "rebuilt": true,
+      "sha256": "124fd370fcc58d79c4aa8a9647d6572df73b2a0259b581035f31fde2697adb9a"
+    },
+    {
+      "path": "tables/saturation-policy.tex",
+      "identical": true,
+      "rebuilt": false,
+      "sha256": "0266b16ac43b9d28252f0d51a3bd42ea161cb8da8ff9dc0f570caadfb2bd81ac"
+    },
+    {
+      "path": "tables/druglike.tex",
+      "identical": true,
+      "rebuilt": true,
+      "sha256": "bcb089f8084c8a4a5ff3b4a9eb742f6ba0c9f318bd205e0f7ff3f754d62205cb"
+    },
+    {
+      "path": "tables/production-accounting.tex",
+      "identical": true,
+      "rebuilt": false,
+      "sha256": "af056b29f1eb82f93b4f225cb4ff563a8d761c202929a6f7d9cab2c6fce39f25"
+    },
+    {
+      "path": "tables/pharmacophore-mixture.tex",
+      "identical": true,
+      "rebuilt": true,
+      "sha256": "8439c4e221444bf9e5b2c903f2952060d2d4be4a6e8eaa464e9d70e785800168"
+    },
+    {
+      "path": "tables/plinder23-screen.tex",
+      "identical": true,
+      "rebuilt": false,
+      "sha256": "a2722286dae041900aa136c0269398b72483c0ed9bbf6f247217231c275d0b37"
+    },
+    {
+      "path": "tables/recovery.tex",
+      "identical": true,
+      "rebuilt": true,
+      "sha256": "43bdf9fde5ef39464fd8fb7f0e4c4a404ec414d020730ab0cb84cf5c7bb053a4"
+    },
+    {
+      "path": "tables/plinder23-molecules.tex",
+      "identical": true,
+      "rebuilt": false,
+      "sha256": "a18922b77acc2c02e1cf8ceb2089b761a7842a029d85c6cd6c40ee9fab5daa05"
+    },
+    {
+      "path": "tables/diversity.tex",
+      "identical": true,
+      "rebuilt": true,
+      "sha256": "8427b47cdee4d68a398146dfe5e4ac5e96ccf1374e72b16053778327a8883d56"
+    },
+    {
+      "path": "tables/supporting-saturation-policy.tex",
+      "identical": true,
+      "rebuilt": false,
+      "sha256": "373b9e8232ee26e8b344df714bd817417f5f4243743a766b2e58492128b08cd0"
+    },
+    {
+      "path": "tables/plinder23-statistics.tex",
+      "identical": true,
+      "rebuilt": false,
+      "sha256": "9849c4063cdf6e8d093b4efdb3e03082ff662a5c15d18d9141dfca5206fc2705"
+    }
+  ]
+}

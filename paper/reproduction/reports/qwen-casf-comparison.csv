@@ -1,0 +1,17 @@
+panel,method,molecule,metric,expected,actual,tolerance,match
+ref,qwen_1p7b_v2_coordtoken_step41054_fixed,1lgw_1lgw_conf0,post_pb_confs,1000.0,1000.0,1e-10,True
+ref,qwen_1p7b_v2_coordtoken_step41054_fixed,1lgw_1lgw_conf0,casf_best_rmsd,0.0329449933475982,0.032944993347598275,1e-05,True
+ref,qwen_0p6b_v2_fsq_step41054_fixed,1lgw_1lgw_conf0,post_pb_confs,1000.0,1000.0,1e-10,True
+ref,qwen_0p6b_v2_fsq_step41054_fixed,1lgw_1lgw_conf0,casf_best_rmsd,0.0343557117896247,0.0343557117896247,1e-05,True
+ref,qwen_1p7b_v2_binned_pm12_step66057_fixed,1lgw_1lgw_conf0,post_pb_confs,993.0,993.0,1e-10,True
+ref,qwen_1p7b_v2_binned_pm12_step66057_fixed,1lgw_1lgw_conf0,casf_best_rmsd,0.0373888414900535,0.037388841490053594,1e-05,True
+ref,qwen_0p6b_v2_binned_pm12_step66057_fixed,1lgw_1lgw_conf0,post_pb_confs,995.0,995.0,1e-10,True
+ref,qwen_0p6b_v2_binned_pm12_step66057_fixed,1lgw_1lgw_conf0,casf_best_rmsd,0.0384924517802788,0.038492451780278866,1e-05,True
+ref,qwen_1p7b_v2_binned_pm12_step66057_fixed,4mo8_4mo8_conf0,post_pb_confs,901.0,901.0,1e-10,True
+ref,qwen_1p7b_v2_binned_pm12_step66057_fixed,4mo8_4mo8_conf0,casf_best_rmsd,0.3101826093171819,0.31018260931718195,1e-05,True
+ref,qwen_0p6b_v2_fsq_step41054_fixed,4mo8_4mo8_conf0,post_pb_confs,971.0,971.0,1e-10,True
+ref,qwen_0p6b_v2_fsq_step41054_fixed,4mo8_4mo8_conf0,casf_best_rmsd,0.3473417815787795,0.34734178157877954,1e-05,True
+ref,qwen_1p7b_v2_coordtoken_step41054_fixed,4mo8_4mo8_conf0,post_pb_confs,972.0,972.0,1e-10,True
+ref,qwen_1p7b_v2_coordtoken_step41054_fixed,4mo8_4mo8_conf0,casf_best_rmsd,0.3435600074721857,0.3435600074721857,1e-05,True
+ref,qwen_0p6b_v2_binned_pm12_step66057_fixed,4mo8_4mo8_conf0,post_pb_confs,902.0,902.0,1e-10,True
+ref,qwen_0p6b_v2_binned_pm12_step66057_fixed,4mo8_4mo8_conf0,casf_best_rmsd,0.1822802894316744,0.18228028943167446,1e-05,True
