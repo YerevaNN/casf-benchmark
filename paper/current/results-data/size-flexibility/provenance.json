@@ -1,0 +1,19 @@
+{
+  "sources": {
+    "results-data/size-flexibility/casf-size-source.csv": "c4a1062204eaaf29386e3ae2ce9893d0b3ceb7ab3c59f90c2a843e78c5490f86",
+    "results-data/size-flexibility/casf-flexibility-source.csv": "887b50f509ab4df80f5657b1ad3e2ba5e41fcbf8930c0af9b2c6f1009b618b7c",
+    "results-data/strata.csv": "637d5deca5b04aaec4c9ffa8410dfa9cb9491091dbd9d8428f24624cd654c612",
+    "sampling-data/palette.json": "52f6eb61c157dda74efdd3466e35d9817d49cb86e359a3c0475b81fd0fdf6227",
+    "results-data/three-dataset-tables/table1.csv": "7edf79a626bf0c07b5e629439c1847d515a0a637c47ea8e59b2dcefdd939adea"
+  },
+  "datasets": [
+    "CASF core94",
+    "CASF ref1044"
+  ],
+  "aggregation": "CASF: Hit@0.75 at PB-filtered fixed target; stored baseline unchanged.",
+  "qwen": "Qwen 1.7B FSQ v2 CoordToken step41054.",
+  "checks": [
+    "All 88 current CASF core cells reproduced",
+    "CASF group denominators sum to 94/1044"
+  ]
+}

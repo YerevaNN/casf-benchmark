@@ -1,5 +1,9 @@
 # Experiment workspace
 
+For the exact experiments included in the current manuscript and appendix, use
+the [current-paper map](../paper/README.md). This guide also preserves experiments
+that are not selected for the paper.
+
 This is the entry point for the consolidated pharmacophore, sampling-budget and
 independent-torsion work. Inclusion preserves an experiment; it does not select
 it for the paper or change the final dataset recipe. FlowR treatment, the final

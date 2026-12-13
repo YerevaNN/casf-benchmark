@@ -1,0 +1,119 @@
+"""Render manuscript Figures 2, 3 and 4 from archived core/ref measurements."""
+from pathlib import Path
+import hashlib
+import json
+
+import numpy as np
+import pandas as pd
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+
+OUT = Path(__file__).resolve().parent
+PAPER = OUT.parents[1]
+DATA = PAPER / 'results-data/three-dataset-tables'
+STYLE = json.loads((PAPER / 'sampling-data/palette.json').read_text())
+KEYS = {value[0]: key for key, value in STYLE.items()}
+TITLES = {'core': 'CASF core · 94 entries', 'ref': 'CASF ref · 1,044 entries'}
+INK, MUTED = '#29323C', '#626C78'
+plt.rcParams.update({
+    'font.family': 'DejaVu Sans', 'font.size': 9, 'axes.titlesize': 10,
+    'axes.titleweight': 'medium', 'axes.labelsize': 9, 'xtick.labelsize': 8,
+    'ytick.labelsize': 8, 'axes.edgecolor': '#8B929A', 'axes.labelcolor': INK,
+    'text.color': INK, 'xtick.color': '#535D68', 'ytick.color': '#535D68',
+    'axes.linewidth': .65, 'axes.spines.top': False, 'axes.spines.right': False,
+    'pdf.fonttype': 42, 'svg.fonttype': 'none', 'savefig.facecolor': 'white',
+    'figure.facecolor': 'white',
+})
+inputs = [DATA / 'table3.csv', PAPER / 'energy-data/summary.csv',
+          PAPER / 'energy-data/protocol.json', PAPER / 'sampling-data/palette.json',
+          PAPER / 'sampling-data/recovery_curves.csv', PAPER / 'sampling-data/recovery80_frontier.csv',
+          PAPER / 'sampling-data/reference.json', PAPER / 'sampling-data/display.json']
+inputs.extend([PAPER / 'results-data/ref-panel/provenance.json',
+               OUT / 'chembl-candidate-counts.csv'])
+table3 = pd.read_csv(inputs[0])
+energy = pd.read_csv(inputs[1])
+ref_results = OUT / "ref"
+ref_energy = pd.read_csv(ref_results / "summary.csv")
+inputs.extend(ref_results/name for name in ["summary.csv", "provenance.json", "recovery_curves.csv", "recovery80_frontier.csv", "full-pool-endpoints.csv", "reference.json"])
+figures = []
+
+
+def save(fig, name):
+    for ext in ['pdf', 'svg', 'png']:
+        path = PAPER / 'figures' / f'{name}.{ext}'
+        fig.savefig(path, dpi=220)
+        if ext == 'svg':
+            path.write_text('\n'.join(line.rstrip() for line in path.read_text().splitlines()) + '\n')
+    figures.append(fig)
+
+
+def row_axis(ax, methods, show_names=True):
+    ax.set_ylim(len(methods)-.4, -.6)
+    ax.set_yticks(range(len(methods)), methods if show_names else [])
+    ax.tick_params(axis='y', length=0)
+    ax.axhline(len(methods)-1.5, color='#7B838D', lw=.7, ls=(0, (4, 3)))
+    ax.grid(axis='x', color='#E7EBEE', linewidth=.6)
+    ax.set_axisbelow(True)
+
+
+# Figure 2 combines PLINDER with the archived CASF energy measurements.
+import runpy
+with plt.rc_context():
+    runpy.run_path(str(PAPER/'results-data/plinder-energy/render.py'), run_name='__main__')
+
+# Figure 3: every endpoint is available in current Table 3.
+fixed = table3.loc[table3.cohort.eq('core') & table3.budget.eq('fixed')]
+methods = fixed.sort_values('distance', ascending=False).method.tolist() + ['ChEMBL3D-PB']
+fig, axes = plt.subplots(2, 2, figsize=(8.5, 9.4))
+fig.subplots_adjust(left=.215, right=.965, top=.865, bottom=.18, hspace=.55, wspace=.28)
+for i, cohort in enumerate(['core', 'ref']):
+    for j, metric in enumerate(['recovery', 'clusters']):
+        ax = axes[i, j]
+        title = 'Experimental recovery' if j == 0 else 'Geometric diversity'
+        ax.set_title(f'{chr(65+2*i+j)}   {TITLES[cohort]}\n{title}', loc='left', pad=12)
+        row_axis(ax, methods, show_names=j == 0)
+        ax.set_xlim((58, 100) if j == 0 else (0, 330))
+        ax.set_xticks([60, 70, 80, 90, 100] if j == 0 else [0, 100, 200, 300])
+        ax.set_xlabel('Recovery at 0.75 Å (%)' if j == 0 else 'Mean clusters at 0.5 Å', labelpad=7)
+        for k, method in enumerate(methods):
+            ax.axhspan(k-.42, k+.42, color='#F5F7F9' if k%2 == 0 else 'white', zorder=-1)
+            r = table3.loc[table3.cohort.eq(cohort) & table3.method.eq(method)].set_index('budget')
+            x0 = r.loc['chembl_count', metric]
+            color = STYLE[KEYS[method]][1]
+            if method == 'ChEMBL3D-PB':
+                ax.scatter(x0, k, s=50, marker='h', color=color, edgecolor='white', linewidth=.65, zorder=5)
+            else:
+                x1 = r.loc['fixed', metric]
+                ax.plot([x0, x1], [k, k], color=color, lw=1.8, alpha=.6, zorder=2)
+                ax.scatter(x0, k, s=33, facecolor='white', edgecolor=color, linewidth=1.3, zorder=3)
+                ax.scatter(x1, k, s=37, color=color, edgecolor='white', linewidth=.5, zorder=4)
+handles = [Line2D([], [], marker='o', color='#697581', mfc='white', ls='none', label='ChEMBL-count target'),
+           Line2D([], [], marker='o', color='#697581', ls='none', label='1,000-candidate target'),
+           Line2D([], [], marker='h', color='#333A43', ls='none', label='Stored ChEMBL3D-PB')]
+fig.suptitle('Candidate targets · recovery and geometric diversity', x=.215, ha='left', y=.974, fontsize=11)
+fig.legend(handles=handles, loc='lower center', bbox_to_anchor=(.55, .07), ncol=3,
+           frameon=False, fontsize=8, columnspacing=1.1, handletextpad=.5)
+save(fig, 'figure-3-sampling-budget')
+table3.to_csv(OUT/'figure4-source-values.csv', index=False)
+
+# Figure 4 combines the archived PLINDER and CASF sampling curves.
+import runpy
+runpy.run_path(str(PAPER/'results-data/plinder-sampling/render.py'), run_name='__main__')
+chembl_counts = pd.read_csv(OUT/'chembl-candidate-counts.csv')
+for fig in figures:
+    plt.close(fig)
+(OUT/'provenance.json').write_text(json.dumps({
+    'original_protocol_commit':'5090d110671731fefbe31c81fb65258c178e6304',
+    'current_ref_source':'results-data/ref-panel/provenance.json',
+    'release':'https://github.com/YerevaNN/casf-benchmark/releases/tag/dashboard-data-ref-protocol-v1',
+    'source_hashes':{str(p.relative_to(PAPER)):hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
+    'figure3':'Energy figure now main Figure 2: PLINDER plus unchanged core/ref; see results-data/plinder-energy/rendered-files.json.',
+    'figure4':'All core/ref endpoints from current Table 3; same method order and scales.',
+    'figure5':'PLINDER COV-R/MAT-R and CASF recovery; source and output hashes in results-data/plinder-sampling/rendered-files.json.',
+    'mean_chembl_counts':chembl_counts.groupby('cohort').chembl_count.mean().to_dict(),
+    'qwen':'Qwen 1.7B FSQ v2 CoordToken step41054 in all panels.',
+    'missing_inputs':[]
+},indent=2)+'\n')
+print('Completed Figures 2, 3 and 4 with calculated core/ref energies and exact sampling curves.')

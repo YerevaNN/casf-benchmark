@@ -1,0 +1,32 @@
+{
+  "original_protocol_commit": "5090d110671731fefbe31c81fb65258c178e6304",
+  "current_ref_source": "results-data/ref-panel/provenance.json",
+  "release": "https://github.com/YerevaNN/casf-benchmark/releases/tag/dashboard-data-ref-protocol-v1",
+  "source_hashes": {
+    "results-data/three-dataset-tables/table3.csv": "82943dccf2f0a18f427c466a4f9e1274518d108cef40de0eb2d8ebd464a05a71",
+    "energy-data/summary.csv": "94855825f0f16b1c62e6265aafb7b5ad723dcde29f1442156835181fdb33b7ba",
+    "energy-data/protocol.json": "1c90ef8bae82fbfebb174b682096eb71dcbbdf880b18d9cb820d600631bba0a6",
+    "sampling-data/palette.json": "52f6eb61c157dda74efdd3466e35d9817d49cb86e359a3c0475b81fd0fdf6227",
+    "sampling-data/recovery_curves.csv": "2ccad380214d856dd618f7a92d1ca6bb47d93dfe4711ed092a75c58116d2c33e",
+    "sampling-data/recovery80_frontier.csv": "43abdf71927db972da6c9b3c8cb65d1cbfe4c1eac03bdf097f92d68d041f9c0d",
+    "sampling-data/reference.json": "d60c1499c65ee5d0b528ff3ed6af4841724e926be24f824b019e2fe2f8691031",
+    "sampling-data/display.json": "dc306cc69a5da0beea4e5fbc4199c04a6ce14a5229ce9ba079c8942ee1d2643a",
+    "results-data/ref-panel/provenance.json": "41415c50fa7ce72c4b715ad955514017ba85fc598201450343dfe36708969e77",
+    "results-data/core-ref-protocol/chembl-candidate-counts.csv": "70a3148bf02f79b4ec76bd7de00ed54b1cfe49c59a098eaa4f764b1caac5fa6c",
+    "results-data/core-ref-protocol/ref/summary.csv": "b117be4bb51ba877d103c711b8f514781b914c3b652a90adc0e388ac2351c0aa",
+    "results-data/core-ref-protocol/ref/provenance.json": "0ff5688e1d4dfc5243bb462433b9540640c05fc365e5c7aae4c3c68fbdbf4b80",
+    "results-data/core-ref-protocol/ref/recovery_curves.csv": "d0eb53d089dc080ac554cd7852680dfa36ee368aea97eca8002293a2de554cf3",
+    "results-data/core-ref-protocol/ref/recovery80_frontier.csv": "a76900fcda7526bfb0d1fce0b0d23569959be725b89a2949cdbee9e61922fb73",
+    "results-data/core-ref-protocol/ref/full-pool-endpoints.csv": "0121ed799c06ced46321f7d590e96316465488f0b6ce3cb2760d54afd173e5bd",
+    "results-data/core-ref-protocol/ref/reference.json": "f6fd10e4b4f6440463272ad36e99a9e0d2efbc7b7f3c3c5a6c073ab00882ab84"
+  },
+  "figure3": "Energy figure now main Figure 2: PLINDER plus unchanged core/ref; see results-data/plinder-energy/rendered-files.json.",
+  "figure4": "All core/ref endpoints from current Table 3; same method order and scales.",
+  "figure5": "PLINDER COV-R/MAT-R and CASF recovery; source and output hashes in results-data/plinder-sampling/rendered-files.json.",
+  "mean_chembl_counts": {
+    "core": 81.15957446808511,
+    "ref": 68.85823754789271
+  },
+  "qwen": "Qwen 1.7B FSQ v2 CoordToken step41054 in all panels.",
+  "missing_inputs": []
+}

@@ -1,0 +1,24 @@
+{
+  "ring_CN_quartet": [
+    1,
+    3,
+    4,
+    5
+  ],
+  "amide_CN_quartet": [
+    0,
+    1,
+    3,
+    4
+  ],
+  "sulfonyl_CS_quartet": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "indices": "zero-based canonical SMILES template in molecules.json",
+  "orientation_rule": "near0 means abs(angle)<90 degrees; near180 means abs(angle)>=90 degrees; these are angular categories, not RMSD clusters or biological states",
+  "sources": "Same original pools and MDS arrays as analyze_torsional_landscapes.py; additional amide quartet checked for invariance under all graph mappings.",
+  "scope": "Diagnostic only; previous manuscript draft and figure package not updated."
+}

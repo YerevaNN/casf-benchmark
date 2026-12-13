@@ -1,0 +1,201 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% This is a "template" model document for submission to the
+%% American Chemical Society (ACS).
+%%
+%% The guidance here contains information about how you may wish to
+%% modify it to match the requirements of various ACS journals. The
+%% ACS do *not* typeset accepted articles using LaTeX, so there is
+%% no specific class required.
+%%
+%% This template deliberately does *not* seek to reproduce
+%% the layout of the typeset journal: this is explicitly not
+%% required by the ACS for LaTeX submissions.
+%%
+%% Please report any issues with the template at
+%% https://github.com/josephwright/acs-template/issues
+%%
+%% Released under the Creative Commons 0 license
+%% https://creativecommons.org/public-domain/cc0/
+%% 
+%% Copyight (c) 2025 Joseph Wright
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[letterpaper]{article}
+
+% Resolve manuscript assets both from the repository root and this directory.
+\IfFileExists{acs-template.bib}
+  {\newcommand{\manuscriptroot}{}}
+  {\newcommand{\manuscriptroot}{jcim-overleaf/}}
+\makeatletter
+\edef\input@path{{\manuscriptroot}}
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Font setup - delete if you are using LuaLaTeX
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[T1]{fontenc}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Adjust the margins and allow for line spacing
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{geometry}
+\geometry{margin = 1in}
+\usepackage{setspace}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Reference support
+%%
+%% The recommended method for producing the reference section is
+%% to use biblatex. If you wish to use a classical BibTeX
+%% approach, this is easiest to achieve using the achemso package.
+%% In that case, you should remove the biblatex lines.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% You can adjust the printing of DOI, article title, etc. using
+% package options, e.g. "doi = true"; see the biblatex manual for
+% details of adjusting the number of authors printed, e.g.
+% "maxnames = 15" to print no more than 15 authors.
+\usepackage[style = chem-acs]{biblatex}
+\edef\manuscriptbibliography{\manuscriptroot acs-template.bib}
+\expandafter\addbibresource\expandafter{\manuscriptbibliography}
+% If you are using classical BibTeX, remove the above lines and 
+% uncomment:
+%\usepackage{achemso}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Graphic inclusion and scheme and chart support
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{graphicx}
+\usepackage{pdflscape}
+\graphicspath{{\manuscriptroot}}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{longtable,booktabs,array}
+\usepackage[table]{xcolor}
+\definecolor{tableShade}{HTML}{F5F7F8}
+\definecolor{plinderTeal}{HTML}{00866B}
+\usepackage{arydshln}
+\newfloat{scheme}{htbp}{los}
+\floatname{scheme}{Scheme}
+\floatname{chart}{Chart}
+\newfloat{graph}{htbp}{loh}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Common support packages
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{chemformula} % Formulas using \ch{}
+% or
+\usepackage[version = 4]{mhchem} % Formulas using \ce{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Many journals require that sections are unnumbered: this 
+%% is activated here
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setcounter{secnumdepth}{-1}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Place any additional macros here.  Please use \newcommand* where
+%% possible, and avoid layout-changing macros (which are not used
+%% when typesetting).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand*\mycommand[1]{\texttt{\emph{#1}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Author and title data:
+%% the authblk package is currently the simplest way to provide this
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{authblk}
+\author{[TODO: authors and affiliations]}
+\title{[TODO: manuscript title]}
+\date{[TODO: corresponding author email]}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Small molecules can adopt different conformations across protein complexes. We benchmark
+classical and learned conformer generators to guide construction of a large molecular
+library without conditioning generation on a protein structure. Using a 22-molecule
+PLINDER panel and complementary CASF evaluations, we assess recovery of observed bound
+geometries, geometric diversity, energy dispersion, and structural validity.
+
+Greater geometric diversity does not consistently correspond to better recovery.
+Qwen combines broad geometric sampling with the lowest mean reference matching distance
+on PLINDER, while LoQI achieves the highest coverage and sample precision at 0.75 \AA{}.
+Pharmacophore queries built from features conserved across observed ligand poses provide
+a further comparison of individual generators and mixed ensembles. At a budget of
+1,000 cached conformers per molecule, three Qwen/LoQI mixtures cover 93.4--93.7\% of
+these queries under stringent matching conditions, compared with 68.8\% for minimized
+RDKit. The mixtures are not reliably distinguished by query coverage, but Qwen-heavy
+allocations retain greater geometric diversity, supporting a 90:10 allocation for
+dataset construction. Sampling analysis relates gains in geometric diversity to ligand
+flexibility and informs generation budgets. Applying the selected
+generators to 1.76 million ChEMBL34 structures yielded approximately 1.39 billion raw
+geometries for public release, providing a conformational resource for structure-based
+drug design and learning molecular geometry.
+\end{abstract}
+
+% AUTHOR: supply keywords and an abbreviation list if required for submission.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Start the main part of the manuscript here.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{\manuscriptroot introduction}
+
+% Benchmark Methods and Results; front and end matter retain template examples.
+\input{\manuscriptroot methods}
+
+% Results draft; see RESULTS_NOTES.md for evidence and unfinished analyses.
+\input{\manuscriptroot results}
+
+\input{\manuscriptroot discussion}
+
+\input{\manuscriptroot conclusions}
+
+\section*{Data and Software Availability}
+
+Panel identities, selection records, per-molecule measurements, and scripts used to
+produce the reported tables and figures are archived with the manuscript. Training
+configurations, exclusion summaries, tokenizer manifests, and generation metadata
+identify the evaluated Qwen runs.
+
+\textbf{[TODO: deposit the versioned benchmark data, analysis code, environment files,
+and evaluated checkpoints in permanent public repositories and insert their URLs or
+DOIs and access conditions here.]}
+
+\section*{Acknowledgements}
+
+\textbf{[TODO: funding and acknowledgements.]}
+
+\section*{Supporting information}
+
+Supporting Information provides panel selection and molecular identities; generator
+and training provenance; detailed evaluation procedures; supporting structural,
+energy, and pharmacophore analyses; allocation and flexibility-dependent budget tables;
+and production counts, timings, and implementation qualifications. Additional figures
+cover model size and coordinate representation, molecule-level performance,
+acetazolamide torsional organization, and sensitivity to sampling and matching criteria.
+The companion identity data are provided in \texttt{plinder22-molecules.csv}.
+% AUTHOR: compile supporting-information.tex as the separate SI document and
+% complete its manuscript title and author information before submission.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% If you are using classical BibTeX rather than biblatex,
+%% remove the \printbibliography and uncomment the \bibliograpy one
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\printbibliography
+%\bibliography{acs-template.bib}
+
+% Keep the curated appendix visible in the main review PDF.
+\clearpage
+\begingroup
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\ifdefined\theHtable\renewcommand{\theHtable}{supporting.\arabic{table}}\fi
+\ifdefined\theHfigure\renewcommand{\theHfigure}{supporting.\arabic{figure}}\fi
+\section*{Appendix: Supporting Information}
+\input{\manuscriptroot supporting-content}
+\clearpage
+\endgroup
+\end{document}

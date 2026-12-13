@@ -1,0 +1,9 @@
+method,ring_CN_orientation,amide_CN_orientation,n
+nextmol,near0,near0,359
+nextmol,near0,near180,2
+nextmol,near180,near0,431
+nextmol,near180,near180,208
+torsional,near0,near0,446
+torsional,near0,near180,177
+torsional,near180,near0,122
+torsional,near180,near180,255

@@ -1,0 +1,56 @@
+{
+  "methods": {
+    "torsion_independent_raw_druglike": "Torsion raw",
+    "torsion_independent_minimized_druglike": "Torsion minimized"
+  },
+  "replaced_methods": {
+    "torsion_raw_druglike": "torsion_independent_raw_druglike",
+    "torsion_minimized_22_druglike": "torsion_independent_minimized_druglike"
+  },
+  "source_sha256": {
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/plinder_panel/torsion_independent_raw_druglike/per_molecule.csv": "efc7658020d3c1bcfad7f4ef4f8f4977b491d751f6a3fe14ae00fed429adbaca",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/plinder_panel/torsion_independent_raw_druglike/summary.csv": "4d0382ec2b69a0f6973e7ccddbe0fac80327e95ec47c061c5e1660be35db3153",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/plinder_panel/torsion_independent_raw_druglike/recovery.csv": "7334ca4983f5ed3eec2b0fbbd9eef95e1ea870d2877a0721ca1a36ccbbe8f7c2",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/torsion_independent_raw_druglike/generation_summary.json": "f3d7afaaf1eed6a005c5daef63e92da12d090ecabd2a90fc6acacfd673336d24",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cache/plinder_rmsd_matrices/torsion_independent_raw_druglike.npz": "aee0fbe9ecb7162587a3e0881801bd73da5c919624ec3430382468eaca1aaf8f",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/plinder_panel/torsion_independent_minimized_druglike/per_molecule.csv": "7323d572a34ba541f8da75eb29f1e60bf9f7afbb342568c2e2530e6fb3c7da9f",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/plinder_panel/torsion_independent_minimized_druglike/summary.csv": "5460adfc4e7a5d28eef94d905e5e0e88a2ebf23c0188f26358ff64a45f2dffd3",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/plinder_panel/torsion_independent_minimized_druglike/recovery.csv": "346fdd933fc8e5bd1c715e13b21d7383a2c2d83cd578904a20d2039edcfb1c35",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/torsion_independent_minimized_druglike/generation_summary.json": "7cb56c191350e5843c75d7e40b734d60ffcbd92db7d596d2079004ca99ee62ee",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cache/plinder_rmsd_matrices/torsion_independent_minimized_druglike.npz": "5a685ba7ae1e09b1e6c28926a0f423dc3fdce29885eb099cc54ced38f3420b09",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/4-Hydroxytamoxifen.json": "9d553aaf53886af022b7b3ce8130f82c3db13a01ec06feefe5667d98c59ef0e5",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Acetazolamide.json": "84c51970ddaaa5d95a89a51466cedc3cbe21b63ed3d8725c1cebcd8cc2cda7a7",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Actinonin.json": "1934e3ace45580a4ddf28b115cfe1abe2cddf126a62610f529e07166a61da87e",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Amprenavir.json": "9057ed1896a3f8f18e27c97f7bb9a1012288cceb8c08e8f6f9144a1746cbec2c",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Bromosporine.json": "a520beadb2633c39c2478f83d745f38e7c1c78ec8b262828b9ca688ce09cabaf",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Chloramphenicol.json": "ddc9f374c6777bc35fac5a2f593dda901f346139e0b5fd7435f3f024906abf94",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Colchicine.json": "932a1f4e3b02a70b5683c35b9283b1e6fb2a8624dfbf0581cf918d296bfdb128",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Cyclothiazide.json": "173919c682617db83bcabd977a2406eee34a77519d1db6b7b29f70b0c5654105",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Dexamethasone.json": "722578aa4ff4c835ac9861c87c92bbe126f20b47c12c76f8a4ec809b1ff12c4e",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Diclofenac.json": "8f676caf800fc62c324d8e977a62801e203fcef5d668d2212667accac36836e0",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Fluconazole.json": "a29107a3d688b68cf7078a4b47b02e686a948cef741ec34e8c3f4d8a55a72a11",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Fosmidomycin.json": "2ae628701257130f9629223b4fa8e370e46628c5f05e409e74ffd66a7183e735",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/IBMX.json": "13c5500473b3c5a466091d95baf077fa262f8c3e47a673879c7e7adcc256a012",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Imatinib.json": "98ec540db5fb51c458e67f74c7dfe5b5511830ed9a168dbfb8c0152ffd110980",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Indomethacin.json": "d88010e6978d9b126463b8a3b30442453de019cc3ea75ba6af99ac2b642ad425",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Nicotine.json": "666f5d533894c122f82f0ddb3198178fdf265dde2afa71954e887a146abf3e47",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Pleconaril.json": "738d569e82708277af414ac6c9a358f652d723fe41abe2cedc3b264091e9c857",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/S-thalidomide.json": "da0bcc71ae9491c4ec36dfc592978ab9e3577dbc3495908684f5ddf9f7778562",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Staurosporine.json": "f995220b47a8f07608f3862f4828a9497fbe21ebeca108305471d558b5d54252",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Trichostatin_A.json": "43ba5baea4951c8b8e8f6a830bdff6184ce657d55b0e83d14ce020ea608c840f",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Triclosan.json": "a5d9a37d1721e3d3cc40b7c3a0f2721917e8a0c9f579c0d0ad6de2a521e1d811",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/generation/plinder_independent_torsion/provenance/Trimethoprim.json": "ec65595b50718ac5908bb7bd4343499924ab9a0ca8acc15f7c019b0e9c7e0b6a",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/scripts/run_plinder_independent_torsion.py": "8c2f28e395906543d383b04f8461895375dc233c1cbad2a365de8924dcfa9ad5",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/generation/plinder_independent_torsion.py": "0dde9854d5f521f7e6a6b7000026520f26364829884d4e2be7deb6088f44f873",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/src/casf_benchmark/generation/conformer_sets.py": "4f765dc4a55c3ef3ff9ac1153e321dfbfba6e3483545c3ac4128f9f7e1869e5a",
+    "/mnt/weka/mbedrosian/code/casf-benchmark/data/mapping/casf_torsion_seed_manifest.csv": "4f0c25a064bdc790a606096811030f10fe77b1cb0597098bc58b7e5af119ce2e"
+  },
+  "scope": "PLINDER torsion raw/minimized only; CASF and all other methods unchanged",
+  "protocol": "One ETKDGv3 start from isomeric SMILES; 1000 raw survivors; separately sampled minimized pool with MMFF94s and DG clash factor 0.7 before and after; no experimental coordinates",
+  "scoring": "Published full-pool COV/MAT and clustering; PB separate; inclusive RMSD cutoffs",
+  "reference_counts": {
+    "molecules": 22,
+    "conformations": 1067
+  },
+  "structural_recalculation": false
+}

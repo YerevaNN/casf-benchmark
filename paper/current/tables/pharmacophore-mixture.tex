@@ -1,0 +1,27 @@
+% Rebuild with results-data/cdpkit-pharmacophore-mixture/render.py.
+\begin{table*}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.20}
+\caption{Primary shared-ligand coverage and geometric breadth at small and large cached-conformer budgets.}
+\label{tab:pharmacophore-mixture}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textbf{Allocation} & \textbf{Coverage at 20 (\%)} & \textbf{Coverage at 1,000 (\%)} & \textbf{Clusters at 1,000} \\
+\midrule
+\rowcolor{tableShade}
+Qwen & 49.92 & 92.70 & 279.63 \\
+LoQI & 64.52 & 89.85 & 100.68 \\
+\rowcolor{tableShade}
+Qwen/LoQI 90:10 & 57.27 & 93.40 & 273.60 \\
+Qwen/LoQI 75:25 & 62.23 & 93.69 & 256.74 \\
+\rowcolor{tableShade}
+Qwen/LoQI 50:50 & 65.45 & 93.70 & 220.46 \\
+RDKit minimized & 55.75 & 68.83 & 102.42 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}
+Coverage is the expected percentage of shared-ligand queries satisfied under the six-of-six, 0.5~\AA{} condition and is averaged equally across 19 eligible molecules. Clusters are molecule-averaged greedy clusters of valid conformers at a 0.5~\AA{} symmetry-aware heavy-atom RMSD threshold across all 22 molecules. RDKit minimized is the stronger RDKit control for shared-ligand coverage at every displayed budget. Full allocation results and molecule-bootstrap intervals are reported in the Supporting Information.
+\end{minipage}
+\end{table*}

@@ -1,0 +1,41 @@
+{
+  "scope": "Selected supporting figures S3\u2013S6 and retained-count Table S1. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.",
+  "inputs": {
+    "figure-data/candidates/core-entries.csv": "280b0314fcc4c4ef7e90782c57d0177f2f14cbc249b23766204a088b8a65266b",
+    "results-data/ref-panel/per-entry.csv": "bda372d804a63378d48df5ca7c3d637b0173f520b45c3a54238dc54812e125b7",
+    "results-data/three-dataset-tables/table3.csv": "82943dccf2f0a18f427c466a4f9e1274518d108cef40de0eb2d8ebd464a05a71",
+    "results-data/size-flexibility/figure5-strata.csv": "81adad8941a98d559ca56c95660071414c33fc49359dab33175758e831538cc1",
+    "plinder22-data/per-molecule.csv": "a19597ecb56116f20cd181772c2c394ce30821bfd7d7b402ca25d49c186e47c0",
+    "results-data/druglike_means.csv": "025796b54215ccc8ac0a6e5d147954eebe675c3fc3f721ad85bdc23a0d8ab48f",
+    "results-data/qwen-size-representation/plinder-per-molecule.csv": "4ee398109c9f1916c7b6710d2ea23279d02eae615f23dea3d8528f7b6090d1fa",
+    "results-data/qwen-size-representation/08-main-size-and-representation-values.csv": "88f6ec98a8c8d10b76e79547d1013554deeb5e42a520d48f4966b7968cbf53d5",
+    "sampling-data/palette.json": "52f6eb61c157dda74efdd3466e35d9817d49cb86e359a3c0475b81fd0fdf6227",
+    "plinder22-data/methods.json": "7dbb791daad203996e2eccaaa2ad33820a7fe74f896e986e4a0511fe4c7630f8"
+  },
+  "outputs": {
+    "figures/supporting/recovery-gains-losses.pdf": "ebe95dff5e3d54e728d86fa84ee5b8b58e2adec41bc3187438f2d21f723ff916",
+    "figures/supporting/recovery-gains-losses.png": "6d8327e1aa2441b053b68d132914ff504a93636e196de0c06989a18f60428ac4",
+    "figures/supporting/recovery-gains-losses.svg": "1b793c57f2c4ea427b603f35abebaed08008a494385bc5914731a755c12ea2ce",
+    "figures/supporting/cohort-composition.pdf": "e4e07580783042fc2b55c830ceff07941dc73ca1f5f82ab9aa48f0c4b63baad6",
+    "figures/supporting/cohort-composition.png": "a75d7389a15141b77075050dd55f8020050282954654f185ae83437e44e553e7",
+    "figures/supporting/cohort-composition.svg": "c56e572ea7dc08d5295dfc1da213c69b8f7fd3e77d2d98056ad286526eedcf44",
+    "figures/supporting/plinder-coverage-precision.pdf": "6d57a6bab6d637a49b25c9cbef520421aa440038c1023b908b712a9c095434a7",
+    "figures/supporting/plinder-coverage-precision.png": "67b0b7972798d56fe0c594d477c1cf50970a01bcadbc5c42d9c9e6fec16b679e",
+    "figures/supporting/plinder-coverage-precision.svg": "6b6f1cba348dc9569b187a928594f53bd65abbdd42b7ebeb6b2094acb872bbcc",
+    "figures/supporting/plinder-validity.pdf": "4fe6b286bae113d8ee145b6c0b44bfa72aa7eb9dabb216819dcb91e728cb3a80",
+    "figures/supporting/plinder-validity.png": "f1e62bac5a3050812badac2b3f4333278bc0068c12059574dab6075e8db68b38",
+    "figures/supporting/plinder-validity.svg": "7719e5531969ed76fafa1a41225bbdfd87a5be87860fd1ce38ff946ddb9bb13a",
+    "tables/supporting-ensemble-counts.tex": "124fd370fcc58d79c4aa8a9647d6572df73b2a0259b581035f31fde2697adb9a",
+    "appendix-data/recovery-gains-losses.csv": "e8d2c820c20236047569c4b8cb91d895143a4b5f9ba8903e621813712e401889",
+    "appendix-data/cohort-composition.csv": "dc03dbadb2ad6a9345d88455a08adc208083756cc975206b441906874ea98e11",
+    "appendix-data/plinder-by-molecule.csv": "c2ed4070fcb5026743992661554d6773f489fc97dfb4908b816c9b9f30e671e4",
+    "appendix-data/qwen-validity-source.csv": "b915537cd2343654ff17f790f6e71ac19fbe763b35d4bcc5365e8b7628679fe3"
+  },
+  "checks": [
+    "All CASF hit means reproduce Table 3",
+    "Gained minus lost equals the net recovery difference",
+    "Joint descriptor margins reproduce Figure 5",
+    "All eleven PLINDER methods reproduce Table 4",
+    "Four v2 pooled validity values reproduce Figure 7"
+  ]
+}

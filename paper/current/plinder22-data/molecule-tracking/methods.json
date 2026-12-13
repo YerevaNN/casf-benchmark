@@ -1,0 +1,10 @@
+{
+  "qwen_1p7b_v2_coordtoken_step41054": "Qwen 1.7B\nFSQ",
+  "loqi_druglike": "LoQI",
+  "torsional_diffusion_druglike": "Torsional\nDiffusion",
+  "nextmol_dmt_l_druglike": "NExT-Mol\nDMT-L",
+  "mcf_drugs_l_druglike": "MCF\ndrugs-L",
+  "flowr_druglike": "FlowR",
+  "rdkit_random_raw_druglike": "RDKit raw",
+  "torsion_independent_raw_druglike": "Torsion raw"
+}

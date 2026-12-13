@@ -1,0 +1,38 @@
+% Source: results-data/druglike_selected.csv.
+% Rendered by build_druglike_table.py.
+\begin{table*}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.35}
+\caption{Exploratory coverage and precision for the 22-molecule PLINDER panel.}
+\label{tab:druglike}
+\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{\hspace{10pt}}rr@{}}
+\toprule
+ & \multicolumn{4}{c}{\textcolor{plinderTeal}{\textbf{Reference agreement}}} & \multicolumn{2}{c}{\textbf{Pool checks}} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-7}
+\textbf{Method} & \shortstack{COV-R\\(\%) $\uparrow$} & \shortstack{COV-P\\(\%) $\uparrow$} & \shortstack{MAT-R\\(\AA{}) $\downarrow$} & \shortstack{MAT-P\\(\AA{}) $\downarrow$} & Supplied $N$ & \shortstack{PB pass\\(\%) $\uparrow$} \\
+\midrule
+\rowcolor{tableShade}
+RDKit raw & 70.3 & 46.9 & 0.557 & 0.978 & 1000.0 & \textbf{100.0} \\
+RDKit minimized & 84.0 & \underline{56.5} & 0.509 & 0.868 & 1000.0 & \underline{100.0} \\
+\rowcolor{tableShade}
+Torsion raw & 66.3 & 37.7 & 0.654 & 1.020 & 1000.0 & 99.8 \\
+Torsion minimized & 78.0 & 55.0 & 0.562 & \underline{0.847} & 1000.0 & \underline{100.0} \\
+\rowcolor{tableShade}
+LoQI & \textbf{91.8} & \textbf{60.5} & \underline{0.417} & \textbf{0.796} & 1000.0 & 90.7 \\
+Torsional Diffusion & 80.2 & 44.4 & 0.439 & 1.159 & 1000.0 & 83.5 \\
+\rowcolor{tableShade}
+MCF drugs-L & 85.0 & 40.6 & 0.463 & 1.195 & 1000.0 & 65.4 \\
+NExT-Mol DMT-L & 84.7 & 38.3 & 0.447 & 1.149 & 1000.0 & 63.9 \\
+\rowcolor{tableShade}
+FlowR & 85.4 & 38.2 & 0.466 & 1.222 & 960.0 & 82.2 \\
+Qwen 1.7B FSQ & \underline{91.0} & 44.8 & \textbf{0.396} & 0.965 & 997.6 & 92.5 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}
+COV-R/P use RMSD $\leq$ 0.75 \AA{}; MAT-R/P are in \AA{}. Supplied N is the mean conformer count. Bold/underlined: best/second best.
+\end{minipage}
+\end{table*}

@@ -1,0 +1,75 @@
+{
+  "source_directory": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1",
+  "source_files": {
+    "coverage_summary": {
+      "path": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/tables/coverage_summary.csv",
+      "sha256": "119939f8e8dca2048c7a6c6c28b89a68778a1f85cb607ec88fb80bb1265966ce"
+    },
+    "paired_recipe_differences": {
+      "path": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/tables/paired_recipe_differences.csv",
+      "sha256": "7a115e3cb0fea9d6a00f8ede9788d746ff12b7e031b4dae62cf0c635e41dae38"
+    },
+    "diversity_summary": {
+      "path": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/tables/diversity_summary.csv",
+      "sha256": "74d3f7aa82e66c14178627bc1cdb6bdb6064042741a64b8d4dd4d75d18433801"
+    },
+    "query_manifest": {
+      "path": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/queries/query_manifest.csv",
+      "sha256": "e8dd66d6255331ed8aca1b723677414fb349ff0e8d4b04419836f6dccbbbbf1c"
+    },
+    "parent_manifest": {
+      "path": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/queries/parent_manifest.csv",
+      "sha256": "7e5bb08e48eee99b88622e9c32a3129fd70d6dcd9ff038c05c6289b2834f4bbd"
+    },
+    "validity_counts": {
+      "path": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/validity/method_counts.csv",
+      "sha256": "b6e2bdef08936f975748a19dbfc8c550b7e1ebdfe126c3302d082ff1b2b37123"
+    },
+    "protocol": {
+      "path": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/protocol.json",
+      "sha256": "706d99f4a597c57c53299c601eaf24c84987fcc0852738308d26454d8d891c00"
+    },
+    "run_status": {
+      "path": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/run_status.json",
+      "sha256": "52a9ceeb1ea22b00164f2bd896a73c822bbdbefcec1b53e4b49a9d61c824b53c"
+    },
+    "query_examples": {
+      "path": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/query_family_examples.pdf",
+      "sha256": "dfb61f99520d0c5aaa95130c7eb2bb7fa58507c1d62e856a6a63f4aaf7189439"
+    },
+    "generator_grid": {
+      "path": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cdpkit_plinder22_exploration_v1/figures/generator_separation_heatmap.pdf",
+      "sha256": "45a107a758be5cdfabebee47b58d365d31c5faf5d21b47eb669715dfe05d2946"
+    }
+  },
+  "source_run_status": {
+    "completed_diversity_shards": 22,
+    "completed_screening_shards": 22,
+    "coverage_summary_sha256": "119939f8e8dca2048c7a6c6c28b89a68778a1f85cb607ec88fb80bb1265966ce",
+    "diversity_molecules": 22,
+    "diversity_summary_sha256": "74d3f7aa82e66c14178627bc1cdb6bdb6064042741a64b8d4dd4d75d18433801",
+    "expected_diversity_shards": 22,
+    "expected_screening_shards": 22,
+    "failed_diversity_shards": 0,
+    "failed_screening_shards": 0,
+    "final_analysis_implementation_sha256": "6e182bc9049a250d4c3f799dcb275ee123cf78d8ae93820f2ef4fa0a028f5665",
+    "final_cli_implementation_sha256": "889c1b9e323653c00cb54a0631a9757e5911602af36fb3ac023ad6f45a8ae2fd",
+    "queries": 57459,
+    "query_molecules": 22,
+    "report_sha256": "06b49c6ba62180806180a3419ddc98d99fa9eaee957837ef8c72bcae563c58c7",
+    "status": "complete"
+  },
+  "archived_files": {
+    "coverage-primary.csv": "4da527b7d50926b7ab42e1897b4c760a78c724cda69115b992c2864f2df3d2b8",
+    "paired-k20.csv": "043098a54f50d340d324176104e1e69166d6104ca803ea0fe196ba501df0fcca",
+    "paired-ligand-only.csv": "8385eec4fc55466e842ad99f4662493c07aa866ceec1f4bf5af31b05f3fa6522",
+    "diversity-summary.csv": "416e2a161bb436b7f9f508f62bcb22f5c29d2e1ea615ec3fde638cc2a61a2817",
+    "query-scope.csv": "43e93227eb0a998a5c773b51d244a85476d7e3fcc2dd24a46655a1536620546f",
+    "validity-method-counts.csv": "b6e2bdef08936f975748a19dbfc8c550b7e1ebdfe126c3302d082ff1b2b37123",
+    "protocol.json": "706d99f4a597c57c53299c601eaf24c84987fcc0852738308d26454d8d891c00",
+    "run-status.json": "52a9ceeb1ea22b00164f2bd896a73c822bbdbefcec1b53e4b49a9d61c824b53c",
+    "query-family-examples.pdf": "dfb61f99520d0c5aaa95130c7eb2bb7fa58507c1d62e856a6a63f4aaf7189439",
+    "generator-separation-grid.pdf": "45a107a758be5cdfabebee47b58d365d31c5faf5d21b47eb669715dfe05d2946"
+  },
+  "selection": "Primary individual arms use construction_count=1/single_pose; primary shared arms use construction_count=2/all. The main allocation decision uses the shared-ligand family at the prespecified stringent 6/6-feature, 0.5-angstrom condition because its feature core is supported across multiple ligand poses without using protein information. Individual ligand provides ligand-only corroboration; the two protein-informed families test binding-site relevance. The complete grid and all fixed allocations remain archived."
+}

@@ -1,0 +1,1036 @@
+[
+  {
+    "molecule_id": "4-Hydroxytamoxifen",
+    "input_smiles": "CC/C(=C(\\c1ccc(O)cc1)c1ccc(OCCN(C)C)cc1)c1ccccc1",
+    "canonical_isomeric_smiles": "CC/C(=C(\\c1ccc(O)cc1)c1ccc(OCCN(C)C)cc1)c1ccccc1",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      381881046
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 381881046,
+        "embed_attempts": 1,
+        "embed_seed_used": 381881046,
+        "attempted": 1946,
+        "clash_rejected": 946,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "2e80b89afb38350a363b88f790aaee44313cdcab94fcdaf831202cf3db60beac",
+      "minimized_sdf": "05278e89751215fe5ae42c2d6ef5dd155ebcda11082ce237b279eefa98b67513",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 2975,
+      "pre_clash_rejected": 1475,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Acetazolamide",
+    "input_smiles": "CC(=O)Nc1nnc(S(N)(=O)=O)s1",
+    "canonical_isomeric_smiles": "CC(=O)Nc1nnc(S(N)(=O)=O)s1",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      1056067875
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 1056067875,
+        "embed_attempts": 1,
+        "embed_seed_used": 1056067875,
+        "attempted": 1007,
+        "clash_rejected": 7,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "08b88afc21f739a41e8d77455fcca5737cd52b6e4aab3c11fd2a9d188456a359",
+      "minimized_sdf": "3ae92e6aaee4bbb59e309dbef56de545755164478e916126aab0752fe0f115a7",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 1508,
+      "pre_clash_rejected": 8,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 362,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Actinonin",
+    "input_smiles": "CCCCC[C@H](CC(=O)NO)C(=O)N[C@H](C(=O)N1CCC[C@H]1CO)C(C)C",
+    "canonical_isomeric_smiles": "CCCCC[C@H](CC(=O)NO)C(=O)N[C@H](C(=O)N1CCC[C@H]1CO)C(C)C",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      1130009538
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 1130009538,
+        "embed_attempts": 1,
+        "embed_seed_used": 1130009538,
+        "attempted": 1994,
+        "clash_rejected": 994,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "d25fc481921750a1ce3aefbe742d859bb4567fb492990dc2f908ff3fd2e23e70",
+      "minimized_sdf": "39379271ace0d49f8f66bb28993fdad906216ed611d4eeb67bbcf1d3e619af35",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 3037,
+      "pre_clash_rejected": 1537,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Amprenavir",
+    "input_smiles": "CC(C)CN(C[C@@H](O)[C@H](Cc1ccccc1)NC(=O)O[C@H]1CCOC1)S(=O)(=O)c1ccc(N)cc1",
+    "canonical_isomeric_smiles": "CC(C)CN(C[C@@H](O)[C@H](Cc1ccccc1)NC(=O)O[C@H]1CCOC1)S(=O)(=O)c1ccc(N)cc1",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      1794417484
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 1794417484,
+        "embed_attempts": 1,
+        "embed_seed_used": 1794417484,
+        "attempted": 5251,
+        "clash_rejected": 4251,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "4a736789eddbbd550b1c4bf38d544e383379fb8c6eacd1efcb23a73a8ff20bc3",
+      "minimized_sdf": "5e5b8ba3baafb272535a6caf48dd469426b86bf000a96a4b418ceb73b19d795d",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 8010,
+      "pre_clash_rejected": 6510,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 1,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Bromosporine",
+    "input_smiles": "CCOC(=O)Nc1cc(-c2ccc(C)c(NS(C)(=O)=O)c2)nn2c(C)nnc12",
+    "canonical_isomeric_smiles": "CCOC(=O)Nc1cc(-c2ccc(C)c(NS(C)(=O)=O)c2)nn2c(C)nnc12",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      997689929
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 997689929,
+        "embed_attempts": 1,
+        "embed_seed_used": 997689929,
+        "attempted": 1160,
+        "clash_rejected": 160,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "a845a41beb5e57258f7c7cb8611e46675ca70111afd4a2cf74b0573ebb1c0383",
+      "minimized_sdf": "91fcc3e8cc89e096c6c9e21c6859c61d4ee15f483fc48294fbfbeecf1c57ab9c",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 1741,
+      "pre_clash_rejected": 241,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 198,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Chloramphenicol",
+    "input_smiles": "O=C(N[C@H](CO)[C@H](O)c1ccc([N+](=O)[O-])cc1)C(Cl)Cl",
+    "canonical_isomeric_smiles": "O=C(N[C@H](CO)[C@H](O)c1ccc([N+](=O)[O-])cc1)C(Cl)Cl",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      1901073579
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 1901073579,
+        "embed_attempts": 1,
+        "embed_seed_used": 1901073579,
+        "attempted": 1373,
+        "clash_rejected": 373,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "1ac04281faac6dff371c93f35c894680e582275fe6746bc7fce8d929c2d96694",
+      "minimized_sdf": "db309691c7fece4816b01a0cee73be492fd5f16c431f77b4280117b6ce28961b",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 2083,
+      "pre_clash_rejected": 583,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Colchicine",
+    "input_smiles": "COc1cc2c(c(OC)c1OC)-c1ccc(OC)c(=O)cc1[C@@H](NC(C)=O)CC2",
+    "canonical_isomeric_smiles": "COc1cc2c(c(OC)c1OC)-c1ccc(OC)c(=O)cc1[C@@H](NC(C)=O)CC2",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      196278827
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 196278827,
+        "embed_attempts": 1,
+        "embed_seed_used": 196278827,
+        "attempted": 1853,
+        "clash_rejected": 853,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "66a7a143a27701d9b286815eece887f1d5e5787a4a045ddb032da4d202d6c026",
+      "minimized_sdf": "8b6aa52be23eb202269e6cfc8d644bfb5bd2d56c6f68989c3237372caed05e87",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 2771,
+      "pre_clash_rejected": 1271,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Cyclothiazide",
+    "input_smiles": "NS(=O)(=O)c1cc2c(cc1Cl)N[C@H]([C@H]1C[C@H]3C=C[C@@H]1C3)NS2(=O)=O",
+    "canonical_isomeric_smiles": "NS(=O)(=O)c1cc2c(cc1Cl)N[C@H]([C@H]1C[C@H]3C=C[C@@H]1C3)NS2(=O)=O",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      447891236
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 447891236,
+        "embed_attempts": 1,
+        "embed_seed_used": 447891236,
+        "attempted": 1204,
+        "clash_rejected": 204,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "fd1f6cafd1d51a331d91b32915675c1ccf8e02bc7a7cef22a6cfec4d93e1738b",
+      "minimized_sdf": "53198667172f3d8b3b70f9b821ea2708cfb4e6e0d1e666a24607f07f5915fa12",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 1801,
+      "pre_clash_rejected": 301,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Dexamethasone",
+    "input_smiles": "C[C@@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@]4(C)[C@@]3(F)[C@@H](O)C[C@]2(C)[C@@]1(O)C(=O)CO",
+    "canonical_isomeric_smiles": "C[C@@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@]4(C)[C@@]3(F)[C@@H](O)C[C@]2(C)[C@@]1(O)C(=O)CO",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      2051132952
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 2051132952,
+        "embed_attempts": 1,
+        "embed_seed_used": 2051132952,
+        "attempted": 1000,
+        "clash_rejected": 0,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "bbd8b1aee7af0d04c9aa7e3d46970b990eb83a5db53e011d3df355ac82f74e82",
+      "minimized_sdf": "dbd9f950948382b6174d20cd843617c096f9a470fab84522f1e863d3d7357223",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 1500,
+      "pre_clash_rejected": 0,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Diclofenac",
+    "input_smiles": "O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl",
+    "canonical_isomeric_smiles": "O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      660823173
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 660823173,
+        "embed_attempts": 1,
+        "embed_seed_used": 660823173,
+        "attempted": 2572,
+        "clash_rejected": 1572,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "b69f7de3688ad66e49c398a3f5cab0ec79cc13453b3439881efaee032729f644",
+      "minimized_sdf": "7c0ccfd973b37bc9cb369dbcdf0f20c0b3f93657198ea841ccb887f4146fa138",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 3726,
+      "pre_clash_rejected": 2226,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Fluconazole",
+    "input_smiles": "OC(Cn1cncn1)(Cn1cncn1)c1ccc(F)cc1F",
+    "canonical_isomeric_smiles": "OC(Cn1cncn1)(Cn1cncn1)c1ccc(F)cc1F",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      1083560219
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 1083560219,
+        "embed_attempts": 1,
+        "embed_seed_used": 1083560219,
+        "attempted": 1915,
+        "clash_rejected": 915,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "6121c74a63850ffc8fb5ac7ae29c51eedc6b03518a79a3afd8c89f3a83ee752c",
+      "minimized_sdf": "8a621d93a64cd5625bc978ee3dcd09d6c9e33b2e475514b5a5c9ae21f47c4819",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 2964,
+      "pre_clash_rejected": 1464,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Fosmidomycin",
+    "input_smiles": "O=CN(O)CCCP(=O)(O)O",
+    "canonical_isomeric_smiles": "O=CN(O)CCCP(=O)(O)O",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      1860964750
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 1860964750,
+        "embed_attempts": 1,
+        "embed_seed_used": 1860964750,
+        "attempted": 1313,
+        "clash_rejected": 313,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "286b813e6b62dc0a451727c300f9ea92026ca6eaf792430b88a40211f509926f",
+      "minimized_sdf": "f7ba1270228fcd22f03f9e2886b9deb971e2342e7723f577c406e915a8d13d34",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 2002,
+      "pre_clash_rejected": 502,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "IBMX",
+    "input_smiles": "CC(C)Cn1c(=O)n(C)c(=O)c2nc[nH]c21",
+    "canonical_isomeric_smiles": "CC(C)Cn1c(=O)n(C)c(=O)c2nc[nH]c21",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      1833453770
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 1833453770,
+        "embed_attempts": 1,
+        "embed_seed_used": 1833453770,
+        "attempted": 1656,
+        "clash_rejected": 656,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "f64a624ea1b5ecdccd4ac2911c8383a477ff842a0c4797c59fa6b444317c770e",
+      "minimized_sdf": "4c5b6a3a3e2444ba692f3ba0c4aa9c19421f49e0f8416f2512223377ca425cd1",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 2476,
+      "pre_clash_rejected": 976,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Imatinib",
+    "input_smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+    "canonical_isomeric_smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      1925974668
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 1925974668,
+        "embed_attempts": 1,
+        "embed_seed_used": 1925974668,
+        "attempted": 1026,
+        "clash_rejected": 26,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "541f19a81fba14ed8e419ff95e9fd27c1c8774d0c9494c483387ba08a2538afe",
+      "minimized_sdf": "38650f33f02f00febc3efeee88da72c9e11184d290a488ef819021be06feaeed",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 1534,
+      "pre_clash_rejected": 34,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Indomethacin",
+    "input_smiles": "COc1ccc2c(c1)c(CC(=O)O)c(C)n2C(=O)c1ccc(Cl)cc1",
+    "canonical_isomeric_smiles": "COc1ccc2c(c1)c(CC(=O)O)c(C)n2C(=O)c1ccc(Cl)cc1",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      693985957
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 693985957,
+        "embed_attempts": 1,
+        "embed_seed_used": 693985957,
+        "attempted": 1126,
+        "clash_rejected": 126,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "5fd98d31cac7e9cc61663dbfe79732915121242f1dfe4cb3d9b11e6ddf456255",
+      "minimized_sdf": "4df3fe044e90e90e2558942fee25281145a2243a0b54a2fe99a0aabcd5f23d06",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 1670,
+      "pre_clash_rejected": 170,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Nicotine",
+    "input_smiles": "CN1CCC[C@H]1c1cccnc1",
+    "canonical_isomeric_smiles": "CN1CCC[C@H]1c1cccnc1",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      331386420
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 331386420,
+        "embed_attempts": 1,
+        "embed_seed_used": 331386420,
+        "attempted": 1000,
+        "clash_rejected": 0,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "4607b20e6681cd1e20e53753ca1cee663dd97481210f8fc7fceb71ca267a72bb",
+      "minimized_sdf": "b94f7b856254a7046cf9d20f98d193f94942544ee38d935aba020755136e0f93",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 1500,
+      "pre_clash_rejected": 0,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Pleconaril",
+    "input_smiles": "Cc1cc(CCCOc2c(C)cc(-c3noc(C(F)(F)F)n3)cc2C)on1",
+    "canonical_isomeric_smiles": "Cc1cc(CCCOc2c(C)cc(-c3noc(C(F)(F)F)n3)cc2C)on1",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      240231868
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 240231868,
+        "embed_attempts": 1,
+        "embed_seed_used": 240231868,
+        "attempted": 1466,
+        "clash_rejected": 466,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "2b4ab47bfcca8cc949016e8a8d06867fcf3348fa30b496bb9bf28cba0c0f9d99",
+      "minimized_sdf": "ddcfc7f9e89b414f35d0a22d35c833657a8180608329bdc51567bdd038730caa",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 2209,
+      "pre_clash_rejected": 709,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "S-thalidomide",
+    "input_smiles": "O=C1CC[C@H](N2C(=O)c3ccccc3C2=O)C(=O)N1",
+    "canonical_isomeric_smiles": "O=C1CC[C@H](N2C(=O)c3ccccc3C2=O)C(=O)N1",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      1041265633
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 1041265633,
+        "embed_attempts": 1,
+        "embed_seed_used": 1041265633,
+        "attempted": 1000,
+        "clash_rejected": 0,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "95438d42df9db5388d4d1bff02a8cd67df57497f9343a5c9c384877cecc88127",
+      "minimized_sdf": "5a8f1fd0211c3ff58b0cab497992ac924b89edbef1a2404caa57ee9f4e2d5d43",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 1500,
+      "pre_clash_rejected": 0,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Staurosporine",
+    "input_smiles": "CN[C@@H]1C[C@H]2O[C@@](C)([C@@H]1OC)n1c3ccccc3c3c4c(c5c6ccccc6n2c5c31)C(=O)NC4",
+    "canonical_isomeric_smiles": "CN[C@@H]1C[C@H]2O[C@@](C)([C@@H]1OC)n1c3ccccc3c3c4c(c5c6ccccc6n2c5c31)C(=O)NC4",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      717558513
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 717558513,
+        "embed_attempts": 1,
+        "embed_seed_used": 717558513,
+        "attempted": 1000,
+        "clash_rejected": 0,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "136f0bbbf5b731fbdbbdf48f311681337e1067c232c1102a643af5044ff69f18",
+      "minimized_sdf": "18bd5f6f9a21deef039b87969fe2d673e6e187a81357de61c0ae7c1ef923c5f5",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 1500,
+      "pre_clash_rejected": 0,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Trichostatin A",
+    "input_smiles": "CC(/C=C/C(=O)NO)=C\\[C@@H](C)C(=O)c1ccc(N(C)C)cc1",
+    "canonical_isomeric_smiles": "CC(/C=C/C(=O)NO)=C\\[C@@H](C)C(=O)c1ccc(N(C)C)cc1",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      1552720080
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 1552720080,
+        "embed_attempts": 1,
+        "embed_seed_used": 1552720080,
+        "attempted": 1099,
+        "clash_rejected": 99,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "5a49f8d37dfd2ea511ef1f843831939754b54380f9459ed15ce88a5fd9b5823d",
+      "minimized_sdf": "f9f4c53b855572af5602687918f52454d502ecc9ab0d758017d3df8cd4e26b00",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 1669,
+      "pre_clash_rejected": 169,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Triclosan",
+    "input_smiles": "Oc1cc(Cl)ccc1Oc1ccc(Cl)cc1Cl",
+    "canonical_isomeric_smiles": "Oc1cc(Cl)ccc1Oc1ccc(Cl)cc1Cl",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      436798417
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 436798417,
+        "embed_attempts": 1,
+        "embed_seed_used": 436798417,
+        "attempted": 1443,
+        "clash_rejected": 443,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "5845562ce5c89e8e7fc5eafaeef65bf02c04ecbe6d30b843690c98c1ffec72a7",
+      "minimized_sdf": "b8f8ebfd29882f2a0932c707ec44b9f334f36564fb74c58d7f801ec617438f13",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 2145,
+      "pre_clash_rejected": 645,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  },
+  {
+    "molecule_id": "Trimethoprim",
+    "input_smiles": "COc1cc(Cc2cnc(N)nc2N)cc(OC)c1OC",
+    "canonical_isomeric_smiles": "COc1cc(Cc2cnc(N)nc2N)cc(OC)c1OC",
+    "topology_source": "isomeric_smiles",
+    "seed_source": "rdkit_etkdg_v3",
+    "global_seed": 42,
+    "etkdg_seeds": [
+      110966612
+    ],
+    "starts": [
+      {
+        "etkdg_index": 0,
+        "etkdg_seed": 110966612,
+        "embed_attempts": 1,
+        "embed_seed_used": 110966612,
+        "attempted": 1205,
+        "clash_rejected": 205,
+        "retained": 1000
+      }
+    ],
+    "raw_conformer_count": 1000,
+    "minimized_conformer_count": 1000,
+    "mmff_status_counts": {
+      "0_or_1": 1
+    },
+    "experimental_coordinates_used": false,
+    "reference_topology_matches": true,
+    "status": "ok",
+    "output_hashes": {
+      "raw_sdf": "21f8be48b14038c2c9c7ec564d157d2f79d90441faee99f595002fb094767b0c",
+      "minimized_sdf": "990746e33198aaa3a539b4cd57a85df45f4531c84baf625c16edfb5685a44f80",
+      "raw_pickle": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d",
+      "minimized_pickle": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+    },
+    "minimized_protocol": "fresh_torsion_mmff94s_clash_0.7",
+    "minimized_sampling": {
+      "attempted": 1807,
+      "pre_clash_rejected": 307,
+      "minimization_input": 1500,
+      "min_failed": 0,
+      "min_error": 0,
+      "post_clash_rejected": 0,
+      "stereo_rejected": 0,
+      "retained": 1000
+    }
+  }
+]

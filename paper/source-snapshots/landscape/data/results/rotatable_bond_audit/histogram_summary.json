@@ -1,0 +1,13 @@
+{
+  "n_molecules": 22,
+  "bin_width": 1,
+  "strict_mean": 4.636363636363637,
+  "broader_mean": 5.2727272727272725,
+  "strict_median": 5.0,
+  "broader_median": 5.0,
+  "mean_paired_increase": 0.6363636363636364,
+  "n_increased": 10,
+  "n_unchanged": 12,
+  "source_sha256": "6633cbeb347f8889ff082471a739c4080876f3e745464dada169721e18860cbe",
+  "script_sha256": "dc63e9368d744a8a68653a5b0d0621614a614b26800737fba8a46c974d3487b5"
+}

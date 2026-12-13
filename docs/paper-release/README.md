@@ -1,5 +1,11 @@
 # Paper release: what to keep and how to assemble it
 
+**Current status (14 December 2026):** use the [current-paper experiment map](../../paper/README.md).
+It covers the main text and appendix at manuscript revision `aa2724b`, including
+the runtime/production additions and the relocated supporting analyses. The
+inventory below is retained as the initial audit; its untracked/missing labels
+are not the current release status.
+
 This is the working release inventory, audited on 11 December 2026. It maps the
 **currently included manuscript content**, including Supporting Information, to
 calculation code and data. It is not a claim that this branch is ready for release.

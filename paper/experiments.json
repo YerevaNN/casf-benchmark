@@ -1,0 +1,160 @@
+[
+  {
+    "name": "Panel selection and molecular identities",
+    "manuscript_use": "Methods; panel-selection appendix",
+    "paths": [
+      "src/casf_benchmark/cli/match_casf16_chembl3d.py",
+      "src/casf_benchmark/analysis/ref_dedup.py",
+      "paper/current/method-data/selection-audit",
+      "paper/current/plinder22-data/reference-records.csv"
+    ],
+    "limits": "Ref archive origin and complete upstream PLINDER cleaning remain unresolved."
+  },
+  {
+    "name": "Geometric diversity, cluster occupancy and reference recovery",
+    "manuscript_use": "Tables 1\u20134; diversity/recovery figures",
+    "paths": [
+      "src/casf_benchmark/analysis/metrics.py",
+      "src/casf_benchmark/cli/analyze_conformer_sets.py",
+      "src/casf_benchmark/analysis/plinder_panel.py",
+      "paper/current/results-data/three-dataset-tables",
+      "paper/current/results-data/ref-panel",
+      "paper/current/plinder22-data",
+      "paper/current/results-data/build_druglike_table.py"
+    ],
+    "limits": "Full coordinate pools and some matrices are external data; compact evaluated results are frozen here."
+  },
+  {
+    "name": "Classical generation and torsion initialization",
+    "manuscript_use": "Methods; baseline rows in Tables 1\u20134",
+    "paths": [
+      "src/casf_benchmark/generation/conformer_sets.py",
+      "src/casf_benchmark/generation/plinder_independent_torsion.py",
+      "paper/current/plinder22-data/independent-torsion",
+      "paper/current/plinder22-data/minimized-runs",
+      "paper/source-snapshots/benchmark/scripts/repair_casf_torsion_seed_leak.py",
+      "paper/source-snapshots/benchmark/data/mapping/casf_torsion_seed_manifest.csv"
+    ],
+    "limits": "CASF local repair sources are preserved as evidence, not silently installed over the evaluated generation package. Executed-version qualification remains necessary."
+  },
+  {
+    "name": "Energy analysis",
+    "manuscript_use": "Energy figure and supporting energy table",
+    "paths": [
+      "src/casf_benchmark/analysis/common_protocol.py",
+      "docs/ref_protocol_analysis/calculate.py",
+      "paper/current/energy-data",
+      "paper/current/results-data/plinder-energy",
+      "paper/current/results-data/core-ref-protocol",
+      "paper/current/results-data/qwen-v2"
+    ],
+    "limits": "Coordinate-to-energy reruns require external source ensembles; no minimization added."
+  },
+  {
+    "name": "Sampling budget and recovery",
+    "manuscript_use": "Two-target table/figure; continuous sampling figure",
+    "paths": [
+      "paper/current/sampling-data",
+      "paper/current/results-data/plinder-sampling",
+      "paper/current/results-data/core-ref-protocol",
+      "src/casf_benchmark/analysis/common_protocol.py"
+    ],
+    "limits": "Saved hit counts/minima support the published curves; they do not replace all pairwise matrices for new filtering experiments."
+  },
+  {
+    "name": "Molecular size, flexibility, gains/losses and cohort composition",
+    "manuscript_use": "Main strata figure; supporting comparisons",
+    "paths": [
+      "paper/current/results-data/size-flexibility",
+      "paper/current/results-data/ref-panel/build_supporting.py",
+      "paper/current/appendix-data"
+    ],
+    "limits": "Derived from frozen panel summaries."
+  },
+  {
+    "name": "Per-molecule precision, recall, matching and validity",
+    "manuscript_use": "PLINDER table; supporting molecule/threshold figures",
+    "paths": [
+      "paper/current/plinder22-data/molecule-tracking",
+      "paper/current/results-data/diversity-combined",
+      "paper/current/appendix-data",
+      "src/casf_benchmark/analysis/druglike_covmat.py"
+    ],
+    "limits": "Keep full-pool coverage distinct from PB-filtered CASF recovery."
+  },
+  {
+    "name": "Qwen size and representation comparison",
+    "manuscript_use": "Supporting aggregate and molecule-level figures",
+    "paths": [
+      "paper/current/results-data/qwen-size-representation",
+      "paper/current/results-data/qwen-v2",
+      "paper/current/method-data/training-audit"
+    ],
+    "limits": "Four current v2 configurations; complete resolved inference/export lineage still has manuscript TODOs."
+  },
+  {
+    "name": "Conformational landscapes",
+    "manuscript_use": "Staurosporine/actinonin figure",
+    "paths": [
+      "paper/current/results-data/conformer-landscapes",
+      "paper/source-snapshots/landscape/apps/landscape/pipeline",
+      "paper/source-snapshots/landscape/apps/landscape/build/real_diversity_data.json.gz"
+    ],
+    "limits": "Full pooled frame is preserved, including the eleven sources that defined it. Original scripts retain machine-specific paths; exact executed script revisions are not established by a current-source copy."
+  },
+  {
+    "name": "Acetazolamide torsional analysis",
+    "manuscript_use": "Supporting torsional case study",
+    "paths": [
+      "paper/current/results-data/torsional-diversity",
+      "paper/source-snapshots/landscape/scripts",
+      "paper/source-snapshots/landscape/data/results/torsional_landscapes",
+      "paper/source-snapshots/landscape/data/results/rotatable_bond_audit"
+    ],
+    "limits": "Four source scripts and intermediate arrays preserved. The verifier missing from the canonical paper was recovered from the other working copy; it passes against the frozen current-paper inputs."
+  },
+  {
+    "name": "Pharmacophore queries and mixture allocation",
+    "manuscript_use": "Main allocation figure; supporting tables and query/grid figures",
+    "paths": [
+      "src/casf_benchmark/analysis/plinder22_cdpkit.py",
+      "src/casf_benchmark/cli/cdpkit_plinder22_exploration.py",
+      "src/casf_benchmark/config/pharmacophore_exploration_plinder22.yaml",
+      "paper/current/results-data/cdpkit-pharmacophore-mixture",
+      "data/results/cdpkit_plinder22_exploration_v1"
+    ],
+    "limits": "Complete detailed outputs are in the checksummed external experiment archive. Query-construction source-hash mismatch remains unresolved. Original verifier has stale manuscript wording assertions."
+  },
+  {
+    "name": "Flexibility-adaptive sampling",
+    "manuscript_use": "Results summary; supporting policy/control/sensitivity tables",
+    "paths": [
+      "scripts/analyze_casf_saturation_source_policies.py",
+      "paper/current/results-data/casf-saturation-policy",
+      "data/results/casf_geometric_saturation_step41054"
+    ],
+    "limits": "Step41054 inputs and explicit override retained; evaluated policy differs from executed production budgets."
+  },
+  {
+    "name": "Runtime optimization and large dataset production",
+    "manuscript_use": "Results cost/output summary; production appendix",
+    "paths": [
+      "docs/B200_GENERATION.md",
+      "scripts/b200_throughput",
+      "scripts/b200_final_generation",
+      "docs/reproducibility/generation_runtime_sources.tar.gz",
+      "paper/current/results-data/generation-production"
+    ],
+    "limits": "Timing scopes differ. Coordinates, weights and release downloads are external; no claim of full physical validity from completion."
+  },
+  {
+    "name": "Training exclusions and tokenizer/model provenance",
+    "manuscript_use": "Methods and training appendix",
+    "paths": [
+      "paper/current/method-data/training-audit",
+      "paper/current/method-data/selection-audit/plinder",
+      "docs/paper-release/GENERATORS.md"
+    ],
+    "limits": "Current training evidence is tracked; tokenizer overlap/export-count and inference-environment questions remain explicit in the manuscript."
+  }
+]

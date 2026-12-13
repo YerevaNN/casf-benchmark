@@ -4,6 +4,10 @@ CASF–ChEMBL3D exact-intersection conformer benchmark: data prep → generation
 
 Bundled results under `data/results/` let you run the dashboard without regenerating anything.
 
+For the experiments currently included in the paper, start with the
+[current-paper experiment map](paper/README.md): code, frozen figure/table inputs,
+source provenance, and explicit remaining reproduction gaps.
+
 For B200 optimization and the final Qwen/LoQI dataset runs, start with the
 [four-part generation guide](docs/B200_GENERATION.md). The same guide links the
 [final-dataset structural validation](docs/B200_GENERATION.md#structural-validation-after-generation)

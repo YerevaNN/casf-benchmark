@@ -1,0 +1,14 @@
+{
+  "data/results/rotatable_bond_audit/molecule_counts.csv": "6633cbeb347f8889ff082471a739c4080876f3e745464dada169721e18860cbe",
+  "data/results/rotatable_bond_audit/bond_inventory.csv": "fe984b11337d5d3d91264eeb02824a4db986e9e33c4f8980712d3c59a9f5b95e",
+  "data/results/rotatable_bond_audit/provenance.json": "d2a982ddf768c9b00b08049016b50ce1560eeaf379bd2da897c1d2e1efe1cd98",
+  "data/results/rotatable_bond_audit/molecule_bonds.json": "df9940e8bc25d0d2d5f6d90e9da2738f5a6eda30ddd395288b9ba83b2dac8e81",
+  "data/results/rotatable_bond_audit/summary.json": "0f19803abae1d6ea4aa9d2d03daa31e4b34b0fb701da8a66cc1a1680f13c8181",
+  "docs/figures/rotatable_bond_audit/druglike_bond_inventory.png": "2484e21644a37a4cbf093c3fd9aa3964032b31a0e876b9a3b3bb210aeca8e5a5",
+  "docs/figures/rotatable_bond_audit/druglike_bond_inventory.pdf": "9efdf7f7b60470c38c0a7af3a615341cb71c6d29ee658c3676bfc9863f10c444",
+  "docs/figures/rotatable_bond_audit/review.html": "7d5b2d328f3c4a644446ddd9202a282c2e4e7c571f0cd9c93f2ab743ca652a9f",
+  "docs/figures/rotatable_bond_audit/druglike_rotatable_bond_comparison.pdf": "08efcfa524095f4f098f40a0ab913a45f46d935713e47e0bd3188a6168d145dd",
+  "docs/figures/rotatable_bond_audit/README.txt": "ac807b1a665a9030dd0676a24cbf3b61134fc615e5ae5775954d119f3ead3a8a",
+  "docs/figures/rotatable_bond_audit/druglike_rotatable_bond_comparison.png": "3bdc4a9d6de7fefb3ddb1e1c055b003297b988712efe1dea3e28f0cd6dd25494",
+  "docs/figures/rotatable_bond_audit/druglike_rotatable_bond_comparison.svg": "30d0de74130f6cccaf2b93f8a8eca2a66833eb45c0bbf05145350ef09ad89507"
+}

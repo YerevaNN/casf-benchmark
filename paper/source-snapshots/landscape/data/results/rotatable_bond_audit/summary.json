@@ -1,0 +1,16 @@
+{
+  "n_molecules": 22,
+  "n_with_higher_broad_count": 10,
+  "n_unchanged": 12,
+  "total_strict": 102,
+  "total_broader": 116,
+  "total_additional": 14,
+  "additional_bond_reasons": {
+    "carbonyl C-N (amide/carbamate)": 11,
+    "carbonyl C-O (carbamate/ester)": 2,
+    "bond to CF3 (strict-rule exclusion)": 1
+  },
+  "all_strict_counts_match_archived": true,
+  "all_broader_counts_match_rdkit_nonstrict": true,
+  "all_strict_bond_assignments_match_rdkit_counts": true
+}

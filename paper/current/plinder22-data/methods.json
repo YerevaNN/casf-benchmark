@@ -1,0 +1,12 @@
+{
+  "rdkit_random_raw_druglike": "RDKit raw",
+  "rdkit_random_minimized_22_druglike": "RDKit minimized",
+  "torsion_independent_raw_druglike": "Torsion raw",
+  "torsion_independent_minimized_druglike": "Torsion minimized",
+  "loqi_druglike": "LoQI",
+  "torsional_diffusion_druglike": "Torsional Diffusion",
+  "mcf_drugs_l_druglike": "MCF drugs-L",
+  "nextmol_dmt_l_druglike": "NExT-Mol DMT-L",
+  "flowr_druglike": "FlowR",
+  "qwen_1p7b_v2_coordtoken_step41054": "Qwen 1.7B FSQ"
+}
