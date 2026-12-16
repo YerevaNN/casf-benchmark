@@ -1,0 +1,470 @@
+{
+  "loqi": [
+    {
+      "log": "druglike-ots_255879_0.out",
+      "sha256": "396090176e16de8dfca580467b72c45bdebd63dd5328218bd180906682f1c656",
+      "result": "[000] model=loqi conformers=1000/1000 batches=2"
+    },
+    {
+      "log": "druglike-ots_255879_1.out",
+      "sha256": "7c571863183809ce84b1d40cea8731e5a495091192ccf12572604e2425849616",
+      "result": "[001] model=loqi conformers=1000/1000 batches=2"
+    },
+    {
+      "log": "druglike-ots_255879_2.out",
+      "sha256": "88a41e09c58d530492d429eaeaebe99c1dbd950f1258a8082aea99d55e63b479",
+      "result": "[002] model=loqi conformers=1000/1000 batches=2"
+    },
+    {
+      "log": "druglike-ots_255879_3.out",
+      "sha256": "3106ef02439542a503f4ebf486d46682c7f762ada3bed0170d6ac2c7cf0a6e78",
+      "result": "[003] model=loqi conformers=1000/1000 batches=2"
+    },
+    {
+      "log": "druglike-ots_255879_4.out",
+      "sha256": "1b6234fecf65b773fe7f47e45695b359558d58d1bbef08b21160e087818f792a",
+      "result": "[004] model=loqi conformers=1000/1000 batches=2"
+    },
+    {
+      "log": "druglike-ots_255879_5.out",
+      "sha256": "830cc6bb4af6e691a46dc9e243fb0aebce3be33c0935ec90d5cae9a34c3a42eb",
+      "result": "[005] model=loqi conformers=1000/1000 batches=2"
+    },
+    {
+      "log": "druglike-ots_255879_6.out",
+      "sha256": "c2fd202996a6eddf9dcf3d43cfb8cea1a097943a18ad9d7dbe49d14b01e5b4e3",
+      "result": "[006] model=loqi conformers=1000/1000 batches=2"
+    },
+    {
+      "log": "druglike-ots_255879_7.out",
+      "sha256": "b9633fc9cb3b7b0ad3a5afefb7acbfbbea75a606799c0f1c64a00e7eefe75ca5",
+      "result": "[007] model=loqi conformers=1000/1000 batches=2"
+    },
+    {
+      "log": "druglike-ots_255879_8.out",
+      "sha256": "d5278f887ba6a3f6ff7d19dd6a90e27dff1f8c520382aad07d83367c3e79b005",
+      "result": "[008] model=loqi conformers=1000/1000 batches=2"
+    },
+    {
+      "log": "druglike-ots_255879_9.out",
+      "sha256": "5b20d6c74f3f3cceea3e459d383c3a06392ac9c117a37cd4d0a59d7f8aaaa353",
+      "result": "[009] model=loqi conformers=1000/1000 batches=2"
+    },
+    {
+      "log": "druglike-ots_255879_10.out",
+      "sha256": "da7653f12c6e520cc3cd7a54d934244e3f3ef1ec4045ebb89f018570514365ba",
+      "result": "[010] model=loqi conformers=1000/1000 batches=2"
+    },
+    {
+      "log": "druglike-ots_255879_11.out",
+      "sha256": "1ecd0905cfe42935624ce138f22324cb63174afc1f50c997ea063f0487d775cb",
+      "result": "[011] model=loqi conformers=1000/1000 batches=3"
+    },
+    {
+      "log": "druglike-ots_255879_12.out",
+      "sha256": "ff226aa1553af5c005de20cedacb255b6f15149dbd67d0b18926d1becc1fb550",
+      "result": "[012] model=loqi conformers=1000/1000 batches=2"
+    },
+    {
+      "log": "druglike-ots_255879_13.out",
+      "sha256": "409b4e38e0b3bab7bdfad659db5102b94b3db9703414e7bd8c5235bd9ed47634",
+      "result": "[013] model=loqi conformers=1000/1000 batches=2"
+    },
+    {
+      "log": "druglike-ots_255879_14.out",
+      "sha256": "6568616d382ea498bf850e413e6a70821fca105bdf6fba3a880a344df594ac4e",
+      "result": "[014] model=loqi conformers=1000/1000 batches=2"
+    },
+    {
+      "log": "druglike-ots_255879_15.out",
+      "sha256": "421c56864ee01a0d65e78b996f1b38deb1fd38c23246a8e3c1a67675abbede71",
+      "result": "[015] model=loqi conformers=1000/1000 batches=3"
+    },
+    {
+      "log": "druglike-ots_255879_16.out",
+      "sha256": "957d87030314c8e2d8e93290bfc03bc738f9449c557aa1e2206229f90d3d6441",
+      "result": "[016] model=loqi conformers=1000/1000 batches=3"
+    },
+    {
+      "log": "druglike-ots_255879_17.out",
+      "sha256": "a42819acbe71f2f3b98b084686ca50aa0ed1336cea79a34f36106ee0c344762f",
+      "result": "[017] model=loqi conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255879_18.out",
+      "sha256": "8d5986774560c6b1b2f946dfe2a72b064d9807c52e82edc0e8de3deed027a29a",
+      "result": "[018] model=loqi conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255879_19.out",
+      "sha256": "f38f5c10d9fe50f23dab45a0c3884f90d1a48861d3bba049ef19a76b51881e9b",
+      "result": "[019] model=loqi conformers=1000/1000 batches=2"
+    },
+    {
+      "log": "druglike-ots_255879_20.out",
+      "sha256": "b9e543e31ff4f0e3cb4aeaedfced5f70bfba6e812b58b95184efa9b6a0085990",
+      "result": "[020] model=loqi conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255879_21.out",
+      "sha256": "ec01b1185330e20c75d33d5efd244d4ae6d4aebdf029c15f38f7af4924c44451",
+      "result": "[021] model=loqi conformers=1000/1000 batches=3"
+    },
+    {
+      "log": "druglike-ots_255879_22.out",
+      "sha256": "b5a00ba1171113e83eef7e9733eb086be312041de23f85bc571479cf677363ee",
+      "result": "[022] model=loqi conformers=1000/1000 batches=3"
+    }
+  ],
+  "nextmol_dmt_l": [
+    {
+      "log": "druglike-ots_255881_0.out",
+      "sha256": "2481b159b9bdc677aa455675371fff132b5406e0359e8821b1f613baae208d9d",
+      "result": "[000] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_1.out",
+      "sha256": "ce4f3d10691ca0850a9d77d6bb3aaa752ef57b412fc4f5afc02a1b9453321e34",
+      "result": "[001] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_2.out",
+      "sha256": "830a46095ba67471e0df2821ec78c78e6f5dfcd1898893b1260993e64fd22090",
+      "result": "[002] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_3.out",
+      "sha256": "4d921819c2fc52f9536c7b90cd62946361555dec0ed24e518cd98a1794abe70c",
+      "result": "[003] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_4.out",
+      "sha256": "c21a8896a52e6be2c6f28313d47762227bf57748016b81038ba2a0ef79cb99ab",
+      "result": "[004] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_5.out",
+      "sha256": "5ede26a89f7a00fb24fbdc33719f30d80074ba7326ad3d8714e2b219852125d2",
+      "result": "[005] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_6.out",
+      "sha256": "e56c81bbd600af871d2b404053290d4b1d6546f5fa563cb9279efbdb684d6544",
+      "result": "[006] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_7.out",
+      "sha256": "626a86540a6ec3e07f4dd2507c467a2f10d706f0841639ac830095c7923dfb8b",
+      "result": "[007] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_8.out",
+      "sha256": "15858a7ac0efa126bd24008c3f898a6821a8fa1a6ab2476ecf8d9f4ae9a56f92",
+      "result": "[008] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_9.out",
+      "sha256": "8ffcbd9c670e381ed1092adec251bd626b929dc0f8e076fca40fb4a7e2e780ac",
+      "result": "[009] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_10.out",
+      "sha256": "72f02eeefe89d578a3594366573d911f6ae577cc767e02b4be654352fb11d897",
+      "result": "[010] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_11.out",
+      "sha256": "1103926f35e9b5e1ab41bcf52ba851b5d7db5582a4c94a09570651e93e338a06",
+      "result": "[011] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_12.out",
+      "sha256": "fade456f93917c27780330d398363c13c7055a40a35a69e2ceb8a5c1a3963036",
+      "result": "[012] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_13.out",
+      "sha256": "bbcbf0df645c2fedd84855f48a2ab5473ee171b4053eeaa88b1357596e84c790",
+      "result": "[013] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_14.out",
+      "sha256": "89b7ba23bb9193ddf3adfdc6c9584509fba2c0b743dcf2cae85401093a8a86e9",
+      "result": "[014] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_15.out",
+      "sha256": "6ee2dfd9c3c2c237301e3c7f1eb821f07b94c2879e62fb3946cbd85b3404064f",
+      "result": "[015] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_16.out",
+      "sha256": "af3f3df497d1c4da4fa12bda469d51ef50552060344c1e09187ecb5f50273a31",
+      "result": "[016] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_17.out",
+      "sha256": "a4bd33f270cb483678b8113f554a0299954bba23377e8b0b296c79f22ace869e",
+      "result": "[017] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_18.out",
+      "sha256": "91fd7449efcc5306513311adb8ab6d5e76bf227491b68fb8a70763f232cdf63f",
+      "result": "[018] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_19.out",
+      "sha256": "2da2bcf8443df1b4ce3d54db3df30d58af5d6144cebd544ee61bd1b71ecce72c",
+      "result": "[019] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_20.out",
+      "sha256": "409b7977e8d9045cd8f8473f5b2ef258cfa7aef7404a2415daef3da27ca85bf0",
+      "result": "[020] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_21.out",
+      "sha256": "1a6e951905aa043a81f8b991816d9bbb86aa8c1989cf041f4438da1973b1cc41",
+      "result": "[021] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255881_22.out",
+      "sha256": "98f30edd1861d7f75dbbd8617ab60ee52d935f0b920046435aee135cb8604342",
+      "result": "[022] model=nextmol_dmt_l conformers=1000/1000 batches=4"
+    }
+  ],
+  "torsional_diffusion": [
+    {
+      "log": "druglike-ots_255883_0.out",
+      "sha256": "d9dd8f33fd567e141d4ebab1a49abed16055dd61e5249b6eb42c855df32e7f71",
+      "result": "[000] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_1.out",
+      "sha256": "5c60a2b73322fc15863caf7f7752473dde0bcc99a974134aefd03086c4a8a42a",
+      "result": "[001] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_2.out",
+      "sha256": "7ff1f8da946796606b34c40d3e44be042825b6ce543dc7c629364e7a33447c98",
+      "result": "[002] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_3.out",
+      "sha256": "c59f46cab9a4c1447d5ea91cc83996403b098d43d5aee282ca6372ee30967641",
+      "result": "[003] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_4.out",
+      "sha256": "1cdfadd800ac986709d15ac4af283a52abd3440c03407ea689495e3d548932bf",
+      "result": "[004] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_5.out",
+      "sha256": "80f927e381a379023328b4976b9f2f45d64c6520bd8ffce1d8c3d1b9668a261c",
+      "result": "[005] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_6.out",
+      "sha256": "0e40c152651cb4d112bbd714297f6f7f86c71a32c1d9df840606423d1095d3ed",
+      "result": "[006] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_7.out",
+      "sha256": "e254e7154b744c5a97acb75d13ccf7badf36802849e653fb9be1854285137080",
+      "result": "[007] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_8.out",
+      "sha256": "4d9a4e7eb7084e50c15ed7ffd8510b5f5342900bd9a3a9a1a4e822c3fbee37d0",
+      "result": "[008] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_9.out",
+      "sha256": "721dcf87f7a34be02d8955ecfe0a8c2710215271a4e0920d4e32246fc965a270",
+      "result": "[009] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_10.out",
+      "sha256": "f26d40894e7455f94debf886a369a07f66e18d49f0ce7d241bb930072e5d59a9",
+      "result": "[010] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_11.out",
+      "sha256": "3771190bd770ebd19f324bf71ca148ab82557cf38eac611f2c07b198feb52d78",
+      "result": "[011] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_12.out",
+      "sha256": "f6ff040cab8503abd06779bd541c69206f3fb88b342ea581fef6714bd090c94f",
+      "result": "[012] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_13.out",
+      "sha256": "25a03395ff675133a8f65d0645f936b3c2cf0f37ab0112905c76512b246fc873",
+      "result": "[013] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_14.out",
+      "sha256": "d3c14b8a727635db992d8705f88f3a5d6ca9138e18f352ad8a1e70e47578de46",
+      "result": "[014] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_15.out",
+      "sha256": "e460c15367e09d23f1240b2a38bbdce5abe22195a68117696ae706db6c94c8ea",
+      "result": "[015] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_16.out",
+      "sha256": "ea6a22bf5c89166cebe9facc4a348ce5d2376a44d8521bbd712c566348607a04",
+      "result": "[016] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_17.out",
+      "sha256": "376adebf1f047849b5893e280123ed2ba0f2237850177fadf265d320d976ea8b",
+      "result": "[017] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_18.out",
+      "sha256": "beee55e4437e8cc3070a6b4f73fe1a426557793a8d467e96bc0cbeee93db6f68",
+      "result": "[018] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_19.out",
+      "sha256": "68985251cd84ecbfa20bfcfe8849adbff946b21b7452dd6e13b82beeea110819",
+      "result": "[019] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_20.out",
+      "sha256": "76a7d3287ed0b926afad97d8b602024d2ac5b4d2fabe4999d548d0d67675fd25",
+      "result": "[020] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_21.out",
+      "sha256": "233e08240d6bf5fa05757e35d98c8cbc470724fcb48e87a9db19d4b199d6f21b",
+      "result": "[021] model=torsional_diffusion conformers=1000/1000 batches=8"
+    },
+    {
+      "log": "druglike-ots_255883_22.out",
+      "sha256": "74bab2bf9ae46fcad40f0a7f2fd355f42701b94524b4ae356c7c85fa0a93a534",
+      "result": "[022] model=torsional_diffusion conformers=1000/1000 batches=8"
+    }
+  ],
+  "mcf_drugs_l": [
+    {
+      "log": "druglike-ots_255885_0.out",
+      "sha256": "a1c0994baf77f31fe5ef7a288e9e65bb081e123ff85fbda845856188536c9dbf",
+      "result": "[000] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_1.out",
+      "sha256": "0962a26a4bc696538258248faff15a4ee1cca05df82b2e1199bd5f756e12a032",
+      "result": "[001] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_2.out",
+      "sha256": "f17bcb924959802d31a68954f8a92d0986d03e29fba753d00ea661c5a212edd2",
+      "result": "[002] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_3.out",
+      "sha256": "d1441c5c59eddfe6c36783d5841afddd7e221342349051ee32155f0a6295b31a",
+      "result": "[003] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_4.out",
+      "sha256": "12d465c6ca0f716e1ce79c9220257e074a6b18f9398ac58081dd93751fbc7882",
+      "result": "[004] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_5.out",
+      "sha256": "b27c451078e8c3108e60f18d548de79b0b78e1251791f760fe395270cab9ca30",
+      "result": "[005] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_6.out",
+      "sha256": "8cdc2cb5979606401414aa12f7592aa4d6d3dff573e3a98a12cb2dea0253e477",
+      "result": "[006] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_7.out",
+      "sha256": "dc0928f817703182e24e89cc5d9e564a906a23318a0d0d88f88157d8b41b5e4d",
+      "result": "[007] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_8.out",
+      "sha256": "63697708fdeb688d94c1957ffd96e1381cf66588a2a792c2cf012d70b74e68fd",
+      "result": "[008] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_9.out",
+      "sha256": "f7978abcd58c4837670538090ac8c688a487fb71d97ee3b0543d162466c31c08",
+      "result": "[009] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_10.out",
+      "sha256": "3e1a294e9e8f45067c1853ea38408b18186233720c0eff99b6bc8f6a309badbe",
+      "result": "[010] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_11.out",
+      "sha256": "a685fdc0ad69f24493b9a710034b8ec10818a869bbf6d49f262b867520438abb",
+      "result": "[011] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_12.out",
+      "sha256": "7030a527c9772254ae59413402046f96dd4552787dcf9bd301904dfe56ab49d2",
+      "result": "[012] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_13.out",
+      "sha256": "05db6fca5e1cdfff0372d251578b1657af91b2ddb6866e490496fcc9dbb45a52",
+      "result": "[013] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_14.out",
+      "sha256": "e29499fe1b4ef8b6e38d4804b64ff293ec6b8e847889e7d94bb414f1255247b6",
+      "result": "[014] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_15.out",
+      "sha256": "6ad4579e1f250f3a998789a6a96b4b638f0d732fb5824fdb05ee22bfdaedaab3",
+      "result": "[015] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_16.out",
+      "sha256": "b5e80abf14e2e6f6ff7e585c3806d3fecfb1b8a94c76a4752a1318924dcd1fc6",
+      "result": "[016] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_17.out",
+      "sha256": "6c838f73c0c89b1e271379158a4acb7aae7b7cfacced2892c344963fe4ba72a9",
+      "result": "[017] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_18.out",
+      "sha256": "e6567031660c7af2c36575fd9fa8b83c97fdc166bee314342aaa9bdadc0ddb0d",
+      "result": "[018] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_19.out",
+      "sha256": "8d763ba0be60c28b9ffd140f53b0f00388bc75b9b7a62a0a7f41d12924c5f8e8",
+      "result": "[019] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_20.out",
+      "sha256": "af3e8286900ba3b4b5138a329621c3d5c653978553e4867b8462596522d0d31d",
+      "result": "[020] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_21.out",
+      "sha256": "65629357f1f0f1291011133eeb161df316c8ecf9c11b6e90a6b879a65b519dce",
+      "result": "[021] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    },
+    {
+      "log": "druglike-ots_255885_22.out",
+      "sha256": "a065a5937e3e63034180ec0f89d87e996eea2381ee652b2a1994f71b13bd9880",
+      "result": "[022] model=mcf_drugs_l conformers=1000/1000 batches=4"
+    }
+  ]
+}

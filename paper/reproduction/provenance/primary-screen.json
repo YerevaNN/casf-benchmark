@@ -1,0 +1,321 @@
+{
+  "queries": 601,
+  "comparisons": 2404000,
+  "mismatches": 0,
+  "methods": [
+    "qwen",
+    "loqi",
+    "rdkit_raw",
+    "rdkit_minimized"
+  ],
+  "ligands": [
+    {
+      "smiles_id": "5b0b56f17ca44e26",
+      "queries": 25,
+      "comparisons": 100000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/5b0b56f17ca44e26.sdf": "56d0c35d57650c5b4fe0bc97a221828eb53087ac0b563cec2ca15923a6ae172e",
+        "ligandscout_plinder22_v1/libraries/loqi/5b0b56f17ca44e26.sdf": "5f052f9ff356dc1f061cfa0bfc0f433862a306cff13152e2e4d790525a412321",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/5b0b56f17ca44e26.sdf": "4797792503b97393f2f01fdafc5e8820b7d3230373da2c833bb4dbd86de416c8",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/5b0b56f17ca44e26.sdf": "ee041db652b5c5eddf1fb7de452947d5adb13bf3618070a816678e0c00ab5e42",
+        "cdpkit_plinder22_exploration_v1/queries/5b0b56f17ca44e26.jsonl": "28f37fe952b42a83e37a853f9678379f0a81b8b3635c3bd32ccab7b53c1b91bb",
+        "cdpkit_plinder22_exploration_v1/screening/5b0b56f17ca44e26.npz": "8d7d9175c18ad9d33074f0b4003d78e21c974417e019748485403cdc60562ca5"
+      }
+    },
+    {
+      "smiles_id": "9b5e6b3ae5dd9433",
+      "queries": 15,
+      "comparisons": 60000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/9b5e6b3ae5dd9433.sdf": "87099d8f510d816cda8979c896b87bdbf9da5e8a469ef4bd67ca5cfd41d81086",
+        "ligandscout_plinder22_v1/libraries/loqi/9b5e6b3ae5dd9433.sdf": "508953e06f21508aa964514024e68c8055dc01ba4cde6498e037888b490444d9",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/9b5e6b3ae5dd9433.sdf": "52a4c9bd3fd1185f74ef1ae62367adb062e79a94223aa3401c13469aef40e386",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/9b5e6b3ae5dd9433.sdf": "44fc9294d552fc15576a21b63cf69fe61eef240c0fb7190fcf0a2c6cf6ea72fa",
+        "cdpkit_plinder22_exploration_v1/queries/9b5e6b3ae5dd9433.jsonl": "f7a362e38419cb5247f4aac33f23abdd601bef47986ddf71a215d9edcb7e8d2b",
+        "cdpkit_plinder22_exploration_v1/screening/9b5e6b3ae5dd9433.npz": "01697231612a0e32ba09929139a97971da2969f5e0b2f474e90fab6d601e803c"
+      }
+    },
+    {
+      "smiles_id": "78ff271b479261f4",
+      "queries": 20,
+      "comparisons": 80000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/78ff271b479261f4.sdf": "f5d9ea68d3607563e80065cf4c26241d705891e1315dd7fc93b7ca5f65d7616f",
+        "ligandscout_plinder22_v1/libraries/loqi/78ff271b479261f4.sdf": "edbc7ab578348d11dfdbdf1e8301a3035e192166b955feb2ceb3413b56b51282",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/78ff271b479261f4.sdf": "cc6ff656490a0f26c5135717b39c4d6a677153e1d5ec8481fd6102df1a7b59b8",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/78ff271b479261f4.sdf": "ac05f36f6603ff766db17409687869415c969b90029d858b14c506b04588d238",
+        "cdpkit_plinder22_exploration_v1/queries/78ff271b479261f4.jsonl": "2b9ea93b0793214389ec78cf77a0ccea81f1f5f2360cc3a3e109e289eb59a889",
+        "cdpkit_plinder22_exploration_v1/screening/78ff271b479261f4.npz": "a9cb5e99c3ab30dbd09f844597372e6fe6b3c1b191fd9ed06df9bd731fc81ca1"
+      }
+    },
+    {
+      "smiles_id": "7a731c66e2b28dda",
+      "queries": 45,
+      "comparisons": 180000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/7a731c66e2b28dda.sdf": "4819b81671907e247843e9f6daa9d6305d3697c235822facc4db9b42e267f1fe",
+        "ligandscout_plinder22_v1/libraries/loqi/7a731c66e2b28dda.sdf": "47a6ada6f79107ea20a349326e71739c209d13212b7cbaecaa56bf7997af4b63",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/7a731c66e2b28dda.sdf": "4aba9f58205a4cbaf4c5205abc941e91c47eb43d43f606cac4a6002eacc3093c",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/7a731c66e2b28dda.sdf": "d7f6204cb007875360bed281c49ae0ca90c7eb44111032a3b7e7a341e9e3f160",
+        "cdpkit_plinder22_exploration_v1/queries/7a731c66e2b28dda.jsonl": "5529a4e722d608c5de4dbe8498e21a9800dab59d1a2c20d9a3ade4ba4db34746",
+        "cdpkit_plinder22_exploration_v1/screening/7a731c66e2b28dda.npz": "d039f323584878f9aa6eff3a1885e4b0b2a691660b99daf2cd90826a36dfb61b"
+      }
+    },
+    {
+      "smiles_id": "590fb4c39189ac4d",
+      "queries": 0,
+      "comparisons": 0,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/590fb4c39189ac4d.sdf": "39fc9ff2e760079a538a16701fc9f81bda11670e8aac5ea26e1a0ca7c1d5b188",
+        "ligandscout_plinder22_v1/libraries/loqi/590fb4c39189ac4d.sdf": "16ef6d8feb165f83820ea8b115d0fea026acdd7a99ff17f18b9056612dd4a40b",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/590fb4c39189ac4d.sdf": "2c8a18945c3c6569c89b47f67574a0d24e2ec27a27f33b038f0127c9d493be51",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/590fb4c39189ac4d.sdf": "13392b538e6395a1f3b03a4a8ea3070a486f0660118563b9913d69f60308cd09",
+        "cdpkit_plinder22_exploration_v1/queries/590fb4c39189ac4d.jsonl": "418831a9db5c1864b673bce8347005d4e4b33d9817d66168fb02a49e6d096e63",
+        "cdpkit_plinder22_exploration_v1/screening/590fb4c39189ac4d.npz": "b06ecdaa826fa9500752cb2e01c57aad31d54392096d17211246a57e44a8e464"
+      }
+    },
+    {
+      "smiles_id": "9c0d4dcb66afee9f",
+      "queries": 26,
+      "comparisons": 104000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/9c0d4dcb66afee9f.sdf": "09cd9da04168e0a2d4c949f9bb3866779d39e9f844566488389be6178aab8196",
+        "ligandscout_plinder22_v1/libraries/loqi/9c0d4dcb66afee9f.sdf": "e74ed2f1c37db6aaa6f4d1f2e8bae7c4c04fbc6be2fe724798cb74874bdd8032",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/9c0d4dcb66afee9f.sdf": "4826cdd3311f8193ba89b0dfa0e48aee664633c2cf19cff8134d231c1b532294",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/9c0d4dcb66afee9f.sdf": "930ed72b8f237538764e8ec691b03feec84a682433ddfb09a7102a635fdb378a",
+        "cdpkit_plinder22_exploration_v1/queries/9c0d4dcb66afee9f.jsonl": "ee62a13c97a5ad79f040f6f394e6ac6cc7781cf3c3222ba12e0c6c0f4044c851",
+        "cdpkit_plinder22_exploration_v1/screening/9c0d4dcb66afee9f.npz": "46b02ed63fe7df67a98e4689450d9f5aed54cfeb17a4754377ab34716d432fce"
+      }
+    },
+    {
+      "smiles_id": "3e82315abfa11772",
+      "queries": 45,
+      "comparisons": 180000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/3e82315abfa11772.sdf": "fe9281f76b21a63c77bc52f813424d3a4d7691004a6bbee79c3b3b9ba1d9ed7a",
+        "ligandscout_plinder22_v1/libraries/loqi/3e82315abfa11772.sdf": "a94f90e34c1ac320be24141f4f7d10cc357369f4c03bd2034228a26bd6b8391d",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/3e82315abfa11772.sdf": "ebcc54044a7f6eaf60b44c808d2400358c4cb0dbb0c106e68492704589be5895",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/3e82315abfa11772.sdf": "1c1d6475e58e9fcfabc4a2f392bd8442f01e2960f89117d1fe1acd522f0e6d7a",
+        "cdpkit_plinder22_exploration_v1/queries/3e82315abfa11772.jsonl": "7262b47f392e7ed3de3a999a8f56dc84d44f2a1859adef2470b2effc72243b3f",
+        "cdpkit_plinder22_exploration_v1/screening/3e82315abfa11772.npz": "d23bc72e809bfad303b2a341b878914ac3259f8476834741c0f2f02c5347af86"
+      }
+    },
+    {
+      "smiles_id": "3b2292df0413b325",
+      "queries": 15,
+      "comparisons": 60000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/3b2292df0413b325.sdf": "9ec63c7b64fe1791b223447beb753b3f29fc13d358f476a389609bf39feb49d9",
+        "ligandscout_plinder22_v1/libraries/loqi/3b2292df0413b325.sdf": "4a3b5789e492cd3f4d3e1a5eec43563ef6ced5e3842283c78d84c473d995d736",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/3b2292df0413b325.sdf": "89e11944595904d09824e27ea1493e795d2e094cd2380e9bc9eaf67014730a4f",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/3b2292df0413b325.sdf": "8cca1fecca3aa9dde4525cf97eef6ef57808ee392bb6c98abf717405fc471793",
+        "cdpkit_plinder22_exploration_v1/queries/3b2292df0413b325.jsonl": "0127303741c925fae4d9c9a9a59684a729e763ef09dc6a3c6bb4b9952fe6a7c1",
+        "cdpkit_plinder22_exploration_v1/screening/3b2292df0413b325.npz": "240fe613bb827a7db5860beb1b7cfc556bb945875aa35a93d7799bde922ab0e3"
+      }
+    },
+    {
+      "smiles_id": "d98fc09cf98f57d1",
+      "queries": 45,
+      "comparisons": 180000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/d98fc09cf98f57d1.sdf": "ef1991eff1c84e530580ecc2007088b81c5be03337871f9d9d557f81277d56a6",
+        "ligandscout_plinder22_v1/libraries/loqi/d98fc09cf98f57d1.sdf": "cda80da8c519cd2596e69659cfe5a6fa97930494e6d6dd16d7a9754f933ea5cd",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/d98fc09cf98f57d1.sdf": "f80363a9f4ee0a11c42ae8b90a5a730c18d282234ee7f153dece4416b7d93222",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/d98fc09cf98f57d1.sdf": "eb057e39b839e9eeb05b333362faf1af69017bbbc443cea1f8d71251544fbd75",
+        "cdpkit_plinder22_exploration_v1/queries/d98fc09cf98f57d1.jsonl": "0c867181754aa36af2ed0ebce4dadd1019787d5f7bc96aa16a972733693e4767",
+        "cdpkit_plinder22_exploration_v1/screening/d98fc09cf98f57d1.npz": "fc90edea6858609d8133fa2116bbe87628d200441071459a9bf602118d261be1"
+      }
+    },
+    {
+      "smiles_id": "22b52a4048a44746",
+      "queries": 15,
+      "comparisons": 60000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/22b52a4048a44746.sdf": "b229f7e65195d440f3f8db9ea22e97b2e5760b2ecf7b24c64845d87046a48a5c",
+        "ligandscout_plinder22_v1/libraries/loqi/22b52a4048a44746.sdf": "c93572ccace4663bcf6376209b1e7e9445eab379d225c839a12f41b8cc67fe6a",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/22b52a4048a44746.sdf": "a99ae945d5a386378cd2ee87edf867b3778761a3ed70a959aab81fe6353cef56",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/22b52a4048a44746.sdf": "a84ad8eb7b0b5ac88121f219680a49d99064395763f6af7466ac00d3838dedc9",
+        "cdpkit_plinder22_exploration_v1/queries/22b52a4048a44746.jsonl": "861ea23b60a3fc3352208da9e1449ce1500e7c7b5ab47e1c102796f97d35f29b",
+        "cdpkit_plinder22_exploration_v1/screening/22b52a4048a44746.npz": "f71949b0bab5a5dbb557fe12a83170cd6d9eb54b63a0947b98d666df5933a42c"
+      }
+    },
+    {
+      "smiles_id": "9594d6554481ae70",
+      "queries": 15,
+      "comparisons": 60000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/9594d6554481ae70.sdf": "7a988f128c6aa0bde8c61fc3cede1c61eae0c2c73f6c091f86be149c98b2bfc0",
+        "ligandscout_plinder22_v1/libraries/loqi/9594d6554481ae70.sdf": "fa8c17b80d8f5124af15610347c371696a0197274e2974694d76f93e1e7800b0",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/9594d6554481ae70.sdf": "7155b5cede180ba71babe65adc714fe57ad9f406649e7d0d27e24493ec26b52d",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/9594d6554481ae70.sdf": "efc3eb1576b524591f5b0c28a69b436e1c44d1dbc60fb408ee670e10e15cd46e",
+        "cdpkit_plinder22_exploration_v1/queries/9594d6554481ae70.jsonl": "777c343c5c0d3ea9802ebcbabe99fbdf29f7a04901a42847440e2e38377a3971",
+        "cdpkit_plinder22_exploration_v1/screening/9594d6554481ae70.npz": "a27dbc03b176ca19f62ab5933852d9c394789a87f4d75378eba1440752d2dbce"
+      }
+    },
+    {
+      "smiles_id": "6eeb3b1074fd05d1",
+      "queries": 22,
+      "comparisons": 88000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/6eeb3b1074fd05d1.sdf": "eae168528ec395d058db48d201d9f2ffdecfe9a9f7323c81b10057ef6a714e18",
+        "ligandscout_plinder22_v1/libraries/loqi/6eeb3b1074fd05d1.sdf": "880cdb01cf20fbb5abb5ac2b354a505fa25398831d7d2e5a7256097928d95ef9",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/6eeb3b1074fd05d1.sdf": "1f2bbac234b4cf4b28e2b27803b886cf75c9eea6175b5265e2a6f6b3c102439f",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/6eeb3b1074fd05d1.sdf": "20d7d1952e16e4ccb9eaba0288a0e2e44762a2a490599578d731bd41f6be8647",
+        "cdpkit_plinder22_exploration_v1/queries/6eeb3b1074fd05d1.jsonl": "54c5f2151bf85502f619bac81660c220da3da0315a59b7fb32e8bd79f66a662b",
+        "cdpkit_plinder22_exploration_v1/screening/6eeb3b1074fd05d1.npz": "1dc82b990432e0b0924d62c25158e3eac0528e28c3581eeaa83f96a3dd3c7f9d"
+      }
+    },
+    {
+      "smiles_id": "5938277496bfae40",
+      "queries": 6,
+      "comparisons": 24000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/5938277496bfae40.sdf": "23d9807c1e3b37f01cd34a2270372855154b64756c58eb816833d547b36fdc80",
+        "ligandscout_plinder22_v1/libraries/loqi/5938277496bfae40.sdf": "0f679242d0fc339a5a638bed49583f4f9a9f1965161108f0fa0e70e282de33f2",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/5938277496bfae40.sdf": "3bd5a9daf14a3ee301b720ada70d169288ac9aaecc0e104c61113a79e1db6a74",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/5938277496bfae40.sdf": "58dad1bf1949d0d94272097738d008496d9b544ead7c8225146182569e041ef2",
+        "cdpkit_plinder22_exploration_v1/queries/5938277496bfae40.jsonl": "0c1cc80316743bb87a410024ef2e66319b6adb53e16497a86b283e37bdde299a",
+        "cdpkit_plinder22_exploration_v1/screening/5938277496bfae40.npz": "ceaec64bdbb56bf4b6ca0eca343856b032bbad087fe1335cb947d8691bf6bec3"
+      }
+    },
+    {
+      "smiles_id": "b00b6dcc21c3bf4d",
+      "queries": 30,
+      "comparisons": 120000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/b00b6dcc21c3bf4d.sdf": "bdda0047a626dd16f6cd70237544f7bb51f1343f0876a2e17152cc4441d6c5c4",
+        "ligandscout_plinder22_v1/libraries/loqi/b00b6dcc21c3bf4d.sdf": "824de4751aeaccf611c3616399cc92dbc3650bac4eb10565659e1a46d7373ae2",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/b00b6dcc21c3bf4d.sdf": "14aa493954c9a1365543877315fd9353cf895e2f6ceee4300518169d39d50aa7",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/b00b6dcc21c3bf4d.sdf": "892acb6872d9edfbcafbcf09fa0077ec4018172aa9f2626365bb8ba45ebaabf3",
+        "cdpkit_plinder22_exploration_v1/queries/b00b6dcc21c3bf4d.jsonl": "e1f625187647d9a0bc63de494ff37aca6533d835e4f10620118a9563ee9e0739",
+        "cdpkit_plinder22_exploration_v1/screening/b00b6dcc21c3bf4d.npz": "c73ac1ddf083af46dabebd355a087e993dcfa7412007fee485bc4a82ff5d800e"
+      }
+    },
+    {
+      "smiles_id": "74a37516f1885ca6",
+      "queries": 35,
+      "comparisons": 140000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/74a37516f1885ca6.sdf": "b08a8e70d7b34ef6794d4211ad224448e5e52bf61699603e18eec5a5215efd8a",
+        "ligandscout_plinder22_v1/libraries/loqi/74a37516f1885ca6.sdf": "af5384ab01b993448e5f6530aff026e10bba4c54194bb69cf0f01930949d31ae",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/74a37516f1885ca6.sdf": "d85d29b844666ef48b6cefb22f4faa3bc0eca9e5b29cd26aa1dfc4967d50c129",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/74a37516f1885ca6.sdf": "b9d41563fd08f89fc432100256103b97f9fe98202df7668ea2e9279d3f3edb64",
+        "cdpkit_plinder22_exploration_v1/queries/74a37516f1885ca6.jsonl": "fd4f915dcbcc37b8c0eadfcf707ef14922dabe33f0859c20d721ff12216b1591",
+        "cdpkit_plinder22_exploration_v1/screening/74a37516f1885ca6.npz": "a137934742582606d06f15f101d102c16dbe1c42ad19dff840956b03efbdb8fc"
+      }
+    },
+    {
+      "smiles_id": "5066d3f93e7e1928",
+      "queries": 0,
+      "comparisons": 0,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/5066d3f93e7e1928.sdf": "fefe4fec89de36dd26de7710b0b579a3cb1e6d23498579eedf3312a921940e52",
+        "ligandscout_plinder22_v1/libraries/loqi/5066d3f93e7e1928.sdf": "998cc7c2bbc1178f27537cd3f04be66968ba68602123a4fdaf8dab53c29cb1b3",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/5066d3f93e7e1928.sdf": "200a97f659383a11822b557a2d2ea1987eef01c239a57307268bcfd7e0fa76b4",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/5066d3f93e7e1928.sdf": "ac83d9529665fce7bc759631422d218c06367b7d9d6019086bc4b7616413e741",
+        "cdpkit_plinder22_exploration_v1/queries/5066d3f93e7e1928.jsonl": "a9c18593a07563b4367133faaa10eafcc63f3beb477d4dd8e0fbfd1880fe9ea3",
+        "cdpkit_plinder22_exploration_v1/screening/5066d3f93e7e1928.npz": "4e9f7d9cfce9a7a0901a5c7c1c121c56d56828d798f4de787e70995622dc115c"
+      }
+    },
+    {
+      "smiles_id": "472be9b5a206f38a",
+      "queries": 0,
+      "comparisons": 0,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/472be9b5a206f38a.sdf": "4945f81f0c6ecf112d74d95eaaed6aa535eef001b5b88862a5c17682a2be4dd3",
+        "ligandscout_plinder22_v1/libraries/loqi/472be9b5a206f38a.sdf": "6cd1894346f163cf5f375c6c61d8e5cb9673967a0e37468bda8339ee7940acf6",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/472be9b5a206f38a.sdf": "8c50a3cc121b9b2dcff1c0eec5f4001e368de80b77e429678f991d4eb0af12b3",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/472be9b5a206f38a.sdf": "33cc774456e6f0d56ed256f5369b4896cf028e4d4333f830e2e3e46df912a2fe",
+        "cdpkit_plinder22_exploration_v1/queries/472be9b5a206f38a.jsonl": "2f532fbdc635cccd5813d2e15cdeb45f0ef3fc0885f2a284ab06bb5db2fcad87",
+        "cdpkit_plinder22_exploration_v1/screening/472be9b5a206f38a.npz": "786030286902e383242da92cc0257df9c53a0686a865c5d996efa6cbf8888e76"
+      }
+    },
+    {
+      "smiles_id": "fac540cbf045ad61",
+      "queries": 15,
+      "comparisons": 60000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/fac540cbf045ad61.sdf": "89f74e2669e277d5f7a9e64cb5acaa4c1497228c0359e17ef19ae727ae51f3b8",
+        "ligandscout_plinder22_v1/libraries/loqi/fac540cbf045ad61.sdf": "7d769f9dcf3944631a50aa72bcb430c51862fc5fe43fe7d30ef88fcd8d361ccd",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/fac540cbf045ad61.sdf": "d4ffa22760edda7f2de0ea76126eb6ae6bdaca470741c227521d2508424ffe7c",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/fac540cbf045ad61.sdf": "e3a2fe5ed204fa35f5b08b41f52632992e689504bd0107af7167384105ef1c9d",
+        "cdpkit_plinder22_exploration_v1/queries/fac540cbf045ad61.jsonl": "5c9d0808282883ff49df9a36156c724f50ee64bb7a02ee5f0b21e9c163e611a6",
+        "cdpkit_plinder22_exploration_v1/screening/fac540cbf045ad61.npz": "55c69eec9dc031bcc59545b4f6103ff63343450a0b006718a548e1482c763b9c"
+      }
+    },
+    {
+      "smiles_id": "d9f55bed119d855e",
+      "queries": 120,
+      "comparisons": 480000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/d9f55bed119d855e.sdf": "0bce25c2d54cc8d3e9130a8b593c6d7f2bd60b645a6ecb4aa8f2810919bd07ed",
+        "ligandscout_plinder22_v1/libraries/loqi/d9f55bed119d855e.sdf": "8b7bca83913219e80fbe65574edadc0c0421bac97672d64f7a6128e53336e2dc",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/d9f55bed119d855e.sdf": "196a6ba24ee759e6491cccb14eb501f19e4959a0293b05ceb2c8d771dd047669",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/d9f55bed119d855e.sdf": "e24a8e1b5e616d51da78e48576a1d817a7d106ca217f3e2372d08a7ac9e5a030",
+        "cdpkit_plinder22_exploration_v1/queries/d9f55bed119d855e.jsonl": "7a20d1b3b1efe5fc796fca4d24b76aa1cc8f8d90cb7c223886fea0663542f2a0",
+        "cdpkit_plinder22_exploration_v1/screening/d9f55bed119d855e.npz": "dfbbb77da9d3189a13b5a248eab6dda1f432528fad2a27206ab289916b131177"
+      }
+    },
+    {
+      "smiles_id": "7fc51244191b1b10",
+      "queries": 27,
+      "comparisons": 108000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/7fc51244191b1b10.sdf": "c914834dee057cdb16022a45b80ba24e308b9380bf7638c7904f6789f7b996b0",
+        "ligandscout_plinder22_v1/libraries/loqi/7fc51244191b1b10.sdf": "e64ef9003ad089c3cc5c8d2e701bc5014b3ed6b76f2f9d7bac8bc9a663aa85af",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/7fc51244191b1b10.sdf": "fb91215cb825e9122301a95eb9b5979f13ca1e42ce7e1334119896f5d1ebb3af",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/7fc51244191b1b10.sdf": "7c6c9675600c731ced13418cb1f287033d330fb2e60ae14cd7e511813f2d41f5",
+        "cdpkit_plinder22_exploration_v1/queries/7fc51244191b1b10.jsonl": "899c7401174fa6b6aa8412b3509e400dc9ac7d5b4f77c8cf9f2ae99115294951",
+        "cdpkit_plinder22_exploration_v1/screening/7fc51244191b1b10.npz": "e1e4962d4fbbdfef014916e1ff0830da0e948e0522c8a471dfe8b7821b755ca5"
+      }
+    },
+    {
+      "smiles_id": "a2f78b58ab2c0bd5",
+      "queries": 20,
+      "comparisons": 80000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/a2f78b58ab2c0bd5.sdf": "14358da748da285cce766de175e53165e2271ca513c48fb6df77d67a8b9faa57",
+        "ligandscout_plinder22_v1/libraries/loqi/a2f78b58ab2c0bd5.sdf": "8679a7ccefb1d44dfb7488d5c20c681318ea2f3f630a5e053be83fe2539ab961",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/a2f78b58ab2c0bd5.sdf": "9822d85e3c677c375ced9ff621014b64ab070c19d0764bc07b6f4808b3fed530",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/a2f78b58ab2c0bd5.sdf": "eac1b16bfba3bd00c1ab82c18c3770c35b3c9a560e57329119a5193a77603ba5",
+        "cdpkit_plinder22_exploration_v1/queries/a2f78b58ab2c0bd5.jsonl": "f7f23c543bf98bbacd95b1c46b35606fde7f89e00be114ba69ae013e4cede4bf",
+        "cdpkit_plinder22_exploration_v1/screening/a2f78b58ab2c0bd5.npz": "07dbaacd26a8c90063faeee904e6f6cbf6f5c1e452f26b129fb84d9c350a4437"
+      }
+    },
+    {
+      "smiles_id": "a0fed1dee1cc886b",
+      "queries": 60,
+      "comparisons": 240000,
+      "mismatches": 0,
+      "inputs": {
+        "ligandscout_plinder22_v1/libraries/qwen/a0fed1dee1cc886b.sdf": "93a6434b39585c9d0ed7c75f44ee073afebd3a39c5fc6132f1c7edc496c57ec0",
+        "ligandscout_plinder22_v1/libraries/loqi/a0fed1dee1cc886b.sdf": "3ab138ca37a6c3c84551828e593950818c28d37997f774edcc1769b919bb54e0",
+        "ligandscout_plinder22_v1/libraries/rdkit_raw/a0fed1dee1cc886b.sdf": "f9552152e77e375f86ecc3795dec1ae8de9b83dd4ce05b9ead3a2816c2fd6bf3",
+        "ligandscout_plinder22_v1/libraries/rdkit_minimized/a0fed1dee1cc886b.sdf": "cabab32d25ce7fc7366f2cb92d196c10e89d248e58fa2b46ee0e0145730df293",
+        "cdpkit_plinder22_exploration_v1/queries/a0fed1dee1cc886b.jsonl": "8dc10c94671b8cf0808ebf284e31f5a663d95f887e1bce6606e5a4dbc970e7e1",
+        "cdpkit_plinder22_exploration_v1/screening/a0fed1dee1cc886b.npz": "6272f455b9a86084bc2cfa333ab0692b1a7c48c88bf469fbcb2fddbc3f8a42c8"
+      }
+    }
+  ]
+}

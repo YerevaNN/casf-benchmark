@@ -4,6 +4,10 @@ This snapshot covers the [manuscript and Supporting Information at 0ca8451](http
 The paper repository is the editing source. The [main entry point](current/main.tex)
 and [standalone SI](current/supporting-information.tex) here use the same inputs.
 
+See the [generator records](../docs/paper-release/GENERATORS.md) for weights and
+settings. A [raw-pool audit](reproduction/provenance/README.md) found an atom-order
+issue affecting Qwen on ref. The frozen manuscript still reports the original runs.
+
 Start with the [reproduction guide](reproduction/README.md) to check the numbers or
 rebuild the figures. The [library guide](production/README.md) describes how the
 production data were selected, generated, checked, combined and sampled.
@@ -40,8 +44,8 @@ The exact PDBbind subset is known. The reason for 212 additional omissions is
 unknown. The PLINDER selection can be reconstructed from the indexed SDFs, though
 the original downloader and cleaning program were unavailable. Some external
 generator settings and checkpoint revisions remain unrecorded. FlowR uses the
-processed ensembles described in Table S4. The [experiment guide](../docs/EXPERIMENTS.md)
-documents the CDPKit query-source discrepancy. The archived landscape source does
+processed ensembles described in Table S4. The [CDPKit replay](reproduction/provenance/README.md)
+verified the query outputs despite different implementation hashes. The archived landscape source does
 not establish every executed revision.
 
 Git includes code, measurements, receipts, manifests and checksums. Large coordinate

@@ -1,0 +1,64 @@
+diff --git a/data_provider/conf_gen_cal_metrics.py b/data_provider/conf_gen_cal_metrics.py
+index 1b095f8..05bee92 100644
+--- a/data_provider/conf_gen_cal_metrics.py
++++ b/data_provider/conf_gen_cal_metrics.py
+@@ -19,7 +19,10 @@ from rdkit.Chem import rdMolAlign as MA
+ from scipy.spatial.transform import Rotation
+ from multiprocessing import Pool
+ from sklearn.cluster import KMeans
+-from sklearn_extra.cluster import KMedoids
++try:
++    from sklearn_extra.cluster import KMedoids
++except Exception:
++    KMedoids = None
+ import argparse
+ from typing import List
+ 
+@@ -202,6 +205,8 @@ def clustering(
+         )
+         coords_list = [rdkit_coords_list[ids.index(i)] for i in range(N)]
+     else:
++        if KMedoids is None:
++            raise ImportError("scikit-learn-extra KMedoids is unavailable in this environment")
+         clust = KMedoids(n_clusters=N, random_state=seed, )
+         clust.fit(rdkit_coords_flatten)
+         idxs = clust.medoid_indices_.tolist()
+@@ -294,6 +299,8 @@ def generate_conformers(
+ 
+     if use_clustering:
+         rdkit_coords_flatten = np.stack(rdkit_coords_list, axis=0).reshape(total_sz, -1)
++        if KMedoids is None:
++            raise ImportError("scikit-learn-extra KMedoids is unavailable in this environment")
+         clust = KMedoids(n_clusters=N, random_state=seed, )
+         clust.fit(rdkit_coords_flatten)
+         idxs = clust.medoid_indices_.tolist()
+diff --git a/model/diffusion_model_dgt.py b/model/diffusion_model_dgt.py
+index 2550bed..1c1103c 100644
+--- a/model/diffusion_model_dgt.py
++++ b/model/diffusion_model_dgt.py
+@@ -36,7 +36,7 @@ def remove_mean_with_mask(x, node_mask, return_mean=False):
+     return x
+ 
+ 
+-def remove_mean(pos, batch):
++def remove_mean(pos, batch, bs=None):
+     mean_pos = scatter(pos, batch, dim=0, reduce='mean') # shape = [B, 3]
+     pos = pos - mean_pos[batch]
+     return pos
+diff --git a/model/modeling_llama.py b/model/modeling_llama.py
+index 39ce1f2..ae18387 100644
+--- a/model/modeling_llama.py
++++ b/model/modeling_llama.py
+@@ -48,7 +48,11 @@ from transformers.utils import (
+     logging,
+     replace_return_docstrings,
+ )
+-from transformers.utils.import_utils import is_torch_fx_available
++try:
++    from transformers.utils.import_utils import is_torch_fx_available
++except ImportError:
++    def is_torch_fx_available():
++        return False
+ from transformers.models.llama.configuration_llama import LlamaConfig
+ 
+ 

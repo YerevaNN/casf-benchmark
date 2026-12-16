@@ -1,0 +1,1102 @@
+{
+  "flowr_druglike/22b52a4048a44746": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "ab57643c7bd8ba0de305b100aed02c65f30c24cc7562a314a9f8d8c3e864a673",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/3b2292df0413b325": {
+    "source": "energy-ratio column restored; undefined energy is not a pass",
+    "mask_sha256": "3d63a7aa3409dff6e1cd9a8b5f635b42a34444513997eb30dada1cdda5a820a5",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/3e82315abfa11772": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "3aff382211dde5d2741ca4ca77d774027981dd6d27440e324dbac0b5eaf3f6f4",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/472be9b5a206f38a": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "8f7fdfade33b995d289040fd0edeb446ee0b3b85dc7b31d6cd687790e4295100",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/5066d3f93e7e1928": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "655e6ba336ba23b9a7ddfee542c4068d586af365456f46b807ce4bd9cb21d5db",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/590fb4c39189ac4d": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "0e3f641ffaebbdcff1b5117ee98cef2a9649ff1b5201927d4de2abeade974224",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/5938277496bfae40": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "fe90b393c5019826bf50253caae97ca27142a6aa1266d9033b9397b941179110",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/5b0b56f17ca44e26": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "af4f7be5e4a4f8a5975cf96ff960bc0bd7a39dff5439528a121d1d21017882b9",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/6eeb3b1074fd05d1": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "85191daf6dc87526d1f6a9c7d775051f891e9b8ac167cbd1933ef4e3a237875f",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/74a37516f1885ca6": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "3a0b699e608b091de3a447f995d6e8e30b629d94564106e78b862b8c40727f77",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/78ff271b479261f4": {
+    "source": "energy-ratio column restored; undefined energy is not a pass",
+    "mask_sha256": "b21efe553b664891b50dd963c162c27138613a62a486e2055ee157baf6e50437",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/7a731c66e2b28dda": {
+    "source": "energy-ratio column restored; undefined energy is not a pass",
+    "mask_sha256": "8070799b071b90a5c5437598d3e3054e1fef283d54377ed72e0cb79aa4e2e688",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/7fc51244191b1b10": {
+    "source": "energy-ratio column restored; undefined energy is not a pass",
+    "mask_sha256": "534800eafd52f87f692149f3e998e4f3bd58720eb4b7c3195d72baf1b04b537e",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/9594d6554481ae70": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "b2977972c0e73e0b8314242f8cf9779216d8dada5dd3e97c4d008668a221ef7e",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/9b5e6b3ae5dd9433": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "2bc4948bd0f73d95e2866a71f1a14c3f09aecaf60c237ee28476639b93f626d4",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/9c0d4dcb66afee9f": {
+    "source": "energy-ratio column restored; undefined energy is not a pass",
+    "mask_sha256": "1bea7e08f9c8dd6aef0f97766ec6e56085f9009b380a0257dd8785ca54cdb406",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/a0fed1dee1cc886b": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "901d2b3f27793ac046522d98ca5dbb5a7ed01bf16b4988fabf41b90d304647fb",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/a2f78b58ab2c0bd5": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "2a5a8c8448ef1b38717a01fd5eb5951e92c63f9b6fc3b69243117e0370cc21b3",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/b00b6dcc21c3bf4d": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "8f0ca638c66e3d02184a12adfc0e1977886482c7db452e34cd644200fda62442",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/d98fc09cf98f57d1": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "999862d46b26e0e0aa7db979e615c5c97bb63bf5bb8a6d7f68a28469f9eeb38b",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/d9f55bed119d855e": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "f05ba8b062880edaab272cc9096716b7c089f9411c72801fb1b6e86bbf524581",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "flowr_druglike/fac540cbf045ad61": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "1d3111d69bc870fff85659ac115e3121b9973da9aee83e2a478e57702f52230f",
+    "generation_sha256": "a3e6d3b0915f23be79a3be9b955137362d7802c4801ebe4145b9af16129c03f5"
+  },
+  "loqi_druglike/22b52a4048a44746": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "176234e703f1ef75212788472c93e8f9295905d05dfcbabac80f217c13609a02",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/3b2292df0413b325": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "8acc0e1a84d71d5140be9d99c26b6651487aeeef229783f5932bc1b9efe3c415",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/3e82315abfa11772": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "19ec42b57294a195a02311eb8117507a0c80faefcb8f7053dac787a95baa2d6b",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/472be9b5a206f38a": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "45762be90460c6bcdbb9987a783c5e328441350ad8d0d902c5ed484df2e7f193",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/5066d3f93e7e1928": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "d58d896ea8665931abd9fe34b39ad5485d06a1ce0f1bb481a5c879aae31f418a",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/590fb4c39189ac4d": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "4a2e13de7805001861b7732377a19fd068f009c6337a3e882f87784fea614dc5",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/5938277496bfae40": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "ad964e6728cb2f395ad8403bb707214fe9de0ee2398094f00fe4b5c37b2f38f9",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/5b0b56f17ca44e26": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "681bfed5ced0385ef696fb27406f3c7b054286594bc763cee1240841b7c5fd2f",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/6eeb3b1074fd05d1": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "027b71aeb4a1b5017473dca3a8df2c523ca2796421b7561c94a9f72d6879514c",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/74a37516f1885ca6": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "1a80f457fecb0ac790776144fbc3611c402ec398df30f5c4d6c6c826c5cf32c1",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/78ff271b479261f4": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "4ed85bc0bc7832c80e34d1d6eaff438774d536c2b640293c679f43c48de4789b",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/7a731c66e2b28dda": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "5a490c729e8efcaa10d9f9dd7a6a44417d1adb0197a81fb6dc6f4fbfb8f30f75",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/7fc51244191b1b10": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "4fe607fe20a5c94f438e3686e0a1288a931cfef71ddf25e93f9a569072d94547",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/9594d6554481ae70": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "7fde27a6c92eb1157caced03eae178c6125cc8b944a9f4be6ffa506451cf2f45",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/9b5e6b3ae5dd9433": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "87de2c88b66e612ecf6ee788ad7add039f8e5bbc0f00e093caf1f37639fbf931",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/9c0d4dcb66afee9f": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "a9cc2bb8f33cc2c47464faa6daa5c547e2006bc7e724b5219426f9ce91e51b13",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/a0fed1dee1cc886b": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "4ecfc6ad7506b9c899a6742a31e889ab7bc6aeaa0013bdd833dbd0edf89ba947",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/a2f78b58ab2c0bd5": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "02a878834e04f40166f876ea851d4d537d83801ef8ddc10f403e2e7e036553af",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/b00b6dcc21c3bf4d": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "d4532d56c193f267fb879f6540b561061b918b7431dfe995863ac73730dc8d72",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/d98fc09cf98f57d1": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "35e0742298a1e07a0be2ee321a7a48724e368ce42d1d0cf9231bab45636f7735",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/d9f55bed119d855e": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "e0f3e209cc2ac7ae9ec88e16e63da05698da2aa30bb6d14a8d32bc6df4f4bddf",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "loqi_druglike/fac540cbf045ad61": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "bc77729c96b83c12d5e98f44ddf15e2b69fd45e08a57835f103310289eda9e04",
+    "generation_sha256": "df4d3f97ca00dddb23a4e2f0089554a2fce5ba5398a1c1d578ee45c9a7064612"
+  },
+  "mcf_drugs_l_druglike/22b52a4048a44746": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "2bb3145c7f89781e8e5e5e96b258d0317daaf3a61cf4e44ed1ea4b09cfc348bc",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/3b2292df0413b325": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "53b1478a135784e6166758f0bf870174b0a66a4dbf22985b5344f5dd8b345698",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/3e82315abfa11772": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "961cbdf4cad3bc4cbbb181c5ede27b48476f69745d637355ab3285d937bf833e",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/472be9b5a206f38a": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "c603593adc77e9f2b92b67d447b10d0aedfce2c298a972d3a94d00a8f014703d",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/5066d3f93e7e1928": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "fdbcf0b794e965b46351ec0a48f81d621c34d263a279350021ec34590ad38e99",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/590fb4c39189ac4d": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "ecbb48ad3ebaa4fcfae6a63b70f8850dbbc848a852f9dbb82dbf4fab3fab18d6",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/5938277496bfae40": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "94c48e9fb9d5b0f4dcba9d0e8660a3273bed039980c75bcee2bbba4f10f99bf4",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/5b0b56f17ca44e26": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "061dd3b828bce95bcec6ced8a14c09bcd90bced560b5da23d21056324c01105f",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/6eeb3b1074fd05d1": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "dd4a77782b46fa2107addfbc97d9fa7da97bcb37b5d6970876dc7ef81a14fa18",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/74a37516f1885ca6": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "875f8b72fc9daec4cec8911188acd99dc5d8913e8e8e2859288fcc9d3b507516",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/78ff271b479261f4": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "7cc5bfda5ac8f418dcec5dbd30eea9760717c37cd5b263d1cf4fb3104991711b",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/7a731c66e2b28dda": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "00a299566967a3a2fef66d07a23ee0a25f7ef3ba9e715e268875feef3c3da50d",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/7fc51244191b1b10": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "3cb69576d5ea6b71fc73493520eba242aebef0a59ac4a028760ba1a6582dd4e4",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/9594d6554481ae70": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "c361d90b3c68ab1f19bfa751dafb8788172d9c23dff8e7b179303a7b69d65e74",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/9b5e6b3ae5dd9433": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "6a834c570870394e1ed79a3679cae70ecbe2393eaca8d74dfb1c549749418997",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/9c0d4dcb66afee9f": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "ac7308e36291f604dc344b1d3f4f9d56d3007fa958a3c1a02cb8545fe35ec230",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/a0fed1dee1cc886b": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "1f61988831aa242708a5e4f2ed80801de895ca3cee6af28622490c7b4037d4c7",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/a2f78b58ab2c0bd5": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "8d55e040b82b0e797be87c9ebc1a1e81b1b6f69c79c341be628f6aa2dac60a02",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/b00b6dcc21c3bf4d": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "8233d776344ecaf0fbfbde2f6c7d60ea35df504435d2ec580c61e9f091073328",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/d98fc09cf98f57d1": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "6f21bcd054ad162505d48deb52b2445bdcdb35cc070584faaa936953d8548065",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/d9f55bed119d855e": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "04a333bed18e5364dde6653a775fd52bfd660a6edf2b62fcad1686f182003b5f",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "mcf_drugs_l_druglike/fac540cbf045ad61": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "7f472382e77d88256d358b240121516abaebbe876eaf658f6e752f5c08b7ecf8",
+    "generation_sha256": "f6f201fb15a15be0a6dd726934f31594ccdd522cd539a41d52144ab4d6c00cd3"
+  },
+  "nextmol_dmt_l_druglike/22b52a4048a44746": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "4bcf56d9b81c867d3f2d475586d24c06e9ec6d3aeb8b26cc3e04a3f2130319ab",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/3b2292df0413b325": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "e27fd42bb16d65c777e843d927b68aeaf19c1686349d0a726fa87ba0e7810d85",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/3e82315abfa11772": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "2126de1769e39b8f1c31601182a9a5a33c610d9f1119be1cba8204cadacb7939",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/472be9b5a206f38a": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "f9bd7f8bb4e64ce1f17dbe3f688e3900589ffd1a6259aec1f3cab4b85da2fdef",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/5066d3f93e7e1928": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "cdebac5ede12dacb5340143e1b00bfa2f4a2acb4c9384e8fa9c6a5befcff78fc",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/590fb4c39189ac4d": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "93fbc70d881a78c2f8bb1040e2c8a12fcc91aa3572f8c8f425805cbfc1a78e2a",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/5938277496bfae40": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "e76d437c70ba0d7d0b8da477505226b64aa4a97347a0fe1e6712f7a2a8f05fc9",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/5b0b56f17ca44e26": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "89d55684f2ae9d74d1fa5681fc9714f9c07654e144c160c47f3580fc27972d94",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/6eeb3b1074fd05d1": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "aa12b6910c021de49eb279d08796246c01baa07bed07fc190343431f8e106aed",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/74a37516f1885ca6": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "8c15deea986c82590223b171aa6f9bb5f51350914bab39be3c2d35ac85e8125a",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/78ff271b479261f4": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "2e882ab09a146310f8a18ba620510bacef0e1299b06a3e467894b74064790397",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/7a731c66e2b28dda": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "5e16853bf318ae5c7c793501240c8ef5794b49b3c00056983a273ebe56f5e827",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/7fc51244191b1b10": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "3fcd8e4ded0d747bc7c13b11335fbfa002838858652bd77c6e7bd2857c270b49",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/9594d6554481ae70": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "9930df0d1ee48f111f858b78c0d203922e6e5c24422ececac00daad0459fa4ea",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/9b5e6b3ae5dd9433": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "970b80623c87c32160d696b86829658aa5acab86f15d9498286dc093d81940c4",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/9c0d4dcb66afee9f": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "d24e69828b9132c3167710f8a46a34a225e2fb74817d20c27777af36005aa7d0",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/a0fed1dee1cc886b": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "62a44a29de6f372191df62f01a73708ae83eff778adb71aaae8969300faa3b32",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/a2f78b58ab2c0bd5": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "6c0a7b2a522a93de1067fd5dfcef6fb64d9fb0b5c05334c0a0fdf673587d5bce",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/b00b6dcc21c3bf4d": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "133aca89af2b1bd0c017f9118ee5acf808caad16298fa74f8dc546bb41db9b04",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/d98fc09cf98f57d1": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "0c914b393587c4d7f25409a0b1a48e5fe67281b089d88c6c7594891cd6c40f07",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/d9f55bed119d855e": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "9752208bceafddccbb018aaa1156e94ca9547a9565f22611f574adf5658d4ff2",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "nextmol_dmt_l_druglike/fac540cbf045ad61": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "f183715aa3be3f363498fc54a6230658b5232177f043008a318563a2ee8c90fa",
+    "generation_sha256": "a41f07340b80200faf662c21752e79d7198b2f02cec13b368dd569d365a02c75"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/22b52a4048a44746": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "4b3bc3ec3bce66c55d7772106c2524cdc784721edae964caa01fcc982a48e696",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/3b2292df0413b325": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "0934d5e41348bbd781b947770d5f243ddc9db715682a3175d55f7b6329b25434",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/3e82315abfa11772": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "c4fe2761f80b80683118be2f783e1e86fb396da96aeff1833b5e8e7ffca7fe2f",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/472be9b5a206f38a": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "37cfebc7de1410d0d5a22b10e056d901a7b5bd7bc004d782da197aa580804378",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/5066d3f93e7e1928": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "d006e128d71bbbb97060324cf32e65e24884b6b33b2fae84a68723fabc4ba24e",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/590fb4c39189ac4d": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "160e47bdebfa6d2ac0d0203300cdb5131b55ae0d84ab33f9cc19924f55ca9781",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/5938277496bfae40": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "e09c71ccc8652daf5eea5344b9f0d74acfdaa6dc1304baf0f4446b7f416f378b",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/5b0b56f17ca44e26": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "f18e0b1143aec089c83539ff2450ee43c33a9470542a23a387ad698a48959c8b",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/6eeb3b1074fd05d1": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "8f8768c9f7b2b677b19c502d3a1d7a0b3fba2143cc96ea1bf3a9f491749c954f",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/74a37516f1885ca6": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "dc544e9883851da1defb321a573acc8806e5bd31c2d3a97a8cc6c39e9e620adc",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/78ff271b479261f4": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "a284bd11f080d9c1c23bb81529e249a55e3a9612ec99415003e75ceb22d103c8",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/7a731c66e2b28dda": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "43a604d4b141ceb7c4297e3677d76aa27a8124f0d60bed4a3059ddc85931faf0",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/7fc51244191b1b10": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "b1335b0aed87470114c08aef9422063eb8fa495246c4ebb20f3a852377059942",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/9594d6554481ae70": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "60aa1a7b705a87e7fed515a64e0967173bda44c6d9dbf7e003f1b86f219a4d8e",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/9b5e6b3ae5dd9433": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "b8bee2ea0727075c2e0192c81f6be5c4f47f360981cfb784d8e50e929f79936e",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/9c0d4dcb66afee9f": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "244d5a4d7a6ed9827c921b2f0dcf42c46023bbd042d9d5d1dff815760ec15107",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/a0fed1dee1cc886b": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "a23108ef3ba31f3c0d73843b77e545f69d6c35aeb846c1b5928dd8181dd1f52e",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/a2f78b58ab2c0bd5": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "5ee9c11bf444cb9f03deabbdbdf5853b6f745ae36327d3b32d6a7dcd68b6725a",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/b00b6dcc21c3bf4d": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "2956540c6e76f5e144cad5bce865b70313ff966ac265f37cbd95ef57e93a73cb",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/d98fc09cf98f57d1": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "683acf820d7dc1f371936934bdb2067c1e9c81d3975eaba8165c88d521a65524",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/d9f55bed119d855e": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "1ebde6b2a8567c96bc81a3f224ce74b47b1989ae5219dfc4eeab48de77be5bdc",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "qwen_1p7b_v2_coordtoken_step41054/fac540cbf045ad61": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "8b5eed10842e75fa3d99e9b597215703d1ee20667afb7a28261baba673f75b3a",
+    "generation_sha256": "8f03c57a0895b1a576ffa139f5514fa228f455c7366e8b09f5be13e17f468970"
+  },
+  "rdkit_random_minimized_22_druglike/22b52a4048a44746": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "dd152d079a4406df2706fd5190f40011e0892ffd4960b0159ae3c445cfbba685",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/3b2292df0413b325": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "d0b46d56b592b90b41541e828d27dc91b65be76608696b9a693bf4788e5bdcdc",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/3e82315abfa11772": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "d29761d2230b618940163ff62169bdbc65fb6f7b5df368f730899d8119495df1",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/472be9b5a206f38a": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "a73e234cff83fed855821d0b07c439bb91167a96938541bd7c3a33ec5eaf270b",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/5066d3f93e7e1928": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "2b7a8d037db30a900207e93cdbbe1c5e8da29ccc0cc37e08cc6725be1af6c169",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/590fb4c39189ac4d": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "1d88213bae57a76bb52c0cdc33d0831ff921353830c75d8b797010877d548435",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/5938277496bfae40": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "0fe81a199629552777b14a4aa93f5d2c20f4f8dd83b523c2d2700f1a0a587a2e",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/5b0b56f17ca44e26": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "a261493b6ae7130e3ad9b2a71ef1bd968a087747daab9cac17c1606fe4494665",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/6eeb3b1074fd05d1": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "11a4c0daf0840d7871c53d8274984a736a73d40f39beb0b510e5452f42ae6c85",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/74a37516f1885ca6": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "6c227b6b7d172c4087118e9c590294c27f071c0064e66fbdfff09f043a004ef8",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/78ff271b479261f4": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "d7cbeb4c43126c8d107766eed81696f5023d481573553a0c3f1b2ae906c392d9",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/7a731c66e2b28dda": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "0d1d9fe28e0be469cae2d9575c185c3fd68e590431f31f104dc63777ea7e6d87",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/7fc51244191b1b10": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "984acf63208416e6138d6d21a006e28421eff9a86baeefbe56c2ab339a2a3d25",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/9594d6554481ae70": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "fc0c19b8099342d23059a28b28cd357cc816349b1de1aab9665f200ad2de2e7b",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/9b5e6b3ae5dd9433": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "002b65b40771dfee381d51296f83055dfe94e3946c647c8f7c3371f983704439",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/9c0d4dcb66afee9f": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "47f2c82eb2dc2589c5c305a6eaa7c1be71b7cf490fbac036037daf1ebe7cc2d2",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/a0fed1dee1cc886b": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "2b9f422c06fdcc890250c0469c43e62c2a003c64c3390e96e6a28d3f9ded1e91",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/a2f78b58ab2c0bd5": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "a728e15193ce4a8564a5146d9ac02873305e991823ccf93314ddea5303da7565",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/b00b6dcc21c3bf4d": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "f24a213a70116ae51d20938ba08778770f571fbbd310a59a65ee499855412a5a",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/d98fc09cf98f57d1": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "a95a59f47988a687f3a7cb7321828c38227dabdc0d48c1860d18769b3d9adc8f",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/d9f55bed119d855e": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "28f32b0343c349842e62a0b2ad1cffea693558082d2328a0aa8fc5863a422416",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_minimized_22_druglike/fac540cbf045ad61": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "0b4b5a20704d342a4ea0334264f99bfc9760ecc5d83640419af43e5f49c70b6b",
+    "generation_sha256": "bee97969e0bdc02378f3707b7db9fcaa493a45fb76413bd98d90ad26872e45e6"
+  },
+  "rdkit_random_raw_druglike/22b52a4048a44746": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "455b2aa5be0de5849fb2a5fe22f66f2691f1d6f3be7044d791e7e71fa690b634",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/3b2292df0413b325": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "c73183039b1b0737839187b8d4b20e9120db81193c958caef46acfc9362f419b",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/3e82315abfa11772": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "863f51d8892aa520903a9abf9dcc16feb56fe0d36fb8377a47f4edea86a8ff6a",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/472be9b5a206f38a": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "493655c9abd38f38a9fe1c691e440f36fa137470dff8cb6cf030c84d9784193a",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/5066d3f93e7e1928": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "227df2120eef82a28635621b7bc05b91c509ff875f0c08fafdd9f54e0060e4f4",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/590fb4c39189ac4d": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "2a66e3623406d2df4e1ce3c1c5caeb530f9e37fa3dbbadb89d55b187b02c0b24",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/5938277496bfae40": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "37f7afc43871a71b23cec97f33d76c2bc0fbfa034737aa1820555d1153d7b8d1",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/5b0b56f17ca44e26": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "4dcdba2db583fafc4b8c734e8cad26849d54d61b52586e37a99d50573d71d162",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/6eeb3b1074fd05d1": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "dbdb2c1ef0f4df87cbde4a25906ed4f9db6759dccc8553e82a6dacefb3604502",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/74a37516f1885ca6": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "f2b8140910b33f14e5a8f9cc2bb17e49c1e7fe053abb9a7c8358841c268e6560",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/78ff271b479261f4": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "7d62a4e9f7d5352e06bdd703f6b942a5df4e5f11f30f13cbadf0397c361d9a97",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/7a731c66e2b28dda": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "143e43f8364ee5350366a7e7de415eb8bad5de0b23584abf0d50b73e36b8407b",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/7fc51244191b1b10": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "38073181b7386c7278c61d414077c761e4e5519483ff3095f57b7c60846e6cd2",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/9594d6554481ae70": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "7ef57d639360dd9d1135cdf338229cb3429afec447db8c1c8380a3c634bb0506",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/9b5e6b3ae5dd9433": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "604ffdb495150e8733d234b701a2fdb2d55c450679a55a6b4d5d85b25b4d42b6",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/9c0d4dcb66afee9f": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "d5824322e630851747084cbc6b5f7ef1724652fc03b26ffa015700e8f2567ce4",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/a0fed1dee1cc886b": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "3f1c21ce35e99fe75a34b8aa28e61c7eeb5a58c8be140841a3cf5db4c0423f00",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/a2f78b58ab2c0bd5": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "425eeea839f0cf563ee6736a3171ba94d8afff351c9b221b3cdc3ab759064722",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/b00b6dcc21c3bf4d": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "7ef8c90f8dd41149fecb0073f793c4974ff0c3c27d7e14cc15d4f3b365e3c8a6",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/d98fc09cf98f57d1": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "bc6cd2687fc02424fab07d3a7cc95961fbd6177bae327273a9c1e1ad561ee03b",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/d9f55bed119d855e": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "c82a13fe6561a3faebac5591b298563f6503cda2a54ee79a948063d999a16826",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "rdkit_random_raw_druglike/fac540cbf045ad61": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "e18cd9fad7d9d242e4b84fe7de40ec6fe4ab7b802690fc32d5e94b177efa2f94",
+    "generation_sha256": "d0059561f85fbbdd4ecc57bb7dfb30e143a0ee95d09bdff864d2f8cecc3e88e3"
+  },
+  "torsion_independent_minimized_druglike/22b52a4048a44746": {
+    "source": null,
+    "mask_sha256": "4eb66f8ae4df3fa8651533da2346f0e7466bf2b95e0d0a78444f0b7454a36729",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/3b2292df0413b325": {
+    "source": null,
+    "mask_sha256": "b6e5b1609586a66a0c0d719229fd2524d823d9c081d3af7ac0f73526a4f6138b",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/3e82315abfa11772": {
+    "source": null,
+    "mask_sha256": "b272434ba869b786750a5229e5198967db64b5cea78248aad3388f0e5f12e2cf",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/472be9b5a206f38a": {
+    "source": null,
+    "mask_sha256": "6ef4ef75c3927e5695f16a3757262bb018f9ca6bfac50a4006689fb70a4340a3",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/5066d3f93e7e1928": {
+    "source": null,
+    "mask_sha256": "6dbeb411dc0c68c8858f807685e3a5387c46b8730956e1a16e50a723cd1a1346",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/590fb4c39189ac4d": {
+    "source": null,
+    "mask_sha256": "ad18ae7389fb95ec2ca1d0849aab1c59026c3473979dd72bdaae030285900140",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/5938277496bfae40": {
+    "source": null,
+    "mask_sha256": "b92fd7e1fe3fcbef26b362ef73166fb62024bef02525c487fc3491574f3f62b1",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/5b0b56f17ca44e26": {
+    "source": null,
+    "mask_sha256": "dacf3546f30f151823d191b9d5b55ac661e00de8c014ec7e45025b9162abdd44",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/6eeb3b1074fd05d1": {
+    "source": null,
+    "mask_sha256": "8b1b75cec61fb6b5b420f31d3b5b47476d62d52a0f6f5425f2fc1dcfdc5aa29f",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/74a37516f1885ca6": {
+    "source": null,
+    "mask_sha256": "f9db363bff10a6f9bdb48a0239692f1f8f016e3eaea9e73103c6967fb730f0a9",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/78ff271b479261f4": {
+    "source": null,
+    "mask_sha256": "c27604592deec5cb7d93197b34bc52f85da48926bd7d0f547c4c0dff95b46f9e",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/7a731c66e2b28dda": {
+    "source": null,
+    "mask_sha256": "e415d27389c5f21216ba525da8cf8f7d6ee7c99b284132450fd1ca4a4f85c607",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/7fc51244191b1b10": {
+    "source": null,
+    "mask_sha256": "1f6c84f0365b1a721ffd503bd2908322ddc7f6ecd088b39e70aab95e30c928ef",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/9594d6554481ae70": {
+    "source": null,
+    "mask_sha256": "850ad3a6c33e5dcdd9a185ffe14ef30b53be8915bb4d224f3ba279a5b0b81c22",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/9b5e6b3ae5dd9433": {
+    "source": null,
+    "mask_sha256": "7f77470ce624505efc72546165c452e8d9528d7e8c1ba4c2627e6e1b109d3013",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/9c0d4dcb66afee9f": {
+    "source": null,
+    "mask_sha256": "7594f18cb7b92088c3614a74a534a3720e3a8657050b59f7e160f5994e7e757d",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/a0fed1dee1cc886b": {
+    "source": null,
+    "mask_sha256": "9753ba0b568f3aabb2ae4ff66891873385fca756886785d5b0eb060d4d58ca5f",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/a2f78b58ab2c0bd5": {
+    "source": null,
+    "mask_sha256": "0c69518662212f200b7a9968f88a1370636a6dc8cca8cce67f47b5fd151ded12",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/b00b6dcc21c3bf4d": {
+    "source": null,
+    "mask_sha256": "6c73a6ef8853e3d07f3ebb8d2e10e313ae2a13ff9d7b2462e9bf0eb7bab3a377",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/d98fc09cf98f57d1": {
+    "source": null,
+    "mask_sha256": "41845eccce7b82717bcf89fa346f58bc4fda55bc981ad2a9c71ff4f33774c7ae",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/d9f55bed119d855e": {
+    "source": null,
+    "mask_sha256": "ccef447f54bf40c1be208207d5733acbd8137aed6b296b0481a8865eec2251e9",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_minimized_druglike/fac540cbf045ad61": {
+    "source": null,
+    "mask_sha256": "adceda411bf58ca8189f6f7a82227d471e7ed23944463d4f7c49ddc4f28826cb",
+    "generation_sha256": "4eb296503ceee79894a1358caf51c15c68b966609d6fd6a084044079353cdc01"
+  },
+  "torsion_independent_raw_druglike/22b52a4048a44746": {
+    "source": null,
+    "mask_sha256": "14ea8448db0ee7fce56ceeb6635a19be79dc0205932772458e20ae11335e3a53",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/3b2292df0413b325": {
+    "source": null,
+    "mask_sha256": "144b8a7df712b3c871e9c7c30b34d1b05fa240f08204046ef873a4e9177f7717",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/3e82315abfa11772": {
+    "source": null,
+    "mask_sha256": "70dcc9eed11948b041518b090f7c02378cf2f011b0083f1dc13508070bd73eaa",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/472be9b5a206f38a": {
+    "source": null,
+    "mask_sha256": "b3792eab15d5b0c556cfdeb486aba41aabfd9b604222063235a44d677f49f565",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/5066d3f93e7e1928": {
+    "source": null,
+    "mask_sha256": "68d4cfc88d240eb0fe2bb7d10a4abfc6f90fd78ecc3af1225fcf26e37a5da938",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/590fb4c39189ac4d": {
+    "source": null,
+    "mask_sha256": "fe4aac9a697ce3766a1a6de3943c90dc3fba48115582b8d17bd8e537805eddf0",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/5938277496bfae40": {
+    "source": null,
+    "mask_sha256": "ab8a13e50306bc8d1c3f3ad63d6f3b162b093e537858306d8b175b6a05e5a466",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/5b0b56f17ca44e26": {
+    "source": null,
+    "mask_sha256": "e4f114558dba971e9b0fa8caf780be91a625967f47400e982806ec79c01be480",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/6eeb3b1074fd05d1": {
+    "source": null,
+    "mask_sha256": "622f05a378fddb2a2b9d7b1f616916b84a618e6c60cae625fbf21c3eca4bf108",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/74a37516f1885ca6": {
+    "source": null,
+    "mask_sha256": "f50263c3aa754e29e8a09040ec7c886deb44c11d4fbc461b5c22964f7e9c2673",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/78ff271b479261f4": {
+    "source": null,
+    "mask_sha256": "478820e96b9371ee129f270eb98c6d3b22a1b1eb0a9b97c87f28814402a28d9e",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/7a731c66e2b28dda": {
+    "source": null,
+    "mask_sha256": "f4f529ee8b9d2b54192a52c0e3de8424317f4f6fc9eefd82dacb8b00e3062988",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/7fc51244191b1b10": {
+    "source": null,
+    "mask_sha256": "f2e5fc841d39f57c97602e73b5225bcab51ce6c016c081ed5a0a1c179adcc8a4",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/9594d6554481ae70": {
+    "source": null,
+    "mask_sha256": "efb09c76659b63170a1db23b8dd91a0db8120c9f64501ad52ca822c519f90f6a",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/9b5e6b3ae5dd9433": {
+    "source": null,
+    "mask_sha256": "1a1d1f143b656b0e321c6e990ce7219671e2436fd0418af9927228ea2fb1fdef",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/9c0d4dcb66afee9f": {
+    "source": null,
+    "mask_sha256": "3b9eebcce55e7f52b6ed73e7f9cb1ef54b983c5971b0e7c828e4c9ada1152377",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/a0fed1dee1cc886b": {
+    "source": null,
+    "mask_sha256": "2d03ef2de9260e7826b206a90f6bdf941a9d57df3bcfddf6f8e5a480342cbe1b",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/a2f78b58ab2c0bd5": {
+    "source": null,
+    "mask_sha256": "bc3984c5d0993a467b6f8261e6024c79c14036a9430e175950a12bde55866112",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/b00b6dcc21c3bf4d": {
+    "source": null,
+    "mask_sha256": "2eddaff634c17a12f33c014062c3b1c4c6e13f1c42c222015aa1861d8e09f62a",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/d98fc09cf98f57d1": {
+    "source": null,
+    "mask_sha256": "974ea96385badcf369fc68fa01f98456450d97cfd575f233584144fc5892d87b",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/d9f55bed119d855e": {
+    "source": null,
+    "mask_sha256": "f23c916479ab99ec37219e0c276872cce4d347fe4d16e64604a67b60b86eae7e",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsion_independent_raw_druglike/fac540cbf045ad61": {
+    "source": null,
+    "mask_sha256": "585dc7989a11d61f67f382bf05d57fa19b55b8ae0a7365debd214680979649b8",
+    "generation_sha256": "d01a3ef59c397eb49351d28246f5d66098108bc5e434db39ae20996f6811bd1d"
+  },
+  "torsional_diffusion_druglike/22b52a4048a44746": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "29c08e71d25b73a721809a76ebe437481c9c33a5d7e1f6a75c9db67dea7b147c",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/3b2292df0413b325": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "b7cdce34978813d2e58ce6a21fd368a3828d088be909022ea824da22647c101b",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/3e82315abfa11772": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "33b27e0c456d0806023cac60ffe2e8a380ed6300b5883622cf3d31e2f7ce6bad",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/472be9b5a206f38a": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "6fab9721922f7d64f9d890179d0ab7f7fc9f7093df6b4f11b6753cf6128f9db8",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/5066d3f93e7e1928": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "38f0c08d9fffa3b0dafe8a23cd3e4e6c7663bd670b478cf37859fc004c029964",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/590fb4c39189ac4d": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "d574e0039de83e2bae4a7d2c11b5dae71eebc6fbfdec536c466f13343530dc6a",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/5938277496bfae40": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "18c6a547dbdfe1fa840ce2d484260a01db89c5909cd704626fe42ea8d3b00dca",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/5b0b56f17ca44e26": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "eb0242e9341785309accceb69fa29d73930b7b751cb91bf6219182cce8439687",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/6eeb3b1074fd05d1": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "01cf061172d6d0d887b811c5ff2daa77cff7883530138273ccd07cb5cfd2c43d",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/74a37516f1885ca6": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "45c8d5fdacb6664c0285da99a65a423fa7f4a3d19d7edd48be8a5cf516051041",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/78ff271b479261f4": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "b22bbc2b779ddeb8e0df1e5b14ee8d6ac0c59f9310a5dd9ca6ac299f7c5048ec",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/7a731c66e2b28dda": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "308535063eeb8a1e791fa24c0ded24329b0fdc0cf270d40f52db1929fd89d6f2",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/7fc51244191b1b10": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "6db6fdddb5c29ac2289541f71ddbb7e7c77d2036f539eb66d998d6c396888ff9",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/9594d6554481ae70": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "3c3926ce64b06630e536dccfcf68e2f95509155b8a75d993d51578ca0ad54f94",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/9b5e6b3ae5dd9433": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "f760452132cccb226042119b50137d8928f68ac757cc64e0f5ef712caf75284f",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/9c0d4dcb66afee9f": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "d0d2a8f05ba6023ea4dc35295ca5c33470207c431d26b98280f7c1bfbaec9cec",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/a0fed1dee1cc886b": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "12ac737d266849bdd7c104e2f3f8b84a0e9d4cd402a507b11f327c5bf670c0cb",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/a2f78b58ab2c0bd5": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "d6a86fbb5b032b113e4bcdba6d3f072ffbdb4fe5335828b15097c46b6e29933e",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/b00b6dcc21c3bf4d": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "65dec7d45f331317492b52138a2a7af1ac30ee063a8a297f0ef1d900a24fcc1f",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/d98fc09cf98f57d1": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "becc9fc805243253e1d098066c40bc9fbccc4d95c6900a95d6729169948cde58",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/d9f55bed119d855e": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "15b76b6f345757502feea448d7e336bc499eb01e5b315f58337d3c41b54622d5",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  },
+  "torsional_diffusion_druglike/fac540cbf045ad61": {
+    "source": "pharmacophore_plinder22 archived candidate mask, original-pool prefix",
+    "mask_sha256": "fe9c431be5e0d99909e8a1e649d0f4534816729ed7c191cbe52039f0add3f951",
+    "generation_sha256": "b2b4129da37f00b3887620494a2d31afffbe00f93bb2c6c3f714c7f8e9e8276b"
+  }
+}

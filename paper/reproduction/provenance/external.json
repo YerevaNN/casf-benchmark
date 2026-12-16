@@ -1,0 +1,119 @@
+{
+  "loqi": {
+    "upstream": "https://github.com/isayevlab/LoQI.git",
+    "checkout": "3f1c3fe015ca07b0d7f907d8f6ebc4b5dea7ba83",
+    "reflog": "3f1c3fe HEAD@{2026-07-15}: clone: from https://github.com/isayevlab/LoQI.git",
+    "changes": "",
+    "checkpoint": "data/loqi.ckpt",
+    "sha256": "5ebf59836216a4249f5d856c6f3c750d86f9651acfb8745640f13ffaaeb0c007",
+    "doi": "10.1184/R1/31441570.v1",
+    "public_file": {
+      "id": 62280784,
+      "name": "loqi.ckpt",
+      "size": 363786822,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62280784",
+      "supplied_md5": "b4fcb56af1c83feb81005c9ace846d44",
+      "computed_md5": "b4fcb56af1c83feb81005c9ace846d44",
+      "mimetype": "application/zip"
+    },
+    "installed_versions_at_audit": {
+      ".venv": [
+        "lightning-2.6.5",
+        "omegaconf-2.3.0",
+        "posebusters-0.6.5",
+        "pytorch_lightning-2.6.5",
+        "rdkit-2025.9.1",
+        "torch_geometric-2.7.0"
+      ]
+    }
+  },
+  "torsional_diffusion": {
+    "upstream": "https://github.com/gcorso/torsional-diffusion.git",
+    "checkout": "5f713b42d7000307655f272471014c6127ea59be",
+    "reflog": "5f713b4 HEAD@{2026-07-27}: clone: from https://github.com/gcorso/torsional-diffusion.git",
+    "changes": "",
+    "checkpoint": "checkpoints/workdir/drugs_default/best_model.pt",
+    "sha256": "dd40e35a0961446cfaeec5d43015bbdfc8ebe7d7453c069cba1bcf7ad8ce78a7",
+    "installed_versions_at_audit": {
+      ".venv": [
+        "numpy-1.26.4",
+        "posebusters-0.6.5",
+        "rdkit-2026.3.4",
+        "torch_geometric-2.8.0.post1"
+      ],
+      ".venv_mnt": [
+        "numpy-1.26.4",
+        "posebusters-0.6.5",
+        "rdkit-2026.3.4",
+        "torch_geometric-2.8.0.post1"
+      ]
+    }
+  },
+  "mcf_drugs_l": {
+    "upstream": "https://github.com/apple/ml-mcf.git",
+    "checkout": "5dc943413acda2f765dfa850c2e93ee984ea975c",
+    "reflog": "5dc9434 HEAD@{2026-07-27}: clone: from https://github.com/apple/ml-mcf.git",
+    "changes": "utils/modelrunner.py | 5 ++++-\n 1 file changed, 4 insertions(+), 1 deletion(-)",
+    "checkpoint": "repo/ckpts/mcf_drugs_l.ckpt",
+    "sha256": "1165f260bb72be1d0669cdea04faac6448e5f757c5008cc05e42b71a84e43f29",
+    "installed_versions_at_audit": {
+      ".venv": [
+        "lightning-2.6.5",
+        "omegaconf-2.3.1",
+        "pytorch_lightning-2.6.5",
+        "scipy-1.15.3",
+        "torch-2.13.0",
+        "transformers-4.37.2"
+      ],
+      ".venv_opt_20260727": [
+        "lightning-2.6.5",
+        "omegaconf-2.3.1",
+        "posebusters-0.6.5",
+        "pytorch_lightning-2.6.5",
+        "rdkit-2026.3.4"
+      ]
+    }
+  },
+  "nextmol_dmt_l": {
+    "upstream": "https://github.com/acharkq/next-mol",
+    "checkout": "1de5b1f1f51b4c61bb9048241285c3450cd29ee0",
+    "reflog": "1de5b1f HEAD@{2026-07-17}: clone: from https://github.com/acharkq/next-mol",
+    "changes": "data_provider/conf_gen_cal_metrics.py | 9 ++++++++-\n model/diffusion_model_dgt.py          | 2 +-\n model/modeling_llama.py               | 6 +++++-\n 3 files changed, 14 insertions(+), 3 deletions(-)",
+    "checkpoint": "checkpoints/drugs_dmt_l_e2999.ckpt",
+    "sha256": "dbc3b66ebd3513edd9db9b2af155d654d913fe92cd56cb3dab5805633c4c962b",
+    "installed_versions_at_audit": {
+      ".venv": [
+        "lightning-2.6.5",
+        "posebusters-0.6.5",
+        "pytorch_lightning-2.6.5",
+        "rdkit-2026.3.4",
+        "torch_geometric-2.8.0"
+      ]
+    }
+  },
+  "flowr": {
+    "checkpoint": "flowr_root_v2.2_mol.ckpt",
+    "sha256": "0af0f5d789762bea9849d7501cd2b0519a40e5bae6bc619ee1d05f4997ee1c06",
+    "public_file": "https://drive.google.com/file/d/1eaazPXBL3Kpk5unXmQWFWtOfJKP1N9uj/view",
+    "logs_naming_file": {
+      "core_256189.out": "6b5d666139a53cf0218fa72a1e2b142ef6a19735200db1e512233ca9965ac198",
+      "druglike_256372.out": "7a20779f08194a819a7d5de8f67d90e49fc779c2ef43fc860012523b4a2019b5",
+      "ref_256190_0.out": "3a89aea305379462f9dd8dd1c09ac5e5f02a6cebab53d2a066bf583d3db99ee1",
+      "ref_256190_1.out": "13d901dc5020adb7453a9d1347f09efbf3cd2d5a81de972b10286c3c0fd648b2",
+      "ref_256190_2.out": "349890abebe1aa91b99358a1e3b79cb7766e309e4a89e29a8e0f7012d4eae0cd",
+      "ref_256190_3.out": "844b4b04260f25403c7f061ca1bdcdb5466280294d90e76af416dca819064775",
+      "ref_256190_4.out": "e2b9da9924b0e80e2a0803782dc97d0679f0882fa34bce7cf0e646b60b4e3d69",
+      "ref_256190_5.out": "401cf3b870e7bb98bd4a5793ad1810364375f4993cf9d0a65361a74a49c2700e",
+      "ref_256190_6.out": "f79ffe8fa4a9e00fab59076e7df2d45933855442ec537cc89c09849cf0fa0796",
+      "ref_256190_7.out": "da2db194259f8f57f9daad11d234268d02e5a7bab520dbd3b909e16ff0beb704"
+    },
+    "public_record": {
+      "drive_id": "1eaazPXBL3Kpk5unXmQWFWtOfJKP1N9uj",
+      "modified_time": "2026-03-30T22:06:42.898Z",
+      "size": "783241729",
+      "sha256_checksum": "0af0f5d789762bea9849d7501cd2b0519a40e5bae6bc619ee1d05f4997ee1c06",
+      "title": "flowr_root_v2.2_mol.ckpt"
+    }
+  }
+}

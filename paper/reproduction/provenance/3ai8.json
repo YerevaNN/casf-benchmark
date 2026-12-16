@@ -1,0 +1,36 @@
+{
+  "ligand": "3ai8_3ai8_conf0",
+  "method": "qwen_1p7b_v2_coordtoken_step41054",
+  "environment": {
+    "rdkit": "2026.3.5",
+    "posebusters": "0.6.5"
+  },
+  "original": {
+    "fixed": {
+      "attempts": 918,
+      "passed": 4,
+      "best_rmsd": 0.27777346598200575,
+      "clusters_05": 1.0
+    },
+    "chembl_count": {
+      "attempts": 2,
+      "passed": 0,
+      "best_rmsd": null,
+      "clusters_05": null
+    }
+  },
+  "mapped": {
+    "fixed": {
+      "attempts": 918,
+      "passed": 918,
+      "best_rmsd": 0.17859155801446255,
+      "clusters_05": 2.0
+    },
+    "chembl_count": {
+      "attempts": 2,
+      "passed": 2,
+      "best_rmsd": 0.4708977409404997,
+      "clusters_05": 1.0
+    }
+  }
+}

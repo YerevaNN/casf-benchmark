@@ -1,0 +1,9 @@
+label,name,n_checked,non_drift_mismatches,any_check_mismatches,status
+rdkit_random_raw_druglike,Acetazolamide,20,0,0,aligned
+rdkit_random_minimized_22_druglike,Acetazolamide,20,0,0,aligned
+loqi_druglike,Acetazolamide,20,0,0,aligned
+torsional_diffusion_druglike,Acetazolamide,20,0,5,aligned
+mcf_drugs_l_druglike,Acetazolamide,20,0,6,aligned
+nextmol_dmt_l_druglike,Acetazolamide,20,0,2,aligned
+flowr_druglike,Acetazolamide,20,0,8,aligned
+qwen_1p7b_v2_coordtoken_step41054,Acetazolamide,20,0,4,aligned

@@ -5,9 +5,14 @@ The checks below use the paper's archived measurements and, where specified,
 external coordinates. See the [production guide](../production/README.md) for
 the full ChEMBL34 library, 10% sample and data requirements.
 
+The [generator inventory](../../docs/paper-release/GENERATORS.md) and
+[additional checks](provenance/README.md) cover the available pre-filter pools,
+atom-order correction, archived masks and CDPKit replay. The saved figures and
+tables reproduce the manuscript before the atom-order correction.
+
 ## Current release checks
 
-- 859 repository tests passed and 13 skipped with the external dashboard assets.
+- 862 repository tests passed and 13 skipped with the external dashboard assets.
 - All 16 active PDFs rebuilt and matched the archived pages rendered at 144 dpi.
   Nine generated TeX table files matched byte for byte. The remaining tables
   are preserved in the manuscript, including tables written directly in the text.
@@ -157,10 +162,10 @@ To run the existing test suite, copy `dashboard/` files from the bundle into
 
 ## Limits still relevant for release
 
-- The preserved CASF pools are already PB-filtered. They reproduce downstream
+- The original December 14 CASF bundle holds PB-filtered pools. They reproduce downstream
   measurements, but replaying the original rejection decisions also requires
-  pre-filter conformers and the executed validity settings. Attempt indices
-  alone do not preserve rejected coordinates.
+  pre-filter conformers and the executed validity settings. The separate
+  [raw inventory](provenance/README.md) covers the recovered subset.
 - PLINDER MAT smoke differences are small but real at strict precision. Do not
   silently round them away or claim bitwise reproduction. The original caches
   and regenerated metrics are kept separately for investigation. The archived
@@ -169,13 +174,11 @@ To run the existing test suite, copy `dashboard/` files from the bundle into
   this branch uses the corrected code. This is a concrete potential source of
   order-dependent cache values, not proof of the cause of every difference.
   See [RMSD code provenance](reports/rmsd-code-provenance.json).
-- The common PLINDER evaluator and the separately corrected RDKit validity
-  records need full-panel comparison before declaring a complete PB replay.
-  PB's energy-ratio check can also be stochastic.
-- Pharmacophore query construction and the full native screen were not rerun;
-  the test regenerates candidate features for one molecule and recalculates the
-  primary comparison from the complete saved screen. The recorded query
-  provenance discrepancy remains a separate issue.
+- The PLINDER sensitivity masks differ from the frozen counts in four pools.
+  The [comparison](provenance/plinder/mask_inventory.csv) preserves both versions.
+- All queries were rebuilt from verified features in their original order. We
+  reran all 601 primary shared-ligand queries against the four source libraries.
+  The rest of the grid uses saved candidate matches.
 - Timing/GPU production experiments were not rerun. Their saved measurements
   and logs remain the evidence for the runtime and production displays.
 - These checks do not change the unresolved scientific treatment of FlowR.

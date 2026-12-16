@@ -116,11 +116,11 @@ saturation history; current local code and tests were preserved for CDPKit and
 torsion. Original report text and experiment settings were not rewritten to fit
 a paper story.
 
-The PLINDER CDPKit query-construction manifest records implementation hashes
-that differ from the current local engine and CLI. Both the manifest and source
-snapshot are retained. This is an unresolved executed-source lineage gap, not
-proof that the saved results are incorrect. Do not label this snapshot the exact
-query-construction revision without recovering it or checking output parity.
+The [PLINDER query replay](../paper/reproduction/provenance/README.md)
+verified all 57,459 queries and the full primary screen. Native CDPL feature
+ordering varies. The replay verifies feature content and restores the archived
+order before drawing subsets. The two source hashes differ from the original
+manifest, so this establishes output equivalence for those inputs.
 
 The step41054 budget run used an explicit `--qwen-root` override. The script's
 older default and the step47023 outputs remain preserved as a separate variant.

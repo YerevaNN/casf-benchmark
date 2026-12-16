@@ -1,0 +1,20 @@
+{
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 20261205,
+  "energy_ensemble_seed": 42,
+  "energy_ensemble_size": 50,
+  "energy_ratio_threshold": 100.0,
+  "identity_checks": [
+    "molecular_formula",
+    "bonds",
+    "tetrahedral_chirality",
+    "double_bond_stereochemistry"
+  ],
+  "numpy": "2.2.6",
+  "omp_num_threads": "1",
+  "pandas": "2.3.3",
+  "pb_protocol": "posebusters_geometry_passes; heavy-atom conformers renumbered by GetSubstructMatch into the isomeric SMILES atom order; max_workers=1; energy_num_threads=1; no receptor; no pharmacophore coordinate-identity gate",
+  "posebusters": "0.6.5",
+  "python": "3.10.20 (main, Mar 24 2026, 22:50:29) [Clang 22.1.1 ]",
+  "rdkit": "2026.03.5"
+}

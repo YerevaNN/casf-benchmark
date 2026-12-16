@@ -1,0 +1,1150 @@
+{
+  "binned06": {
+    "run_id": "qwen_0p6b_v2_binned_pm12_step66057",
+    "export_path": "/mnt/weka/mbedrosian/pretraining-runs/20261025-pm12-legacy-v2/training/hf_exports/step-66057",
+    "manifest_sha256": "4e196275b795fbd8bedd536da22bd2f6db9ddef715562180c2cbc3f9a53c2f4a",
+    "export_digest": "92d9befee1fe6c31a48a0be49af7cc9575f067ced0b3bba43bfd6ce1bea88e43",
+    "preflight_confirmed": false,
+    "verified_export_files": [
+      {
+        "name": "chat_template.jinja",
+        "sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+        "size_bytes": 4116
+      },
+      {
+        "name": "config.json",
+        "sha256": "6c8050295ec8a1904896d753305d973bb58ebdedd21355d88c3b507574cd0315",
+        "size_bytes": 642
+      },
+      {
+        "name": "generation_config.json",
+        "sha256": "0b0e2237609d99c31880a5bca33733e54ac65d58288747eecca6b4dc8d12397a",
+        "size_bytes": 178
+      },
+      {
+        "name": "model-00001-of-00001.safetensors",
+        "sha256": "0790078fe32af249ca3d48e7f696f7a57beec12fbd5a3a677c77ba1e8878fd50",
+        "size_bytes": 2384237613
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "sha256": "377c97f92e146845803fe6f727b1b7ab013f273d21391bbcb057eb56da32a1e8",
+        "size_bytes": 25546
+      },
+      {
+        "name": "molgen3d_tokenizer_manifest.json",
+        "sha256": "85ad4e3f47f93ceb08661bcf20f00124dce18c4e6ddba10ea74c18d705ece799",
+        "size_bytes": 12283
+      },
+      {
+        "name": "sharded/shard-00001-model-00001-of-00001.safetensors",
+        "sha256": "e3b1a5340e158adcc69e6240e0608e0575ea829f1431d2539ae501fab9fd18de",
+        "size_bytes": 239345792
+      },
+      {
+        "name": "sharded/shard-00002-model-00001-of-00001.safetensors",
+        "sha256": "2625ed6db92fc9cbb898cbec20c4746d2147f1e501ee578b2631de2f208d66bd",
+        "size_bytes": 306457336
+      },
+      {
+        "name": "sharded/shard-00003-model-00001-of-00001.safetensors",
+        "sha256": "93d9c640e1702d861f6e9ba74aa18a23e5253e5ba1ddd7d3ba8c231f5ec972af",
+        "size_bytes": 306457320
+      },
+      {
+        "name": "sharded/shard-00004-model-00001-of-00001.safetensors",
+        "sha256": "f57e00c1d3c4a4bc287f1eeb616f4b8e3fd0691ff101083e8fc6474947b1214f",
+        "size_bytes": 310651872
+      },
+      {
+        "name": "sharded/shard-00005-model-00001-of-00001.safetensors",
+        "sha256": "926fb789639dc2323d157af16b4c03374afa0658a450cfd1dab84749354a5dd4",
+        "size_bytes": 306457392
+      },
+      {
+        "name": "sharded/shard-00006-model-00001-of-00001.safetensors",
+        "sha256": "553c309708d6cf77767b99a566780e06101cba9c72f9060f585bb833bef41b95",
+        "size_bytes": 306457384
+      },
+      {
+        "name": "sharded/shard-00007-model-00001-of-00001.safetensors",
+        "sha256": "94bd18ef3faf292f06389969d8428fc2ba46d12f453d8db95aedea5101acd035",
+        "size_bytes": 306457384
+      },
+      {
+        "name": "sharded/shard-00008-model-00001-of-00001.safetensors",
+        "sha256": "3512601670146c2b4c103a5779f4be84a6fda267d595d95880f90900f6e47adb",
+        "size_bytes": 302262944
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "92edacc782ce13900e3f0ebd728354c9c2f6e5a90ae53a2e07d99971cdaec6bd",
+        "size_bytes": 11469838
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "269607842200b2d50f85b9e3551d15dd5cc89e54c77825755bb467cfbe142831",
+        "size_bytes": 734
+      }
+    ],
+    "generation_root": "/mnt/weka/mbedrosian/pharma_generation_analysis/v2_binned_pm12_step66057/gen_results",
+    "jobs": [
+      {
+        "record": "_ref_shards/shard_0/generation_metadata.json",
+        "sha256": "592cb5dffe8308ccf965a3a5c10bbcd38e6b49260fd75368a625cccbe3fd8bdc",
+        "cohort": "ref",
+        "shard_index": 0,
+        "num_shards": 4,
+        "num_molecules": 261,
+        "batch_size": 256,
+        "seed": 42,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 0,
+          "no_eos": 2,
+          "smiles_mismatch": 309
+        },
+        "matching_log_headers": [
+          {
+            "log": "v2pm12-ref-b256_364896_0.out",
+            "sha256": "669bd87714e50201f857ef17efeb81d0c3cc2f1afdf3c3f9fbc5c84e4f63de12",
+            "messages": [
+              "Generating cohort=ref shard=0/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_binned_pm12_step66057/gen_results/_ref_shards/shard_0",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          },
+          {
+            "log": "v2pm12-ref_364860_0.out",
+            "sha256": "1abfec96cb2010d4c8dac2695d3c21859243e6760f81cb2242c39896dcef61e0",
+            "messages": [
+              "Generating cohort=ref shard=0/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_binned_pm12_step66057/gen_results/_ref_shards/shard_0",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "_ref_shards/shard_1/generation_metadata.json",
+        "sha256": "ed962195557171547c47737af851158b1d16478470a155c9cf6b8386676883aa",
+        "cohort": "ref",
+        "shard_index": 1,
+        "num_shards": 4,
+        "num_molecules": 261,
+        "batch_size": 256,
+        "seed": 43,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 1,
+          "no_eos": 2,
+          "smiles_mismatch": 318
+        },
+        "matching_log_headers": [
+          {
+            "log": "v2pm12-ref-b256_364896_1.out",
+            "sha256": "c35d043ae42491a9a1933a3249cde0952b25192f1bf781d52a7afc3c0bda08c8",
+            "messages": [
+              "Generating cohort=ref shard=1/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_binned_pm12_step66057/gen_results/_ref_shards/shard_1",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          },
+          {
+            "log": "v2pm12-ref_364860_1.out",
+            "sha256": "16932caa7b5bc10fe6a45724563e8dbd1b738f1b7ddc61a3bb0a939a7d3b6fce",
+            "messages": [
+              "Generating cohort=ref shard=1/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_binned_pm12_step66057/gen_results/_ref_shards/shard_1",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "_ref_shards/shard_2/generation_metadata.json",
+        "sha256": "000c022901ee4de37e9cbf34657ad27fefcb8de662e2879a9f7f124329498ea1",
+        "cohort": "ref",
+        "shard_index": 2,
+        "num_shards": 4,
+        "num_molecules": 261,
+        "batch_size": 256,
+        "seed": 44,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 0,
+          "no_eos": 3,
+          "smiles_mismatch": 505
+        },
+        "matching_log_headers": [
+          {
+            "log": "v2pm12-ref-b256_364896_2.out",
+            "sha256": "3fe06d3f7a5ae7444317daa8f26c2d75a7579bee9703908a4b42462f16862e4a",
+            "messages": [
+              "Generating cohort=ref shard=2/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_binned_pm12_step66057/gen_results/_ref_shards/shard_2",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          },
+          {
+            "log": "v2pm12-ref_364860_2.out",
+            "sha256": "df3e4fc7bb683120b69c8ab43cfb8eedf56b18be9d6537ec6f457048bdeb1091",
+            "messages": [
+              "Generating cohort=ref shard=2/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_binned_pm12_step66057/gen_results/_ref_shards/shard_2",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "_ref_shards/shard_3/generation_metadata.json",
+        "sha256": "8f75137fd4275d02737e70f2f06b757d4b6f7d0ccae064c6c6bcc4243e6b5b4e",
+        "cohort": "ref",
+        "shard_index": 3,
+        "num_shards": 4,
+        "num_molecules": 261,
+        "batch_size": 256,
+        "seed": 45,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 0,
+          "no_eos": 1,
+          "smiles_mismatch": 400
+        },
+        "matching_log_headers": [
+          {
+            "log": "v2pm12-ref-b256_364896_3.out",
+            "sha256": "0f69e76c4e78a80013cc1048bd6079b1163560ee030e3c876342464084df966f",
+            "messages": [
+              "Generating cohort=ref shard=3/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_binned_pm12_step66057/gen_results/_ref_shards/shard_3",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          },
+          {
+            "log": "v2pm12-ref_364860_3.out",
+            "sha256": "0a166c86e148f23020004a08e5e30bcf38ba032d2917c3100d2768fc57c1368a",
+            "messages": [
+              "Generating cohort=ref shard=3/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_binned_pm12_step66057/gen_results/_ref_shards/shard_3",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "qwen_0p6b_v2_binned_pm12_step66057_core/generation_metadata.json",
+        "sha256": "044e1230cdd81a1902b8a5da8a8b622c59e4e2034120c3cb8f8d5b006be13de6",
+        "cohort": "core",
+        "shard_index": 0,
+        "num_shards": 1,
+        "num_molecules": 94,
+        "seed": 42,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 0,
+          "no_eos": 0,
+          "smiles_mismatch": 147
+        },
+        "matching_log_headers": [
+          {
+            "log": "v2pm12-core_364858.out",
+            "sha256": "d85b9def755106b4b23c4b5797fc83877fb3018c190ce89f1aef47e80a1b87d1",
+            "messages": [
+              "Generating cohort=core shard=0/1 molecules=94 prompts=94000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_binned_pm12_step66057/gen_results/qwen_0p6b_v2_binned_pm12_ste",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "qwen_0p6b_v2_binned_pm12_step66057_plinder/generation_metadata.json",
+        "sha256": "4ce1fdf481daa58db6b4135a8e356ea1224da2131522324551812f1a7cf2bb29",
+        "cohort": "plinder",
+        "shard_index": 0,
+        "num_shards": 1,
+        "num_molecules": 22,
+        "seed": 42,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 1,
+          "no_eos": 0,
+          "smiles_mismatch": 73
+        },
+        "matching_log_headers": [
+          {
+            "log": "v2pm12-plinder_364859.out",
+            "sha256": "6d6420976f90194c4ce96200dab8e478313e97e658b8154cc9f779e1a27b7c4b",
+            "messages": [
+              "Generating cohort=plinder shard=0/1 molecules=22 prompts=22000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_binned_pm12_step66057/gen_results/qwen_0p6b_v2_binned_pm12_",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "binned17": {
+    "run_id": "qwen_1p7b_v2_binned_pm12_step66057",
+    "export_path": "/mnt/weka/mbedrosian/pretraining-runs/20261028-qwen17b-pair-v2/binned/training/hf_exports/step-66057",
+    "manifest_sha256": "6e929dca6211810149ccbf095c46cbee4f6ae085d62be3a2e6a9af933c90a96a",
+    "export_digest": "c26fc8c2c1eee1a03c3a7e52da18b0c0b8318ec5678cc237f6d15a109306a0fc",
+    "preflight_confirmed": true,
+    "verified_export_files": [
+      {
+        "name": "chat_template.jinja",
+        "sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+        "size_bytes": 4116
+      },
+      {
+        "name": "config.json",
+        "sha256": "b179ba37dbd5a98fe8b7eb8bad119dfa635a40fa9d6d432103fa86a668a02ac2",
+        "size_bytes": 642
+      },
+      {
+        "name": "generation_config.json",
+        "sha256": "0b0e2237609d99c31880a5bca33733e54ac65d58288747eecca6b4dc8d12397a",
+        "size_bytes": 178
+      },
+      {
+        "name": "model-00001-of-00001.safetensors",
+        "sha256": "9bd44f62df33d4a65a7bae7e83af195f341aa3bf3509fb2ef0c534eae2335857",
+        "size_bytes": 6882337973
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "sha256": "ffc0001dd58a84aeadc373578ab5b889a21decc031aabecfaca235d6204a86f2",
+        "size_bytes": 25546
+      },
+      {
+        "name": "molgen3d_tokenizer_manifest.json",
+        "sha256": "85ad4e3f47f93ceb08661bcf20f00124dce18c4e6ddba10ea74c18d705ece799",
+        "size_bytes": 12283
+      },
+      {
+        "name": "sharded/shard-00001-model-00001-of-00001.safetensors",
+        "sha256": "49bd27ac8894b27ec34b97631e615736aa3edb0933436a64110324c27cdbbca5",
+        "size_bytes": 742888128
+      },
+      {
+        "name": "sharded/shard-00002-model-00001-of-00001.safetensors",
+        "sha256": "10666b4e7a2480260545358a85a58fc584a9ca7102fbba6213556a0b38837210",
+        "size_bytes": 877108512
+      },
+      {
+        "name": "sharded/shard-00003-model-00001-of-00001.safetensors",
+        "sha256": "f2a7cbed38b8d01f5498fc326875d7a403e612c020b7a968820fea7fd5a1e052",
+        "size_bytes": 877108568
+      },
+      {
+        "name": "sharded/shard-00004-model-00001-of-00001.safetensors",
+        "sha256": "d2b8f5adf38b652e8ab925821e31a3c33154c71ac6746e9e655981413cbef4b1",
+        "size_bytes": 885497368
+      },
+      {
+        "name": "sharded/shard-00005-model-00001-of-00001.safetensors",
+        "sha256": "a3609e9f3f76e269eb517accb8f551607e9c5abde47ea1b9568faa137f7c68f3",
+        "size_bytes": 877108680
+      },
+      {
+        "name": "sharded/shard-00006-model-00001-of-00001.safetensors",
+        "sha256": "a1cb9ae203d86d07c2629a4ebc97c810ee0d8b3108a263bb373c86ea17b7f200",
+        "size_bytes": 877108680
+      },
+      {
+        "name": "sharded/shard-00007-model-00001-of-00001.safetensors",
+        "sha256": "51fb243c1abb6b81c6c4c0c97f3d47ce4e0c57a1272fee277bdd84059811b10c",
+        "size_bytes": 877108688
+      },
+      {
+        "name": "sharded/shard-00008-model-00001-of-00001.safetensors",
+        "sha256": "711b86bc3e1d6b4c6a1edbf43f340353e58a4a9d354f71a9246117fd60de0bc8",
+        "size_bytes": 868719944
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "92edacc782ce13900e3f0ebd728354c9c2f6e5a90ae53a2e07d99971cdaec6bd",
+        "size_bytes": 11469838
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "269607842200b2d50f85b9e3551d15dd5cc89e54c77825755bb467cfbe142831",
+        "size_bytes": 734
+      }
+    ],
+    "generation_root": "/mnt/weka/mbedrosian/pharma_generation_analysis/v2_1p7b_binned_pm12_step66057/gen_results",
+    "jobs": [
+      {
+        "record": "_ref_shards/shard_0/generation_metadata.json",
+        "sha256": "057e28a69a5edcae12d32d3ac0ef0b7d1541de41cebfc2cb23f7af19c30951a7",
+        "cohort": "ref",
+        "shard_index": 0,
+        "num_shards": 4,
+        "num_molecules": 261,
+        "batch_size": 128,
+        "seed": 42,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 0,
+          "no_eos": 0,
+          "smiles_mismatch": 3594
+        },
+        "matching_log_headers": [
+          {
+            "log": "ref-generation-371923_0.err",
+            "sha256": "3aca12a3f7c044ad29ddd308ad66295b2dda68c0920b02aa45833355b7ce491a",
+            "messages": [
+              "Generating cohort=ref shard=0/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_1p7b_binned_pm12_step66057/gen_results/_ref_shards/shard_0",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "_ref_shards/shard_1/generation_metadata.json",
+        "sha256": "1e750cceb56b6222a2488c72a18569c25f3148da2932beec73a51559f4c54c74",
+        "cohort": "ref",
+        "shard_index": 1,
+        "num_shards": 4,
+        "num_molecules": 261,
+        "batch_size": 128,
+        "seed": 43,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 0,
+          "no_eos": 0,
+          "smiles_mismatch": 2443
+        },
+        "matching_log_headers": [
+          {
+            "log": "ref-generation-371923_1.err",
+            "sha256": "0eba64b3697744c3fd841444b4410b066d1f7055807b589334235a911d4bdb23",
+            "messages": [
+              "Generating cohort=ref shard=1/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_1p7b_binned_pm12_step66057/gen_results/_ref_shards/shard_1",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "_ref_shards/shard_2/generation_metadata.json",
+        "sha256": "2c37acd62f717ffe2cb94e415d84f630c52d5162fb12880b2e6605ebfd290041",
+        "cohort": "ref",
+        "shard_index": 2,
+        "num_shards": 4,
+        "num_molecules": 261,
+        "batch_size": 128,
+        "seed": 44,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 1,
+          "no_eos": 0,
+          "smiles_mismatch": 2906
+        },
+        "matching_log_headers": [
+          {
+            "log": "ref-generation-371923_2.err",
+            "sha256": "3a2f12924b1a79c8052870224ed1e13b04c016a2870177494d8bc169172652cf",
+            "messages": [
+              "Generating cohort=ref shard=2/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_1p7b_binned_pm12_step66057/gen_results/_ref_shards/shard_2",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "_ref_shards/shard_3/generation_metadata.json",
+        "sha256": "a0d4472cac72e21b727757549cc52b8898c68ae4efe3c6a2d13d7426d0b1af5c",
+        "cohort": "ref",
+        "shard_index": 3,
+        "num_shards": 4,
+        "num_molecules": 261,
+        "batch_size": 128,
+        "seed": 45,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 0,
+          "no_eos": 0,
+          "smiles_mismatch": 2237
+        },
+        "matching_log_headers": [
+          {
+            "log": "ref-generation-371923_3.err",
+            "sha256": "de796e86e6230229eb901f7f956ed96b26c2c754cbd1442346c06cb860f4eaf5",
+            "messages": [
+              "Generating cohort=ref shard=3/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_1p7b_binned_pm12_step66057/gen_results/_ref_shards/shard_3",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "qwen_1p7b_v2_binned_pm12_step66057_core/generation_metadata.json",
+        "sha256": "c0c778554497286e6fc849dde403f9d8c08bb65c32519339fdb215f2965fb69f",
+        "cohort": "core",
+        "shard_index": 0,
+        "num_shards": 1,
+        "num_molecules": 94,
+        "batch_size": 128,
+        "seed": 42,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 0,
+          "no_eos": 0,
+          "smiles_mismatch": 980
+        },
+        "matching_log_headers": [
+          {
+            "log": "core-generation-371922.err",
+            "sha256": "f9b97012705004a4a04ab378a6f72a7002902376c427371eefc2ede61aaec043",
+            "messages": [
+              "Generating cohort=core shard=0/1 molecules=94 prompts=94000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_1p7b_binned_pm12_step66057/gen_results/qwen_1p7b_v2_binned_pm1",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "qwen_1p7b_v2_binned_pm12_step66057_plinder/generation_metadata.json",
+        "sha256": "1746cb23a16664b9d45990b98bcdc0f0d18beacd9e03f9158bf4a8edebaaa7ba",
+        "cohort": "plinder",
+        "shard_index": 0,
+        "num_shards": 1,
+        "num_molecules": 22,
+        "batch_size": 128,
+        "seed": 42,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 0,
+          "no_eos": 0,
+          "smiles_mismatch": 375
+        },
+        "matching_log_headers": [
+          {
+            "log": "plinder-generation-371924.err",
+            "sha256": "31cb4af89229f72ba92d08817c0da72cccfa3b5a8ad784685537f6c836fb7b3c",
+            "messages": [
+              "Generating cohort=plinder shard=0/1 molecules=22 prompts=22000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_1p7b_binned_pm12_step66057/gen_results/qwen_1p7b_v2_binned_",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fsq06": {
+    "run_id": "qwen_0p6b_v2_fsq_step41054",
+    "export_path": "/mnt/weka/mbedrosian/pretraining-runs/20261027-coordtoken-casf-v2/training/hf_exports/step-41054",
+    "manifest_sha256": "4c6a3b1b690a5afc8b1e72dd48fbacee14817b5775d6edd7affec3e6ee995050",
+    "export_digest": "6c3e91748376402ac3820d8529b3df182d88013caa64b6831ddcc06d787ab15d",
+    "preflight_confirmed": false,
+    "verified_export_files": [
+      {
+        "name": "added_tokens.json",
+        "sha256": "6834c7a75da0abbef03dc590551b19edf2f4ce324ee5b4e69f96f39c6ee02832",
+        "size_bytes": 5411
+      },
+      {
+        "name": "chat_template.jinja",
+        "sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+        "size_bytes": 4116
+      },
+      {
+        "name": "config.json",
+        "sha256": "6c8050295ec8a1904896d753305d973bb58ebdedd21355d88c3b507574cd0315",
+        "size_bytes": 642
+      },
+      {
+        "name": "coordtoken_contract.json",
+        "sha256": "1eab92cace9d520791ee79f827519ce67ce1818092f6d64e11fb3831fe328ca0",
+        "size_bytes": 49661
+      },
+      {
+        "name": "generation_config.json",
+        "sha256": "22142fd6879e093640be92bea3b11ddc1edd8c7ffc94cb1162cb9fbcc7807a38",
+        "size_bytes": 202
+      },
+      {
+        "name": "merges.txt",
+        "sha256": "fb738472f7be920a55d5f93d3fd23788d1510d5df737a139fa0b0abb4c0a3a7e",
+        "size_bytes": 1638319
+      },
+      {
+        "name": "model-00001-of-00001.safetensors",
+        "sha256": "8c3d353b13c67fa6ab93ef008b48a58ed4f9d99d6ad6eb0f7a1d86a22a8f11f0",
+        "size_bytes": 2384237613
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "sha256": "377c97f92e146845803fe6f727b1b7ab013f273d21391bbcb057eb56da32a1e8",
+        "size_bytes": 25546
+      },
+      {
+        "name": "molgen3d_tokenizer_manifest.json",
+        "sha256": "394634e51af303c791f5f71d3544b9de3ad78559d84017333cfb610e56ef31d3",
+        "size_bytes": 13683
+      },
+      {
+        "name": "sharded/shard-00001-model-00001-of-00001.safetensors",
+        "sha256": "cf29eb454009fdbedc547b5d1e410fd68233ecae25eecaf42ecdb43f3ec97387",
+        "size_bytes": 239345792
+      },
+      {
+        "name": "sharded/shard-00002-model-00001-of-00001.safetensors",
+        "sha256": "c83048a21d87d34ee42db3b393c15de1844aa8f520563320c4cdb56a2e06c400",
+        "size_bytes": 306457336
+      },
+      {
+        "name": "sharded/shard-00003-model-00001-of-00001.safetensors",
+        "sha256": "277571b32ff13e9720b90f2c59d9f844217100eb13ba7046c359045f14db4f1e",
+        "size_bytes": 306457320
+      },
+      {
+        "name": "sharded/shard-00004-model-00001-of-00001.safetensors",
+        "sha256": "e85aec46bba13fc315ba0355ebd2d5b91406d24e7164db41126a163ffb973546",
+        "size_bytes": 310651872
+      },
+      {
+        "name": "sharded/shard-00005-model-00001-of-00001.safetensors",
+        "sha256": "f8404f6f4869558081fbd12b22312397d2de323a2ff059f6a13cfb41e05faa8f",
+        "size_bytes": 306457392
+      },
+      {
+        "name": "sharded/shard-00006-model-00001-of-00001.safetensors",
+        "sha256": "36d30f1d475cde6b4978bdb377d1eeac91931288078ca42340a14f670be32844",
+        "size_bytes": 306457384
+      },
+      {
+        "name": "sharded/shard-00007-model-00001-of-00001.safetensors",
+        "sha256": "9ce31d762ecf652a00cdfdc896429e12a95d4b9c277a001ef03122a8715800ae",
+        "size_bytes": 306457384
+      },
+      {
+        "name": "sharded/shard-00008-model-00001-of-00001.safetensors",
+        "sha256": "1efc986c6d01157052e6cf1e360f7a6d054bc901f140beeb167a60b25d12e98e",
+        "size_bytes": 302262944
+      },
+      {
+        "name": "special_tokens_map.json",
+        "sha256": "6676f091c8bc4d1b50146427cfde92073402866b87b6e39223227931b70083e9",
+        "size_bytes": 616
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "66984970ac8929f6c4234bbb2844020ee7bbabda70c5baec23710850ae44de67",
+        "size_bytes": 12031491
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "a336a87f6d0419103caec2eb0e2b32d53434e7450aa7ad49ecf8e83c36290ec0",
+        "size_bytes": 761741
+      },
+      {
+        "name": "vocab.json",
+        "sha256": "069c4a8fdac954d9ba51331dcb89077fb22ab563164ee362313144b8498d00f7",
+        "size_bytes": 2774957
+      }
+    ],
+    "generation_root": "/mnt/weka/mbedrosian/pharma_generation_analysis/v2_fsq_step41054_corrected/gen_results",
+    "jobs": [
+      {
+        "record": "_ref_shards/shard_0/generation_metadata.json",
+        "sha256": "d81b65887e83b286b53e3004bb41adc86df56614e3b5a31f540e3628d76a6f9b",
+        "cohort": "ref",
+        "shard_index": 0,
+        "num_shards": 4,
+        "num_molecules": 261,
+        "batch_size": 256,
+        "seed": 42,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 3,
+          "no_eos": 0,
+          "smiles_mismatch": 653
+        },
+        "matching_log_headers": [
+          {
+            "log": "ref_368024_0.out",
+            "sha256": "5c5da642029acf1d6e1605d838d0962a7b3591679e99df6b2958e017c47fde8c",
+            "messages": [
+              "Generating cohort=ref shard=0/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_fsq_step41054_corrected/gen_results/_ref_shards/shard_0",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "_ref_shards/shard_1/generation_metadata.json",
+        "sha256": "d862f285b595af6e3becc713e9a1d0896d6fab99fbca71a11592e5019edee9f2",
+        "cohort": "ref",
+        "shard_index": 1,
+        "num_shards": 4,
+        "num_molecules": 261,
+        "batch_size": 256,
+        "seed": 43,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 6,
+          "no_eos": 0,
+          "smiles_mismatch": 898
+        },
+        "matching_log_headers": [
+          {
+            "log": "ref_368024_1.out",
+            "sha256": "624bf39f45cfad1bc6aaa0b104eeca4460896cf683f6113f793eac4d4707c336",
+            "messages": [
+              "Generating cohort=ref shard=1/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_fsq_step41054_corrected/gen_results/_ref_shards/shard_1",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "_ref_shards/shard_2/generation_metadata.json",
+        "sha256": "52518e36950701a6e1b06617ed23666ae8bf0c7e031b3ac4a3a4d4f063ec1341",
+        "cohort": "ref",
+        "shard_index": 2,
+        "num_shards": 4,
+        "num_molecules": 261,
+        "batch_size": 256,
+        "seed": 44,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 4,
+          "no_eos": 0,
+          "smiles_mismatch": 738
+        },
+        "matching_log_headers": [
+          {
+            "log": "ref_368024_2.out",
+            "sha256": "6f87d32be1812c74af5dc653d458d0f6fb7edd00d8a06cc9da5ef5aa11c3e9d0",
+            "messages": [
+              "Generating cohort=ref shard=2/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_fsq_step41054_corrected/gen_results/_ref_shards/shard_2",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "_ref_shards/shard_3/generation_metadata.json",
+        "sha256": "114059e1d799f1a791b4c4c7ba0caeb2a7d30640751251b23455e519717ce65b",
+        "cohort": "ref",
+        "shard_index": 3,
+        "num_shards": 4,
+        "num_molecules": 261,
+        "batch_size": 256,
+        "seed": 45,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 0,
+          "no_eos": 0,
+          "smiles_mismatch": 692
+        },
+        "matching_log_headers": [
+          {
+            "log": "ref_368024_3.out",
+            "sha256": "c56f869149a7e03aabad07a1963ef0dccb24d3a0903241873acf72df1141576a",
+            "messages": [
+              "Generating cohort=ref shard=3/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_fsq_step41054_corrected/gen_results/_ref_shards/shard_3",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "qwen_0p6b_v2_fsq_step41054_core/generation_metadata.json",
+        "sha256": "193bf6c70e946051befe70f14220a7624efd7a3895929e6ef792e902a4f13779",
+        "cohort": "core",
+        "shard_index": 0,
+        "num_shards": 1,
+        "num_molecules": 94,
+        "batch_size": 256,
+        "seed": 42,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 1,
+          "no_eos": 0,
+          "smiles_mismatch": 207
+        },
+        "matching_log_headers": [
+          {
+            "log": "core_368022.out",
+            "sha256": "38f8d3cf9dd977303a2e7de687902f60b36fc3523a53574f7077fe1fcb0862ca",
+            "messages": [
+              "Generating cohort=core shard=0/1 molecules=94 prompts=94000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_fsq_step41054_corrected/gen_results/qwen_0p6b_v2_fsq_step41054",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "qwen_0p6b_v2_fsq_step41054_plinder/generation_metadata.json",
+        "sha256": "6885164465c348083c43e37cfa28231f34e9bf33353fb83a2345256a899cd4b3",
+        "cohort": "plinder",
+        "shard_index": 0,
+        "num_shards": 1,
+        "num_molecules": 22,
+        "batch_size": 256,
+        "seed": 42,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 0,
+          "no_eos": 0,
+          "smiles_mismatch": 42
+        },
+        "matching_log_headers": [
+          {
+            "log": "plinder_368023.out",
+            "sha256": "b8b73dc8c8fec4f664404d250a8aa3bb3eadc871b129810a010d5eb947ec05e7",
+            "messages": [
+              "Generating cohort=plinder shard=0/1 molecules=22 prompts=22000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_fsq_step41054_corrected/gen_results/qwen_0p6b_v2_fsq_step41",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fsq17": {
+    "run_id": "qwen_1p7b_v2_coordtoken_step41054",
+    "export_path": "/mnt/weka/mbedrosian/pretraining-runs/20261028-qwen17b-pair-v2/coordtoken/training/hf_exports/step-41054",
+    "manifest_sha256": "064446b35b4b2308c82a8efc71493b8b17fff4879cf6f08ef80a03c9b58a3999",
+    "export_digest": "1981e60a36e9ca7706785303640a4d9c71ca22772ef43585279f03526821513a",
+    "preflight_confirmed": true,
+    "verified_export_files": [
+      {
+        "name": "added_tokens.json",
+        "sha256": "6834c7a75da0abbef03dc590551b19edf2f4ce324ee5b4e69f96f39c6ee02832",
+        "size_bytes": 5411
+      },
+      {
+        "name": "chat_template.jinja",
+        "sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+        "size_bytes": 4116
+      },
+      {
+        "name": "config.json",
+        "sha256": "b179ba37dbd5a98fe8b7eb8bad119dfa635a40fa9d6d432103fa86a668a02ac2",
+        "size_bytes": 642
+      },
+      {
+        "name": "coordtoken_contract.json",
+        "sha256": "86a36047e4f5f7dec37708db04a991095872767e1d732d27c123d79c14fe8562",
+        "size_bytes": 49661
+      },
+      {
+        "name": "generation_config.json",
+        "sha256": "22142fd6879e093640be92bea3b11ddc1edd8c7ffc94cb1162cb9fbcc7807a38",
+        "size_bytes": 202
+      },
+      {
+        "name": "merges.txt",
+        "sha256": "fb738472f7be920a55d5f93d3fd23788d1510d5df737a139fa0b0abb4c0a3a7e",
+        "size_bytes": 1638319
+      },
+      {
+        "name": "model-00001-of-00001.safetensors",
+        "sha256": "d21a09fe5931140e1f21f6c7aea0a29e89b8f2e8456d6ed186726e3f75d2ca4d",
+        "size_bytes": 6882337973
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "sha256": "ffc0001dd58a84aeadc373578ab5b889a21decc031aabecfaca235d6204a86f2",
+        "size_bytes": 25546
+      },
+      {
+        "name": "molgen3d_tokenizer_manifest.json",
+        "sha256": "0420f570b0da5036d68dfdfc4c905e2c779bcc0598a364f2ba3af5b77dfcee72",
+        "size_bytes": 13683
+      },
+      {
+        "name": "sharded/shard-00001-model-00001-of-00001.safetensors",
+        "sha256": "a99fed65e18c1cd05f1a82ad8acc0d55a818a0a827dec0c59b149152d9ccb202",
+        "size_bytes": 742888128
+      },
+      {
+        "name": "sharded/shard-00002-model-00001-of-00001.safetensors",
+        "sha256": "1a49e82ed67c6da00301d0813940dcd1fdb6af39657e3754c5df3dadc9112249",
+        "size_bytes": 877108512
+      },
+      {
+        "name": "sharded/shard-00003-model-00001-of-00001.safetensors",
+        "sha256": "049299c1f013f8b19425651d3dded4924c83fd0dc3ca5a72353264f0c66128ce",
+        "size_bytes": 877108568
+      },
+      {
+        "name": "sharded/shard-00004-model-00001-of-00001.safetensors",
+        "sha256": "06fd24c04622931ca7f34844f4633190da11ea7be2cf07601e7ad7aca72ce13d",
+        "size_bytes": 885497368
+      },
+      {
+        "name": "sharded/shard-00005-model-00001-of-00001.safetensors",
+        "sha256": "2713d31029497fb7e7a497b651b62c56918e98e3b9b4e04fd9df24f1e072e978",
+        "size_bytes": 877108680
+      },
+      {
+        "name": "sharded/shard-00006-model-00001-of-00001.safetensors",
+        "sha256": "73360752acfb5b3c1ec60e6c3428c9e1a96c4d9b30ebf319c7942ed4c16b84a6",
+        "size_bytes": 877108680
+      },
+      {
+        "name": "sharded/shard-00007-model-00001-of-00001.safetensors",
+        "sha256": "3611ed23b10a9d15f95b6fc7ee0b9faaf0fdd3dfbb807611ed0adb24a47d1c96",
+        "size_bytes": 877108688
+      },
+      {
+        "name": "sharded/shard-00008-model-00001-of-00001.safetensors",
+        "sha256": "a567b3bd9ee1a4d632e45679e4e340133d947d5ebdc2335575ef4bda5ad253db",
+        "size_bytes": 868719944
+      },
+      {
+        "name": "special_tokens_map.json",
+        "sha256": "6676f091c8bc4d1b50146427cfde92073402866b87b6e39223227931b70083e9",
+        "size_bytes": 616
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "66984970ac8929f6c4234bbb2844020ee7bbabda70c5baec23710850ae44de67",
+        "size_bytes": 12031491
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "a336a87f6d0419103caec2eb0e2b32d53434e7450aa7ad49ecf8e83c36290ec0",
+        "size_bytes": 761741
+      },
+      {
+        "name": "vocab.json",
+        "sha256": "069c4a8fdac954d9ba51331dcb89077fb22ab563164ee362313144b8498d00f7",
+        "size_bytes": 2774957
+      }
+    ],
+    "generation_root": "/mnt/weka/mbedrosian/pharma_generation_analysis/v2_1p7b_coordtoken_step41054/gen_results",
+    "jobs": [
+      {
+        "record": "_ref_shards/shard_0/generation_metadata.json",
+        "sha256": "0a92bf4b93f7ffcf862965a7f2f485857131c05f0e8aaf19af5a21e1f53cd320",
+        "cohort": "ref",
+        "shard_index": 0,
+        "num_shards": 4,
+        "num_molecules": 261,
+        "batch_size": 128,
+        "seed": 42,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 1,
+          "no_eos": 0,
+          "smiles_mismatch": 411
+        },
+        "matching_log_headers": [
+          {
+            "log": "ref-generation-374494_0.err",
+            "sha256": "b849d98952008aaa3f5ba3f924cd528e862ec42115be479284ce7ed3edb1b6f6",
+            "messages": [
+              "Generating cohort=ref shard=0/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_1p7b_coordtoken_step41054/gen_results/_ref_shards/shard_0",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "_ref_shards/shard_1/generation_metadata.json",
+        "sha256": "1cb231bf6df0aa9e177c71b41e3f05cab91040a98c9d07e06f37c314feb92516",
+        "cohort": "ref",
+        "shard_index": 1,
+        "num_shards": 4,
+        "num_molecules": 261,
+        "batch_size": 128,
+        "seed": 43,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 1,
+          "no_eos": 0,
+          "smiles_mismatch": 799
+        },
+        "matching_log_headers": [
+          {
+            "log": "ref-generation-374494_1.err",
+            "sha256": "ca4a344a75f78e9881471a9ee64b09fb8ab2b5a1013c46a6c5276d91d36a3856",
+            "messages": [
+              "Generating cohort=ref shard=1/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_1p7b_coordtoken_step41054/gen_results/_ref_shards/shard_1",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "_ref_shards/shard_2/generation_metadata.json",
+        "sha256": "8148ed8f58986d9a07f54df652c44197315ee7be976747d7b7e6bd0af1303cb3",
+        "cohort": "ref",
+        "shard_index": 2,
+        "num_shards": 4,
+        "num_molecules": 261,
+        "batch_size": 128,
+        "seed": 44,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 6,
+          "no_eos": 0,
+          "smiles_mismatch": 759
+        },
+        "matching_log_headers": [
+          {
+            "log": "ref-generation-374494_2.err",
+            "sha256": "14b5886d3247cedd60525a753e6b24160d9861d50dcb2d9673bc6665b9f91f57",
+            "messages": [
+              "Generating cohort=ref shard=2/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_1p7b_coordtoken_step41054/gen_results/_ref_shards/shard_2",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "_ref_shards/shard_3/generation_metadata.json",
+        "sha256": "d9ab23217e1f9b339fdbc443027cb8e65ffc1cd84c5686823714e875d4701995",
+        "cohort": "ref",
+        "shard_index": 3,
+        "num_shards": 4,
+        "num_molecules": 261,
+        "batch_size": 128,
+        "seed": 45,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 3,
+          "no_eos": 0,
+          "smiles_mismatch": 460
+        },
+        "matching_log_headers": [
+          {
+            "log": "ref-generation-374494_3.err",
+            "sha256": "b667f7aab100eba6522b3fb7aa29d017540e1f98d40bac3167ede138dce59e1c",
+            "messages": [
+              "Generating cohort=ref shard=3/4 molecules=261 prompts=261000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_1p7b_coordtoken_step41054/gen_results/_ref_shards/shard_3",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "qwen_1p7b_v2_coordtoken_step41054_core/generation_metadata.json",
+        "sha256": "758d51f4785bf811724a81f3d255e30c28fd0b7d3f08f9d6b3aabbe4bdc73a88",
+        "cohort": "core",
+        "shard_index": 0,
+        "num_shards": 1,
+        "num_molecules": 94,
+        "batch_size": 128,
+        "seed": 42,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 0,
+          "no_eos": 0,
+          "smiles_mismatch": 121
+        },
+        "matching_log_headers": [
+          {
+            "log": "core-generation-374493.err",
+            "sha256": "a40465f439e03ea6ff14ea6239e3b3b1c7f8c08d2c84a15f6cd19accc0783109",
+            "messages": [
+              "Generating cohort=core shard=0/1 molecules=94 prompts=94000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_1p7b_coordtoken_step41054/gen_results/qwen_1p7b_v2_coordtoken_",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      },
+      {
+        "record": "qwen_1p7b_v2_coordtoken_step41054_plinder/generation_metadata.json",
+        "sha256": "78526d29909091e0ecae50d93e19af5a3eda8ea8cab3fa46d44ba84ef5ceb74e",
+        "cohort": "plinder",
+        "shard_index": 0,
+        "num_shards": 1,
+        "num_molecules": 22,
+        "batch_size": 128,
+        "seed": 42,
+        "samples_per_molecule": 1000,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "stats": {
+          "mol_parse_fail": 1,
+          "no_eos": 0,
+          "smiles_mismatch": 52
+        },
+        "matching_log_headers": [
+          {
+            "log": "plinder-generation-374495.err",
+            "sha256": "8936de9e11420b1aa21cfa342231bb779e16ed2692403a7b7220592a68ec442e",
+            "messages": [
+              "Generating cohort=plinder shard=0/1 molecules=22 prompts=22000 output=/mnt/weka/mbedrosian/pharma_generation_analysis/v2_1p7b_coordtoken_step41054/gen_results/qwen_1p7b_v2_coordtok",
+              "model loaded: model.dtype=torch.bfloat16, model.device=device(type='cuda', index=0)",
+              "Using eos_token_id: 151672 for generation"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

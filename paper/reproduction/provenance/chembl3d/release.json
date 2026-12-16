@@ -1,0 +1,227 @@
+{
+  "doi": "10.1184/R1/31428449.v1",
+  "version": 1,
+  "url_public_html": "https://kilthub.cmu.edu/articles/dataset/_b_ChEMBL3D_Quantum-Accurate_3D_Conformers_for_ChEMBL_at_Scale_b_/31428449/1",
+  "files": [
+    {
+      "id": 62277919,
+      "name": "README.md",
+      "size": 6172,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62277919",
+      "supplied_md5": "a6be8b421ebcf86445b4494b567613a0",
+      "computed_md5": "a6be8b421ebcf86445b4494b567613a0",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 62277916,
+      "name": "check_topology_matching.py",
+      "size": 3538,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62277916",
+      "supplied_md5": "780b79814f32de231859d5c3b441a7c1",
+      "computed_md5": "780b79814f32de231859d5c3b441a7c1",
+      "mimetype": "text/x-script.python"
+    },
+    {
+      "id": 62277922,
+      "name": "filter_zarr_by_relative_energy.py",
+      "size": 4424,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62277922",
+      "supplied_md5": "55bae7668f6439eac5f1b0fb4f12cd75",
+      "computed_md5": "55bae7668f6439eac5f1b0fb4f12cd75",
+      "mimetype": "text/x-script.python"
+    },
+    {
+      "id": 62277925,
+      "name": "group_to_rdkit_multiconf.py",
+      "size": 3390,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62277925",
+      "supplied_md5": "21b557720f212bdb6974f0d0caece8b4",
+      "computed_md5": "21b557720f212bdb6974f0d0caece8b4",
+      "mimetype": "text/x-script.python"
+    },
+    {
+      "id": 62277928,
+      "name": "molecule_to_rdkit_multiconf.py",
+      "size": 5014,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62277928",
+      "supplied_md5": "1c28d07f98f99f8e36ea3d528b4e354e",
+      "computed_md5": "1c28d07f98f99f8e36ea3d528b4e354e",
+      "mimetype": "text/x-script.python"
+    },
+    {
+      "id": 62277931,
+      "name": "read_dataset_overview.py",
+      "size": 1981,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62277931",
+      "supplied_md5": "af92a79b2ef516d8b6946726cfc9a481",
+      "computed_md5": "af92a79b2ef516d8b6946726cfc9a481",
+      "mimetype": "text/x-script.python"
+    },
+    {
+      "id": 62277934,
+      "name": "requirements.txt",
+      "size": 99,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62277934",
+      "supplied_md5": "8f4d63ce90d19dac1405172e420ebf83",
+      "computed_md5": "8f4d63ce90d19dac1405172e420ebf83",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 62277937,
+      "name": "sgdataset.py",
+      "size": 33412,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62277937",
+      "supplied_md5": "b3a9e8fb265e55392a89cf7023e2cc8d",
+      "computed_md5": "b3a9e8fb265e55392a89cf7023e2cc8d",
+      "mimetype": "text/x-script.python"
+    },
+    {
+      "id": 62277940,
+      "name": "ARCHIVE_SHA256SUMS",
+      "size": 1249,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62277940",
+      "supplied_md5": "7157056606d8a4f55407a552d66dd486",
+      "computed_md5": "7157056606d8a4f55407a552d66dd486",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 62277955,
+      "name": "topologies.tar.zst",
+      "size": 1609272366,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62277955",
+      "supplied_md5": "59aeb6efce97c8a870d8fb80652ab565",
+      "computed_md5": "59aeb6efce97c8a870d8fb80652ab565",
+      "mimetype": "application/zstd"
+    },
+    {
+      "id": 62277997,
+      "name": "zarr_database.tar.zst.part-00",
+      "size": 16106127360,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62277997",
+      "supplied_md5": "0a0d25d79aa4fa05430a110f838ff229",
+      "computed_md5": "",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 62277994,
+      "name": "zarr_database.tar.zst.part-01",
+      "size": 16106127360,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62277994",
+      "supplied_md5": "2e2274a435704a0497abfd5379eb3f7d",
+      "computed_md5": "2e2274a435704a0497abfd5379eb3f7d",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 62278000,
+      "name": "zarr_database.tar.zst.part-02",
+      "size": 16106127360,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62278000",
+      "supplied_md5": "47cc8678d9ef222d4acf237d219ca505",
+      "computed_md5": "47cc8678d9ef222d4acf237d219ca505",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 62278003,
+      "name": "zarr_database.tar.zst.part-03",
+      "size": 16106127360,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62278003",
+      "supplied_md5": "2eb3d4c45c2c2ce3e5677668c4140e90",
+      "computed_md5": "2eb3d4c45c2c2ce3e5677668c4140e90",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 62278006,
+      "name": "zarr_database.tar.zst.part-04",
+      "size": 16106127360,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62278006",
+      "supplied_md5": "482419d7122843256fc053a599e8ef86",
+      "computed_md5": "482419d7122843256fc053a599e8ef86",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 62278012,
+      "name": "zarr_database.tar.zst.part-05",
+      "size": 16106127360,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62278012",
+      "supplied_md5": "20a4ea85b991f705008a5910d82a88d5",
+      "computed_md5": "",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 62278009,
+      "name": "zarr_database.tar.zst.part-06",
+      "size": 16106127360,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62278009",
+      "supplied_md5": "f023af6f4000bcf58cc9d93cbf8041b3",
+      "computed_md5": "f023af6f4000bcf58cc9d93cbf8041b3",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 62278015,
+      "name": "zarr_database.tar.zst.part-07",
+      "size": 16106127360,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62278015",
+      "supplied_md5": "2b3890ab2387811e4088bc5f1497a5c0",
+      "computed_md5": "2b3890ab2387811e4088bc5f1497a5c0",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 62278018,
+      "name": "zarr_database.tar.zst.part-08",
+      "size": 16106127360,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62278018",
+      "supplied_md5": "56b5c20b1d3ec2afd05712634f0a8902",
+      "computed_md5": "56b5c20b1d3ec2afd05712634f0a8902",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 62278021,
+      "name": "zarr_database.tar.zst.part-09",
+      "size": 16106127360,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62278021",
+      "supplied_md5": "0e8040218eddee311f11802d70cca155",
+      "computed_md5": "0e8040218eddee311f11802d70cca155",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 62277952,
+      "name": "zarr_database.tar.zst.part-10",
+      "size": 882393018,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62277952",
+      "supplied_md5": "39ddf091073cf199148c80989d61fef3",
+      "computed_md5": "39ddf091073cf199148c80989d61fef3",
+      "mimetype": "application/octet-stream"
+    },
+    {
+      "id": 62555893,
+      "name": "readme.txt",
+      "size": 7010,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/62555893",
+      "supplied_md5": "50a04ea32b2a0e6f10f3acd3e365bc34",
+      "computed_md5": "50a04ea32b2a0e6f10f3acd3e365bc34",
+      "mimetype": "text/plain"
+    }
+  ]
+}

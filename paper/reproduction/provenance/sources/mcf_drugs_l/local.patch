@@ -1,0 +1,16 @@
+diff --git a/utils/modelrunner.py b/utils/modelrunner.py
+index fcd7025..9b144ac 100644
+--- a/utils/modelrunner.py
++++ b/utils/modelrunner.py
+@@ -17,7 +17,10 @@ def modelrunner(ckpt_path):
+     opt = checkpoint["opt"]
+ 
+     opt.device = "cuda"
+-    model = module.MCF.load_from_checkpoint(ckpt_path)
++    model = module.MCF.load_from_checkpoint(
++        ckpt_path,
++        viz_dir="/mnt/weka/mbedrosian/codex_dir/mcf_drugs_l/repo/artifacts/viz",
++    )
+ 
+     model.eval()
+ 

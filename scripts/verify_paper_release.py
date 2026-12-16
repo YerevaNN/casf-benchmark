@@ -110,6 +110,8 @@ def main():
     matrix_counts = subprocess.check_output([
         sys.executable, str(settings / 'check_plinder.py'),
         str(ROOT / 'paper/reproduction/plinder-matrices')])
+    subprocess.run([sys.executable, str(ROOT / "scripts/paper_reproduction/verify_provenance.py")],
+                   check=True)
     assert matrix_counts == (settings / 'plinder.csv').read_bytes()
     index = production / 'chembl34-index'
     subprocess.run([sys.executable, str(index / 'verify.py')], check=True)
