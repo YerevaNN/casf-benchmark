@@ -5,6 +5,9 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
+import shutil
+import tempfile
 
 import numpy as np
 import pandas as pd
@@ -82,8 +85,7 @@ def main():
         assert len(counts) == 22
         assert (counts.broader_candidate_bonds == counts.rdkit_nonstrict).all()
         assert (counts.additional_bonds > 0).sum() == 10
-    # These are the costs actually plotted in the manuscript, not production
-    # throughput estimates with different timing scopes.
+    # Reference and optimized timing records use different measurement scopes.
     production = PAPER / 'results-data/generation-production'
     runtime = read_json(production / 'runtime-values.json')
     milestones = read_json(production / 'benchmark_data.json')['qwen_milestones']
@@ -98,6 +100,58 @@ def main():
     loqi_total = sum(c['verification']['verified_counts']['successes'] for c in loqi['population_campaigns'])
     assert total + loqi_total == 1387930756
     assert any(e['method'] == 'qwen_1p7b_v2_coordtoken_step41054' for e in entries)
+    # Check the actual manuscript inclusion order, captions, tables and source receipts.
+    subprocess.run([sys.executable, str(PAPER / 'appendix-data/verify.py')], cwd=PAPER, check=True)
+    for analysis in ('diversity-combined', 'plinder-energy', 'plinder-sampling',
+                     'conformer-landscapes', 'cdpkit-pharmacophore-mixture'):
+        subprocess.run([sys.executable, str(PAPER / 'results-data' / analysis / 'verify.py')],
+                       cwd=PAPER, check=True)
+    settings = PAPER / 'method-data/evaluation-settings'
+    matrix_counts = subprocess.check_output([
+        sys.executable, str(settings / 'check_plinder.py'),
+        str(ROOT / 'paper/reproduction/plinder-matrices')])
+    assert matrix_counts == (settings / 'plinder.csv').read_bytes()
+    index = production / 'chembl34-index'
+    subprocess.run([sys.executable, str(index / 'verify.py')], check=True)
+    provenance = read_json(index / 'COMPLETION_AUDIT.json')['provenance']
+    for module in ('builder', 'strict_stereo'):
+        source = ROOT / 'src/casf_benchmark/chembl_index' / (module + '.py')
+        assert hashlib.sha256(source.read_bytes()).hexdigest() == provenance[module + '_source_sha256']
+
+    # Link the original sampling plan and the two downloads to the paper totals.
+    archive = ROOT / 'paper/production'
+    full = archive / 'chembl34-qwen-loqi-v1/dataset.json'
+    properties = archive / 'chembl34-qwen-loqi-properties-v1/dataset.json'
+    release = read_json(PAPER / 'results-data/production-validation/release-summary.json')
+    sample = archive / release['release']
+    population, subset = read_json(full), read_json(sample / 'dataset.json')
+    plan = read_json(sample / 'plan.json')
+    assert plan['source_sha256'] == hashlib.sha256(full.read_bytes()).hexdigest()
+    assert subset['source_properties_sha256'] == hashlib.sha256(properties.read_bytes()).hexdigest()
+    assert release['manifest_sha256'] == hashlib.sha256((sample / 'dataset.json').read_bytes()).hexdigest()
+    assert population['valid'] == read_json(properties)['conformers'] == 1245841135
+    assert population['molecules_with_valid_conformer'] == subset['molecules'] == release['combined']['structures']
+    assert subset['conformers'] == release['combined']['conformers']
+    # Replay allocation from all shards, including those with zero sampled rows.
+    # Keep the completeness marker in scratch space: Git only holds the index metadata.
+    from casf_benchmark.validation.sample_generations import _plan
+    with tempfile.TemporaryDirectory() as directory:
+        scratch = Path(directory)
+        for filename in ('dataset.json', 'checksums.sha256', 'shards.parquet'):
+            shutil.copyfile(full.parent / filename, scratch / filename)
+        (scratch / 'COMPLETE').touch()
+        parts, totals = _plan(scratch, plan['seed'], len(plan['parts']))
+    for actual, expected in zip(parts, plan['parts'], strict=True):
+        for row, recorded in zip(actual, expected, strict=True):
+            assert {k: row[k] for k in recorded} == recorded, recorded['shard_id']
+    assert sum(totals.values()) + release['supplement'] == subset['conformers']
+    data = PAPER / 'results-data/library-design/data'
+    sample_rows = pd.read_csv(data / 'figure-7.csv')
+    assert len(sample_rows) == sample_rows.ligand_id.nunique() == 600
+    assert set(sample_rows.ligand_id) == set(pd.read_csv(data / 'figure-7-sample.csv').ligand_id)
+    assert sample_rows.groupby(['bin', 'size_block']).size().tolist() == [20] * 30
+    assert (sample_rows.passing_clusters == sample_rows.q_only_clusters +
+            sample_rows.l_only_clusters + sample_rows.both_clusters).all()
     print(f"PASS: {len(manifest['files'])} imported files tracked and hash-verified; "
           f"{len(components)} experiment groups; {len(manifest['tex_files'])} TeX files; "
           f"{len(manifest['figure_files'])} active figures; torsional arrays and production accounting.")

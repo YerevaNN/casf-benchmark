@@ -1,16 +1,35 @@
 # Reproducing the current paper
 
-This branch tests the preserved paper code against its actual data. It does not
-change the manuscript, the published measurements, or the original generation
-pools. Everything added for this check is in this directory and
-[`scripts/paper_reproduction`](../../scripts/paper_reproduction).
+The [experiment map](../README.md) follows the main text and Supporting Information.
+The checks below use the paper's archived measurements and, where specified,
+external coordinates. See the [production guide](../production/README.md) for
+the full ChEMBL34 library, 10% sample and data requirements.
 
-## What was tested
+## Current release checks
+
+- 859 repository tests passed and 13 skipped with the external dashboard assets.
+- All 16 active PDFs rebuilt and matched the archived pages rendered at 144 dpi.
+  Nine generated TeX table files matched byte for byte. The remaining tables
+  are preserved in the manuscript, including tables written directly in the text.
+- All 13 [original PLINDER distance matrices](plinder-matrices/) match the
+  recorded hashes and reproduce the paper's MAT and coverage in both directions
+  for 286 method–ligand pairs. The release verifier runs this check offline.
+- The ChEMBL34 input digest, all 1,763,929 ordered identifiers and SMILES,
+  production overlap, 600 selected IDs and size strata matched the original files.
+  Independent coordinate checks matched one structure in each of the six groups.
+- The recorded shard draws and seeds reproduce the original sampling plan.
+  The 46.15 GB v3 ZIP passed SHA-256 and the full extracted sample reproduced
+  the archived release summary byte for byte.
+
+## Coordinate checks from the benchmark audit
+
+These checks used the December 14 bundle and the same benchmark data as the
+current paper. They were performed with RDKit 2025.09.6. The original
+[alignment audit](../current/method-data/evaluation-settings/) also covers all
+27,030 core/ref pools and reports no hit classification changes.
 
 | Check | Result |
 | --- | --- |
-| Fresh environment and repository tests, with recorded dashboard assets | 813 passed, 13 skipped |
-| Paper displays from frozen numerical inputs | All 21 PDFs produced; 19 rendered and two archived pharmacophore illustrations copied. Eight generated tables are byte-identical. Other tables are authored text and were preserved. |
 | Complete CASF pool inventory | All 22,760 selected SDF pools match the paper's counts: 11,435,387 evaluated conformers. |
 | CASF coordinates | 80 complete pools: ten methods, two budgets, two molecules from each panel. All 520 recovery, count and clustering checks agree. |
 | CASF energy | 40 ChEMBL-count pools; all 240 common-hydrogen MMFF94s summary values agree. No coordinate optimization. |
@@ -22,7 +41,6 @@ pools. Everything added for this check is in this directory and
 | Adaptive budget code | Two ligands, all three source policies: all 146 per-ligand rows agree. This does not re-estimate the full-panel recommendation. |
 | Qwen appendix comparison | All additional generation pools found. Eight CASF pools and six additional PLINDER pools reproduce their matching values and counts; PLINDER clustering also agrees. |
 | ChEMBL3D export | All 1,138 baseline pools (79,362 conformers) exported with count/energy validation. Four baseline pools also reproduce recovery and clustering. |
-| Frozen source preservation | All 535 imported files still match their recorded hashes. |
 
 Detailed comparisons are in [reports](reports). Display reproduction uses saved
 numbers; it is not evidence that every upstream calculation has been rerun.
@@ -61,8 +79,7 @@ inputs and screening matrices:
 
 Its tracked inventory is [artifact-files.csv](../../docs/experiments/artifact-files.csv).
 Neither archive currently has a public download URL. Neither is the final
-billion-conformer production dataset. The latter has separate production
-manifests and will need its own release decision.
+billion-conformer production dataset. The [production manifests](../production/) describe the full and smaller downloads.
 
 ## Run
 
@@ -75,18 +92,26 @@ uv pip install --python .venv/bin/python --no-deps -e .
 source .venv/bin/activate
 ```
 
-RDKit 2025.09.6 drawing also needs the Linux `libXrender` library. On this server
+RDKit drawing may need the Linux `libXrender` library. On this server
 it is supplied by `/opt/conda/lib`; use
 `export LD_LIBRARY_PATH=/opt/conda/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}`.
 On another machine, install the equivalent system library. `plotly` is required
 by the molecule-tracking renderer. The old Python 3.10 setup cannot install the
 current production extra because its PyArrow requirement needs Python >=3.11.
 
-Rebuild displays without touching the snapshot:
+The index workflow requires RDKit 2026.09.2. The archived raw benchmark
+reruns used 2025.09.6, and production used 2026.03.5. Use a separate environment
+when repeating those runs. The frozen environment here covers the release checks
+and figure rendering.
+
+Verify the Git files, then rebuild displays in a new directory.
 
 ```bash
+python scripts/verify_paper_release.py
 python scripts/paper_reproduction/render.py --output /tmp/paper-displays-new
 ```
+
+The renderer returns a nonzero exit code if a script fails, an active PDF differs at 144 dpi, or a table file changes. Font and plotting library versions can affect rendering.
 
 All output paths below must be new directories. Set `PAPER_DATA` to the data
 bundle and `EXPERIMENT_DATA` to the experiment archive above:

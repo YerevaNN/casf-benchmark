@@ -1,1 +1,22 @@
-PASS: 535 imported files tracked and hash-verified; 14 experiment groups; 38 TeX files; 21 active figures; torsional arrays and production accounting.
+Verified both merged core/ref tables and all 32 companion energy summaries.
+Verified current source/artwork hashes, 20 paired recovery comparisons, retained counts, 220 PLINDER and 88 v2 validity records.
+Verified nine main figures, three main tables, citations and cross-references.
+Current SI uses 17 tables and 7 figures.
+SI table order: ['selection-counts', 'plinder23-screen', 'plinder23-molecules', 'generators', 'qwen-training', 'two-targets', 'core-ref-secondary', 'plinder-secondary', 'cdpkit-query-scope', 'cdpkit-endpoint-coverage', 'cdpkit-validity', 'cdpkit-shared-contrasts', 'production-accounting', 'saturation-source-controls', 'production-validity', 'production-diversity-controls', 'release-summary']
+SI figure order: ['core-ref-energy', 'supporting-gains-losses', 'plinder-thresholds', 'supporting-plinder-validity', 'qwen-size-representation', 'cdpkit-generator-separation', 'production-cluster-retention']
+Verified Figure 9 families, RMSD matches, C–S angles and PDB identities.
+Verified selection table against archived execution logs and frozen ref selection.
+Verified training filter totals, source counts, tokenizer lineage, completed Qwen exposure and recorded generation settings.
+Verified corpus deduplication, validation scope, exclusion stages and descriptive core/ref observations.
+Verified four v2 checkpoint identities and shared filtered exports, 176 tracking records, and exclusion of the step-64000 comparison.
+Verified 5,316-entry inventory, frozen subset, 266 core exclusions, 212 other omissions, and final 1,044 entries.
+Verified PLINDER inventory, all exact stopping rules, paired schedules and production totals.
+Verified full production validity counts, pooled rates and supporting table.
+Verified the ChEMBL34 release table against the v3 summary.
+Verified all 32 scatter coordinates unchanged, seven threshold curves, figure hashes and manuscript inclusion.
+Verified PLINDER, CASF core and PDBbind ref records, 108 plotted summaries and both figures.
+Verified 88 full-pool COV-R/MAT-R pairs, 4,268 reference hit counts, all 63 budgets, monotonicity, weighting, and figure hashes.
+Verified two landscape examples, four displayed panels, canonical metric annotations, 42 reference clusterings, and source/artwork hashes.
+Verified 2,688 primary coverage cells, 224 stringent ligand-only contrasts, all archived/rendered hashes, and the shared-ligand coverage--diversity claims.
+Build counts and both production checksums agree.
+PASS: 642 imported files tracked and hash-verified; 18 experiment groups; 40 TeX files; 16 active figures; torsional arrays and production accounting.

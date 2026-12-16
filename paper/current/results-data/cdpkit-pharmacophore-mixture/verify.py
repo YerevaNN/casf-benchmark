@@ -80,6 +80,9 @@ def main() -> None:
         ("shared_ligand", 20, "loqi", "qwen"): (0.1459853, 0.0243874, 0.2764553),
         ("individual_ligand", 1000, "qwen", "loqi"): (0.0555556, 0.0079365, 0.1158730),
         ("shared_ligand", 1000, "qwen", "loqi"): (0.0284879, -0.0506266, 0.1353571),
+        ("shared_ligand", 1000, "qwen90_loqi10", "qwen50_loqi50"): (
+            -0.0029761, -0.0291451, 0.0167686
+        ),
     }
     for key, values in expected.items():
         np.testing.assert_allclose(
@@ -150,6 +153,8 @@ def main() -> None:
     )
 
     main_table = (ROOT / "tables" / "pharmacophore-mixture.tex").read_text()
+    supporting_table = (ROOT / "tables" / "supporting-pharmacophore-mixture.tex").read_text()
+    figure = (ROOT / "figures" / "figure-pharmacophore-mixture.svg").read_text()
     results = (ROOT / "results.tex").read_text()
     methods = (ROOT / "methods.tex").read_text()
     discussion = (ROOT / "discussion.tex").read_text()
@@ -176,18 +181,43 @@ def main() -> None:
         "102.42",
     ]:
         assert token in main_table, token
-    assert "2,688" in results and "57,459" in results
-    assert "shared-ligand" in results
-    assert "not 1,000 generation attempts" in methods and "90:10" in methods
+    for recipe in ["qwen", "loqi", "qwen90_loqi10", "qwen75_loqi25", "qwen50_loqi50", "rdkit_minimized"]:
+        assert f">{shared_endpoint[recipe]:.2%}</text>" in figure, recipe
+        assert f">{diversity_reference.loc[1000, recipe]:.1f}</text>" in figure, recipe
+    scope = pd.read_csv(HERE / "query-scope.csv").set_index("family")
+    eligible = reference[["family", "queries", "parents", "molecules"]].drop_duplicates()
+    assert len(eligible) == 4 and scope.queries.sum() == 57459 and scope.parents.sum() == 809
+    assert scope.variants.sum() == 19153 and (scope.queries == 3 * scope.variants).all()
+    assert scope.parents_with_queries.sum() == 795
+    primary = coverage[["family", "condition", "radius_angstrom", "queries"]].drop_duplicates()
+    assert len(primary) == 4 * 7 * 3
+    assert primary.groupby("family").queries.sum().equals(scope.primary_records)
+    assert scope.primary_records.sum() == 35688
+    assert "one record at each of three tolerances" in supporting_table
+    for value in ["19,153", "35,688", "795", "809"]:
+        assert value in appendix
+    for row in eligible.itertuples():
+        total = scope.loc[row.family]
+        counts = [total.queries, total.parents, total.molecules_with_queries,
+                  row.queries, row.parents, row.molecules]
+        label = row.family.replace("_", " ").capitalize()
+        assert label + " & " + " & ".join(f"{v:,}" for v in counts) in supporting_table
+        assert f"$n={row.molecules}$" in supporting_table
+    assert "21,947" in supporting_table and "added 53" in supporting_table
+    assert "21,999 & $>99.99$" in supporting_table
+    assert "90:10 minus 50:50 & -0.30 [-2.91, 1.68]" in supporting_table
+    assert "2,688" in appendix and "57,459" in appendix
+    assert "shared-ligand" in results and "53.1 more clusters" in results
+    assert "cached conformers" in methods and "90:10" in methods
     assert (
         "59 additional decoding attempts" in appendix
         and "retained 53 additions" in appendix
         and "90:10" in appendix
     )
     assert "shared-ligand queries" in figure_definitions
-    assert "Generation time was not used" in discussion
-    assert "allocation plateau" in discussion
-    assert "unique optimum" in conclusions
+    assert "Generation effort and computational cost differed between sources" in " ".join(appendix.split())
+    assert "did not identify a uniquely optimal ratio" in discussion
+    assert "90:10" in conclusions and "similar pharmacophore coverage" in conclusions
 
     rendered_sources = "\n".join(
         path.read_text()

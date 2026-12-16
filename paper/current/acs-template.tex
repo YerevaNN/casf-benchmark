@@ -70,9 +70,8 @@
 \usepackage{float}
 \usepackage{longtable,booktabs,array}
 \usepackage[table]{xcolor}
-\definecolor{tableShade}{HTML}{F5F7F8}
-\definecolor{plinderTeal}{HTML}{00866B}
 \usepackage{arydshln}
+\input{\manuscriptroot display-style}
 \newfloat{scheme}{htbp}{los}
 \floatname{scheme}{Scheme}
 \floatname{chart}{Chart}
@@ -104,7 +103,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \usepackage{authblk}
 \author{[TODO: authors and affiliations]}
-\title{[TODO: manuscript title]}
+\title{Designing a Geometrically Diverse Conformer Library Guided By Experimental Ligand Structures}
 \date{[TODO: corresponding author email]}
 
 \begin{document}
@@ -112,26 +111,28 @@
 \maketitle
 
 \begin{abstract}
-Small molecules can adopt different conformations across protein complexes. We benchmark
-classical and learned conformer generators to guide construction of a large molecular
-library without conditioning generation on a protein structure. Using a 22-molecule
-PLINDER panel and complementary CASF evaluations, we assess recovery of observed bound
-geometries, geometric diversity, energy dispersion, and structural validity.
+Small molecules can adopt different conformations when bound to different
+proteins. Many conformational datasets favor low-energy structures of
+isolated molecules, yet interactions with a protein can stabilize other
+shapes. We investigated how to construct a geometrically diverse library
+that represents experimentally observed bound conformations.
 
-Greater geometric diversity does not consistently correspond to better recovery.
-Qwen combines broad geometric sampling with the lowest mean reference matching distance
-on PLINDER, while LoQI achieves the highest coverage and sample precision at 0.75 \AA{}.
-Pharmacophore queries built from features conserved across observed ligand poses provide
-a further comparison of individual generators and mixed ensembles. At a budget of
-1,000 cached conformers per molecule, three Qwen/LoQI mixtures cover 93.4--93.7\% of
-these queries under stringent matching conditions, compared with 68.8\% for minimized
-RDKit. The mixtures are not reliably distinguished by query coverage, but Qwen-heavy
-allocations retain greater geometric diversity, supporting a 90:10 allocation for
-dataset construction. Sampling analysis relates gains in geometric diversity to ligand
-flexibility and informs generation budgets. Applying the selected
-generators to 1.76 million ChEMBL34 structures yielded approximately 1.39 billion raw
-geometries for public release, providing a conformational resource for structure-based
-drug design and learning molecular geometry.
+We evaluated classical and learned generators on PLINDER, CASF-2016, and
+PDBbind ligands without supplying protein structures during generation.
+To generate conformers from SMILES strings, we continued pretraining
+Qwen3-1.7B-Base on molecular geometries. Across 22 PLINDER ligands,
+our Qwen model produced nearly three times as many geometric clusters
+as LoQI and showed greater energy dispersion. Yet
+mean coverage of the observed conformations within 0.75~\AA{} was
+91.0\% for Qwen and 91.8\% for LoQI. LoQI sampled these shapes more
+frequently and covered more references at small budgets. At 1,000
+conformers per ligand, three Qwen/LoQI mixtures covered 93.4--93.7\% of
+the six-feature pharmacophore queries derived from experimental poses
+of 19 ligands. We selected the 90:10 mixture for its greater geometric
+diversity and varied sampling budgets with molecular flexibility. The
+resulting library contains 1.39 billion conformers for 1.76 million
+ChEMBL34 structures, retained without further energy minimization.
+Of these, 1.25 billion conformers passed structural checks.
 \end{abstract}
 
 % AUTHOR: supply keywords and an abbreviation list if required for submission.
@@ -141,10 +142,8 @@ drug design and learning molecular geometry.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \input{\manuscriptroot introduction}
 
-% Benchmark Methods and Results; front and end matter retain template examples.
 \input{\manuscriptroot methods}
 
-% Results draft; see RESULTS_NOTES.md for evidence and unfinished analyses.
 \input{\manuscriptroot results}
 
 \input{\manuscriptroot discussion}
@@ -153,14 +152,15 @@ drug design and learning molecular geometry.
 
 \section*{Data and Software Availability}
 
-Panel identities, selection records, per-molecule measurements, and scripts used to
-produce the reported tables and figures are archived with the manuscript. Training
-configurations, exclusion summaries, tokenizer manifests, and generation metadata
-identify the evaluated Qwen runs.
+We plan to release the benchmark ligand identities, per-ligand
+measurements, analysis code, and model settings together with two
+versions of the ChEMBL34 collection. The full
+collection will contain all 1,245,841,135 conformers that passed structural
+validation. The smaller set will contain 124,669,425 conformers representing
+the same 1,740,174 structures (Supporting Table~\ref{tab:release-summary}).
 
-\textbf{[TODO: deposit the versioned benchmark data, analysis code, environment files,
-and evaluated checkpoints in permanent public repositories and insert their URLs or
-DOIs and access conditions here.]}
+% TODO: Supply permanent identifiers, access conditions and version information
+% for both releases, the benchmark, analysis code, environment and checkpoints.
 
 \section*{Acknowledgements}
 
@@ -168,13 +168,11 @@ DOIs and access conditions here.]}
 
 \section*{Supporting information}
 
-Supporting Information provides panel selection and molecular identities; generator
-and training provenance; detailed evaluation procedures; supporting structural,
-energy, and pharmacophore analyses; allocation and flexibility-dependent budget tables;
-and production counts, timings, and implementation qualifications. Additional figures
-cover model size and coordinate representation, molecule-level performance,
-acetazolamide torsional organization, and sensitivity to sampling and matching criteria.
-The companion identity data are provided in \texttt{plinder22-molecules.csv}.
+The Supporting Information describes ligand selection, model training,
+conformer generation, structural validation, and the pharmacophore
+comparisons. It also reports results by ligand and sampling budget,
+the sensitivity of the stopping rule to ligand flexibility, and the
+composition of the ChEMBL34 collection.
 % AUTHOR: compile supporting-information.tex as the separate SI document and
 % complete its manuscript title and author information before submission.
 

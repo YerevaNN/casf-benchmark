@@ -6,7 +6,9 @@ what produced those ensembles: upstream identity, weights, settings, local code
 changes and all postprocessing. An adapter that changes coordinates or redraws
 failures is part of the evaluated method, not merely installation glue.
 
-This is an evidence inventory, not a completed run manifest. The canonical
+See the [current run records](../../paper/current/method-data/generation-records/)
+and [execution settings](../../paper/current/method-data/evaluation-settings/) first.
+The following inventory describes the initial source search. The canonical
 manuscript source is `casf-benchmark-paper/jcim-overleaf/` (abbreviated `P/`).
 Current checkout revisions and current defaults are not proof of executed versions.
 

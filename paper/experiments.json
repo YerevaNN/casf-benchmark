@@ -1,18 +1,18 @@
 [
   {
     "name": "Panel selection and molecular identities",
-    "manuscript_use": "Methods; panel-selection appendix",
+    "manuscript_use": "Methods and Tables S1–S3",
     "paths": [
       "src/casf_benchmark/cli/match_casf16_chembl3d.py",
       "src/casf_benchmark/analysis/ref_dedup.py",
       "paper/current/method-data/selection-audit",
       "paper/current/plinder22-data/reference-records.csv"
     ],
-    "limits": "Ref archive origin and complete upstream PLINDER cleaning remain unresolved."
+    "limits": "Membership and reference reconstruction are archived. The reason for 212 additional PDBbind omissions and original PLINDER download/cleaning code remain unavailable."
   },
   {
     "name": "Geometric diversity, cluster occupancy and reference recovery",
-    "manuscript_use": "Tables 1\u20134; diversity/recovery figures",
+    "manuscript_use": "Tables 1–2, S6–S8 and Figure 1",
     "paths": [
       "src/casf_benchmark/analysis/metrics.py",
       "src/casf_benchmark/cli/analyze_conformer_sets.py",
@@ -20,13 +20,15 @@
       "paper/current/results-data/three-dataset-tables",
       "paper/current/results-data/ref-panel",
       "paper/current/plinder22-data",
-      "paper/current/results-data/build_druglike_table.py"
+      "paper/current/results-data/library-design/tables.py",
+      "paper/current/method-data/evaluation-settings",
+      "paper/reproduction/coordinate-inputs.json.gz"
     ],
-    "limits": "Full coordinate pools and some matrices are external data; compact evaluated results are frozen here."
+    "limits": "The coordinate bundle is external. CASF pools contain retained conformers and attempt indices."
   },
   {
     "name": "Classical generation and torsion initialization",
-    "manuscript_use": "Methods; baseline rows in Tables 1\u20134",
+    "manuscript_use": "Methods and Tables 1–2, S4 and S6–S8",
     "paths": [
       "src/casf_benchmark/generation/conformer_sets.py",
       "src/casf_benchmark/generation/plinder_independent_torsion.py",
@@ -39,20 +41,21 @@
   },
   {
     "name": "Energy analysis",
-    "manuscript_use": "Energy figure and supporting energy table",
+    "manuscript_use": "Figures 2 and S1 and companion energy summaries",
     "paths": [
       "src/casf_benchmark/analysis/common_protocol.py",
       "docs/ref_protocol_analysis/calculate.py",
       "paper/current/energy-data",
       "paper/current/results-data/plinder-energy",
       "paper/current/results-data/core-ref-protocol",
-      "paper/current/results-data/qwen-v2"
+      "paper/current/results-data/qwen-v2",
+      "paper/current/results-data/energy-summary.csv"
     ],
     "limits": "Coordinate-to-energy reruns require external source ensembles; no minimization added."
   },
   {
     "name": "Sampling budget and recovery",
-    "manuscript_use": "Two-target table/figure; continuous sampling figure",
+    "manuscript_use": "Table 2 and Figure 3",
     "paths": [
       "paper/current/sampling-data",
       "paper/current/results-data/plinder-sampling",
@@ -63,7 +66,7 @@
   },
   {
     "name": "Molecular size, flexibility, gains/losses and cohort composition",
-    "manuscript_use": "Main strata figure; supporting comparisons",
+    "manuscript_use": "Figures 4 and S2",
     "paths": [
       "paper/current/results-data/size-flexibility",
       "paper/current/results-data/ref-panel/build_supporting.py",
@@ -73,28 +76,30 @@
   },
   {
     "name": "Per-molecule precision, recall, matching and validity",
-    "manuscript_use": "PLINDER table; supporting molecule/threshold figures",
+    "manuscript_use": "Table 1 and Figures 6, S3 and S4",
     "paths": [
       "paper/current/plinder22-data/molecule-tracking",
       "paper/current/results-data/diversity-combined",
       "paper/current/appendix-data",
-      "src/casf_benchmark/analysis/druglike_covmat.py"
+      "src/casf_benchmark/analysis/druglike_covmat.py",
+      "paper/reproduction/plinder-matrices",
+      "paper/current/method-data/evaluation-settings/check_plinder.py"
     ],
     "limits": "Keep full-pool coverage distinct from PB-filtered CASF recovery."
   },
   {
     "name": "Qwen size and representation comparison",
-    "manuscript_use": "Supporting aggregate and molecule-level figures",
+    "manuscript_use": "Figure S5 and Table S5",
     "paths": [
       "paper/current/results-data/qwen-size-representation",
       "paper/current/results-data/qwen-v2",
       "paper/current/method-data/training-audit"
     ],
-    "limits": "Four current v2 configurations; complete resolved inference/export lineage still has manuscript TODOs."
+    "limits": "The four v2 models have different token exposure across representations. Some inherited decoding defaults are unrecorded."
   },
   {
     "name": "Conformational landscapes",
-    "manuscript_use": "Staurosporine/actinonin figure",
+    "manuscript_use": "Figure 5",
     "paths": [
       "paper/current/results-data/conformer-landscapes",
       "paper/source-snapshots/landscape/apps/landscape/pipeline",
@@ -104,7 +109,7 @@
   },
   {
     "name": "Acetazolamide torsional analysis",
-    "manuscript_use": "Supporting torsional case study",
+    "manuscript_use": "Figure 9 and Discussion",
     "paths": [
       "paper/current/results-data/torsional-diversity",
       "paper/source-snapshots/landscape/scripts",
@@ -115,7 +120,7 @@
   },
   {
     "name": "Pharmacophore queries and mixture allocation",
-    "manuscript_use": "Main allocation figure; supporting tables and query/grid figures",
+    "manuscript_use": "Figure 7, Figure S6 and Tables S9–S12",
     "paths": [
       "src/casf_benchmark/analysis/plinder22_cdpkit.py",
       "src/casf_benchmark/cli/cdpkit_plinder22_exploration.py",
@@ -123,11 +128,11 @@
       "paper/current/results-data/cdpkit-pharmacophore-mixture",
       "data/results/cdpkit_plinder22_exploration_v1"
     ],
-    "limits": "Complete detailed outputs are in the checksummed external experiment archive. Query-construction source-hash mismatch remains unresolved. Original verifier has stale manuscript wording assertions."
+    "limits": "The full screens are in the separate experiment archive. The recorded query construction hashes differ from the available source."
   },
   {
     "name": "Flexibility-adaptive sampling",
-    "manuscript_use": "Results summary; supporting policy/control/sensitivity tables",
+    "manuscript_use": "Figure 8A–B and Tables S13–S14",
     "paths": [
       "scripts/analyze_casf_saturation_source_policies.py",
       "paper/current/results-data/casf-saturation-policy",
@@ -137,7 +142,7 @@
   },
   {
     "name": "Runtime optimization and large dataset production",
-    "manuscript_use": "Results cost/output summary; production appendix",
+    "manuscript_use": "Results, Table 3, Table S13 and production methods",
     "paths": [
       "docs/B200_GENERATION.md",
       "scripts/b200_throughput",
@@ -149,12 +154,69 @@
   },
   {
     "name": "Training exclusions and tokenizer/model provenance",
-    "manuscript_use": "Methods and training appendix",
+    "manuscript_use": "Methods and Tables S4–S5",
     "paths": [
       "paper/current/method-data/training-audit",
       "paper/current/method-data/selection-audit/plinder",
-      "docs/paper-release/GENERATORS.md"
+      "docs/paper-release/GENERATORS.md",
+      "paper/current/method-data/generation-records"
     ],
-    "limits": "Current training evidence is tracked; tokenizer overlap/export-count and inference-environment questions remain explicit in the manuscript."
+    "limits": "The shared exclusions and completed training runs are documented. Full weights, training data and some original generator settings remain external or unavailable."
+  },
+  {
+    "name": "ChEMBL34 parent selection and stereochemistry",
+    "manuscript_use": "Dataset construction in Methods and SI section S8",
+    "paths": [
+      "src/casf_benchmark/chembl_index",
+      "src/casf_benchmark/cli/build_chembl34_index.py",
+      "src/casf_benchmark/cli/complete_chembl34_stereo_strict.py",
+      "src/casf_benchmark/config/chembl34_generation_index.yaml",
+      "paper/current/results-data/generation-production/chembl34-index",
+      "paper/production/parent-index-builder.patch"
+    ],
+    "limits": "Original ChEMBL database and final SQLite index are external."
+  },
+  {
+    "name": "Production structural validation and overlap",
+    "manuscript_use": "Table 3 and Table S15",
+    "paths": [
+      "docs/generated_dataset_validation_results_2026-12-09.md",
+      "docs/generated_dataset_validation_protocol_v1.md",
+      "src/casf_benchmark/validation/generated_conformers.py",
+      "src/casf_benchmark/validation/combine_generations.py",
+      "src/casf_benchmark/validation/combined_dataset.py",
+      "paper/current/results-data/production-validation",
+      "paper/current/results-data/library-design/archive_inputs.py",
+      "paper/production/chembl34-qwen-loqi-v1"
+    ],
+    "limits": "The full index refers to the original Qwen and two LoQI coordinate stores."
+  },
+  {
+    "name": "Production cluster retention and source contributions",
+    "manuscript_use": "Figure 8C, Figure S7 and Table S16",
+    "paths": [
+      "paper/current/results-data/library-design/production_sample.py",
+      "paper/current/results-data/library-design/production_clusters.py",
+      "paper/current/results-data/library-design/check_production.py",
+      "paper/current/results-data/library-design/figure7.py",
+      "paper/current/results-data/library-design/data/figure-7.csv"
+    ],
+    "limits": "600 stratified structures. Full coordinate replay requires the production stores."
+  },
+  {
+    "name": "Release sampling, properties and stereochemical review",
+    "manuscript_use": "Results, Table S17 and SI section S8",
+    "paths": [
+      "src/casf_benchmark/validation/sample_generations.py",
+      "src/casf_benchmark/validation/complete_sample_coverage.py",
+      "src/casf_benchmark/validation/release_properties.py",
+      "src/casf_benchmark/validation/finalize_release_properties.py",
+      "src/casf_benchmark/validation/package_sample.py",
+      "scripts/audit_chembl34_sample_identity.py",
+      "paper/production/chembl34-qwen-loqi-properties-v1",
+      "paper/production/chembl34-qwen-loqi-valid-10pct-plus-v3",
+      "paper/current/results-data/production-validation/summarize_release.py"
+    ],
+    "limits": "Subset and full data are external. The checksummed v3 sample includes the coverage supplement."
   }
 ]

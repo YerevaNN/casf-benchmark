@@ -1,0 +1,14 @@
+diff --git a/src/casf_benchmark/chembl_index/builder.py b/src/casf_benchmark/chembl_index/builder.py
+index bbe8d1a46..2e19b7174 100644
+--- a/src/casf_benchmark/chembl_index/builder.py
++++ b/src/casf_benchmark/chembl_index/builder.py
+@@ -820,8 +820,7 @@ def build_chembl34_index(
+         f"file:{source_db}?mode=ro", uri=True, check_same_thread=False
+     )
+     source.execute("PRAGMA query_only=ON")
+-    # Enable URI handling explicitly for the read-only source ATTACH below.
+-    output = sqlite3.connect(output_db.as_uri(), uri=True)
++    output = sqlite3.connect(output_db)
+     _create_output_schema(output)
+     release_counts = _source_release_counts(source, policy)
+     query, parameters = _source_query(policy, include_activity_counts)

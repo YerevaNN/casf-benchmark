@@ -1,90 +1,49 @@
-# Current paper: experiment code and evidence
+# Reproducing the conformer library paper
 
-For the data bundle, executable checks, and measured reproduction results, see
-[Reproducing the current paper](reproduction/README.md).
+This snapshot covers the [manuscript and Supporting Information at 0ca8451](https://github.com/YerevaNN/casf-benchmark-paper/tree/0ca845133de85247cca6130f80019ade5151d6f2/jcim-overleaf).
+The paper repository is the editing source. The [main entry point](current/main.tex)
+and [standalone SI](current/supporting-information.tex) here use the same inputs.
 
-Audited 14 December 2026 against [casf-benchmark-paper at aa2724b](https://github.com/YerevaNN/casf-benchmark-paper/tree/aa2724bcc6bb090c54c597e8f704e9e5395100b6).
-Both the main manuscript and its shared Supporting Information were checked.
+Start with the [reproduction guide](reproduction/README.md) to check the numbers or
+rebuild the figures. The [library guide](production/README.md) describes how the
+production data were selected, generated, checked, combined and sampled.
 
-`current/` is a frozen reproduction snapshot, **not a second manuscript editing
-location**. Edit prose in the canonical paper repository. This snapshot preserves
-the active TeX/table definitions, 21 included figures, their compact numerical
-inputs and analysis/rendering scripts with their existing relative layout.
-Unused figure artwork and the excluded Pharmit/ATC48 paper archive were not
-imported. Two numerical files under `figure-data/candidates/` are retained because
-the current supporting analyses still read them. Some supporting source files describe older runs because they remain
-inputs or execution evidence for current analyses.
+## Where each result comes from
 
-Start with the table below; there is no need to navigate all archived files.
-Package paths are in the benchmark repository. Evidence paths are under `current/`.
-All imported bytes and origins are listed in [source-manifest.json](source-manifest.json).
+Figure and table numbers follow the compiled manuscript. Some scripts use earlier filenames.
+The [experiment map](experiments.json) lists calculation and evidence paths for all 18 groups.
 
-| Experiment | Paper use | Main evidence directory |
-|---|---|---|
-| Panel selection and molecular identities | Methods; panel-selection appendix | [method-data/selection-audit](current/method-data/selection-audit/) |
-| Geometric diversity, cluster occupancy and reference recovery | Tables 1–4; diversity/recovery figures | [results-data/three-dataset-tables](current/results-data/three-dataset-tables/) |
-| Classical generation and torsion initialization | Methods; baseline rows in Tables 1–4 | [plinder22-data/independent-torsion](current/plinder22-data/independent-torsion/) |
-| Energy analysis | Energy figure and supporting energy table | [results-data/plinder-energy](current/results-data/plinder-energy/) |
-| Sampling budget and recovery | Two-target table/figure; continuous sampling figure | [results-data/plinder-sampling](current/results-data/plinder-sampling/) |
-| Molecular size, flexibility, gains/losses and cohort composition | Main strata figure; supporting comparisons | [results-data/size-flexibility](current/results-data/size-flexibility/) |
-| Per-molecule precision, recall, matching and validity | PLINDER table; supporting molecule/threshold figures | [plinder22-data](current/plinder22-data/) |
-| Qwen size and representation comparison | Supporting aggregate and molecule-level figures | [results-data/qwen-size-representation](current/results-data/qwen-size-representation/) |
-| Conformational landscapes | Staurosporine/actinonin figure | [results-data/conformer-landscapes](current/results-data/conformer-landscapes/) |
-| Acetazolamide torsional analysis | Supporting torsional case study | [results-data/torsional-diversity](current/results-data/torsional-diversity/) |
-| Pharmacophore queries and mixture allocation | Main allocation figure; supporting tables and query/grid figures | [results-data/cdpkit-pharmacophore-mixture](current/results-data/cdpkit-pharmacophore-mixture/) |
-| Flexibility-adaptive sampling | Results summary; supporting policy/control/sensitivity tables | [results-data/casf-saturation-policy](current/results-data/casf-saturation-policy/) |
-| Runtime optimization and large dataset production | Results cost/output summary; production appendix | [results-data/generation-production](current/results-data/generation-production/) |
-| Training exclusions and tokenizer/model provenance | Methods and training appendix | [method-data/training-audit](current/method-data/training-audit/) |
+| Paper location | Analysis | Evidence and code |
+| --- | --- | --- |
+| Methods, S1–S3 tables | CASF core, PDBbind v2020 ref and PLINDER-22 selection | [Selection records](current/method-data/selection-audit/), [ref membership](current/method-data/selection-audit/ref-source/), [PLINDER reconstruction](current/method-data/selection-audit/plinder/) |
+| Methods, Tables S4–S5 | Generators, preprocessing, training and exclusions | [Generation records](current/method-data/generation-records/), [training audit](current/method-data/training-audit/), [torsion baselines](current/plinder22-data/independent-torsion/) |
+| Tables 1–2, S6–S8 and Figure 1 | Diversity, validity and bound structure recovery | [Panel summaries](current/results-data/three-dataset-tables/), [tables](current/results-data/library-design/), [scatter](current/results-data/diversity-combined/), [alignment checks](current/method-data/evaluation-settings/) |
+| Figures 2 and S1 | MMFF94s energy dispersion | [Protocol and plots](current/results-data/plinder-energy/), [32 summaries](current/results-data/energy-summary.csv) |
+| Figures 3–4 and S2 | Budget, molecular size, flexibility and paired changes in recovery | [Sampling](current/results-data/plinder-sampling/), [strata](current/results-data/size-flexibility/), [paired counts](current/appendix-data/) |
+| Figures 5–6 and S3–S4 | Conformational landscapes, ligand coverage and precision, threshold and validity analyses | [Landscape](current/results-data/conformer-landscapes/), [paired comparison](current/appendix-data/), [distance matrices](reproduction/plinder-matrices/) |
+| Figure S5 | Four Qwen v2 configurations | [Training settings, measurements and renderer](current/results-data/qwen-size-representation/) |
+| Figures 7 and S6, Tables S9–S12 | CDPKit pharmacophore queries and mixture comparison | [Screening results](current/results-data/cdpkit-pharmacophore-mixture/), [Qwen completion](current/results-data/pharmacophore-query/pilot-qwen-topup-manifest.json), [analysis code](../src/casf_benchmark/analysis/plinder22_cdpkit.py) |
+| Figure 8A–B, Tables S13–S14 | Budget selection on PDBbind ref and actual production budgets | [Policy and controls](current/results-data/casf-saturation-policy/), [budget comparison](current/tables/production-accounting.tex) |
+| Table 3, Table S15, SI section S8 | ChEMBL34 selection, runtime, validation and coverage | [Index audit](current/results-data/generation-production/chembl34-index/), [B200 runs](../docs/B200_GENERATION.md), [validation](current/results-data/production-validation/) |
+| Figure 8C, Figure S7, Table S16 | Cluster retention, generator contributions and controls on 600 structures | [Extraction and clustering](current/results-data/library-design/), [per-structure counts](current/results-data/library-design/data/figure-7.csv) |
+| Figure 9 | Acetazolamide torsional families and recovery | [Figure and arrays](current/results-data/torsional-diversity/), [source archive](source-snapshots/landscape/) |
+| Table S17 and release description | Supplemented 10% sample, shape, energies and stereochemical review | [Production records](production/), [release summary](current/results-data/production-validation/release-summary.json), [packaging](../src/casf_benchmark/validation/package_sample.py) |
 
-The [machine-readable experiment map](experiments.json) gives the calculation
-code, settings, evidence paths and remaining limitations for each row.
+## Scope of verification
 
-## What is preserved versus reproducible
+[Source hashes](source-manifest.json) identify imported files, including several
+archived plots required by the original verification scripts. Only the 16 active
+figures are counted. [Validation results](validation.json) distinguish checks
+performed on saved measurements from recomputation with external data.
 
-Code and compact published results for every analysis above are now represented
-on `paper-release`. Previously external landscape/torsion code is retained in
-`source-snapshots/landscape/`, with its original paths and imports. The full pooled
-landscape JSON is gzip-compressed without changing its contents. Four torsion
-scripts and the pooled JSON match the hashes recorded by the manuscript evidence.
-Current copies of the remaining landscape pipeline are preserved, but their
-presence does not establish their exact generation-time revision.
+The exact PDBbind subset is known. The reason for 212 additional omissions is
+unknown. The PLINDER selection can be reconstructed from the indexed SDFs, though
+the original downloader and cleaning program were unavailable. Some external
+generator settings and checkpoint revisions remain unrecorded. FlowR uses the
+processed ensembles described in Table S4. The [experiment guide](../docs/EXPERIMENTS.md)
+documents the CDPKit query-source discrepancy. The archived landscape source does
+not establish every executed revision.
 
-The CASF seed repair sources are separately preserved under
-`source-snapshots/benchmark/`; they are not installed as a silent change to the
-benchmark generator. The primary PLINDER torsion implementation is already in
-`src/casf_benchmark/generation/`.
-
-Large reference/generation pools, weights and complete pairwise matrices are not
-all in Git. The [experiment archive](../docs/EXPERIMENTS.md) preserves the detailed
-CDPKit/budget/torsion outputs; production has its own data manifests. External
-paths must be supplied before raw-coordinate recomputation. This is code and
-evidence preservation, not certification of a portable end-to-end public release.
-
-## Remaining gaps
-
-- Upstream CASF ref archive source and complete PLINDER extraction/cleaning lineage.
-- Exact executed configs, seeds, environments and weights for some benchmark generators.
-- CDPKit query-construction source hashes differ from the preserved current engine.
-- Training export-count/overlap questions already marked in the manuscript.
-- Some original verifiers require paper-repository Git history or contain obsolete
-  prose/table-order assertions. The Qwen verifier also encounters a pandas null-value
-  comparison difference against the live database. These are recorded in `validation.json`.
-  The missing torsional verifier was recovered from the other paper working copy
-  and passes against this snapshot.
-- Immutable public data downloads and a fully portable coordinate-to-result run.
-
-The current paper's production snapshot predates the local December 12 full-LoQI
-validation update. That newer report is not treated as a current-paper result or
-used to alter the frozen production counts in this audit.
-
-## Verification
-
-Run `python scripts/verify_paper_release.py` from the repository root (NumPy and
-pandas required for numerical checks). It verifies imported hashes, active TeX
-includes/figures, experiment-map coverage, torsional numerical evidence, production
-accounting and the current benchmark checkpoint identity. It reads files only.
-See `validation.json` for the checks run during consolidation and their limitations.
-The full package test suite passed: **813 passed, 13 skipped**. Five original
-numerical/artifact verifiers passed, including the recovered torsional verifier;
-the remaining original-verifier limitations are recorded individually.
-No manuscript compilation or conformer generation is needed.
+Git includes code, measurements, receipts, manifests and checksums. Large coordinate
+pools, the training corpora and model weights remain external. Permanent public
+download locations for the benchmark and both library sizes are still pending.

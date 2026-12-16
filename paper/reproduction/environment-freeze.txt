@@ -21,7 +21,7 @@ jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
 kiwisolver==1.5.1
 markupsafe==3.0.4
-matplotlib==3.11.2
+matplotlib==3.10.9
 msgspec==0.23.0
 narwhals==2.31.0
 numcodecs==0.17.1
@@ -36,13 +36,14 @@ protobuf==7.37.0
 pyarrow==26.0.1
 pydeck==0.9.4
 pygments==2.21.0
+pymupdf==1.26.7
 pyparsing==3.3.3
 pytest==9.2.0
 python-dateutil==4.0.0
 python-multipart==0.0.34
 pytz==2026.6
 pyyaml==6.0.4
-rdkit==2025.9.6
+rdkit==2026.9.2
 referencing==0.37.0
 requests==2.34.2
 rpds-py==2026.9.1

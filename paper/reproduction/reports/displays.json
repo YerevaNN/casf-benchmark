@@ -1,11 +1,23 @@
 {
   "commands": [
     {
+      "script": "results-data/production-validation/build.py",
+      "exit_code": 0
+    },
+    {
+      "script": "results-data/library-design/archive_inputs.py",
+      "exit_code": 0
+    },
+    {
       "script": "results-data/three-dataset-tables/build_tables.py",
       "exit_code": 0
     },
     {
-      "script": "results-data/build_druglike_table.py",
+      "script": "results-data/library-design/tables.py",
+      "exit_code": 0
+    },
+    {
+      "script": "results-data/library-design/figure7.py",
       "exit_code": 0
     },
     {
@@ -13,7 +25,11 @@
       "exit_code": 0
     },
     {
-      "script": "results-data/core-ref-protocol/build_figures.py",
+      "script": "results-data/plinder-energy/render.py",
+      "exit_code": 0
+    },
+    {
+      "script": "results-data/plinder-sampling/render.py",
       "exit_code": 0
     },
     {
@@ -37,261 +53,214 @@
       "exit_code": 0
     },
     {
-      "script": "plinder22-data/molecule-tracking/plot.py",
-      "exit_code": 0
-    },
-    {
       "script": "appendix-data/build.py",
       "exit_code": 0
     },
     {
       "script": "results-data/torsional-diversity/render.py",
       "exit_code": 0
-    },
-    {
-      "script": "results-data/generation-production/render.py",
-      "exit_code": 0
-    },
-    {
-      "script": "plinder22-data/plot_datasets.py",
-      "exit_code": 0
     }
   ],
   "figures": [
     {
-      "path": "figures/experimental-panels.pdf",
-      "rebuilt": true,
-      "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 3.214859767195767,
-      "mode": "rendered from saved data"
-    },
-    {
-      "path": "figures/figure-3-sampling-budget.pdf",
-      "rebuilt": true,
-      "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 3.1225327285829048,
-      "mode": "rendered from saved data"
-    },
-    {
       "path": "figures/figure-4-size-flexibility.pdf",
       "rebuilt": true,
+      "same_pdf_pixels": true,
       "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 5.811508798070101,
-      "mode": "rendered from saved data"
+      "mean_pixel_difference_0_to_255": 0.0
+    },
+    {
+      "path": "figures/figure-7.pdf",
+      "rebuilt": true,
+      "same_pdf_pixels": true
     },
     {
       "path": "figures/figure-budget-combined.pdf",
       "rebuilt": true,
+      "same_pdf_pixels": true,
       "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 3.2687579257491466,
-      "mode": "rendered from saved data"
+      "mean_pixel_difference_0_to_255": 0.0
     },
     {
       "path": "figures/figure-conformer-landscapes.pdf",
       "rebuilt": true,
+      "same_pdf_pixels": true,
       "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 0.0,
-      "mode": "rendered from saved data"
+      "mean_pixel_difference_0_to_255": 0.0
     },
     {
       "path": "figures/figure-diversity-proximity.pdf",
       "rebuilt": true,
+      "same_pdf_pixels": true,
       "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 2.2199606645652743,
-      "mode": "rendered from saved data"
+      "mean_pixel_difference_0_to_255": 0.0
     },
     {
       "path": "figures/figure-energy-dispersion.pdf",
       "rebuilt": true,
+      "same_pdf_pixels": true,
       "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 3.2306862846872373,
-      "mode": "rendered from saved data"
-    },
-    {
-      "path": "figures/figure-generation-runtime.pdf",
-      "rebuilt": true,
-      "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 4.158897714826512,
-      "mode": "rendered from saved data"
+      "mean_pixel_difference_0_to_255": 0.0
     },
     {
       "path": "figures/figure-pharmacophore-mixture.pdf",
       "rebuilt": true,
+      "same_pdf_pixels": true,
       "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 1.782241103848947,
-      "mode": "rendered from saved data"
-    },
-    {
-      "path": "figures/figure-plinder-molecule-tracking.pdf",
-      "rebuilt": true,
-      "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 2.02751559194282,
-      "mode": "rendered from saved data"
-    },
-    {
-      "path": "figures/figure-qwen-molecule-effects.pdf",
-      "rebuilt": true,
-      "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 2.987116935483871,
-      "mode": "rendered from saved data"
+      "mean_pixel_difference_0_to_255": 0.0
     },
     {
       "path": "figures/figure-qwen-size-representation.pdf",
       "rebuilt": true,
+      "same_pdf_pixels": true,
       "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 3.1065289678539427,
-      "mode": "rendered from saved data"
+      "mean_pixel_difference_0_to_255": 0.0
     },
     {
       "path": "figures/figure-torsional-diversity.pdf",
       "rebuilt": true,
+      "same_pdf_pixels": true,
       "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 0.0,
-      "mode": "rendered from saved data"
-    },
-    {
-      "path": "figures/supporting/cdpkit-all-family-coverage.pdf",
-      "rebuilt": true,
-      "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 2.0644512649904807,
-      "mode": "rendered from saved data"
+      "mean_pixel_difference_0_to_255": 0.0
     },
     {
       "path": "figures/supporting/cdpkit-generator-separation-grid.pdf",
       "rebuilt": true,
-      "mode": "copied archived illustration"
-    },
-    {
-      "path": "figures/supporting/cdpkit-query-family-examples.pdf",
-      "rebuilt": true,
-      "mode": "copied archived illustration"
-    },
-    {
-      "path": "figures/supporting/cohort-composition.pdf",
-      "rebuilt": true,
+      "same_pdf_pixels": true,
       "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 3.9371007751937985,
-      "mode": "rendered from saved data"
+      "mean_pixel_difference_0_to_255": 0.0
+    },
+    {
+      "path": "figures/supporting/core-ref-energy-dispersion.pdf",
+      "rebuilt": true,
+      "same_pdf_pixels": true,
+      "same_image_shape": true,
+      "mean_pixel_difference_0_to_255": 0.0
     },
     {
       "path": "figures/supporting/plinder-coverage-precision.pdf",
       "rebuilt": true,
+      "same_pdf_pixels": true,
       "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 3.253846787306583,
-      "mode": "rendered from saved data"
+      "mean_pixel_difference_0_to_255": 0.0
     },
     {
       "path": "figures/supporting/plinder-thresholds.pdf",
       "rebuilt": true,
+      "same_pdf_pixels": true,
       "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 3.3635637944066517,
-      "mode": "rendered from saved data"
+      "mean_pixel_difference_0_to_255": 0.0
     },
     {
       "path": "figures/supporting/plinder-validity.pdf",
       "rebuilt": true,
+      "same_pdf_pixels": true,
       "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 2.774625177025964,
-      "mode": "rendered from saved data"
+      "mean_pixel_difference_0_to_255": 0.0
+    },
+    {
+      "path": "figures/supporting/production-cluster-retention.pdf",
+      "rebuilt": true,
+      "same_pdf_pixels": true
     },
     {
       "path": "figures/supporting/recovery-gains-losses.pdf",
       "rebuilt": true,
+      "same_pdf_pixels": true,
       "same_image_shape": true,
-      "mean_pixel_difference_0_to_255": 1.6865235238095238,
-      "mode": "rendered from saved data"
+      "mean_pixel_difference_0_to_255": 0.0
     }
   ],
   "tables": [
     {
-      "path": "tables/count-recovery.tex",
+      "path": "tables/core-ref-secondary.tex",
       "identical": true,
       "rebuilt": true,
-      "sha256": "e99fa1b838a1c6e57a294cdaa97fb709b97130a3c73de1a9a96603335ab98d88"
-    },
-    {
-      "path": "tables/supporting-pharmacophore-mixture.tex",
-      "identical": true,
-      "rebuilt": true,
-      "sha256": "5c87f38cc015882cce1837cdfa41e625b54a9283bdddf952ef32be391fb8d6ec"
+      "sha256": "3878f6b89ebea7a8440ad2797a72cb2cb5084856e05430d556da0811be4fc079"
     },
     {
       "path": "tables/generation-methods.tex",
       "identical": true,
       "rebuilt": false,
-      "sha256": "9d9dc73dca69596a56911ac1d4cc58f9bc0182927981e19ede1ffc01b0706bf5"
-    },
-    {
-      "path": "tables/energy-summary.tex",
-      "identical": true,
-      "rebuilt": true,
-      "sha256": "4d822eb578d082c3a93580b0a2d6994a2a0c880006e98921a56d24b0b7d57abc"
-    },
-    {
-      "path": "tables/supporting-ensemble-counts.tex",
-      "identical": true,
-      "rebuilt": true,
-      "sha256": "124fd370fcc58d79c4aa8a9647d6572df73b2a0259b581035f31fde2697adb9a"
-    },
-    {
-      "path": "tables/saturation-policy.tex",
-      "identical": true,
-      "rebuilt": false,
-      "sha256": "0266b16ac43b9d28252f0d51a3bd42ea161cb8da8ff9dc0f570caadfb2bd81ac"
-    },
-    {
-      "path": "tables/druglike.tex",
-      "identical": true,
-      "rebuilt": true,
-      "sha256": "bcb089f8084c8a4a5ff3b4a9eb742f6ba0c9f318bd205e0f7ff3f754d62205cb"
-    },
-    {
-      "path": "tables/production-accounting.tex",
-      "identical": true,
-      "rebuilt": false,
-      "sha256": "af056b29f1eb82f93b4f225cb4ff563a8d761c202929a6f7d9cab2c6fce39f25"
-    },
-    {
-      "path": "tables/pharmacophore-mixture.tex",
-      "identical": true,
-      "rebuilt": true,
-      "sha256": "8439c4e221444bf9e5b2c903f2952060d2d4be4a6e8eaa464e9d70e785800168"
-    },
-    {
-      "path": "tables/plinder23-screen.tex",
-      "identical": true,
-      "rebuilt": false,
-      "sha256": "a2722286dae041900aa136c0269398b72483c0ed9bbf6f247217231c275d0b37"
-    },
-    {
-      "path": "tables/recovery.tex",
-      "identical": true,
-      "rebuilt": true,
-      "sha256": "43bdf9fde5ef39464fd8fb7f0e4c4a404ec414d020730ab0cb84cf5c7bb053a4"
+      "sha256": "43978b21775d0ab1b8593f3d7d65b511c32f2dbf98c409f91a97c0f50c9c621f"
     },
     {
       "path": "tables/plinder23-molecules.tex",
       "identical": true,
       "rebuilt": false,
-      "sha256": "a18922b77acc2c02e1cf8ceb2089b761a7842a029d85c6cd6c40ee9fab5daa05"
+      "sha256": "452e36cceb894113e7922ed3925998115729f7ef73e490ab48b22232e79088df"
     },
     {
-      "path": "tables/diversity.tex",
+      "path": "tables/plinder23-screen.tex",
+      "identical": true,
+      "rebuilt": false,
+      "sha256": "0cd732a38758aae00ee0770a19e127d77b192ef39e19958b9fde7086482f2c96"
+    },
+    {
+      "path": "tables/production-accounting.tex",
+      "identical": true,
+      "rebuilt": false,
+      "sha256": "f51b3057ed56c50a4db3ab7413d8697c27a9b605f33f6daf9e5d2fa29818d9a9"
+    },
+    {
+      "path": "tables/production-validity.tex",
       "identical": true,
       "rebuilt": true,
-      "sha256": "8427b47cdee4d68a398146dfe5e4ac5e96ccf1374e72b16053778327a8883d56"
+      "sha256": "f71176586b9e4807d542994316c66e9496e109464f52954a6a8d4609ceaadb9a"
+    },
+    {
+      "path": "tables/recovery.tex",
+      "identical": true,
+      "rebuilt": true,
+      "sha256": "3228ba1bdbac9d9aa995efb701bf4e9a5a87b01a0468e7bd7bc8fb410589c526"
+    },
+    {
+      "path": "tables/release-status.tex",
+      "identical": true,
+      "rebuilt": false,
+      "sha256": "842cdf3544a12251081b64e5e2a6c708c8ac063cb3225ef5d5aa8f9cb62a9007"
+    },
+    {
+      "path": "tables/support-plinder.tex",
+      "identical": true,
+      "rebuilt": true,
+      "sha256": "5de9320dfcc9709704073ff2b4041177e7ebac7f34a33d6143c2e9aac86e09df"
+    },
+    {
+      "path": "tables/support-sample.tex",
+      "identical": true,
+      "rebuilt": true,
+      "sha256": "c9525e157e50a08493bcafd407c5bf1c11cc5eafc3258a306828e0f2838fdef8"
+    },
+    {
+      "path": "tables/supporting-pharmacophore-mixture.tex",
+      "identical": true,
+      "rebuilt": true,
+      "sha256": "d032f49c1f1c8ce83e9f937f9a6d8deaf29d164b57698799d9d3d7b5cf81f872"
     },
     {
       "path": "tables/supporting-saturation-policy.tex",
       "identical": true,
       "rebuilt": false,
-      "sha256": "373b9e8232ee26e8b344df714bd817417f5f4243743a766b2e58492128b08cd0"
+      "sha256": "978752a06e714e24614cedf36dee2571493aa891d4ff72b032394b601ba8fff8"
     },
     {
-      "path": "tables/plinder23-statistics.tex",
+      "path": "tables/table-1.tex",
       "identical": true,
-      "rebuilt": false,
-      "sha256": "9849c4063cdf6e8d093b4efdb3e03082ff662a5c15d18d9141dfca5206fc2705"
+      "rebuilt": true,
+      "sha256": "acf22073584f38823f3cd3375e8fc9ff44271492295050021ec1531b018173f9"
+    },
+    {
+      "path": "tables/table-3.tex",
+      "identical": true,
+      "rebuilt": true,
+      "sha256": "a19875e3458711b3321093ba84aba3da1c7cc60d4f6de9cc0601fc869f27bece"
+    },
+    {
+      "path": "tables/two-targets.tex",
+      "identical": true,
+      "rebuilt": true,
+      "sha256": "125c43a9616fac17a0fdac853a0b170ba1b49e110b2fbcfccd0b7c2629ea7b89"
     }
   ]
 }

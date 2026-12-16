@@ -1,10 +1,12 @@
 # Paper release: what to keep and how to assemble it
 
-**Current status (14 December 2026):** use the [current-paper experiment map](../../paper/README.md).
-It covers the main text and appendix at manuscript revision `aa2724b`, including
-the runtime/production additions and the relocated supporting analyses. The
-inventory below is retained as the initial audit; its untracked/missing labels
-are not the current release status.
+The [current experiment map](../../paper/README.md) covers the manuscript and
+Supporting Information. Use the [reproduction guide](../../paper/reproduction/README.md)
+for verification and the [production records](../../paper/production/README.md)
+for both ChEMBL34 downloads. The inventory below records the initial cleanup audit.
+Its status labels predate consolidation.
+
+## Initial inventory
 
 This is the working release inventory, audited on 11 December 2026. It maps the
 **currently included manuscript content**, including Supporting Information, to
@@ -196,27 +198,8 @@ The older Pharmit/ATC48 experiment, abandoned figure alternatives and unrelated
 training experiments are not current-paper reproduction requirements. Leave them
 where they are; they do not need to be promoted into the release workflow.
 
-## Completion status
+## Consolidated implementation
 
-The B200 optimization and production sources have now been consolidated on `main`
-and merged into `paper-release`. Start with the [four-part generation guide](../B200_GENERATION.md).
-It distinguishes Qwen optimization, Qwen production, compiled LoQI optimization,
-and the exact archived custom LoQI production runtime. Imported source identities
-are recorded in `docs/reproducibility/consolidated-source-manifest.json`.
-
-Validation passed 723 tests, with 13 skipped; no GPU jobs or scientific analyses
-were rerun. Existing dashboard assets were linked for local test coverage, not
-bundled as new release data. The broader paper-analysis inventory above remains
-a snapshot against the original release base. Current pharmacophore, budget and
-torsion consolidation status is recorded in the experiment guide; unrelated
-landscape and other analysis migrations remain separate work. No manuscript or generated ensembles
-were changed, and no full workspace backup was made.
-
-The final-dataset structural-validation code, six CPU launchers, two frozen
-configs, five test files, protocol and dated results report are now committed
-on both branches. See [structural validation](../B200_GENERATION.md#structural-validation-after-generation).
-The source snapshot is preserved with per-file hashes; its profile hashes match
-the report. The full test suite passed 737 tests with 13 skipped. No production
-validation jobs were rerun. The recorded results cover full Qwen validation and
-the LoQI >=128-total-atom subset, not the complete LoQI population. Large
-validation outputs remain external at the documented locations.
+The [B200 guide](../B200_GENERATION.md) covers both generators and their
+optimization and production implementations. Both LoQI populations and the full
+Qwen campaign are included in the [completed validation report](../generated_dataset_validation_results_2026-12-09.md).

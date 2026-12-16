@@ -1,0 +1,11 @@
+{
+  "sample": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-loqi-valid-10pct-plus-v2",
+  "sample_sha256": "65d5763badc685070d6ee30423748cce5aaa58b41921ab61f436ed1ae20d3e48",
+  "rows": 124669425,
+  "key": [
+    "ligand_id",
+    "generator",
+    "attempt_id"
+  ],
+  "state": "complete"
+}

@@ -22,9 +22,8 @@ The [protocol and launch commands](generated_dataset_validation_protocol_v1.md)
 describe the 16-check PoseBusters profile, storage normalization, restartable CPU
 jobs, sidecar outputs and statistical summaries. The
 [recorded results](generated_dataset_validation_results_2026-12-09.md) cover the
-full Qwen campaign and only the LoQI subset with at least 128 total atoms.
-That report is a dated execution record, not a live claim about transfer or job
-status. It does not establish full-population LoQI validity.
+full Qwen campaign and both LoQI populations. See the [library guide](../paper/production/README.md)
+for combined counts, release sampling, property calculations and packaging.
 
 The validation and statistics settings are frozen in
 [`generated_conformer_validation_v1.yaml`](../src/casf_benchmark/config/generated_conformer_validation_v1.yaml)

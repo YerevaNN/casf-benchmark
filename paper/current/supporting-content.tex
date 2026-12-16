@@ -1,39 +1,70 @@
 % Shared by the main review manuscript and standalone Supporting Information.
 \providecommand{\manuscriptroot}{}
-\section*{Evaluation panels}
-\input{\manuscriptroot dataset-figure}
-\clearpage
+\setcounter{section}{0}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\thesection}{S\arabic{section}}
+\ifdefined\theHsection\renewcommand{\theHsection}{supporting.\arabic{section}}\fi
+
+\noindent\textbf{Contents}\par\smallskip
+\noindent\begin{tabular}{@{}llr@{}}
+Section & & Page \\
+\ref{sec:si-panels} & Evaluation panels & \pageref{sec:si-panels} \\
+\ref{sec:si-generators} & Conformer generators and training & \pageref{sec:si-generators} \\
+\ref{sec:si-evaluation} & Evaluation procedures & \pageref{sec:si-evaluation} \\
+\ref{sec:si-structural} & Supporting structural analyses & \pageref{sec:si-structural} \\
+\ref{sec:si-qwen} & Model size and coordinate representation & \pageref{sec:si-qwen} \\
+\ref{sec:si-pharmacophore} & Pharmacophore allocation & \pageref{sec:si-pharmacophore} \\
+\ref{sec:si-budgets} & Sampling budgets by ligand flexibility & \pageref{sec:si-budgets} \\
+\ref{sec:production-details} & Dataset construction, validation, and runtime & \pageref{sec:production-details} \\
+\end{tabular}
+
+\section{Evaluation panels}
+\label{sec:si-panels}
 \input{\manuscriptroot selection-appendix}
-\clearpage
+\FloatBarrier
 \input{\manuscriptroot plinder23-appendix}
 \clearpage
 
-\section*{Conformer generators and training}
+\section{Conformer generators and training}
+\label{sec:si-generators}
 \input{\manuscriptroot tables/generation-methods}
-\clearpage
 \input{\manuscriptroot training-appendix}
-\clearpage
+\FloatBarrier
 
 \input{\manuscriptroot evaluation-protocol-appendix}
+\FloatBarrier
+
+\section{Supporting structural analyses}
+\label{sec:si-structural}
+\subsection{Ensemble sizes, diversity and reference matching}
+\input{\manuscriptroot tables/two-targets}
+\FloatBarrier
+\input{\manuscriptroot tables/core-ref-secondary}
+\FloatBarrier
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/supporting/core-ref-energy-dispersion.pdf}
+\caption{Geometric diversity and energy dispersion on (A) CASF core and
+(B) PDBbind ref at the ChEMBL count. For each method, \(n\) counts entries
+with a defined within-entry standard deviation (SD) of MMFF94s energy.
+Boxes span the 25th to 75th percentiles of these SDs on a logarithmic scale.
+Vertical lines mark the medians. Mean cluster counts at 0.5~\AA{} use the
+same entries. Both measures use PoseBusters-passing conformers. Generators
+are ordered by mean cluster count on CASF core, with ChEMBL3D-PB shown
+separately.}
+\label{fig:core-ref-energy}
+\end{figure}
+\input{\manuscriptroot supporting-analyses}
+\FloatBarrier
+\input{\manuscriptroot plinder-thresholds-appendix}
+\input{\manuscriptroot plinder-validity-appendix}
 \clearpage
 
-\section*{Supporting analyses}
-\subsection*{Retained ensemble sizes}
-ChEMBL3D-PB denotes the stored comparison ensemble after PoseBusters filtering.
-\input{\manuscriptroot tables/supporting-ensemble-counts}
-\clearpage
-\subsection*{Energy comparison}
-\input{\manuscriptroot tables/energy-summary}
-\clearpage
-\subsection*{Effects of representation and model size}
+\section{Model size and coordinate representation}
+\label{sec:si-qwen}
 \input{\manuscriptroot qwen-comparison-appendix}
-\input{\manuscriptroot supporting-analyses}
-\clearpage
-\input{\manuscriptroot molecule-tracking-appendix}
-\clearpage
-\input{\manuscriptroot plinder-thresholds-appendix}
-\clearpage
-\input{\manuscriptroot torsional-diversity-appendix}
 \clearpage
 \input{\manuscriptroot cdpkit-pharmacophore-appendix}
 \clearpage

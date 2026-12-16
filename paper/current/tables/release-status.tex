@@ -1,0 +1,29 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Smaller ChEMBL34 download after supplementing the 10\% sample to cover all eligible structures.}
+\label{tab:release-summary}
+\par\smallskip
+\sffamily\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textbf{Release contents} & \textbf{Qwen} & \textbf{LoQI} & \textbf{Combined} \\
+\midrule
+Distinct structures & 1,720,081 & 1,446,248 & 1,740,174 \\
+Unminimized conformers & 112,623,375 & 12,046,050 & 124,669,425 \\
+Conformers with MMFF94s energies & 112,370,917 & 12,014,917 & 124,385,834 \\
+\midrule
+\textbf{Combined ensemble size} & \textbf{25th percentile} & \textbf{Median} & \textbf{75th percentile} \\
+\midrule
+Conformers per structure & 14 & 89 & 104 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\raggedright
+Both generators contributed to 1,426,155 structures, counted once in the
+combined total. The subset includes one additional conformer for each of
+the 85,311 eligible structures absent from the initial draw. Quartiles use
+all 1,740,174 structures in the subset.
+\end{minipage}
+\end{table*}

@@ -9,9 +9,8 @@ import json
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.colors import Normalize
+from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Rectangle
-from matplotlib.ticker import FuncFormatter
 import numpy as np
 import pandas as pd
 
@@ -91,31 +90,50 @@ for cohort, n in [('core',94),('ref',1044)]:
             composition.append(dict(cohort=cohort,size=str(heavy),rotors=str(rotor),count=int(counts.loc[rotor,heavy]),percent=100*counts.loc[rotor,heavy]/n))
 changes=pd.DataFrame(changes); changes.to_csv(HERE/'recovery-gains-losses.csv',index=False)
 composition=pd.DataFrame(composition);composition.to_csv(HERE/'cohort-composition.csv',index=False)
-fig,axes=plt.subplots(1,2,figsize=(10,5.6),sharey=True)
-fig.subplots_adjust(left=.20,right=.98,bottom=.17,top=.87,wspace=.26)
-fig.suptitle('Recovery gained and lost relative to ChEMBL3D',x=.20,ha='left',y=.98,fontsize=13)
-order=keys # shared established method order, Qwen last
-for ax,cohort,letter in zip(axes,['core','ref'],['A','B']):
-    d=changes[changes.cohort==cohort].set_index('method').loc[order]
-    maximum=max(d.gained.max(),d.lost.max()); pad=max(1,.035*maximum)
-    for y,(key,r) in enumerate(d.iterrows()):
-        color=styles[key][1]
-        ax.barh(y,-r.lost,color='white',edgecolor=color,hatch='///',height=.63,lw=.9)
-        ax.barh(y,r.gained,color=color,height=.63)
-        ax.text(-r.lost-pad,y,str(r.lost),ha='right',va='center',fontsize=8)
-        ax.text(r.gained+pad,y,str(r.gained),ha='left',va='center',fontsize=8)
-    ax.set_title(f'{letter}   CASF {cohort} ({int(d.n.iloc[0]):,})',loc='left',pad=12)
-    ax.axvline(0,color=INK,lw=.8)
-    ax.set_xlim(-d.lost.max()-5*pad,d.gained.max()+5*pad)
-    ax.xaxis.set_major_formatter(FuncFormatter(lambda x,pos:f'{abs(x):g}'))
-    ax.set_xlabel('Stored only  ←  Ligands  →  Generated only',labelpad=10)
-    ax.grid(axis='x',color='#E7EBEE',lw=.6);ax.set_axisbelow(True)
-axes[0].set_yticks(range(len(order)),[styles[k][0] for k in order]);axes[0].invert_yaxis()
-save(fig,'recovery-gains-losses')
 
-fig,axes=plt.subplots(1,2,figsize=(8.8,4.3))
-fig.subplots_adjust(left=.14,right=.98,bottom=.32,top=.78,wspace=.55)
-fig.suptitle('Joint distribution of ligand size and flexibility',x=.14,ha='left',y=.98,fontsize=12)
+def recovery_gains_losses():
+    fig, axes = plt.subplots(1, 2, figsize=(6.5, 3.05), sharey=True)
+    fig.subplots_adjust(left=.198, right=.99, bottom=.089, top=.845, wspace=.135)
+    ink, muted = '#15334B', '#466073'
+    panels = [('core', 'A   CASF core', 1), ('ref', 'B   PDBbind ref', 10)]
+    for ax, (cohort, title, scale) in zip(axes, panels):
+        panel = changes[changes.cohort == cohort].set_index('method').loc[keys]
+        ax.set_title(f'{title} ({panel.n.iloc[0]:,} ligands)', loc='center',
+                     pad=17, fontsize=9.5, color=ink, weight='bold')
+        # Keep the zero lines and tick positions aligned. Ref counts use a tenfold scale.
+        ticks = np.arange(-10, 16, 5) * scale
+        ax.set_xticks(ticks, [str(abs(t)) for t in ticks])
+        ax.set_xlim(-15.5 * scale, 19.5 * scale)
+        ax.set_ylim(len(keys) - .5, -.5)
+        ax.spines['left'].set_visible(False)
+        ax.spines['bottom'].set_color('#AEBFCC')
+        ax.tick_params(axis='y', length=0, pad=4, labelsize=8.4, colors=ink)
+        ax.tick_params(axis='x', length=2.2, pad=3, labelsize=7.5, colors=muted)
+        ax.grid(axis='x', color='#E0E9EF', lw=.56)
+        ax.set_axisbelow(True)
+        ax.axvline(0, color=ink, lw=.85, zorder=3)
+        ax.axhline(keys.index('loqi_raw') - .5, color='#CEDCE4', lw=.55)
+        for x, label, alignment in [(-6, '←  Stored only', 'right'), (6, 'Generated only  →', 'left')]:
+            ax.annotate(label, (0, 1), xycoords=ax.get_xaxis_transform(),
+                        xytext=(x, 2), textcoords='offset points', ha=alignment,
+                        va='bottom', fontsize=8, color=muted)
+        for y, (key, row) in enumerate(panel.iterrows()):
+            color = styles[key][1]
+            if row.lost:
+                ax.barh(y, -row.lost, color='white', edgecolor=color, hatch='///', height=.6, lw=.75)
+            ax.barh(y, row.gained, color=color, height=.6)
+            for end, gap, align in [(-row.lost, -3, 'right'), (row.gained, 3, 'left')]:
+                ax.annotate(str(abs(end)), (end, y), xytext=(gap, 0), textcoords='offset points',
+                            ha=align, va='center', fontsize=8, color=ink,
+                            bbox=dict(fc='white', ec='none', pad=.25))
+    axes[0].set_yticks(range(len(keys)), [styles[key][0] for key in keys])
+    save(fig, 'recovery-gains-losses')
+
+
+recovery_gains_losses()
+
+fig,axes=plt.subplots(1,2,figsize=(8,3.5))
+fig.subplots_adjust(left=.14,right=.98,bottom=.34,top=.89,wspace=.55)
 size_order=['<20','20-29','30-39','40+'];rot_order=['0-3','4-6','7-8','9+']
 for ax,cohort,letter in zip(axes,['core','ref'],['A','B']):
     d=composition[composition.cohort==cohort]
@@ -127,17 +145,16 @@ for ax,cohort,letter in zip(axes,['core','ref'],['A','B']):
         ax.text(x,y,f'{value:.1f}%' if count else '—',ha='center',va='center',fontsize=9,color='white' if value>27 else INK)
         if 0<count<5:
             ax.add_patch(Rectangle((x-.5,y-.5),1,1,fill=False,edgecolor='#CE6428',ls='--',lw=1,clip_on=False))
-    ax.set_title(f'{letter}   CASF {cohort} ({counts.to_numpy().sum():,})',loc='left',pad=11)
+    ax.set_title(f'{letter}   {dict(core="CASF", ref="PDBbind")[cohort]} {cohort} ({counts.to_numpy().sum():,})',loc='left',pad=11)
     ax.set_xticks(range(4),[f'{label}\n(n={n})' for label,n in zip(['<20','20–29','30–39','≥40'],counts.sum(axis=0))])
     ax.set_yticks(range(4),[f'{label} (n={n})' for label,n in zip(['0–3','4–6','7–8','≥9'],counts.sum(axis=1))])
     ax.set_xlabel('Heavy atoms');ax.set_ylabel('Rotatable bonds')
     ax.tick_params(length=0)
     for spine in ax.spines.values():spine.set_visible(False)
-cax=fig.add_axes([.31,.14,.40,.025]);fig.colorbar(im,cax=cax,orientation='horizontal',label='Ligands in panel (%)')
-fig.text(.14,.025,'Dashed orange outline: fewer than five ligands. Dashes: empty groups.',fontsize=8,color='#626C78')
+cax=fig.add_axes([.31,.11,.40,.025]);fig.colorbar(im,cax=cax,orientation='horizontal',label='Ligands in panel (%)')
 save(fig,'cohort-composition')
 
-# All ten Table 4 methods, including the new independent torsion pools.
+# All ten PLINDER generators, including the independent torsion pools.
 pl=pd.read_csv(PAPER/'plinder22-data/per-molecule.csv')
 labels=json.loads((PAPER/'plinder22-data/methods.json').read_text())
 means=pd.read_csv(PAPER/'results-data/druglike_means.csv').set_index('label')
@@ -152,33 +169,69 @@ for method in methods:
         np.testing.assert_allclose(d[field].mean(),means.loc[method,target],atol=1e-12)
     np.testing.assert_allclose(d.n_pb_pass.sum()/d.n_generated.sum(),means.loc[method,'pooled_pb_pass'],atol=1e-12)
 pl[['label','smiles','name','num_true_confs','n_generated','n_pb_pass','cov_r_0p75','cov_p_0p75']].to_csv(HERE/'plinder-by-molecule.csv',index=False)
-short_labels=['RDKit\nraw','RDKit\nminimized','Torsion\nraw','Torsion\nminimized','LoQI','Torsional\nDiffusion','MCF\ndrugs-L','NExT-Mol\nDMT-L','FlowR','Qwen 1.7B\nFSQ']
 
-def heatmap(ax,values,column_names,show_names=True):
-    im=ax.imshow(values,cmap='Blues',norm=Normalize(0,100),aspect='auto')
-    for y,x in np.ndindex(values.shape):
-        value=values[y,x]
-        ax.text(x,y,f'{value:.0f}%',ha='center',va='center',fontsize=7.8,color='white' if value>=60 else INK)
-    ax.set_xticks(range(len(column_names)),column_names,rotation=55,ha='right',fontsize=8)
-    ax.set_yticks(range(22),names.tolist() if show_names else [],fontsize=9)
-    ax.tick_params(which='both',length=0)
-    ax.set_xticks(np.arange(-.5,len(column_names)),minor=True)
-    ax.set_yticks(np.arange(-.5,22),minor=True)
-    ax.grid(which='minor',color='white',lw=.55)
-    for spine in ax.spines.values():spine.set_visible(False)
-    return im
+def paired_coverage():
+    # Match ligands before comparing the unrounded fractions in the supplied pools.
+    qwen, loqi = [pl[pl.label == key].set_index('smiles').loc[names.index]
+                  for key in (QWEN, 'loqi_druglike')]
+    np.testing.assert_array_equal(qwen.num_true_confs, loqi.num_true_confs)
+    gaps = qwen.cov_r_0p75 - loqi.cov_r_0p75
+    examples = gaps.abs().nlargest(2).index
+    blue, orange, neutral = styles[QWEN][1], styles['loqi_raw'][1], '#DCE6EE'
+    ink, muted, rule = '#142E43', '#435E71', '#D7E2E9'
+    # Layout in points so the bar counts and fraction columns share baselines.
+    fig = plt.figure(figsize=(7.2, 111/72))
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 518.4), ylim=(111, 0))
+    ax.axis('off')
 
-fig,axes=plt.subplots(1,2,figsize=(12.4,8.2))
-fig.subplots_adjust(left=.16,right=.985,bottom=.21,top=.88,wspace=.11)
-fig.suptitle('PLINDER: coverage and precision for each molecule',x=.16,ha='left',y=.98,fontsize=13)
-fig.text(.16,.945,'22 molecules · 1,067 references · RMSD ≤ 0.75 Å',color='#626C78',fontsize=10)
-for i,(ax,metric,title) in enumerate(zip(axes,['cov_r_0p75','cov_p_0p75'],['A   Reference coverage (COV-R)','B   Sample precision (COV-P)'])):
-    values=pl.pivot(index='smiles',columns='label',values=metric).loc[names.index,methods].to_numpy()*100
-    im=heatmap(ax,values,short_labels,i==0);ax.set_title(title,loc='left',pad=12)
-cax=fig.add_axes([.43,.045,.32,.015]);fig.colorbar(im,cax=cax,orientation='horizontal',label='Percentage (%)')
-save(fig,'plinder-coverage-precision')
+    def label(x, y, value, size, color=ink, bold=True, align='left'):
+        ax.text(x, y, value, fontsize=size, color=color, va='center', ha=align,
+                fontweight='bold' if bold else 'normal')
 
-# Alongside Table 4 validity, show all four v2 Qwen configurations on the same molecules.
+    label(1, 8, 'A   Paired comparisons across 22 ligands', 9)
+    for x, color, title in [(1, blue, 'Qwen higher'), (92, neutral, 'Equal'), (151, orange, 'LoQI higher')]:
+        ax.add_patch(Rectangle((x, 22), 7, 7, color=color, lw=0))
+        label(x+10, 25.7, title, 7.9, muted)
+    for y, title, diff in [(52.5, 'Coverage', gaps), (88, 'Precision', qwen.cov_p_0p75 - loqi.cov_p_0p75)]:
+        label(1, y, title, 8.4)
+        counts = [(diff > 0).sum(), (diff == 0).sum(), (diff < 0).sum()]
+        assert sum(counts) == len(names)
+        x = 68
+        for count, color in zip(counts, [blue, neutral, orange]):
+            if count:
+                width = 162 * count / len(names)
+                ax.add_patch(Rectangle((x, y-7.5), width-.25, 15, color=color, lw=0))
+                label(x+width/2, y, count, 8.2 if count > 1 else 7.35,
+                      ink if color == neutral else 'white', align='center')
+                x += width
+
+    label(248, 8, 'B   Largest differences in reference coverage', 9)
+    label(248, 25.7, 'Ligand', 7.7, muted)
+    label(315, 25.7, 'Source', 7.7, muted)
+    label(390, 25.7, 'Refs. covered', 7.55, muted, align='center')
+    label(477, 25.7, 'Matching samples', 7.55, muted, align='center')
+    for y, ligand in zip([52.5, 88], examples):
+        label(248, y, names[ligand], 8.3)
+        for dy, source, data, color, shade in [(-8.2, 'Qwen', qwen, blue, '#E3F1FA'),
+                                               (8.2, 'LoQI', loqi, orange, '#FEEFE3')]:
+            row = data.loc[ligand]
+            higher = row.cov_r_0p75 == max(qwen.at[ligand, 'cov_r_0p75'], loqi.at[ligand, 'cov_r_0p75'])
+            if higher:
+                ax.add_patch(Rectangle((311, y+dy-7.15), 206, 14.3, color=shade, lw=0))
+            label(315, y+dy, source, 8.2, color)
+            for x, fraction, total in [(390, row.cov_r_0p75, row.num_true_confs),
+                                       (477, row.cov_p_0p75, row.n_generated)]:
+                hits = round(fraction * total)
+                np.testing.assert_allclose(hits / total, fraction, atol=1e-12, rtol=0)
+                label(x, y+dy, f'{hits}/{total:,}', 8.3, color if higher else ink, higher, 'center')
+    ax.vlines(239, 18, 106, color=rule, lw=.6)
+    for left, right in [(1, 230), (247, 517)]:
+        ax.hlines([34.5, 70.2, 105.8], left, right, color=rule, lw=.6)
+    save(fig, 'plinder-coverage-precision')
+
+paired_coverage()
+
+# Keep the four configurations as a source check for the separate Qwen comparison.
 v2=pd.read_csv(PAPER/'results-data/qwen-size-representation/plinder-per-molecule.csv')
 # Column names are verified against the archived four-configuration export.
 qorder=['binned06','binned17','fsq06','fsq17']
@@ -191,37 +244,81 @@ for key in qorder:
     exp=qmeans[(qmeans.panel=='C')&(qmeans.representation==('FSQ' if key.startswith('fsq') else 'Binned'))&(qmeans['size']==(0.6 if key.endswith('06') else 1.7))].value.iloc[0]
     np.testing.assert_allclose(100*d.n_pb_pass.sum()/d.n_generated.sum(),exp,atol=1e-10)
 v2[['model','label','smiles','name','n_generated','n_pb_pass','pb_pass_rate']].to_csv(HERE/'qwen-validity-source.csv',index=False)
-fig,axes=plt.subplots(1,2,figsize=(12.4,8.2),gridspec_kw={'width_ratios':[10,4]})
-fig.subplots_adjust(left=.16,right=.985,bottom=.21,top=.88,wspace=.12)
-fig.suptitle('PLINDER: structural validity for each molecule',x=.16,ha='left',y=.98,fontsize=13)
-fig.text(.16,.945,'PoseBusters pass percentages · validity assessed separately from matching',color='#626C78',fontsize=10)
-values=pl.pivot(index='smiles',columns='label',values='pb_pass_rate').loc[names.index,methods].to_numpy()*100
-im=heatmap(axes[0],values,short_labels);axes[0].set_title('A   Generators in Table 4',loc='left',pad=12)
-values=v2.pivot(index='smiles',columns=qkey,values='pb_pass_rate').loc[names.index,qorder].to_numpy()*100
-heatmap(axes[1],values,['0.6B\nbinned','1.7B\nbinned','0.6B\nFSQ','1.7B\nFSQ'],False)
-axes[1].set_title('B   Four Qwen models',loc='left',pad=12)
-cax=fig.add_axes([.43,.045,.32,.015]);fig.colorbar(im,cax=cax,orientation='horizontal',label='PoseBusters pass (%)')
-save(fig,'plinder-validity')
 
-# Retained ensemble sizes are supporting evidence not shown in the main budget table.
-lines=[r'% Rebuild with appendix-data/build.py.',r'\begin{table}[htbp]',r'\centering\small',r'\caption{Mean retained ensemble sizes at the two CASF candidate targets.}',r'\label{tab:supporting-ensemble-counts}',r'\begin{tabular}{lrrrr}',r'\toprule',r' & \multicolumn{2}{c}{CASF core (94)} & \multicolumn{2}{c}{CASF ref (1,044)} \\',r'\cmidrule(lr){2-3}\cmidrule(l){4-5}',r'Method & ChEMBL count & 1,000 & ChEMBL count & 1,000 \\',r'\midrule']
-for key in keys+[REF]:
-    label=styles[key][0];cells=[]
-    if key==REF:lines.append(r'\hdashline')
-    for cohort in ['core','ref']:
-        for budget in ['chembl_count','fixed']:
-            if key==REF and budget=='fixed':cells.append('---');continue
-            row=table[(table.method==label)&(table.cohort==cohort)&(table.budget==budget)].iloc[0]
-            cells.append(f'{row.mean_retained:.1f}')
-    lines.append(label+' & '+' & '.join(cells)+r' \\')
-lines += [r'\bottomrule',r'\end{tabular}',r'\par\smallskip',r'\begin{minipage}{\linewidth}',r'\footnotesize Counts are measured after PoseBusters filtering and averaged over all entries, including empty outputs. ChEMBL3D-PB is the same stored ensemble at both targets and is shown once. Rejected conformers are not replaced.',r'\end{minipage}',r'\end{table}']
-target=PAPER/'tables/supporting-ensemble-counts.tex';target.write_text('\n'.join(lines)+'\n');outputs.append(target)
+def plinder_validity():
+    # Follow Table 1 so the raw/minimized pairs and Qwen/LoQI are adjacent.
+    columns = [
+        ('RDKit raw', 'Raw', 29), ('RDKit minimized', 'Minimized', 43),
+        ('Torsion raw', 'Raw', 29), ('Torsion minimized', 'Minimized', 43),
+        ('Torsional Diffusion', 'Torsional\nDiffusion', 45),
+        ('MCF drugs-L', 'MCF\ndrugs-L', 35), ('NExT-Mol DMT-L', 'NExT-Mol\nDMT-L', 44),
+        ('FlowR', 'FlowR', 34), ('Qwen 1.7B FSQ', 'Qwen\n1.7B FSQ', 43),
+        ('LoQI', 'LoQI', 33),
+    ]
+    np.testing.assert_allclose(pl.pb_pass_rate, pl.n_pb_pass / pl.n_generated, rtol=1e-12)
+    rates = pl.pivot(index='smiles', columns='label', values='pb_pass_rate').rename(columns=labels)
+    assert set(rates.columns) == {name for name, _, _ in columns}
+    values = 100 * rates.loc[names.index, [name for name, _, _ in columns]].to_numpy()
+    assert np.isfinite(values).all() and values.min() >= 0 and values.max() <= 100
+    assert np.array_equal(values.round(1) == 100, values == 100)
+
+    # All dimensions are points at the 6.5-inch manuscript text width.
+    width, top, row_height = 468, 24, 10.35
+    bottom = top + row_height * len(names)
+    edges = np.r_[0, np.cumsum([w for _, _, w in columns])]
+    edges += width - edges[-1] - 1
+    centers = (edges[:-1] + edges[1:]) / 2
+    fig = plt.figure(figsize=(width / 72, (bottom + 1) / 72))
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, width), ylim=(bottom + 1, 0))
+    ax.axis('off')
+    ink, muted, rule = '#142E43', '#435E71', '#AABECB'
+    # A dark warm cell marks a low pass rate. Blue encodes high recovery in Figure 4.
+    colors = LinearSegmentedColormap.from_list(
+        'validity', ['#8F2B34', '#BB4E3D', '#F2B39A', '#FCE2D5', '#F8FAFC'])
+
+    def text(x, y, label, size=8, color=ink, bold=False, align='center'):
+        ax.text(x, y, label, ha=align, va='center', color=color, fontsize=size,
+                weight='bold' if bold else 'normal', linespacing=1.10)
+
+    text(1, 6.4, 'PB pass rate (%)', 8.1, bold=True, align='left')
+    text(1, 17.4, '0', 7.4, muted, align='left')
+    text(edges[0] - 5, 17.4, '100', 7.4, muted, align='right')
+    ax.imshow(np.linspace(0, 1, 256)[None, :], cmap=colors, aspect='auto',
+              extent=(9, edges[0] - 22, 20, 14.8), interpolation='nearest')
+    for j, title in [(0, 'RDKit'), (2, 'Torsion')]:
+        text((edges[j] + edges[j + 2]) / 2, 5.9, title, 8, bold=True)
+        ax.hlines(11.5, edges[j] + 2, edges[j + 2] - 2, color=rule, lw=.55)
+    header_colors = {styles[k][0]: styles[k][1] for k in (QWEN, 'loqi_raw')}
+    for j, (method, label, _) in enumerate(columns):
+        if j < 4:
+            text(centers[j], 17.7, label, 7.4)
+        else:
+            color = header_colors.get(method, ink)
+            text(centers[j], 11.5, label, 7.5, color=color, bold=True)
+
+    ax.pcolormesh(edges, top + np.arange(len(names) + 1) * row_height, values,
+                  cmap=colors, vmin=0, vmax=100, edgecolors='white', linewidth=.52)
+    # Subtle rules help the eye follow a ligand across all ten columns.
+    ax.hlines(top + np.arange(5, len(names), 5) * row_height, 1, width - 1,
+              color='#BFCFD9', lw=.5)
+    for i, ligand in enumerate(names):
+        y = top + (i + .5) * row_height
+        text(1, y, ligand, 8.1, align='left')
+        for j, value in enumerate(values[i]):
+            label = f'{value:.1f}' if 0 < value < 100 else f'{value:.0f}'
+            color = 'white' if value < 32 else '#597084' if value == 100 else ink
+            text(centers[j], y, label, 8, color)
+    ax.hlines([top, bottom], 1, width - 1, color=muted, lw=.65)
+    save(fig, 'plinder-validity')
+
+plinder_validity()
+
 for name in ['recovery-gains-losses.csv','cohort-composition.csv','plinder-by-molecule.csv','qwen-validity-source.csv']:
     outputs.append(HERE/name)
 (HERE/'provenance.json').write_text(json.dumps({
-    'scope':'Selected supporting figures S3–S6 and retained-count Table S1. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.',
+    'scope':'Main Figure 6, Supporting Figures S2 and S4, and archived cohort composition. Current core94/ref1044/PLINDER22; primary Qwen v2 step41054; independent torsion baselines.',
     'inputs':{name:hashlib.sha256((PAPER/name).read_bytes()).hexdigest() for name in SOURCES},
     'outputs':{str(path.relative_to(PAPER)):hashlib.sha256(path.read_bytes()).hexdigest() for path in outputs},
-    'checks':['All CASF hit means reproduce Table 3','Gained minus lost equals the net recovery difference','Joint descriptor margins reproduce Figure 5','All eleven PLINDER methods reproduce Table 4','Four v2 pooled validity values reproduce Figure 7'],
+    'checks':['Core and ref hit rates match the archived table3.csv','Gained minus lost equals the net recovery difference','Joint descriptor margins reproduce Figure 4','All ten PLINDER generators match the archived coverage, precision and validity means','Four v2 pooled validity values reproduce Figure S5C'],
 },indent=2)+'\n')
-print('Built four supporting figures and the retained-count table from current records.')
+print('Built the paired PLINDER figure, two supporting figures and the archived composition plot.')

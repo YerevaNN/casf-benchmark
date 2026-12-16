@@ -2,11 +2,12 @@
 
 CASF–ChEMBL3D exact-intersection conformer benchmark: data prep → generation → analysis → Streamlit dashboard.
 
-Bundled results under `data/results/` let you run the dashboard without regenerating anything.
+Start with [the paper and its evidence](paper/README.md), [offline verification](paper/reproduction/README.md#run)
+or [the ChEMBL34 library](paper/production/README.md). The main paper has nine figures and
+three tables. The Supporting Information has seven figures and seventeen tables.
 
-For the experiments currently included in the paper, start with the
-[current-paper experiment map](paper/README.md): code, frozen figure/table inputs,
-source provenance, and explicit remaining reproduction gaps.
+The dashboard requires the external [dashboard assets](paper/reproduction/dashboard-inputs.json)
+in `data/results/`. The paper verification and figure rebuild run without the dashboard.
 
 For B200 optimization and the final Qwen/LoQI dataset runs, start with the
 [four-part generation guide](docs/B200_GENERATION.md). The same guide links the
@@ -19,7 +20,7 @@ For the pharmacophore, adaptive-budget and independent-torsion work, use the
 ## Quick start (dashboard)
 
 ```bash
-git clone https://github.com/YerevaNN/casf-benchmark.git && cd casf-benchmark
+git clone --branch paper-release https://github.com/YerevaNN/casf-benchmark.git && cd casf-benchmark
 conda env create -f environment-dashboard.yml && conda activate casf-benchmark-dashboard
 streamlit run apps/dashboard/streamlit_app.py
 ```

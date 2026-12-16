@@ -1,19 +1,22 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-16",
   "manuscript_repository": "https://github.com/YerevaNN/casf-benchmark-paper",
-  "manuscript_commit": "aa2724bcc6bb090c54c597e8f704e9e5395100b6",
+  "manuscript_commit": "0ca845133de85247cca6130f80019ade5151d6f2",
   "tex_files": [
     "acs-template.tex",
     "cdpkit-pharmacophore-appendix.tex",
     "conclusions.tex",
-    "dataset-figure.tex",
     "discussion.tex",
+    "display-style.tex",
     "evaluation-protocol-appendix.tex",
     "figures.tex",
+    "figures/figure-7.tex",
+    "figures/figure-8.tex",
     "introduction.tex",
+    "main.tex",
     "methods.tex",
-    "molecule-tracking-appendix.tex",
     "plinder-thresholds-appendix.tex",
+    "plinder-validity-appendix.tex",
     "plinder23-appendix.tex",
     "production-appendix.tex",
     "qwen-comparison-appendix.tex",
@@ -24,74 +27,82 @@
     "supporting-analyses.tex",
     "supporting-content.tex",
     "supporting-information.tex",
-    "tables/count-recovery.tex",
-    "tables/diversity.tex",
-    "tables/druglike.tex",
-    "tables/energy-summary.tex",
+    "tables/core-ref-secondary.tex",
     "tables/generation-methods.tex",
-    "tables/pharmacophore-mixture.tex",
     "tables/plinder23-molecules.tex",
     "tables/plinder23-screen.tex",
-    "tables/plinder23-statistics.tex",
     "tables/production-accounting.tex",
+    "tables/production-validity.tex",
     "tables/recovery.tex",
-    "tables/saturation-policy.tex",
-    "tables/supporting-ensemble-counts.tex",
+    "tables/release-status.tex",
+    "tables/support-plinder.tex",
+    "tables/support-sample.tex",
     "tables/supporting-pharmacophore-mixture.tex",
     "tables/supporting-saturation-policy.tex",
-    "torsional-diversity-appendix.tex",
+    "tables/table-1.tex",
+    "tables/table-3.tex",
+    "tables/two-targets.tex",
     "training-appendix.tex"
   ],
   "figure_files": [
-    "figures/experimental-panels.pdf",
-    "figures/figure-3-sampling-budget.pdf",
     "figures/figure-4-size-flexibility.pdf",
+    "figures/figure-7.pdf",
     "figures/figure-budget-combined.pdf",
     "figures/figure-conformer-landscapes.pdf",
     "figures/figure-diversity-proximity.pdf",
     "figures/figure-energy-dispersion.pdf",
-    "figures/figure-generation-runtime.pdf",
     "figures/figure-pharmacophore-mixture.pdf",
-    "figures/figure-plinder-molecule-tracking.pdf",
-    "figures/figure-qwen-molecule-effects.pdf",
     "figures/figure-qwen-size-representation.pdf",
     "figures/figure-torsional-diversity.pdf",
-    "figures/supporting/cdpkit-all-family-coverage.pdf",
     "figures/supporting/cdpkit-generator-separation-grid.pdf",
-    "figures/supporting/cdpkit-query-family-examples.pdf",
-    "figures/supporting/cohort-composition.pdf",
+    "figures/supporting/core-ref-energy-dispersion.pdf",
     "figures/supporting/plinder-coverage-precision.pdf",
     "figures/supporting/plinder-thresholds.pdf",
     "figures/supporting/plinder-validity.pdf",
+    "figures/supporting/production-cluster-retention.pdf",
     "figures/supporting/recovery-gains-losses.pdf"
   ],
   "files": [
     {
+      "path": "paper/current/CC0.txt",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/CC0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/UPSTREAM_README.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/UPSTREAM_README.md",
+      "sha256": "ce08f5f69376c5131bac303a3bb5c08246881381a5bfe76e397d617091cd3199",
+      "bytes": 342,
+      "group": "manuscript-evidence"
+    },
+    {
       "path": "paper/current/acs-template.bib",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/acs-template.bib",
-      "sha256": "0b1c2be2abad1cc6a39db297a8f0647c23e794b713fd728e55b351e41db4e0f1",
-      "bytes": 8225,
+      "sha256": "28e6cf93b785210c06646be42ad68755b511cdb0da94650f39acd941db4a61d6",
+      "bytes": 10118,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/acs-template.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/acs-template.tex",
-      "sha256": "46eb34062f1f444a2c3549e9dc8cab1726e4a2532eacf08fbe9131d1c654e25a",
-      "bytes": 8825,
+      "sha256": "fcae6261389ea287af287a0a1c7fb891ded4c614afafd107faaa4c281345df09",
+      "bytes": 8373,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/appendix-data/README.md",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/appendix-data/README.md",
-      "sha256": "3c766271d9fe4db63d13f11e4f384130224b9156da442dc87ad79f19376305d3",
-      "bytes": 4899,
+      "sha256": "b757a6195bdab6db6fd64b84bee9fb18404019b1d59925804e11c9560758dab2",
+      "bytes": 5471,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/appendix-data/build.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/appendix-data/build.py",
-      "sha256": "af8f14ad8339a6545cd396994380d303bffa52f2dd64397dc2c71d3c78a368c9",
-      "bytes": 15046,
+      "sha256": "59369e2d4c3c1dd218ff9a151fb536c705bfa82fb44e9a74585ac45bc55516a9",
+      "bytes": 18804,
       "group": "manuscript-evidence"
     },
     {
@@ -109,10 +120,17 @@
       "group": "manuscript-evidence"
     },
     {
+      "path": "paper/current/appendix-data/presentation-conventions.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/appendix-data/presentation-conventions.md",
+      "sha256": "fe192e03a924e2544c6df7835de85ccce828e29968d3dab7f9d82fca08c82cd5",
+      "bytes": 327,
+      "group": "manuscript-evidence"
+    },
+    {
       "path": "paper/current/appendix-data/provenance.json",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/appendix-data/provenance.json",
-      "sha256": "9c9d853185fc0f08b909b2f735290ef8102d4318f773ebf8dec3840af671dfc8",
-      "bytes": 3678,
+      "sha256": "1e952e87d10571faab61e7300fc26f1e9386cc5d70303f6bbfbcf808ff4610af",
+      "bytes": 3633,
       "group": "manuscript-evidence"
     },
     {
@@ -132,8 +150,8 @@
     {
       "path": "paper/current/appendix-data/verify.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/appendix-data/verify.py",
-      "sha256": "b18c75ca12aef244856ea296eded92adae4d600dcd11744b73ae1cc5929983e1",
-      "bytes": 13991,
+      "sha256": "bc0efdd2aa2493a142dfc8c306f2a9421dc2ab7af0a9664d7898186592fa74c6",
+      "bytes": 32742,
       "group": "manuscript-evidence"
     },
     {
@@ -153,29 +171,29 @@
     {
       "path": "paper/current/cdpkit-pharmacophore-appendix.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/cdpkit-pharmacophore-appendix.tex",
-      "sha256": "8ffd8c3d444637813b3b6b905d9bda646f24604ef642c308203c1b352b94ec56",
-      "bytes": 3389,
+      "sha256": "8faeffc16c9355adb09a1b1cb051492e05feebf5c18c73e162aa181088b35b8c",
+      "bytes": 1595,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/conclusions.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/conclusions.tex",
-      "sha256": "4145e3d0b9ae2b3333a29364171353a1c300065c330c5951f1c742f82bbce317",
-      "bytes": 852,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/dataset-figure.tex",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/dataset-figure.tex",
-      "sha256": "110cdd85285c3425939e5e40ee5c753b04f283565bf623f183606ba30ba4a137",
-      "bytes": 989,
+      "sha256": "3496fac89687b642d16b7b87151d3bd935d8be3ea1d29b67a743eb293112ecaa",
+      "bytes": 1031,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/discussion.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/discussion.tex",
-      "sha256": "d4c2a9d5cd8f7bc5fd3ce36231d49cf6ce91aa674a43c474971cf31a55de22dd",
-      "bytes": 7086,
+      "sha256": "9aec4cf1691fc5be6d952116476a37cfe6fe86b579b24da3e1b70f374b4d537c",
+      "bytes": 8364,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/display-style.tex",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/display-style.tex",
+      "sha256": "bc51e8fe381bbe575f5e383a9345490e777eaf89ed4df8b56105015ed8616d54",
+      "bytes": 1302,
       "group": "manuscript-evidence"
     },
     {
@@ -251,8 +269,8 @@
     {
       "path": "paper/current/evaluation-protocol-appendix.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/evaluation-protocol-appendix.tex",
-      "sha256": "138f017fb359da2d3bc4c685cd07aa372e23fcf3194b57fe6b4894b8bd45fb52",
-      "bytes": 34674,
+      "sha256": "35b19a129093aaa17fe3aed7ef36133046be71c3a2108edc1df48af631701092",
+      "bytes": 15180,
       "group": "manuscript-evidence"
     },
     {
@@ -260,6 +278,20 @@
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figure-data/README.md",
       "sha256": "fa3e81e8c979e99da31e6c84f2e78c419c9c3f8850228c451ba616a2f569b172",
       "bytes": 5212,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/figure-data/candidates/core-entries.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figure-data/candidates/core-entries.csv",
+      "sha256": "280b0314fcc4c4ef7e90782c57d0177f2f14cbc249b23766204a088b8a65266b",
+      "bytes": 273782,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/figure-data/candidates/provenance.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figure-data/candidates/provenance.json",
+      "sha256": "b204bef3050174c07af5037d3a8577b204602bc7ac2e52db0ca502f93bc2df71",
+      "bytes": 1370,
       "group": "manuscript-evidence"
     },
     {
@@ -377,428 +409,365 @@
     {
       "path": "paper/current/figures.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures.tex",
-      "sha256": "b62c33b0e4c9c23e2ad506153d21a3be74be7354521eb8d073dfa366e2a9339f",
-      "bytes": 4776,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figures/experimental-panels.pdf",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/experimental-panels.pdf",
-      "sha256": "7dccad8a393bb34e3f6e5115a65468f7438ff321e505cde941524a2a47c6261c",
-      "bytes": 15897,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figures/experimental-panels.png",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/experimental-panels.png",
-      "sha256": "3081f02c20080d37e283c18e4f6b1f7649c8c953d622b51f2e334b37c619adbe",
-      "bytes": 211333,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figures/experimental-panels.svg",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/experimental-panels.svg",
-      "sha256": "b9090f9f176a94b9b4577de5bccc015bd593deefa03294f5ffaf1e348dfbc5e8",
-      "bytes": 9328,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figures/figure-3-sampling-budget.pdf",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-3-sampling-budget.pdf",
-      "sha256": "b6bbd75488b0a689e1c3a54c08d8c46fd0b516b8116e6fbf4848b44c88debb9a",
-      "bytes": 33373,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figures/figure-3-sampling-budget.png",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-3-sampling-budget.png",
-      "sha256": "a4dd98dd3249b563dfa2c041702c07e50ac868d2c487071588e9e914f1fda4d8",
-      "bytes": 250563,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figures/figure-3-sampling-budget.svg",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-3-sampling-budget.svg",
-      "sha256": "bf4f069a616a7f1c08a945df79c8aec588e418ce1f52a04d9946b033bb3fffc8",
-      "bytes": 74188,
+      "sha256": "4b6d104acc25658a98d4e872dcc7b65ad41a181badaabf4a8efc8c096ed09147",
+      "bytes": 4235,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-4-size-flexibility.pdf",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-4-size-flexibility.pdf",
-      "sha256": "a43debfe5e6469dee530d642bad619d18695a181f7812c669c5f0082f0f56525",
-      "bytes": 36105,
+      "sha256": "a73517be61e2e269ca7657e88899d19a9ddd34f7786a68573e8dd26a4e775d5f",
+      "bytes": 35059,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-4-size-flexibility.png",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-4-size-flexibility.png",
-      "sha256": "7e7f6b956a8a07b7ab5cd350548d0099c37dffdbac4f58ac3c9519cccb9afc7f",
-      "bytes": 599507,
+      "sha256": "c3b0fc8209651ee5252d4cd657656b9af86f13925e8677ba2527ae32b98a5354",
+      "bytes": 401178,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-4-size-flexibility.svg",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-4-size-flexibility.svg",
-      "sha256": "ba5bb3f8bf349112cd6c9c13bbc928d53c020f5d47cfd97ec2367d9e57a67c9b",
-      "bytes": 90785,
+      "sha256": "6229d70d05cade9c63e636735fc39a655b21fe38684ebee38fb6250d707ffe44",
+      "bytes": 104312,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/figures/figure-7.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-7.pdf",
+      "sha256": "de84529bad11a8c0446e30719d00e5a57a58924113f97475eece3b6a944a262f",
+      "bytes": 42531,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/figures/figure-7.tex",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-7.tex",
+      "sha256": "7a010c835b3caf81cbfbf0f5c77d2f09663f03348c41cffdd61c9f6c9c632ccb",
+      "bytes": 934,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/figures/figure-8.tex",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-8.tex",
+      "sha256": "d241c0ca0974ba27147f25348a51b599eb37b191d8cb5f2c41b5f18eb2fbb466",
+      "bytes": 954,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-budget-combined.pdf",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-budget-combined.pdf",
-      "sha256": "d0c1d5d64f13922b3fcf2363b2294a9b897f808056f5261da79ad7811c480ab3",
-      "bytes": 30923,
+      "sha256": "a6d0875d216d4964a164cb0652ea921300149dea35d67a33212b3cb919332688",
+      "bytes": 34174,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-budget-combined.png",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-budget-combined.png",
-      "sha256": "be4c03f9e4c2a84fce9be1392cfd4f9e9fec9c08adbba6c12598827db867fd50",
-      "bytes": 469212,
+      "sha256": "9eedd0d95ed3664faa3faa6df2b2ab4411535bbb18bba75e5e060b67648b4b4e",
+      "bytes": 189255,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-budget-combined.svg",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-budget-combined.svg",
-      "sha256": "26f9881d9163f8199ed3886d26f74fffc1a4b28f7f19434dd44a8210b1b4685b",
-      "bytes": 79639,
+      "sha256": "8aa6d3bc5e4c72166f7e444f87aad88a46d29f47517cb6344f394e42edeb89b3",
+      "bytes": 56072,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-conformer-landscapes.pdf",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-conformer-landscapes.pdf",
-      "sha256": "4dd9ee3312af03aa8e42b9deb3cfc6a9abd456248e4ad7da92e60761c9ba38e4",
-      "bytes": 381484,
+      "sha256": "3d03c2d1a9918a195b9234aec788bea095784e6698cddcd1b94b02ebfa58ec1d",
+      "bytes": 196423,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-conformer-landscapes.png",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-conformer-landscapes.png",
-      "sha256": "a90957974aa941d708eb869b2f30860ed88b7be55f1406efb8097bdf962389bf",
-      "bytes": 657705,
+      "sha256": "7a4d62d6a85948879f0d5b6ccd69fdcce702ce07afdb9bdb49738e74c40e8cf7",
+      "bytes": 359897,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-conformer-landscapes.svg",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-conformer-landscapes.svg",
-      "sha256": "f4f84a5e38c8d374d29c2372556ff8f6e8050508e05fd6ef8a3ef153fdf49617",
-      "bytes": 729341,
+      "sha256": "ea0064f372dbd227456d4737d326b861072fbdd9666604eaf3a09234479d0e54",
+      "bytes": 369533,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-diversity-proximity.pdf",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-diversity-proximity.pdf",
-      "sha256": "458cabbe76de5f9ce744339eb8a2615126276431101d14beeeb8bef39a51944f",
-      "bytes": 23258,
+      "sha256": "23eda01e7e8b5c6ebafe1da8fc34ed2c6908198f6dfa6db27b1bffa71b42bdce",
+      "bytes": 31980,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-diversity-proximity.png",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-diversity-proximity.png",
-      "sha256": "dc6e94ca40457e8e7f4d21e91f7ab97f606068936d06b4c071b48b31a7f251fb",
-      "bytes": 448103,
+      "sha256": "5423cdd47b2a166a680d3f74d21c2bb5793dcdfc6a79c2c2c45f4e9d7010a16a",
+      "bytes": 387667,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-diversity-proximity.svg",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-diversity-proximity.svg",
-      "sha256": "e683efb72d414da98d4f1b09f7625a560e1312b2b416f0d9b2f7bef04e36115a",
-      "bytes": 52358,
+      "sha256": "bf612452df006c8d42019f2562abcd5582256cd967f4505b87a61c17ee38670e",
+      "bytes": 55362,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-energy-dispersion.pdf",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-energy-dispersion.pdf",
-      "sha256": "e4d83f7eb5d6cacd01d3c2d7befbaa3cd791458ff9db32a242c10fd8e2c7c1c8",
-      "bytes": 21743,
+      "sha256": "b2f9fd87b705a8a55d32a542f5d927e4222376e2c1f58b79a85f1eb970176c88",
+      "bytes": 32202,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-energy-dispersion.png",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-energy-dispersion.png",
-      "sha256": "77a7b01e235e83419556e14932914799cdeb620c85c7c55f4bf55d7ef2456f30",
-      "bytes": 482079,
+      "sha256": "4d9398d9b319fdf85b2e16b36dc88e760ec4b744ee19733f8f73921ebe6b24f6",
+      "bytes": 228595,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-energy-dispersion.svg",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-energy-dispersion.svg",
-      "sha256": "69718b190f6639930c4a45db7d9aef06fe7555bf2c1196ceba85480812af7aa7",
-      "bytes": 65096,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figures/figure-generation-runtime.pdf",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-generation-runtime.pdf",
-      "sha256": "2e47103f32b4e43f1e248338abbddb237059ff7a43001d849bccbdfcca41e0e5",
-      "bytes": 22720,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figures/figure-generation-runtime.png",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-generation-runtime.png",
-      "sha256": "f4ab5e5902846886589acf46e7716d76f3be7e75809c32679b63d613e35ed433",
-      "bytes": 103624,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figures/figure-generation-runtime.svg",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-generation-runtime.svg",
-      "sha256": "44657fe0b0240554f67aafe7547db6c03bb8ce41d6a36049df2f7dfe1e7d235e",
-      "bytes": 18146,
+      "sha256": "41670f64c6a63daaa22f5b3d8ee0562e6b22c0daaebad454ee5c7658dd1055ee",
+      "bytes": 48917,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-pharmacophore-mixture.pdf",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-pharmacophore-mixture.pdf",
-      "sha256": "d70ffbebcf8aaac87091cdda23a04f9015720c392a63b9e4216f6e163e3fc2f3",
-      "bytes": 28454,
+      "sha256": "673df8b6c98ed889af35e2be4a961bb2fb00ac0f6d41498ec0ffcdb8126dab32",
+      "bytes": 28098,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-pharmacophore-mixture.png",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-pharmacophore-mixture.png",
-      "sha256": "1255f330e83682414443559946e3a271b041678347458d0aac991a8c0be2c1f8",
-      "bytes": 330732,
+      "sha256": "c7bcfa036e30290df61e9091cdb230d1e4fb055b27871852cb4f818a8adff33f",
+      "bytes": 194675,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-pharmacophore-mixture.svg",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-pharmacophore-mixture.svg",
-      "sha256": "7a61cdf357223d7d0781663c79f67d318948583b793a16d9b196485b50ec178f",
-      "bytes": 43958,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figures/figure-plinder-molecule-tracking.pdf",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-plinder-molecule-tracking.pdf",
-      "sha256": "8419689cabc2f35dd4121e455615ac95410f67990ef76423b7445808287ba2b3",
-      "bytes": 40470,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figures/figure-plinder-molecule-tracking.png",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-plinder-molecule-tracking.png",
-      "sha256": "066066547b94975d5a1aee68757292b425c5c74fffbbd40cef5b65c46a324752",
-      "bytes": 732342,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figures/figure-plinder-molecule-tracking.svg",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-plinder-molecule-tracking.svg",
-      "sha256": "20503e4315b3e77eafdacc9b68de182477348ac788e7741820e547d7b9207a9a",
-      "bytes": 92198,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figures/figure-qwen-molecule-effects.pdf",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-qwen-molecule-effects.pdf",
-      "sha256": "002d2d002fc309382556973e8453852030c7eff31d40ff786e48787834dba747",
-      "bytes": 96650,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figures/figure-qwen-molecule-effects.png",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-qwen-molecule-effects.png",
-      "sha256": "47c6d211b160a867df8dd5ae62dac0673e7a863bf72992f4d53c325f759534c0",
-      "bytes": 586899,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figures/figure-qwen-molecule-effects.svg",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-qwen-molecule-effects.svg",
-      "sha256": "eec6443319f04f6f890ecd9237f465159f9295b36c69de2501b4f5a284273758",
-      "bytes": 739770,
+      "sha256": "c4b98c449258e7c1b5d3562b37288cc9e4d919b9bc4a708af2f0e51f3c6715f2",
+      "bytes": 22942,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-qwen-size-representation.pdf",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-qwen-size-representation.pdf",
-      "sha256": "e45b147b61e89b9185ed40794f0778a9e59f61df539db5408f390e325c74c8f6",
-      "bytes": 22109,
+      "sha256": "24609810bebce942922ad9088f6da0c699700dfb0ef71d6031ff7dd88d3b06a1",
+      "bytes": 35751,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-qwen-size-representation.png",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-qwen-size-representation.png",
-      "sha256": "ba6dcf3e80bcc47d75383d942190237f720ac59c5d91e0dd704cf18e21cf14cf",
-      "bytes": 399712,
+      "sha256": "d9595d927e050244e39d4bad02cbbfe8cb0349bf74c5e34d9de58e93212c1517",
+      "bytes": 256848,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-qwen-size-representation.svg",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-qwen-size-representation.svg",
-      "sha256": "8988eb67c4587c38633bc7efbd9fd249f1365bced7b3e3630443f17f79178880",
-      "bytes": 50550,
+      "sha256": "2b086b905cfeb1a89e277a132700c63feec410e5be1cddabdc5c1d6a3cda1472",
+      "bytes": 55394,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-torsional-diversity.pdf",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-torsional-diversity.pdf",
-      "sha256": "d442ca84a9e55379eb2c945a9115388f7e66a272a5c7ea6e86c36e570676ccc8",
-      "bytes": 187301,
+      "sha256": "40b89f35ae448d150764b3f96e656a0e2f65a95e0e315c10947c9f5ad39017a3",
+      "bytes": 56620,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-torsional-diversity.png",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-torsional-diversity.png",
-      "sha256": "d659a414833475ea84515a3bdb11ada420d027c54498c4455a2371859aeea7c5",
-      "bytes": 648805,
+      "sha256": "1519bca0d0f3cb2a9b0161c8f35412096c10943cc94893f7d7b387e1a5d2aeb5",
+      "bytes": 464889,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/figure-torsional-diversity.svg",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-torsional-diversity.svg",
-      "sha256": "51da9e780cc9da1b1bdeceada8613c638a3b4de85ca9c94bdd88c832fe3b6e3e",
-      "bytes": 305587,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figures/supporting/cdpkit-all-family-coverage.pdf",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/cdpkit-all-family-coverage.pdf",
-      "sha256": "52d4a4debffe34e46b916b352fb326e49fac1d839afa58fa509b0b8692a739a9",
-      "bytes": 35355,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figures/supporting/cdpkit-all-family-coverage.png",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/cdpkit-all-family-coverage.png",
-      "sha256": "b98e6704bf081edbf3a1d6f0b1a730bc22c93627ad3b8781b21a66739a04bd54",
-      "bytes": 587440,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figures/supporting/cdpkit-all-family-coverage.svg",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/cdpkit-all-family-coverage.svg",
-      "sha256": "0bf36f58c5851b6e310d0c62be15e3b85a148d1820e25875490f053a7983452d",
-      "bytes": 78317,
+      "sha256": "80260469bf2fe6cd95b6e9259c937980d80ca5a02556d1a91d8232a97355a17c",
+      "bytes": 411264,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/supporting/cdpkit-generator-separation-grid.pdf",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/cdpkit-generator-separation-grid.pdf",
-      "sha256": "45a107a758be5cdfabebee47b58d365d31c5faf5d21b47eb669715dfe05d2946",
-      "bytes": 33371,
+      "sha256": "d80566ce89eb318f164afb7b843cea70b58a1e1c4915835fec8e24c0876a09c2",
+      "bytes": 37520,
       "group": "manuscript-evidence"
     },
     {
-      "path": "paper/current/figures/supporting/cdpkit-query-family-examples.pdf",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/cdpkit-query-family-examples.pdf",
-      "sha256": "dfb61f99520d0c5aaa95130c7eb2bb7fa58507c1d62e856a6a63f4aaf7189439",
-      "bytes": 32740,
+      "path": "paper/current/figures/supporting/cdpkit-generator-separation-grid.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/cdpkit-generator-separation-grid.png",
+      "sha256": "8080ccecc265c5a61972a395db65fe5864ac362bb795dc20717737195e991d7f",
+      "bytes": 318973,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/figures/supporting/cdpkit-generator-separation-grid.svg",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/cdpkit-generator-separation-grid.svg",
+      "sha256": "2100ea87a0b88e5d51b3ec58e14e259e5d9de2d6a37df9f03065964f9fc36e0a",
+      "bytes": 98567,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/supporting/cohort-composition.pdf",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/cohort-composition.pdf",
-      "sha256": "e4e07580783042fc2b55c830ceff07941dc73ca1f5f82ab9aa48f0c4b63baad6",
-      "bytes": 21302,
+      "sha256": "b9acaec98e3bdc32f9fbcb167f9afa773f92e7604d96ce3ba4dd3ef86265f051",
+      "bytes": 19986,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/supporting/cohort-composition.png",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/cohort-composition.png",
-      "sha256": "a75d7389a15141b77075050dd55f8020050282954654f185ae83437e44e553e7",
-      "bytes": 185672,
+      "sha256": "8ab26475f165968053a4f99504638a596bc647a497cd0bc02461e19b76176531",
+      "bytes": 147688,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/supporting/cohort-composition.svg",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/cohort-composition.svg",
-      "sha256": "c56e572ea7dc08d5295dfc1da213c69b8f7fd3e77d2d98056ad286526eedcf44",
-      "bytes": 30185,
+      "sha256": "2a541ef42060689005fe53a062c3f1a5210067cade5426ef4ae1749f66967185",
+      "bytes": 28933,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/figures/supporting/core-ref-energy-dispersion.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/core-ref-energy-dispersion.pdf",
+      "sha256": "d1c8eeb5abd368b1f4fb5d3cefb0c006f4c8c26de04d068eaf63007e45708214",
+      "bytes": 27841,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/figures/supporting/core-ref-energy-dispersion.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/core-ref-energy-dispersion.png",
+      "sha256": "d57bac217fc5e2e989b7a755dde78006ee900aceaa7b8444c2951ff810431e06",
+      "bytes": 204970,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/figures/supporting/core-ref-energy-dispersion.svg",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/core-ref-energy-dispersion.svg",
+      "sha256": "1b042d97daf3a4b89c9972cd2bf7ac9f37338c85559ca22382c2a5f6b461655d",
+      "bytes": 35966,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/supporting/plinder-coverage-precision.pdf",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/plinder-coverage-precision.pdf",
-      "sha256": "6d57a6bab6d637a49b25c9cbef520421aa440038c1023b908b712a9c095434a7",
-      "bytes": 46664,
+      "sha256": "b15cd9b8ca60352e531b6067a369125d0bcdce518e1a97d8b3d75852a742aae1",
+      "bytes": 18541,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/supporting/plinder-coverage-precision.png",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/plinder-coverage-precision.png",
-      "sha256": "67b0b7972798d56fe0c594d477c1cf50970a01bcadbc5c42d9c9e6fec16b679e",
-      "bytes": 709667,
+      "sha256": "66f08f99d7ac4140965623bb2dc53fa45e64774e41de2bd0444d97b0d89f3dce",
+      "bytes": 81837,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/supporting/plinder-coverage-precision.svg",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/plinder-coverage-precision.svg",
-      "sha256": "6b6f1cba348dc9569b187a928594f53bd65abbdd42b7ebeb6b2094acb872bbcc",
-      "bytes": 162067,
+      "sha256": "b41babe84aab8e99e039b0bd5b2b59b7cbd931cd8b8d839ee230195bc690e40c",
+      "bytes": 10547,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/supporting/plinder-thresholds.pdf",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/plinder-thresholds.pdf",
-      "sha256": "5a6140c0ddf323bb705f95bd3868f21d034387e41ac2aeb38f8071d252bdef59",
-      "bytes": 34874,
+      "sha256": "1356114b68ad35a4ae5bcab622bff0e74153f93efa6dcfdc23caa5ad702b5ccd",
+      "bytes": 41411,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/supporting/plinder-thresholds.png",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/plinder-thresholds.png",
-      "sha256": "82cfe1b1a2d5d37a4024c5228a6db46b8cc0f79594965d7454d9fc222121e407",
-      "bytes": 360792,
+      "sha256": "4ca1a5cc71e539dfa041f0c57f31b448e09d1b535ba2e1dbed11eae712955d1c",
+      "bytes": 276152,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/supporting/plinder-thresholds.svg",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/plinder-thresholds.svg",
-      "sha256": "9f7b9b2eed7b42bcc8f554d96d87b3d1eba860d0eed6355a36e6ecfb68d6f49c",
-      "bytes": 75700,
+      "sha256": "1f7548728b7bdd9ad99509c5fbefcaac6dbfa669462ffa9a2cfe347f280c4f7b",
+      "bytes": 72216,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/supporting/plinder-validity.pdf",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/plinder-validity.pdf",
-      "sha256": "4fe6b286bae113d8ee145b6c0b44bfa72aa7eb9dabb216819dcb91e728cb3a80",
-      "bytes": 58012,
+      "sha256": "dc99272c34f084fcf4742cf242c4b0b7f8147dcf4d755495023112461bb1593a",
+      "bytes": 32399,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/supporting/plinder-validity.png",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/plinder-validity.png",
-      "sha256": "f1e62bac5a3050812badac2b3f4333278bc0068c12059574dab6075e8db68b38",
-      "bytes": 638672,
+      "sha256": "b80723b21b02d4f54a903a8888035ba602ace73faad1a4cac31e6c4788a701eb",
+      "bytes": 323472,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/supporting/plinder-validity.svg",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/plinder-validity.svg",
-      "sha256": "7719e5531969ed76fafa1a41225bbdfd87a5be87860fd1ce38ff946ddb9bb13a",
-      "bytes": 129393,
+      "sha256": "3772cbe3e63527ca0e33279dd12c2b043fddfe53391b04a754a5490eaa84a33a",
+      "bytes": 90754,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/figures/supporting/production-cluster-retention.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/production-cluster-retention.pdf",
+      "sha256": "c2222dbacc1645c6f39f328536a7073107847eb352feb22b4bdfe55da70c5726",
+      "bytes": 24248,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/supporting/recovery-gains-losses.pdf",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/recovery-gains-losses.pdf",
-      "sha256": "ebe95dff5e3d54e728d86fa84ee5b8b58e2adec41bc3187438f2d21f723ff916",
-      "bytes": 22109,
+      "sha256": "16de984f13a9e8da3c8620b334558d69e6a8a96d46fe12c853dd59515a223d7e",
+      "bytes": 30277,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/supporting/recovery-gains-losses.png",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/recovery-gains-losses.png",
-      "sha256": "6d8327e1aa2441b053b68d132914ff504a93636e196de0c06989a18f60428ac4",
-      "bytes": 161475,
+      "sha256": "ecc21d2a605c94c786941db8f3119b094d73317feba09a3b5ded19b320592238",
+      "bytes": 115053,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/figures/supporting/recovery-gains-losses.svg",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/recovery-gains-losses.svg",
-      "sha256": "1b793c57f2c4ea427b603f35abebaed08008a494385bc5914731a755c12ea2ce",
-      "bytes": 41027,
+      "sha256": "e93677e6c426c56a15003f4369ee2a478e4b70ffdc92652c414463f0b3a68cce",
+      "bytes": 43495,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/introduction.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/introduction.tex",
-      "sha256": "f9a180850605832efebaa0e005e5d4f0176a7c0032319c198af9c0309b5b5df0",
-      "bytes": 6479,
+      "sha256": "b46266e25e2facc8cf226844cf29ff214f64cee3312910cb9a15eba7ce06778c",
+      "bytes": 6178,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/main.tex",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/main.tex",
+      "sha256": "b09c99e6899cff1b283384ce06b7c9b4fb575deb2dfedaeb0931c5bb668eee9f",
+      "bytes": 96,
       "group": "manuscript-evidence"
     },
     {
@@ -809,10 +778,136 @@
       "group": "manuscript-evidence"
     },
     {
+      "path": "paper/current/method-data/evaluation-settings/README.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/evaluation-settings/README.md",
+      "sha256": "34fed3fcf86802a23b4364f3aba5c6ebc4923cf59573015b08c8b56d59271795",
+      "bytes": 5580,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/evaluation-settings/check_plinder.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/evaluation-settings/check_plinder.py",
+      "sha256": "7a932c00e35da68058593b86d17838b34a06da54d4caf00b4d20f6566f105d4f",
+      "bytes": 2294,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/evaluation-settings/check_replay.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/evaluation-settings/check_replay.py",
+      "sha256": "d4129fb3ef0accb2769d2c347b2b58ab73e616f7e15801161d90e141e88de2d0",
+      "bytes": 2137,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/evaluation-settings/evidence.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/evaluation-settings/evidence.json",
+      "sha256": "200236021df9788c8671c6b2f3a02d1db8dacbccf47f594d5e54c446ac08959c",
+      "bytes": 1494,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/evaluation-settings/matrices.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/evaluation-settings/matrices.json",
+      "sha256": "fa4d3cf8d61111eff2422358c7a74b789369bf3ff6768c31cd019248bdb75360",
+      "bytes": 1370,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/evaluation-settings/plinder.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/evaluation-settings/plinder.csv",
+      "sha256": "d63e43e93af53ea9409b1944683ef5c3ea0ecbf996db69c25dcd1f9a4b614f3a",
+      "bytes": 18241,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/evaluation-settings/replay.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/evaluation-settings/replay.csv",
+      "sha256": "91fd497d7f5066097a98a5acb0d72a3129978dece741ba6ec23c2ca95490c221",
+      "bytes": 3262,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/evaluation-settings/replay_matches.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/evaluation-settings/replay_matches.py",
+      "sha256": "1e934aa3839e09e9c7b4ff491f9e9b5a851a9f2915844729b1d1bbed53c016b1",
+      "bytes": 3792,
+      "group": "manuscript-evidence"
+    },
+    {
       "path": "paper/current/method-data/generation-methods.csv",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/generation-methods.csv",
       "sha256": "3f82a4eb88189cac7a12d9b73324a72cf9b5ceb58fe2b48a0ec0fa1e2145ba7f",
       "bytes": 2504,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/generation-records/README.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/generation-records/README.md",
+      "sha256": "7d4c8e03c3366b6178ed01782c2dd5b5923713c00e7dd91511b71333cd1c38cc",
+      "bytes": 6816,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/generation-records/loqi-core-manifest.tsv.gz",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/generation-records/loqi-core-manifest.tsv.gz",
+      "sha256": "1dd01a6de27a4085c227426b8f452b961e044cbd2cc1cfc8b148a669beacf09b",
+      "bytes": 11798,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/generation-records/loqi-ref-manifest.tsv.gz",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/generation-records/loqi-ref-manifest.tsv.gz",
+      "sha256": "fae2106f4adfbb9e1e45461ea15a25b79a754965d6ae89b1260789ebb594c55e",
+      "bytes": 125343,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/generation-records/mcf_drugs_l-core-manifest.tsv.gz",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/generation-records/mcf_drugs_l-core-manifest.tsv.gz",
+      "sha256": "f3616c0d3f0a3ae628eec272a667bc445f715ff94aef706fd1767094fb4adf9c",
+      "bytes": 14438,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/generation-records/mcf_drugs_l-ref-manifest.tsv.gz",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/generation-records/mcf_drugs_l-ref-manifest.tsv.gz",
+      "sha256": "fceaf9ba188fa7c5917dc182383f28ecfd6488659564d710b44694dffb88c21f",
+      "bytes": 149269,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/generation-records/nextmol_dmt_l-core-manifest.tsv.gz",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/generation-records/nextmol_dmt_l-core-manifest.tsv.gz",
+      "sha256": "4d4fd556f97f3f90bfbb19c449728c2df03fee02e04ab64323293d1554f47061",
+      "bytes": 13446,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/generation-records/nextmol_dmt_l-ref-manifest.tsv.gz",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/generation-records/nextmol_dmt_l-ref-manifest.tsv.gz",
+      "sha256": "4ecb8f79446aeb7fdee2e21a8c97311ae8865c9637902de4df010fc7ec0bb96b",
+      "bytes": 137857,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/generation-records/sources.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/generation-records/sources.json",
+      "sha256": "5e906581e87aafc0ff3e38006a10d4f01e97b116d27e4e5c491d6f8ae7405615",
+      "bytes": 4041,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/generation-records/torsional_diffusion-core-manifest.tsv.gz",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/generation-records/torsional_diffusion-core-manifest.tsv.gz",
+      "sha256": "af75fa473cbe1bba6fb0ea3f64dfd064c66cc25ae3874618895d6ec6043b09f3",
+      "bytes": 16162,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/generation-records/torsional_diffusion-ref-manifest.tsv.gz",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/generation-records/torsional_diffusion-ref-manifest.tsv.gz",
+      "sha256": "2d2dd138bc174cba00850208eaed64f9583879c8000e1e1af6cd7387c7ab6dcc",
+      "bytes": 169159,
       "group": "manuscript-evidence"
     },
     {
@@ -834,6 +929,13 @@
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/plinder22-molecules.csv",
       "sha256": "e39c82600c8b24dbed1dd09925cd25ac6ddab263515a44fe494720bcab372fe7",
       "bytes": 4557,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/plinder22-summary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/plinder22-summary.csv",
+      "sha256": "e8fc903e1055de2ca65573961a57309b3b16ae55366fde271fa6f85b72eed028",
+      "bytes": 202,
       "group": "manuscript-evidence"
     },
     {
@@ -860,8 +962,8 @@
     {
       "path": "paper/current/method-data/selection-audit/README.md",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/selection-audit/README.md",
-      "sha256": "b5b48ffda19d0c3c84b6e45c04dfabad7b0bc62ce67e711664364b48e352134a",
-      "bytes": 1420,
+      "sha256": "9cc8d08e38c7ac328837724fd3b155d9b39e277ff78a5dbe7d2dd4220f9555cf",
+      "bytes": 1577,
       "group": "manuscript-evidence"
     },
     {
@@ -874,8 +976,8 @@
     {
       "path": "paper/current/method-data/selection-audit/plinder/README.md",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/selection-audit/plinder/README.md",
-      "sha256": "e8285126c9ef080cacc73f7c846e3a3cfff2daf62242d5d6755b5326672df58d",
-      "bytes": 2551,
+      "sha256": "09bbbd7a5e7d7392556c233cd4402f6bbbaec7ce59b9582e3a57de7b1eb25ae2",
+      "bytes": 4856,
       "group": "manuscript-evidence"
     },
     {
@@ -907,6 +1009,13 @@
       "group": "manuscript-evidence"
     },
     {
+      "path": "paper/current/method-data/selection-audit/plinder/instances.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/selection-audit/plinder/instances.csv",
+      "sha256": "69234b027b3ac7411d8861d541e8f39be7e819259e2cd0b888bdc95631439837",
+      "bytes": 293078,
+      "group": "manuscript-evidence"
+    },
+    {
       "path": "paper/current/method-data/selection-audit/plinder/queries.csv",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/selection-audit/plinder/queries.csv",
       "sha256": "2df6b0e94d51ba50ac85d6219bea25b4172c63de1e4674f2672937116b887cfb",
@@ -921,10 +1030,45 @@
       "group": "manuscript-evidence"
     },
     {
+      "path": "paper/current/method-data/selection-audit/plinder/verify_references.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/selection-audit/plinder/verify_references.py",
+      "sha256": "7cfe1f57ee71675e68b5d89dad205c06915b2d78e94bb1d0644d63deef034c4b",
+      "bytes": 4363,
+      "group": "manuscript-evidence"
+    },
+    {
       "path": "paper/current/method-data/selection-audit/ref-matching-log.txt",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/selection-audit/ref-matching-log.txt",
       "sha256": "34e943945f1744967d1b3c9cbf644b1a71669a128ef009b41c7a653c2a7991e1",
       "bytes": 60850,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/selection-audit/ref-source/README.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/selection-audit/ref-source/README.md",
+      "sha256": "f8abd20af9f1d5166a9873471f3f119b88c8a9c5d1f6bea94e4eb4eda8e4f030",
+      "bytes": 2439,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/selection-audit/ref-source/membership.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/selection-audit/ref-source/membership.csv",
+      "sha256": "29c72a67c3172d7b7704888168b8778fe72cd83202462b7b54a147710d1e2463",
+      "bytes": 806687,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/selection-audit/ref-source/provenance.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/selection-audit/ref-source/provenance.json",
+      "sha256": "30ca87c6fb70206f16ca1fb76673b83dc5ab1f9c5f4a3956fb73cd16cbc27bdd",
+      "bytes": 1458,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/selection-audit/ref-source/verify_source.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/selection-audit/ref-source/verify_source.py",
+      "sha256": "5a82b876e1d3e3286a0bb306f55bbf5011fc476482151373a62e582a2ca85afc",
+      "bytes": 3990,
       "group": "manuscript-evidence"
     },
     {
@@ -937,8 +1081,8 @@
     {
       "path": "paper/current/method-data/training-audit/README.md",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/training-audit/README.md",
-      "sha256": "f1dc725f3461c2115e8ec38aee34f8aaf6ca130ce971ffe71435b45124ac6a49",
-      "bytes": 9446,
+      "sha256": "a7a08933f02e27e888c6e98b547da08815625f7074ceb88e929f717aec0eafcc",
+      "bytes": 9942,
       "group": "manuscript-evidence"
     },
     {
@@ -1058,6 +1202,13 @@
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/training-audit/corpus-post-dedup-audit-summary.json",
       "sha256": "6df7763534ae545b10926f2225126f3fa7c3ad19a4ff2167c7dd14690671816f",
       "bytes": 517,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/method-data/training-audit/corpus-preparation-details.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/method-data/training-audit/corpus-preparation-details.md",
+      "sha256": "f0595e2ba8463a8a423b495a43960f0808275222ae11fb012ff2e5628c3ccc4b",
+      "bytes": 2327,
       "group": "manuscript-evidence"
     },
     {
@@ -1238,36 +1389,36 @@
     {
       "path": "paper/current/methods.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/methods.tex",
-      "sha256": "b8d59a9ba48c79fca75bf5cc40efc2569729060cf6917eae0f963a0729dfb359",
-      "bytes": 6843,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/molecule-tracking-appendix.tex",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/molecule-tracking-appendix.tex",
-      "sha256": "e7cc93e5fff54d31ad87c388be2b2c9fa13d2b68538f6ada36de7e36834c1821",
-      "bytes": 757,
+      "sha256": "18eab43435eddf23ee874480f21b5ba7a76289e9f9668e82f44de29fc89377ab",
+      "bytes": 6014,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/plinder-thresholds-appendix.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder-thresholds-appendix.tex",
-      "sha256": "05a5c45dabda9f3fc8b086f490d1139bee93cd355d7ad8b40578deb3a6c20315",
-      "bytes": 554,
+      "sha256": "7f3df4861ffe3d998c330292020f80788fe4765d772b62b47a76ad46330d3d48",
+      "bytes": 534,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/plinder-validity-appendix.tex",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder-validity-appendix.tex",
+      "sha256": "afbda67e4e9deff597adc23e269e7b826228b147a9bf5862f5dd2426cc808f34",
+      "bytes": 417,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/plinder22-data/README.md",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/README.md",
-      "sha256": "2c654ec19dccb5148edb1d08e06c66e63fe20406a7e78197f15ac9f91863d2ee",
-      "bytes": 6380,
+      "sha256": "f4f1ae04404844ed075c12aa5a557cc8bdeb87df3dc3289b40467cad44756eea",
+      "bytes": 6503,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/plinder22-data/build_inventory.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/build_inventory.py",
-      "sha256": "bd04e8520523f308f6c53d1da05abbf06f78983b7559c98940ff93800daefe3c",
-      "bytes": 2723,
+      "sha256": "86f9faac59eb93d01e365a6ce7de0707693a588091b193a0972301b3c7fd9307",
+      "bytes": 3051,
       "group": "manuscript-evidence"
     },
     {
@@ -1532,15 +1683,15 @@
     {
       "path": "paper/current/plinder22-data/molecule-tracking/paper-artifacts.json",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/molecule-tracking/paper-artifacts.json",
-      "sha256": "8051e86be38dc4199d0379a8dc78cee1d37f8caae22e62f77f8487f416706ff1",
+      "sha256": "db3eb463dd3cee62569c3f04af4d1edd219b4ca37187febcf771dbd314cb06d3",
       "bytes": 1461,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/plinder22-data/molecule-tracking/plot.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/molecule-tracking/plot.py",
-      "sha256": "2e9d8b33c9aeb08a8b4ecc9f49c235053019c26b0056efa8f60173cedcfda649",
-      "bytes": 7943,
+      "sha256": "2d4c0adebb0a7b27fa07b48603d7206cec72f3ffa57f1f381fd5aa0223f2e80f",
+      "bytes": 7148,
       "group": "manuscript-evidence"
     },
     {
@@ -1581,8 +1732,8 @@
     {
       "path": "paper/current/plinder22-data/plot_datasets.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder22-data/plot_datasets.py",
-      "sha256": "10acefa212b04f788c40aed8bbc29f416b0c83abeb5835a8fae7240ffb3882e3",
-      "bytes": 2493,
+      "sha256": "04e060b1d8772b91ef44c4cc2f1b27864329a4a1c83f665db34e30e71c53fb28",
+      "bytes": 2368,
       "group": "manuscript-evidence"
     },
     {
@@ -1707,22 +1858,22 @@
     {
       "path": "paper/current/plinder23-appendix.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/plinder23-appendix.tex",
-      "sha256": "bba79a5a5b0fc851197bdb6b57280a7e0eabd6abf98d65ddbbf8345ab9f61915",
-      "bytes": 3388,
+      "sha256": "2fc2ea5d169f3e4872cb74b1fb0bf68fc9ba3043c8328cebeaca8b4ce44fd10c",
+      "bytes": 2435,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/production-appendix.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/production-appendix.tex",
-      "sha256": "8ad8e043570ffc158f5201dbf589c9727e58adf603c5946d5eba030ae81ead0e",
-      "bytes": 5968,
+      "sha256": "de10140c51f209dec4c8f2ddcd5e2c5abba671ce29ad84737bde8df519483289",
+      "bytes": 8528,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/qwen-comparison-appendix.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/qwen-comparison-appendix.tex",
-      "sha256": "9d10a48398904c273d3ff9f1ccd42d6d2605f4376a2503b426eb23dd35acf612",
-      "bytes": 3176,
+      "sha256": "e0e53053460aa7db0417be203ed0e2217351fd38fa780559f5bc016fb0207d2a",
+      "bytes": 1702,
       "group": "manuscript-evidence"
     },
     {
@@ -1749,8 +1900,8 @@
     {
       "path": "paper/current/results-data/casf-saturation-policy/README.md",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/casf-saturation-policy/README.md",
-      "sha256": "6f4659cea9b2809e413d5bd42ee9a7b9c9ee921a687713bfbe96b95dd236a46c",
-      "bytes": 2457,
+      "sha256": "c6835abbf2e524579e2c6094439d504a167b5cc753e73f79f4f8f1a586cf8b8a",
+      "bytes": 2547,
       "group": "manuscript-evidence"
     },
     {
@@ -1819,15 +1970,22 @@
     {
       "path": "paper/current/results-data/cdpkit-pharmacophore-mixture/README.md",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/README.md",
-      "sha256": "e14ca6722327468ed801d73d3b64a62a4c34ed3635fd1b8045d3e82c02f8380a",
-      "bytes": 3038,
+      "sha256": "b27537481cb9caeb136368c48452b41bea5ef36afa031b871cc4776046d6d0d6",
+      "bytes": 3780,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/results-data/cdpkit-pharmacophore-mixture/archive.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/archive.py",
-      "sha256": "639989c7ed607f437941c02e207d954c0ee8e819c644494df12c7296c26333ea",
-      "bytes": 7127,
+      "sha256": "85bc820f8ca941c5db7c5d72862fe30862459ef0ec04576385a86226e69a1a67",
+      "bytes": 7831,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/cdpkit-pharmacophore-mixture/archive_query_examples.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/archive_query_examples.py",
+      "sha256": "d36dd2086ae2338d085c59a67ccd850c42224a6c4c6a233135d3e6f74da1f0c4",
+      "bytes": 2251,
       "group": "manuscript-evidence"
     },
     {
@@ -1875,8 +2033,15 @@
     {
       "path": "paper/current/results-data/cdpkit-pharmacophore-mixture/provenance.json",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/provenance.json",
-      "sha256": "fa4dd18cf42f2e154d634865ad2988b6c8be4f137bd91f633deb27105cd1fbd9",
+      "sha256": "d3bd6febb88c2bf8a83f9967f90442379029e24d4ed4878e45e86ce48c3da7ed",
       "bytes": 4978,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/cdpkit-pharmacophore-mixture/query-example-geometries.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/query-example-geometries.json",
+      "sha256": "ad153059a5af6cafd3acc4ac4f314cca943cc72c6086222f0b268f87ac17c60c",
+      "bytes": 24147,
       "group": "manuscript-evidence"
     },
     {
@@ -1889,22 +2054,22 @@
     {
       "path": "paper/current/results-data/cdpkit-pharmacophore-mixture/query-scope.csv",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/query-scope.csv",
-      "sha256": "43e93227eb0a998a5c773b51d244a85476d7e3fcc2dd24a46655a1536620546f",
-      "bytes": 167,
+      "sha256": "9cd8abf8194894f043cf6d678b4cdbbd94ee66a72c50b77e90901badf06c7d92",
+      "bytes": 271,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/results-data/cdpkit-pharmacophore-mixture/render.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/render.py",
-      "sha256": "4a51c88434804f3c648f82332ff19acede3aa70a1cbe5f242007ef46583d0180",
-      "bytes": 20418,
+      "sha256": "e321071b7dcf1ed1ca1fa7da3e223869d4629688aa7115c4db87a23e50384100",
+      "bytes": 28220,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/results-data/cdpkit-pharmacophore-mixture/rendered-files.json",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/rendered-files.json",
-      "sha256": "2488998c141a7d8883059e8e647a94ef645cdfea7147d70a017450cc066d7419",
-      "bytes": 2491,
+      "sha256": "1fec4b27bda608f8b0f7e116393e96994f457e85f300aefba2b5fdde5164c865",
+      "bytes": 3113,
       "group": "manuscript-evidence"
     },
     {
@@ -1924,8 +2089,8 @@
     {
       "path": "paper/current/results-data/cdpkit-pharmacophore-mixture/verify.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/cdpkit-pharmacophore-mixture/verify.py",
-      "sha256": "8d0f43c897606f930011f347408b33eda0362841dda1bc89bc32ab5c029222d4",
-      "bytes": 7098,
+      "sha256": "ce853901c939aaacf7e1a7be69669b90e67b4ea8b43049c74b50a0490883c8a5",
+      "bytes": 9242,
       "group": "manuscript-evidence"
     },
     {
@@ -1945,15 +2110,15 @@
     {
       "path": "paper/current/results-data/conformer-landscapes/README.md",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/conformer-landscapes/README.md",
-      "sha256": "2fe3458e8da2f53a6b18a0be2a2e3c1d3e8b6723a3474f51678ba1856b37dd9e",
-      "bytes": 3295,
+      "sha256": "4d0831f3cc1f1c6cc797d886cd807b98cd8785ea435c33d48ec13939f16a5e6b",
+      "bytes": 3154,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/results-data/conformer-landscapes/build_figure.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/conformer-landscapes/build_figure.py",
-      "sha256": "0a81e578c4adf6523a7c18ace44115f1f8b28ec3eae9f778ffc603ccec4df6fe",
-      "bytes": 4733,
+      "sha256": "69c4343319c4177bb9c9ff315e8177859dd739495e86240b425ee74cec315819",
+      "bytes": 4969,
       "group": "manuscript-evidence"
     },
     {
@@ -1980,8 +2145,8 @@
     {
       "path": "paper/current/results-data/conformer-landscapes/provenance.json",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/conformer-landscapes/provenance.json",
-      "sha256": "274aff3e24ae36fd6dff4f2cd9f4f35fbbe11f20211f2279b536f443667b02b9",
-      "bytes": 3005,
+      "sha256": "4ea6d9e5b6c40025e3cd717d0dbdf25b9546b4332cd7e2bb9a44fb92b4c49c42",
+      "bytes": 2976,
       "group": "manuscript-evidence"
     },
     {
@@ -1994,15 +2159,15 @@
     {
       "path": "paper/current/results-data/conformer-landscapes/verify.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/conformer-landscapes/verify.py",
-      "sha256": "d6b9fd1333b5323e9b1c9a9abf50f4273885be9c50570443d25b03263c7c5714",
-      "bytes": 2473,
+      "sha256": "ebcbb40f9a160984c961e0d3d4b56dd84d084a1b9379e6c1bae344ff84ada8f3",
+      "bytes": 2776,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/results-data/core-ref-protocol/README.md",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/core-ref-protocol/README.md",
-      "sha256": "437432ec72ccb94fe062a7803e8ab1d4050a24600c197c770c2870f353067dc5",
-      "bytes": 7484,
+      "sha256": "c9beab2ba6101e854eece6bf02ece4426f45291dc8fd27aa6504f0010608aa0d",
+      "bytes": 7501,
       "group": "manuscript-evidence"
     },
     {
@@ -2015,15 +2180,15 @@
     {
       "path": "paper/current/results-data/core-ref-protocol/build_energy_table.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/core-ref-protocol/build_energy_table.py",
-      "sha256": "b9de450338de27da7936b5e8e277bbd3624324de05530bb7f665fdd60e4f733a",
-      "bytes": 3290,
+      "sha256": "601582fbb85b51b8d4bd2a3a347197233f3dfb2c796ba6752f1c87e5a5a6bae3",
+      "bytes": 1573,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/results-data/core-ref-protocol/build_figures.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/core-ref-protocol/build_figures.py",
-      "sha256": "ab94bb934f59d9521c70b6fa616a42a710ef64821f3768e203d5696cd29f2401",
-      "bytes": 6555,
+      "sha256": "961ee749d9f24ba31e82a0e74410d710c048755a8e0eb303e4a2d43bf8838858",
+      "bytes": 6353,
       "group": "manuscript-evidence"
     },
     {
@@ -2057,8 +2222,8 @@
     {
       "path": "paper/current/results-data/core-ref-protocol/provenance.json",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/core-ref-protocol/provenance.json",
-      "sha256": "a73b40f0104034ea73cb2b8b74204dc8751d48be9f003a7d7944aa9499370d0f",
-      "bytes": 2681,
+      "sha256": "aab6dee2404709b868340f9ad08cc0825d4e4ac550abcbb22e166006a57d5eec",
+      "bytes": 2662,
       "group": "manuscript-evidence"
     },
     {
@@ -2120,8 +2285,8 @@
     {
       "path": "paper/current/results-data/diversity-combined/README.md",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/diversity-combined/README.md",
-      "sha256": "df8470625ceb8d767f753af17e830aca4876eead24ddf1297f3641b57e637d6e",
-      "bytes": 989,
+      "sha256": "f558521f35cee3f88fe3224980c1c6a6fff7e0ce7273fdc3f245519983f3af41",
+      "bytes": 900,
       "group": "manuscript-evidence"
     },
     {
@@ -2141,15 +2306,15 @@
     {
       "path": "paper/current/results-data/diversity-combined/provenance.json",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/diversity-combined/provenance.json",
-      "sha256": "25d45d4f32b3219ceaa2fed15097a600bd7b53d1863da2feb43e8831df819dfc",
+      "sha256": "7623005d161aa08265eb8d119b5676eca05f47432ddd51b0dfedac89c671119f",
       "bytes": 1585,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/results-data/diversity-combined/render.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/diversity-combined/render.py",
-      "sha256": "c580d8daed380e872581a33ddebaa79eee006767d42cb906ffb5aa35983e20f6",
-      "bytes": 9533,
+      "sha256": "61db4ac026d02a1a448fde5e5a88d5694e9cdd33f0a72a44e2b43c2a9a17689e",
+      "bytes": 9576,
       "group": "manuscript-evidence"
     },
     {
@@ -2279,6 +2444,13 @@
       "group": "manuscript-evidence"
     },
     {
+      "path": "paper/current/results-data/energy-summary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/energy-summary.csv",
+      "sha256": "b5ec73056d5db21cc5094d143467bab67264790e846788756983c75e581122cb",
+      "bytes": 4512,
+      "group": "manuscript-evidence"
+    },
+    {
       "path": "paper/current/results-data/figures-provenance.json",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/figures-provenance.json",
       "sha256": "1fd3b721a4d1eda6a39e09cf7d32844730d11da0d40eb274ae1ecb914a9bc6bc",
@@ -2288,8 +2460,8 @@
     {
       "path": "paper/current/results-data/generation-production/README.md",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/generation-production/README.md",
-      "sha256": "76a760dd9c246904b6ed376a7c26bfd371efda1abd79f9192dcddbaed493b76d",
-      "bytes": 2750,
+      "sha256": "3ee500d4dc6536aeca523a961f03a304f02f0896555a6b1dbbb6b1ed53058171",
+      "bytes": 3424,
       "group": "manuscript-evidence"
     },
     {
@@ -2297,6 +2469,55 @@
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/generation-production/benchmark_data.json",
       "sha256": "1ad1655a24626f1da5e09640ea2191cb62d3ff1561bb4cccf915410ed94b5054",
       "bytes": 2296,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/generation-production/chembl34-index/COMPLETION_AUDIT.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/generation-production/chembl34-index/COMPLETION_AUDIT.json",
+      "sha256": "b1a1dd8f5b90ac8c6272f03574bf4d0c38fe34c795e1036cc378bebc68a16f09",
+      "bytes": 2170,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/generation-production/chembl34-index/README.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/generation-production/chembl34-index/README.md",
+      "sha256": "338cba90c0fd4968955b20784d4d04476650469d0618a392bff5557af8a11de7",
+      "bytes": 3986,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/generation-production/chembl34-index/checksums.sha256",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/generation-production/chembl34-index/checksums.sha256",
+      "sha256": "ec9ba5c51680b4b0520eb583fb5bd1462b3dc4cda9887962e8694c26e7f30bad",
+      "bytes": 1170,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/generation-production/chembl34-index/parent-build.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/generation-production/chembl34-index/parent-build.json",
+      "sha256": "31f226c567a41eedf2420a7ec22eca91aea08fa86e8b236259e80bc83843ce68",
+      "bytes": 5307,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/generation-production/chembl34-index/qwen_fsq_vocab.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/generation-production/chembl34-index/qwen_fsq_vocab.json",
+      "sha256": "97bc0fe8265801f9fa27a6fe5527bde5dd135cc8ebb4b51d0d12938159f26201",
+      "bytes": 1999,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/generation-production/chembl34-index/selection_policy.yaml",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/generation-production/chembl34-index/selection_policy.yaml",
+      "sha256": "2b77848be46bc548cafcad3cd6da86f113dbd649e6648e098b6499e2142180a4",
+      "bytes": 713,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/generation-production/chembl34-index/verify.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/generation-production/chembl34-index/verify.py",
+      "sha256": "47f294ce479febc5af9d001022e57f133e3065920a3484d4da44b812d46f10bf",
+      "bytes": 2934,
       "group": "manuscript-evidence"
     },
     {
@@ -2328,6 +2549,13 @@
       "group": "manuscript-evidence"
     },
     {
+      "path": "paper/current/results-data/generation-production/output-format-notes.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/generation-production/output-format-notes.md",
+      "sha256": "53a2441054283d4f9b2ccde387e595f087938077542f278e75020e336812fb51",
+      "bytes": 586,
+      "group": "manuscript-evidence"
+    },
+    {
       "path": "paper/current/results-data/generation-production/qwen_campaign_complete.json",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/generation-production/qwen_campaign_complete.json",
       "sha256": "1c20af1de8c7b0fb7fe5be340437e4638ed38e8535e35106c0fa9c202d7ce209",
@@ -2351,8 +2579,8 @@
     {
       "path": "paper/current/results-data/generation-production/render.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/generation-production/render.py",
-      "sha256": "c9c52cc0d6da85971a6e657fe5ee957a7bac336323f358642592b88732ad6a6f",
-      "bytes": 1736,
+      "sha256": "cabdf32b88e2a53ca6c2ab0cd663b96f8624a1fc06a093f0aef32224ab79e32c",
+      "bytes": 1498,
       "group": "manuscript-evidence"
     },
     {
@@ -2370,6 +2598,118 @@
       "group": "manuscript-evidence"
     },
     {
+      "path": "paper/current/results-data/library-design/README.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/library-design/README.md",
+      "sha256": "378c225a65ee712013f5572447661304cbe5d738b16f0f34e45c11817af83c63",
+      "bytes": 3649,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/library-design/archive_inputs.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/library-design/archive_inputs.py",
+      "sha256": "4243acd26aee5756ea2c459fe61fad5fb41c58cac026b438f43d71938713020c",
+      "bytes": 4103,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/library-design/check_production.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/library-design/check_production.py",
+      "sha256": "c51975d98b25aa6f4e17fd3e5b6af5c9d92d326bfabdb7c88a96a00ee385a991",
+      "bytes": 2499,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/library-design/data/figure-7-sample.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/library-design/data/figure-7-sample.csv",
+      "sha256": "e3bdbbfe15ce6a955a72ffb93183bfaf88532622039fd9fba5b731ee65aeeed0",
+      "bytes": 111694,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/library-design/data/figure-7-strata.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/library-design/data/figure-7-strata.csv",
+      "sha256": "ff5d63eb789fde339b3c0d5b98ac8e180715b7aa218524a2557b04630d583f30",
+      "bytes": 654,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/library-design/data/figure-7-summary.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/library-design/data/figure-7-summary.csv",
+      "sha256": "a5c7415b72dbf92c360b506a028f5fb0af25f01580c95529b0175d0ee02f48e9",
+      "bytes": 1319,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/library-design/data/figure-7.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/library-design/data/figure-7.csv",
+      "sha256": "4367ce0aac4085eea7c41a6d6058cfe7186366da9c18eba5c63f72e4bc7f8142",
+      "bytes": 68759,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/library-design/data/production-overlap.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/library-design/data/production-overlap.csv",
+      "sha256": "b9f903e03eec60dc5a0631b872aa4106badb786d86e24263511e1fc3fb6faade",
+      "bytes": 216,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/library-design/data/production-sources.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/library-design/data/production-sources.json",
+      "sha256": "6ef6b6e19e022746c23d72b128ee50c21835b44365998f93c3a47a134d8eb6fd",
+      "bytes": 324,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/library-design/data/qwen-validity-by-size.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/library-design/data/qwen-validity-by-size.csv",
+      "sha256": "e526c02e451a947dd8479b51ee43d713f0350e230d3377b9f587ce5f04d91643",
+      "bytes": 179,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/library-design/data/table-1.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/library-design/data/table-1.csv",
+      "sha256": "0c9b37efbd97e094bd5ed87bc75bee68d99429650fbd6f0262d12c2ecef15a6b",
+      "bytes": 2450,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/library-design/data/table-3.csv",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/library-design/data/table-3.csv",
+      "sha256": "3f5b1775d3ec607dbe15cf34ea200d9ed43011e20357ec7ff6b90c18776817ae",
+      "bytes": 279,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/library-design/figure7.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/library-design/figure7.py",
+      "sha256": "cca91adc58692f4a53b40e13480d85f85061399049e6dd5fbc5eb2bc008e1823",
+      "bytes": 13866,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/library-design/production_clusters.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/library-design/production_clusters.py",
+      "sha256": "dc596671c4c553a482f6c7f1a371ef0ed2ede2d86e63e9f10203575611c651b8",
+      "bytes": 5145,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/library-design/production_sample.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/library-design/production_sample.py",
+      "sha256": "9da1b7801b8b2723bef22da79cc196469fb4a07c0196e268a9199882083c576f",
+      "bytes": 10829,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/library-design/tables.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/library-design/tables.py",
+      "sha256": "4b158887cdeed1c3c27fd877509e9e916c23d2ff2070a15d3501902ba559d179",
+      "bytes": 7463,
+      "group": "manuscript-evidence"
+    },
+    {
       "path": "paper/current/results-data/paired_reference_coverage.csv",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/paired_reference_coverage.csv",
       "sha256": "a22e80dd16a4a38ec2064bcd9ecd1ca81ef24cb4da8e4dc8a351e9f7ce2953d2",
@@ -2379,8 +2719,8 @@
     {
       "path": "paper/current/results-data/plinder-energy/README.md",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/plinder-energy/README.md",
-      "sha256": "4c98c1593d8934202eb61a9181272476e94ababa3c847eb57fe94333d12cdb75",
-      "bytes": 1895,
+      "sha256": "5cbb4f166c5ed86532592071e27ad265d86594d371e1f3583552a55db22c9ae5",
+      "bytes": 3158,
       "group": "manuscript-evidence"
     },
     {
@@ -2393,8 +2733,8 @@
     {
       "path": "paper/current/results-data/plinder-energy/figure-points.csv",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/plinder-energy/figure-points.csv",
-      "sha256": "d5b81983f5f7a68ac27fdb9c50e06838598dc1ab80fc48505edb92dc31f08195",
-      "bytes": 3772,
+      "sha256": "7b77be81c15a992aa9293755cc332cc2e89fb694c7a5b42595defa3df490ee1e",
+      "bytes": 6173,
       "group": "manuscript-evidence"
     },
     {
@@ -2414,15 +2754,15 @@
     {
       "path": "paper/current/results-data/plinder-energy/render.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/plinder-energy/render.py",
-      "sha256": "35e0fc7433c9554db3fde99f7dbc6fe0bb6437453992ebc5ace8984a1b6faf1b",
-      "bytes": 4397,
+      "sha256": "a9fe5ee560ce114243ce47a2103641057b011aada3d1d42f2e2877c6c66da7f0",
+      "bytes": 12232,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/results-data/plinder-energy/rendered-files.json",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/plinder-energy/rendered-files.json",
-      "sha256": "65f0a77c8cbaf012b18b632319490d0c204ac48528b907dfe161b0fa510b77b1",
-      "bytes": 1170,
+      "sha256": "b7323c7656e8cc2b6331b78ec9320d3c9fb87a37430b98d9804389e198d14da5",
+      "bytes": 1776,
       "group": "manuscript-evidence"
     },
     {
@@ -2442,15 +2782,15 @@
     {
       "path": "paper/current/results-data/plinder-energy/verify.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/plinder-energy/verify.py",
-      "sha256": "d29da6e3a333c962e297a169fe2da77b783aa8f117c29bef78e4cf3d5912b6a1",
-      "bytes": 2604,
+      "sha256": "bc105d85c723cb4b866eda48d2f5b89dca5312ff717977bff860f6b4c2022e22",
+      "bytes": 4355,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/results-data/plinder-sampling/README.md",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/plinder-sampling/README.md",
-      "sha256": "d2aa141fa3d9dddb5b6e6c616474b0c44bf79bf277e3d35adf611d53550ef83f",
-      "bytes": 1979,
+      "sha256": "168bd5f1e6bab28a20c2abf31322e7834d83d00373c55bba50ea44874f62725c",
+      "bytes": 2115,
       "group": "manuscript-evidence"
     },
     {
@@ -2491,22 +2831,134 @@
     {
       "path": "paper/current/results-data/plinder-sampling/render.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/plinder-sampling/render.py",
-      "sha256": "9e51b018796a000c145561c474e5f80000cd951cc3e729498dedf348cb1fab1b",
-      "bytes": 6385,
+      "sha256": "d06188dd5ee1b91a344263dd2b76b3c01678cf5b3cb043045aa85c0303e45f31",
+      "bytes": 5230,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/results-data/plinder-sampling/rendered-files.json",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/plinder-sampling/rendered-files.json",
-      "sha256": "0acbfe39a8ea0435ba9bd2032c492a6b5703fe17f85f067dc51b8db429594b32",
-      "bytes": 1552,
+      "sha256": "27d35caa87d1d8eb460312b536c4dab97f8c80518da66a7d07ea87ffc58f2abd",
+      "bytes": 1775,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/results-data/plinder-sampling/verify.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/plinder-sampling/verify.py",
-      "sha256": "a98771278f544b253e8947392e69840d1e35f34e5ac43eec0078130b6f88e5fe",
-      "bytes": 2825,
+      "sha256": "811d0c91d76aa96f0f01f1f1e0bb13099b10a2c9d39a56ee4ea1503a18824c24",
+      "bytes": 2827,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/production-validation/README.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/production-validation/README.md",
+      "sha256": "1276d2c5472007b8899c13a6f41987c4df60bae228ec468ba511f2dea104f1db",
+      "bytes": 4302,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/production-validation/build.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/production-validation/build.py",
+      "sha256": "dc7b6ecbea62b7acef7aadc41cdae17e70757a2df20ffd1489d83747d7814ee5",
+      "bytes": 6025,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/production-validation/headline.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/production-validation/headline.json",
+      "sha256": "d5e41623923620aca99923e09dbf60a1271426e9e41e6dfb167d31045c19c99e",
+      "bytes": 2245,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/production-validation/loqi-ge128-checks.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/production-validation/loqi-ge128-checks.json",
+      "sha256": "63b53ba1a897f0b38726c91cb12c7f4773a3bb676e64a92d66a39d519a345802",
+      "bytes": 15351,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/production-validation/loqi-ge128-statistics-receipt.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/production-validation/loqi-ge128-statistics-receipt.json",
+      "sha256": "af45dbac8e619cc9bc459b5364df287ec8edc84cb467f105e69ccc9fb4e7cd42",
+      "bytes": 719,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/production-validation/loqi-ge128-summary.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/production-validation/loqi-ge128-summary.json",
+      "sha256": "47cd8b18d45a8720a9ae856a9dd419ddd2a2b3bae76c1236f43c7ea12ed4f9b8",
+      "bytes": 4908,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/production-validation/loqi-lt128-checks.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/production-validation/loqi-lt128-checks.json",
+      "sha256": "6bf37a94bd54094a88d0d9fda7a3c7174712ca45d0c396249194caeb68bb0e60",
+      "bytes": 3281386,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/production-validation/loqi-lt128-statistics-receipt.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/production-validation/loqi-lt128-statistics-receipt.json",
+      "sha256": "99fdb8dbf8f2e6db1fce688c77559d38b19b5f911a5156d0500de5ce2242cf41",
+      "bytes": 722,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/production-validation/loqi-lt128-summary.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/production-validation/loqi-lt128-summary.json",
+      "sha256": "97a7b2ca593b04634377f5f42741284904fd3a44c8f196d52bad5a0295981692",
+      "bytes": 4971,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/production-validation/qwen-checks.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/production-validation/qwen-checks.json",
+      "sha256": "5aeb36e68dc1c3e119a8d8b4802147aa589de1f86cfa60392c7319e1fd3aee8a",
+      "bytes": 443057,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/production-validation/qwen-statistics-receipt.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/production-validation/qwen-statistics-receipt.json",
+      "sha256": "a42a458aad73fcafa6c24b179fa80a9d4ea534f1247b974e33aad14d8da3a9dd",
+      "bytes": 731,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/production-validation/qwen-summary.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/production-validation/qwen-summary.json",
+      "sha256": "d118879ff180942b67a17e18018f53fd5c74c19d0f1355b08c96c008227f95da",
+      "bytes": 5123,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/production-validation/release-summary.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/production-validation/release-summary.json",
+      "sha256": "9ad205492dd5066b17b8a59d95d0ffb132d09cd6603f1193478e8a142e0d9a82",
+      "bytes": 1812,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/production-validation/sources.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/production-validation/sources.json",
+      "sha256": "eb6bf83a63391ef7bb1046d80f41758fbc1c26c85b0ce871f03964c5f699dd8b",
+      "bytes": 4971,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/production-validation/summarize_release.py",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/production-validation/summarize_release.py",
+      "sha256": "47a88acea706a4b8385bc759b88ef6dbb053d1721749297add2a0785bf6a4b3c",
+      "bytes": 4781,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/results-data/production-validation/validation-profile.yaml",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/production-validation/validation-profile.yaml",
+      "sha256": "b21283dd73a63c4656070f7822133238930b8f143c4a7d409595984606a9f4d3",
+      "bytes": 4184,
       "group": "manuscript-evidence"
     },
     {
@@ -2533,15 +2985,15 @@
     {
       "path": "paper/current/results-data/qwen-size-representation/README.md",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/qwen-size-representation/README.md",
-      "sha256": "f34ce4ee76c8afef7f958a065bdfdf41e3cdcced302e54712d12de78681475a2",
-      "bytes": 4147,
+      "sha256": "2b1724f25249fa7c5e3d3b4c6e5aabc734d0f90039948defac7f86a5f8b3c5f4",
+      "bytes": 3987,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/results-data/qwen-size-representation/build_figures.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/qwen-size-representation/build_figures.py",
-      "sha256": "2d0f8424be7551d577e6f466a6df07550791b6d18003ecb220532c7e98e44b37",
-      "bytes": 883,
+      "sha256": "e0b6cf9ef02885b1fc787eb297ae4ce0cd07c432b457481b124cb6d38316eb5e",
+      "bytes": 7693,
       "group": "manuscript-evidence"
     },
     {
@@ -2568,22 +3020,22 @@
     {
       "path": "paper/current/results-data/qwen-size-representation/plot_main_two_row.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/qwen-size-representation/plot_main_two_row.py",
-      "sha256": "b869a463bab475de02273ac5ab52f25d55d46ee14028a594a23734f88378c8f2",
-      "bytes": 5110,
+      "sha256": "2c3283ae8136603100c184c96294ffceb96dfa46dc905d8498e87a967c152614",
+      "bytes": 4470,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/results-data/qwen-size-representation/plot_two_row.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/qwen-size-representation/plot_two_row.py",
-      "sha256": "93164c5665293cf39aa0413e3da0a457978aee7e83ac2b827d18d860ecc4799c",
-      "bytes": 8386,
+      "sha256": "8fec1b47ed59844f8b99cb1e7abfcc86144c46aaef02f6087a802d94a65b5d26",
+      "bytes": 7649,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/results-data/qwen-size-representation/provenance.json",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/qwen-size-representation/provenance.json",
-      "sha256": "63ae06ee6fd4a07689228887d2376878cdf64b024aad25b1a24e64e61521c1f3",
-      "bytes": 3252,
+      "sha256": "d5d7e8b149419cbc6cca0cd007ebac64fd530fe06646d18629e63fb89b22ecc7",
+      "bytes": 2556,
       "group": "manuscript-evidence"
     },
     {
@@ -2610,8 +3062,8 @@
     {
       "path": "paper/current/results-data/qwen-size-representation/validation.json",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/qwen-size-representation/validation.json",
-      "sha256": "60cc08fddac33be7f892a62bb7bd162ce3666049c0b3ce1b7540fb9156f95456",
-      "bytes": 514,
+      "sha256": "251d7c21dcf27a5d88755a9240efd679fb73fc782e9108aaea8fdfaaa9feb060",
+      "bytes": 597,
       "group": "manuscript-evidence"
     },
     {
@@ -2890,8 +3342,8 @@
     {
       "path": "paper/current/results-data/ref-panel/verify.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/ref-panel/verify.py",
-      "sha256": "4d337bd2faf473e0fb593c6978fcf34f9c0ada9d3715905145a4056a831a0d4f",
-      "bytes": 6950,
+      "sha256": "615bc682e8b81be1eb07fdb96dd55654de06d3aaf8cad664a73e9c575c791250",
+      "bytes": 7755,
       "group": "manuscript-evidence"
     },
     {
@@ -2918,15 +3370,15 @@
     {
       "path": "paper/current/results-data/size-flexibility/README.md",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/size-flexibility/README.md",
-      "sha256": "71ace47a9fa689228ce6fbf8e460c3bc85374d00395a2a3291acf6c3d36e059a",
-      "bytes": 3610,
+      "sha256": "0a273deaac10b1ee62b517c8b4f8beb9ee38b75e7a4663202a4ab4042ebf0375",
+      "bytes": 3658,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/results-data/size-flexibility/build_figure.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/size-flexibility/build_figure.py",
-      "sha256": "1f0986ffc7d559522bb58c91918ec0d61147c8e1bafb02988a23725cfa16e102",
-      "bytes": 6004,
+      "sha256": "d5f1e5bae984e173e66eff619ea5495f8ae24a0fc89c506104f44b9c3a22335b",
+      "bytes": 7655,
       "group": "manuscript-evidence"
     },
     {
@@ -2960,8 +3412,8 @@
     {
       "path": "paper/current/results-data/size-flexibility/provenance.json",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/size-flexibility/provenance.json",
-      "sha256": "c7051641f2818384157a339b2cb276674cc6d864c31ad20a40ca43012d6715f0",
-      "bytes": 917,
+      "sha256": "688994a8691bcf627867c813fdf02b39ff8090e131fa5d4ce7bf8806a4f29891",
+      "bytes": 920,
       "group": "manuscript-evidence"
     },
     {
@@ -3002,15 +3454,15 @@
     {
       "path": "paper/current/results-data/three-dataset-tables/README.md",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/three-dataset-tables/README.md",
-      "sha256": "27615ec974ab6f004c4797f2455bf9c2eef507be9410455e5904b8d91220f3e3",
-      "bytes": 5860,
+      "sha256": "6736ee97487e650d5f110a06fd42ddb0f2139dbefc515d34f9f61bc158fd459f",
+      "bytes": 6279,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/results-data/three-dataset-tables/build_tables.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/three-dataset-tables/build_tables.py",
-      "sha256": "6063f24446a916da657187a2031c3e3669284ca8b97d66f2bbe7428da46132b8",
-      "bytes": 7252,
+      "sha256": "421ab62054cbe7f744a8cbf7642a335af23dcfeccd5d555366efb997c7f6cda0",
+      "bytes": 4411,
       "group": "manuscript-evidence"
     },
     {
@@ -3086,8 +3538,8 @@
     {
       "path": "paper/current/results-data/torsional-diversity/README.txt",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/torsional-diversity/README.txt",
-      "sha256": "46e7a3c48c68c431a1fc9a62b7b42d5223cdae855928692483f7b725fc0e268c",
-      "bytes": 4585,
+      "sha256": "6570185f5327fe5565f1935961d847ecb46970f92d93211ffaac6ed1c9476ae2",
+      "bytes": 4030,
       "group": "manuscript-evidence"
     },
     {
@@ -3163,15 +3615,15 @@
     {
       "path": "paper/current/results-data/torsional-diversity/render.py",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/torsional-diversity/render.py",
-      "sha256": "dc02b2e5971e2a105d91d0ac74bea303425b5aace3604079879a97f13379cc57",
-      "bytes": 8183,
+      "sha256": "8624117ee0098a843ba3ed95a24bb6dbc4996772e098c0b93d2b7ba8538f3e55",
+      "bytes": 11859,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/results-data/torsional-diversity/rendered-files.json",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/torsional-diversity/rendered-files.json",
-      "sha256": "8cb1116e99caa3fbcabc86735bb7bf9733ffa3e64cae51e1301bddc3af3ed657",
-      "bytes": 736,
+      "sha256": "a0ec68631da5ceb214e5e85f0f41b59ae7b85ae9818d66915784e665111d7372",
+      "bytes": 853,
       "group": "manuscript-evidence"
     },
     {
@@ -3198,8 +3650,8 @@
     {
       "path": "paper/current/results.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results.tex",
-      "sha256": "afeb06adf1486b4cef5aac76144c57808278ff3b5fd8d3643cece2f3fd4d06de",
-      "bytes": 10328,
+      "sha256": "baa5606f75a0dd598efc9ee1f70c8ecab5ede90783e55720a621d344f148e636",
+      "bytes": 11740,
       "group": "manuscript-evidence"
     },
     {
@@ -3317,162 +3769,155 @@
     {
       "path": "paper/current/sampling-figure-options.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/sampling-figure-options.tex",
-      "sha256": "dca0104007e65f297e5821adc4342ddb882cc2fabf271ec76a82c71abe84eadc",
-      "bytes": 1493,
+      "sha256": "e624cc5a8189a62114045f579edc89f24842093a967a25adaa62071b41c37a07",
+      "bytes": 1147,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/saturation-policy-appendix.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/saturation-policy-appendix.tex",
-      "sha256": "72735c1066239f03a2ada0a35bf6c686bc3ec3ade11eef34b6fac1e75f672b05",
-      "bytes": 1321,
+      "sha256": "c01d960adbe23ecdcc028da69271224d118fa6f64f5181b3a45f61c09e238f5d",
+      "bytes": 1057,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/selection-appendix.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/selection-appendix.tex",
-      "sha256": "12c16552be0486585224bf4bbecd26ac4b0b69d6e8295f1252e1c261f3d79153",
-      "bytes": 2789,
+      "sha256": "07ba476c40b40a26496a5fbf200e5dd436bf9f63d8813d7518014196cf99942a",
+      "bytes": 2320,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/supporting-analyses.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/supporting-analyses.tex",
-      "sha256": "a70e68a29d518a1fade69fe551273adba151db3168b6abac571662c2ff9b9e7f",
-      "bytes": 2939,
+      "sha256": "31595e12a77ba1dc04f40d90bd834c8dc9a25e6482307dae7bb6763bea421c2a",
+      "bytes": 767,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/supporting-content.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/supporting-content.tex",
-      "sha256": "60331d8206755a250c2a0dfc00b36a88fd8e357da9a8b404536a104253c75c27",
-      "bytes": 1363,
+      "sha256": "0490d1607a648979b15e9d9f2a1439a6542f5384347c6675455c489f89ea076a",
+      "bytes": 2990,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/supporting-information.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/supporting-information.tex",
-      "sha256": "27f1aa1082de99200e98868878bc412487988630b866fccc5e64f7320f767be4",
-      "bytes": 762,
+      "sha256": "dd18d4210c8a4afda18fefef307e20197d66547a47b9334e94ffaa1148c0f989",
+      "bytes": 793,
       "group": "manuscript-evidence"
     },
     {
-      "path": "paper/current/tables/count-recovery.tex",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/count-recovery.tex",
-      "sha256": "e99fa1b838a1c6e57a294cdaa97fb709b97130a3c73de1a9a96603335ab98d88",
-      "bytes": 2513,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/tables/diversity.tex",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/diversity.tex",
-      "sha256": "8427b47cdee4d68a398146dfe5e4ac5e96ccf1374e72b16053778327a8883d56",
-      "bytes": 2347,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/tables/druglike.tex",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/druglike.tex",
-      "sha256": "bcb089f8084c8a4a5ff3b4a9eb742f6ba0c9f318bd205e0f7ff3f754d62205cb",
-      "bytes": 1880,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/tables/energy-summary.tex",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/energy-summary.tex",
-      "sha256": "4d822eb578d082c3a93580b0a2d6994a2a0c880006e98921a56d24b0b7d57abc",
-      "bytes": 3041,
+      "path": "paper/current/tables/core-ref-secondary.tex",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/core-ref-secondary.tex",
+      "sha256": "3878f6b89ebea7a8440ad2797a72cb2cb5084856e05430d556da0811be4fc079",
+      "bytes": 1677,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/tables/generation-methods.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/generation-methods.tex",
-      "sha256": "9d9dc73dca69596a56911ac1d4cc58f9bc0182927981e19ede1ffc01b0706bf5",
-      "bytes": 5381,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/tables/pharmacophore-mixture.tex",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/pharmacophore-mixture.tex",
-      "sha256": "8439c4e221444bf9e5b2c903f2952060d2d4be4a6e8eaa464e9d70e785800168",
-      "bytes": 1436,
+      "sha256": "43978b21775d0ab1b8593f3d7d65b511c32f2dbf98c409f91a97c0f50c9c621f",
+      "bytes": 2474,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/tables/plinder23-molecules.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/plinder23-molecules.tex",
-      "sha256": "a18922b77acc2c02e1cf8ceb2089b761a7842a029d85c6cd6c40ee9fab5daa05",
-      "bytes": 2154,
+      "sha256": "452e36cceb894113e7922ed3925998115729f7ef73e490ab48b22232e79088df",
+      "bytes": 1928,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/tables/plinder23-screen.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/plinder23-screen.tex",
-      "sha256": "a2722286dae041900aa136c0269398b72483c0ed9bbf6f247217231c275d0b37",
-      "bytes": 875,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/tables/plinder23-statistics.tex",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/plinder23-statistics.tex",
-      "sha256": "9849c4063cdf6e8d093b4efdb3e03082ff662a5c15d18d9141dfca5206fc2705",
-      "bytes": 833,
+      "sha256": "0cd732a38758aae00ee0770a19e127d77b192ef39e19958b9fde7086482f2c96",
+      "bytes": 901,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/tables/production-accounting.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/production-accounting.tex",
-      "sha256": "af056b29f1eb82f93b4f225cb4ff563a8d761c202929a6f7d9cab2c6fce39f25",
-      "bytes": 1223,
+      "sha256": "f51b3057ed56c50a4db3ab7413d8697c27a9b605f33f6daf9e5d2fa29818d9a9",
+      "bytes": 1548,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/tables/production-validity.tex",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/production-validity.tex",
+      "sha256": "f71176586b9e4807d542994316c66e9496e109464f52954a6a8d4609ceaadb9a",
+      "bytes": 1412,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/tables/recovery.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/recovery.tex",
-      "sha256": "43bdf9fde5ef39464fd8fb7f0e4c4a404ec414d020730ab0cb84cf5c7bb053a4",
-      "bytes": 3110,
+      "sha256": "3228ba1bdbac9d9aa995efb701bf4e9a5a87b01a0468e7bd7bc8fb410589c526",
+      "bytes": 2789,
       "group": "manuscript-evidence"
     },
     {
-      "path": "paper/current/tables/saturation-policy.tex",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/saturation-policy.tex",
-      "sha256": "0266b16ac43b9d28252f0d51a3bd42ea161cb8da8ff9dc0f570caadfb2bd81ac",
-      "bytes": 1268,
+      "path": "paper/current/tables/release-status.tex",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/release-status.tex",
+      "sha256": "842cdf3544a12251081b64e5e2a6c708c8ac063cb3225ef5d5aa8f9cb62a9007",
+      "bytes": 1184,
       "group": "manuscript-evidence"
     },
     {
-      "path": "paper/current/tables/supporting-ensemble-counts.tex",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/supporting-ensemble-counts.tex",
-      "sha256": "124fd370fcc58d79c4aa8a9647d6572df73b2a0259b581035f31fde2697adb9a",
-      "bytes": 1242,
+      "path": "paper/current/tables/support-plinder.tex",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/support-plinder.tex",
+      "sha256": "5de9320dfcc9709704073ff2b4041177e7ebac7f34a33d6143c2e9aac86e09df",
+      "bytes": 1784,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/tables/support-sample.tex",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/support-sample.tex",
+      "sha256": "c9525e157e50a08493bcafd407c5bf1c11cc5eafc3258a306828e0f2838fdef8",
+      "bytes": 1639,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/tables/supporting-pharmacophore-mixture.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/supporting-pharmacophore-mixture.tex",
-      "sha256": "5c87f38cc015882cce1837cdfa41e625b54a9283bdddf952ef32be391fb8d6ec",
-      "bytes": 4464,
+      "sha256": "d032f49c1f1c8ce83e9f937f9a6d8deaf29d164b57698799d9d3d7b5cf81f872",
+      "bytes": 5227,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/tables/supporting-saturation-policy.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/supporting-saturation-policy.tex",
-      "sha256": "373b9e8232ee26e8b344df714bd817417f5f4243743a766b2e58492128b08cd0",
-      "bytes": 2961,
+      "sha256": "978752a06e714e24614cedf36dee2571493aa891d4ff72b032394b601ba8fff8",
+      "bytes": 1926,
       "group": "manuscript-evidence"
     },
     {
-      "path": "paper/current/torsional-diversity-appendix.tex",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/torsional-diversity-appendix.tex",
-      "sha256": "22cb030202b7d8c34d54ba879f41252e1b4ce6fcf2c689e9ba1a127c0cb46936",
-      "bytes": 2125,
+      "path": "paper/current/tables/table-1.tex",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/table-1.tex",
+      "sha256": "acf22073584f38823f3cd3375e8fc9ff44271492295050021ec1531b018173f9",
+      "bytes": 2115,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/tables/table-3.tex",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/table-3.tex",
+      "sha256": "a19875e3458711b3321093ba84aba3da1c7cc60d4f6de9cc0601fc869f27bece",
+      "bytes": 1351,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/tables/two-targets.tex",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/two-targets.tex",
+      "sha256": "125c43a9616fac17a0fdac853a0b170ba1b49e110b2fbcfccd0b7c2629ea7b89",
+      "bytes": 2630,
       "group": "manuscript-evidence"
     },
     {
       "path": "paper/current/training-appendix.tex",
       "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/training-appendix.tex",
-      "sha256": "96b3123056df11a88ca120fafbf15605b418c846ff89c392203faa1c4724246c",
-      "bytes": 13039,
+      "sha256": "a44df6f6895dad7ab38ad8ee1dad7d86d302e014618bcf147306f927ee27624d",
+      "bytes": 3923,
       "group": "manuscript-evidence"
     },
     {
@@ -3792,25 +4237,326 @@
       "group": "research-source-snapshot"
     },
     {
-      "path": "paper/current/figure-data/candidates/core-entries.csv",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figure-data/candidates/core-entries.csv",
-      "sha256": "280b0314fcc4c4ef7e90782c57d0177f2f14cbc249b23766204a088b8a65266b",
-      "bytes": 273782,
-      "group": "manuscript-evidence"
-    },
-    {
-      "path": "paper/current/figure-data/candidates/provenance.json",
-      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figure-data/candidates/provenance.json",
-      "sha256": "b204bef3050174c07af5037d3a8577b204602bc7ac2e52db0ca502f93bc2df71",
-      "bytes": 1370,
-      "group": "manuscript-evidence"
-    },
-    {
       "path": "paper/current/results-data/torsional-diversity/verify.py",
       "source": "/mnt/weka/vtarasov/code/casf-benchmark/casf-benchmark-paper/jcim-overleaf/results-data/torsional-diversity/verify.py",
       "sha256": "7ce3d89805dfaff17a7489a33a8bee69a7605b1ae5c5194602a3baa0e3c20296",
       "bytes": 5397,
       "group": "recovered-torsion-verifier"
+    },
+    {
+      "path": "paper/current/figures/figure-plinder-molecule-tracking.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-plinder-molecule-tracking.pdf",
+      "sha256": "8ec2ed09241c30ce1b4d5ac0651372beca24a6d5832df8f8927e59923aa6ff6f",
+      "bytes": 38727,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/figures/figure-plinder-molecule-tracking.svg",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-plinder-molecule-tracking.svg",
+      "sha256": "db4a5db5783fa8fab8ea9b7b85dece0613073439c0a6d03881ac2bd8f7ef5931",
+      "bytes": 90275,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/current/figures/figure-plinder-molecule-tracking.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/figure-plinder-molecule-tracking.png",
+      "sha256": "22fdc6f01d58464b2ea3b6bce9c3b6cb93f93a750118755ad7f2d37a801c5a13",
+      "bytes": 434470,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/production/chembl34-qwen-loqi-v1/dataset.json",
+      "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-loqi-v1/dataset.json",
+      "sha256": "9b9d18685080c6ea72a4bb1d3b65d99d60da0238bd2ca379315c9d5c9f62671c",
+      "bytes": 1781,
+      "group": "production-metadata"
+    },
+    {
+      "path": "paper/production/chembl34-qwen-loqi-v1/checksums.sha256",
+      "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-loqi-v1/checksums.sha256",
+      "sha256": "dc9f024dffbb63f92e56ed25db122f1a5d85aa07890fec2a716fdc7a369e8335",
+      "bytes": 928542,
+      "group": "production-metadata"
+    },
+    {
+      "path": "paper/production/chembl34-qwen-loqi-v1/README.md",
+      "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-loqi-v1/README.md",
+      "sha256": "b61952f8a4691a7904acd5c2fda9095968957e4da650242f85e96a96b5d4e157",
+      "bytes": 978,
+      "group": "production-metadata"
+    },
+    {
+      "path": "paper/production/chembl34-qwen-loqi-v1/shards.parquet",
+      "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-loqi-v1/shards.parquet",
+      "sha256": "7566a5c0d8e8b51390092dcaff9c8aa069d3aaa6b7f324421cb7971e5effae75",
+      "bytes": 1356386,
+      "group": "production-metadata"
+    },
+    {
+      "path": "paper/production/chembl34-qwen-loqi-properties-v1/dataset.json",
+      "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-loqi-properties-v1/dataset.json",
+      "sha256": "8c8f1734a68376b6dbee1a400b14ed2e7a7cebcb2c258e3ad79652a85c9dc98b",
+      "bytes": 1772,
+      "group": "production-metadata"
+    },
+    {
+      "path": "paper/production/chembl34-qwen-loqi-properties-v1/checksums.sha256",
+      "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-loqi-properties-v1/checksums.sha256",
+      "sha256": "754727f13ca785dbb30519b3ef1bb19c0a909f9d61e9ecbf231b0a421cfdfb06",
+      "bytes": 1880746,
+      "group": "production-metadata"
+    },
+    {
+      "path": "paper/production/chembl34-qwen-loqi-properties-v1/README.md",
+      "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-loqi-properties-v1/README.md",
+      "sha256": "ce02b5ee61ba08296b6e137106a70b28e9f6015f25d44edc3ae367b4e9c0053e",
+      "bytes": 3019,
+      "group": "production-metadata"
+    },
+    {
+      "path": "paper/production/chembl34-qwen-loqi-properties-v1/config.json",
+      "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-loqi-properties-v1/config.json",
+      "sha256": "dbb473f45724e82c11134963dbdf9400dcda2e5e5cae949fcb4fa62e227d63ba",
+      "bytes": 675,
+      "group": "production-metadata"
+    },
+    {
+      "path": "paper/production/chembl34-qwen-loqi-properties-v1/sample/dataset.json",
+      "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-loqi-properties-v1/sample/dataset.json",
+      "sha256": "9bce1a62c42f3f3646589a62379c5d63346207bb5c7e5f612134503628734212",
+      "bytes": 315,
+      "group": "production-metadata"
+    },
+    {
+      "path": "paper/production/chembl34-qwen-loqi-properties-v1/sample/checksums.sha256",
+      "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-loqi-properties-v1/sample/checksums.sha256",
+      "sha256": "5f4c297e5feba3515f1fa35a21ac818eee0ae1af90ea91701796ddfe94f5e53f",
+      "bytes": 12384,
+      "group": "production-metadata"
+    },
+    {
+      "path": "paper/production/chembl34-qwen-loqi-valid-10pct-plus-v3/dataset.json",
+      "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-loqi-valid-10pct-plus-v3/dataset.json",
+      "sha256": "2e6d2c64f6e9e7a0dbc12fc67a049b2b4a02c6638ba9a0bd320cfbc35f7a7f34",
+      "bytes": 82632,
+      "group": "production-metadata"
+    },
+    {
+      "path": "paper/production/chembl34-qwen-loqi-valid-10pct-plus-v3/checksums.sha256",
+      "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-loqi-valid-10pct-plus-v3/checksums.sha256",
+      "sha256": "5b16e1ee651d5873450eee80cfc2a02f136e35a96318c5ed009c611a2fc8036e",
+      "bytes": 25246,
+      "group": "production-metadata"
+    },
+    {
+      "path": "paper/production/chembl34-qwen-loqi-valid-10pct-plus-v3/README.md",
+      "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-loqi-valid-10pct-plus-v3/README.md",
+      "sha256": "319a750272959b3c760712dcc9d78711bb5e3f3cdba1e03e7a478348d89259da",
+      "bytes": 4787,
+      "group": "production-metadata"
+    },
+    {
+      "path": "paper/production/chembl34-qwen-loqi-valid-10pct-plus-v3/plan.json",
+      "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-loqi-valid-10pct-plus-v3/plan.json",
+      "sha256": "9e443f8465ef5f43d1eda62c616455505c9b3d57b86089de9e81c720aef7520b",
+      "bytes": 1712813,
+      "group": "production-metadata"
+    },
+    {
+      "path": "paper/production/chembl34-qwen-loqi-valid-10pct-plus-v3/stereo_review.parquet",
+      "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-loqi-valid-10pct-plus-v3/stereo_review.parquet",
+      "sha256": "913183c00dc86f794a38a0e088efbf32098465741c40dd94c5aefee9d608a878",
+      "bytes": 25697,
+      "group": "production-metadata"
+    },
+    {
+      "path": "paper/production/chembl34-qwen-loqi-valid-10pct-plus-v3.zip.sha256",
+      "source": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-loqi-valid-10pct-plus-v3.zip.sha256",
+      "sha256": "4974d7a2c745ce1892fae9a65d9d6719ed07165add17181fae72708b9f2b7a14",
+      "bytes": 109,
+      "group": "production-metadata"
+    },
+    {
+      "path": "paper/production/parent-index-builder.patch",
+      "source": "git diff e312f9424 17bd3ff42 -- src/casf_benchmark/chembl_index/builder.py",
+      "sha256": "da4d95517e64c9279ebc490fd4e1d9e1954e1bd55b8fbff0dc57cf820476491b",
+      "bytes": 748,
+      "group": "production-source"
+    },
+    {
+      "path": "paper/reproduction/plinder-matrices/flowr_druglike.npz",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cache/plinder_rmsd_matrices/flowr_druglike.npz",
+      "sha256": "402a1c404167e27da48c642a0521395a4491cabaf3364af3b7c1a3677ae3fa2a",
+      "bytes": 3430869,
+      "group": "plinder-matching"
+    },
+    {
+      "path": "paper/reproduction/plinder-matrices/loqi_druglike.npz",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cache/plinder_rmsd_matrices/loqi_druglike.npz",
+      "sha256": "f899385ad090392afa45f7c56d5f6fa3aaed7849e00cf64ea86774ef08d8f68e",
+      "bytes": 3720619,
+      "group": "plinder-matching"
+    },
+    {
+      "path": "paper/reproduction/plinder-matrices/mcf_drugs_l_druglike.npz",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cache/plinder_rmsd_matrices/mcf_drugs_l_druglike.npz",
+      "sha256": "ba62f2dc440ec3c371f97c031a702795a83b4365c49349e75b3be33186e588d3",
+      "bytes": 3678846,
+      "group": "plinder-matching"
+    },
+    {
+      "path": "paper/reproduction/plinder-matrices/nextmol_dmt_l_druglike.npz",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cache/plinder_rmsd_matrices/nextmol_dmt_l_druglike.npz",
+      "sha256": "2f15f64b6c8aa0238953b46c5c94b77126fc62efc41c49714ea911985a77d6c3",
+      "bytes": 3686297,
+      "group": "plinder-matching"
+    },
+    {
+      "path": "paper/reproduction/plinder-matrices/qwen_0p6b_v2_binned_pm12_step66057.npz",
+      "source": "/mnt/weka/mbedrosian/pharma_generation_analysis/v2_binned_pm12_step66057/plinder_cache/qwen_0p6b_v2_binned_pm12_step66057.npz",
+      "sha256": "dc4bba99e60cf673b821327d5f28819d322a63e2f7bc64ca411d9d202e6bb1ad",
+      "bytes": 3691403,
+      "group": "plinder-matching"
+    },
+    {
+      "path": "paper/reproduction/plinder-matrices/qwen_0p6b_v2_fsq_step41054.npz",
+      "source": "/mnt/weka/mbedrosian/pharma_generation_analysis/v2_fsq_step41054_corrected/plinder_cache/qwen_0p6b_v2_fsq_step41054.npz",
+      "sha256": "84cf80abd638f6b7bb65fe955b0f52f43234d3d5da6f53d1528cd1877cd670ef",
+      "bytes": 3700916,
+      "group": "plinder-matching"
+    },
+    {
+      "path": "paper/reproduction/plinder-matrices/qwen_1p7b_v2_binned_pm12_step66057.npz",
+      "source": "/mnt/weka/mbedrosian/pharma_generation_analysis/v2_1p7b_binned_pm12_step66057/plinder_cache/qwen_1p7b_v2_binned_pm12_step66057.npz",
+      "sha256": "1aafe5e2d9f53ec61624105106374bfa2bd9880067b13bac3e6561ebe04c8ed6",
+      "bytes": 3647917,
+      "group": "plinder-matching"
+    },
+    {
+      "path": "paper/reproduction/plinder-matrices/qwen_1p7b_v2_coordtoken_step41054.npz",
+      "source": "/mnt/weka/mbedrosian/pharma_generation_analysis/v2_1p7b_coordtoken_step41054/plinder_cache/qwen_1p7b_v2_coordtoken_step41054.npz",
+      "sha256": "c920938b64088955a6d0f0c4fb8365f631435682947cf8aa4ed930733fc2e204",
+      "bytes": 3697286,
+      "group": "plinder-matching"
+    },
+    {
+      "path": "paper/reproduction/plinder-matrices/rdkit_random_minimized_22_druglike.npz",
+      "source": "/mnt/weka/vtarasov/code/casf-benchmark/data/results/cache/druglike_rmsd_matrices/rdkit_random_minimized_22_druglike.npz",
+      "sha256": "c08c310259ed80e02fd707491f73937c193c327dafbf5d604d14f41314c3ebf1",
+      "bytes": 2903711,
+      "group": "plinder-matching"
+    },
+    {
+      "path": "paper/reproduction/plinder-matrices/rdkit_random_raw_druglike.npz",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cache/plinder_rmsd_matrices/rdkit_random_raw_druglike.npz",
+      "sha256": "9216945de5c7b660add4a407b2c777fbe85ec11138a80dc46ce42ee4c6c3ba08",
+      "bytes": 3688074,
+      "group": "plinder-matching"
+    },
+    {
+      "path": "paper/reproduction/plinder-matrices/torsion_independent_minimized_druglike.npz",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cache/plinder_rmsd_matrices/torsion_independent_minimized_druglike.npz",
+      "sha256": "5a685ba7ae1e09b1e6c28926a0f423dc3fdce29885eb099cc54ced38f3420b09",
+      "bytes": 2888098,
+      "group": "plinder-matching"
+    },
+    {
+      "path": "paper/reproduction/plinder-matrices/torsion_independent_raw_druglike.npz",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cache/plinder_rmsd_matrices/torsion_independent_raw_druglike.npz",
+      "sha256": "aee0fbe9ecb7162587a3e0881801bd73da5c919624ec3430382468eaca1aaf8f",
+      "bytes": 3688543,
+      "group": "plinder-matching"
+    },
+    {
+      "path": "paper/reproduction/plinder-matrices/torsional_diffusion_druglike.npz",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark/data/results/cache/plinder_rmsd_matrices/torsional_diffusion_druglike.npz",
+      "sha256": "6c00835a2806e867f744543305b20a0a460beb29dae37a67b2688ac2dfe6248a",
+      "bytes": 3711432,
+      "group": "plinder-matching"
+    },
+    {
+      "path": "paper/current/results-data/pharmacophore-query/pilot-qwen-topup-manifest.json",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/results-data/pharmacophore-query/pilot-qwen-topup-manifest.json",
+      "sha256": "6958cc4cea7b4019cf780a6d5e355eac385a574ac04883f54ea09d9ce675de01",
+      "bytes": 6977,
+      "group": "manuscript-evidence"
+    },
+    {
+      "path": "paper/docs/conformer-budget-and-geometric-saturation-study-history.md",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/docs/conformer-budget-and-geometric-saturation-study-history.md",
+      "sha256": "104eed45f91ed1ca91d0313c0e0b1814ae6ca7b70c5635bb42d5380060b62939",
+      "bytes": 54537,
+      "group": "budget-provenance"
+    },
+    {
+      "path": "paper/current/figures/supporting/plinder-mat-r-budget.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/plinder-mat-r-budget.pdf",
+      "sha256": "40121588d2cf15a75464a46a5e4f8e1da679a955d5f230028168f3482305e505",
+      "bytes": 17680,
+      "group": "verifier-dependency"
+    },
+    {
+      "path": "paper/current/figures/supporting/plinder-mat-r-budget.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/plinder-mat-r-budget.png",
+      "sha256": "2b8adf4db62ea14d688692b6c4177a0afbf8a5cb77cc86802ea7dca41bea1227",
+      "bytes": 107002,
+      "group": "verifier-dependency"
+    },
+    {
+      "path": "paper/current/figures/supporting/plinder-mat-r-budget.svg",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/plinder-mat-r-budget.svg",
+      "sha256": "d5ccc8d13b9ff7797abd69a9acf59bbff0109033f13da89c6fb588946a5f9838",
+      "bytes": 22442,
+      "group": "verifier-dependency"
+    },
+    {
+      "path": "paper/current/figures/supporting/cdpkit-all-family-coverage.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/cdpkit-all-family-coverage.png",
+      "sha256": "d3ac540ce494299286b3ecbd597b89d3fbf25289387780158999cfe03385c29e",
+      "bytes": 446300,
+      "group": "verifier-dependency"
+    },
+    {
+      "path": "paper/current/figures/supporting/cdpkit-all-family-coverage.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/cdpkit-all-family-coverage.pdf",
+      "sha256": "f442164eae40c7c456fcc06cb02dff13f8038d67c049de481dc036583fe0b54a",
+      "bytes": 33627,
+      "group": "verifier-dependency"
+    },
+    {
+      "path": "paper/current/figures/supporting/cdpkit-all-family-coverage.svg",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/cdpkit-all-family-coverage.svg",
+      "sha256": "0775bddf63664acc5bb32c662148ba696412af18e134f0c4fc29e0c468cd76c3",
+      "bytes": 77803,
+      "group": "verifier-dependency"
+    },
+    {
+      "path": "paper/current/figures/supporting/cdpkit-query-family-examples.png",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/cdpkit-query-family-examples.png",
+      "sha256": "aba5bfd669436aec8266f85bcfad0bd0c0da0e9a43331acdaa0e32e3a9f6f0b4",
+      "bytes": 441901,
+      "group": "verifier-dependency"
+    },
+    {
+      "path": "paper/current/figures/supporting/cdpkit-query-family-examples.pdf",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/cdpkit-query-family-examples.pdf",
+      "sha256": "f0355457ec7ffe3d9d670d5dcd6761150731b46d05aa7aba9cea6811165c6655",
+      "bytes": 23404,
+      "group": "verifier-dependency"
+    },
+    {
+      "path": "paper/current/figures/supporting/cdpkit-query-family-examples.svg",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/figures/supporting/cdpkit-query-family-examples.svg",
+      "sha256": "a4720c96e6edf819f688c2ab25d32ec96d058e34954dc3ad9be6234c45bb6f6f",
+      "bytes": 63071,
+      "group": "verifier-dependency"
+    },
+    {
+      "path": "paper/current/tables/pharmacophore-mixture.tex",
+      "source": "/mnt/weka/mbedrosian/code/casf-benchmark-paper/jcim-overleaf/tables/pharmacophore-mixture.tex",
+      "sha256": "8439c4e221444bf9e5b2c903f2952060d2d4be4a6e8eaa464e9d70e785800168",
+      "bytes": 1436,
+      "group": "verifier-dependency"
     }
   ]
 }

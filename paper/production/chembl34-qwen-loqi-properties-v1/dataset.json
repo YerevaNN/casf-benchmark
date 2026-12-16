@@ -1,0 +1,68 @@
+{
+  "state": "complete",
+  "conformers": 1245841135,
+  "molecules": 1763929,
+  "key": [
+    "ligand_id",
+    "generator",
+    "attempt_id"
+  ],
+  "validation_profile_sha256": "b330338cdff8a305f102b76cf5f9e0c3735f1f59d22d478ef5d41564136b3de5",
+  "by_generator": {
+    "qwen_1p7b_fsq_v22": {
+      "energy": {
+        "evaluated": 1122948777,
+        "missing_parameters": 2515180,
+        "force_field_error": 10092
+      },
+      "missing_shapes": {
+        "radius_gyration_A": 0,
+        "pmi1": 0,
+        "pmi2": 0,
+        "pmi3": 0,
+        "npr1": 0,
+        "npr2": 0
+      },
+      "reference_fallbacks": 27
+    },
+    "loqi": {
+      "energy": {
+        "evaluated": 120061249,
+        "missing_parameters": 304621,
+        "force_field_error": 1216
+      },
+      "missing_shapes": {
+        "radius_gyration_A": 0,
+        "pmi1": 0,
+        "pmi2": 0,
+        "pmi3": 0,
+        "npr1": 0,
+        "npr2": 0
+      },
+      "reference_fallbacks": 27
+    }
+  },
+  "template_review": 2281,
+  "property_column": "mmff94s_kcal_mol",
+  "protocol": {
+    "root": "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-loqi-v1",
+    "source_sha256": "9b9d18685080c6ea72a4bb1d3b65d99d60da0238bd2ca379315c9d5c9f62671c",
+    "tasks": 48,
+    "workers": 4,
+    "verify_every": 128,
+    "rdkit": "2026.03.5",
+    "pyarrow": "25.0.1",
+    "numpy": "2.2.6",
+    "energy": {
+      "force_field": "MMFF94s",
+      "nonbonded_threshold": 100.0,
+      "ignore_interfragment_interactions": true,
+      "heavy_coordinate_tolerance_angstrom": 1e-10,
+      "std_ddof": 0,
+      "coordinate_optimization": false,
+      "hydrogens": "RemoveHs then AddHs(addCoords=True); no coordinate optimization"
+    },
+    "expected_rows": 1245841135,
+    "shards": 7965
+  }
+}

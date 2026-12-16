@@ -1,0 +1,58 @@
+{
+  "state": "complete",
+  "storage_format": "combined_parquet_index_external_zarr_v1",
+  "published_at_utc": "2026-12-15T16:12:48.569065+00:00",
+  "source_releases": [
+    "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34-final/chembl34-qwen-v22-v4-final/qwen_v22_paper_validation_release_v1",
+    "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-lt128-v1/paper_dataset_v1",
+    "/mnt/weka/mbedrosian/firebird-artifacts/casf-chembl34/experiments/loqi-qwen10-ge128-v1/paper_dataset_v1"
+  ],
+  "source_metadata_sha256": [
+    "820dec3444186ced8d295793a5d0b26d00b264c24fcbb92aaa1d5f2a6598f5be",
+    "80efb91aa26472a920de9e996674c4a25081433860506aaba2f0b3216b6f417d",
+    "7e623f836b85d6211137668a6449a992e1d0d2df06e3225bb6a068f29bcf2a4a"
+  ],
+  "key": [
+    "ligand_id",
+    "generator",
+    "attempt_id"
+  ],
+  "validation_profile_sha256": "b330338cdff8a305f102b76cf5f9e0c3735f1f59d22d478ef5d41564136b3de5",
+  "checks": [
+    "coordinate_finite",
+    "file_loads",
+    "reference_loads",
+    "sanitisation",
+    "inchi_convertible",
+    "all_atoms_connected",
+    "no_radicals",
+    "molecular_formula",
+    "bonds",
+    "tetrahedral_chirality",
+    "double_bond_stereochemistry",
+    "bond_lengths",
+    "bond_angles",
+    "internal_steric_clash",
+    "planar_aromatic_rings",
+    "planar_double_bonds"
+  ],
+  "molecules": 1763929,
+  "shards": 7965,
+  "attempts": 1399431165,
+  "generated": 1387930756,
+  "valid": 1245841135,
+  "failures": 11500409,
+  "molecules_with_valid_conformer": 1740174,
+  "by_generator": {
+    "qwen_1p7b_fsq_v22": {
+      "attempts": 1272210150,
+      "generated": 1260709741,
+      "valid": 1125474049
+    },
+    "loqi": {
+      "attempts": 127221015,
+      "generated": 127221015,
+      "valid": 120367086
+    }
+  }
+}

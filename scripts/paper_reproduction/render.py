@@ -11,21 +11,28 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = [
+    'results-data/production-validation/build.py',
+    'results-data/library-design/archive_inputs.py',
     'results-data/three-dataset-tables/build_tables.py',
-    'results-data/build_druglike_table.py',
+    'results-data/library-design/tables.py',
+    'results-data/library-design/figure7.py',
     'results-data/diversity-combined/render.py',
-    'results-data/core-ref-protocol/build_figures.py',
+    'results-data/plinder-energy/render.py',
+    'results-data/plinder-sampling/render.py',
     'results-data/core-ref-protocol/build_energy_table.py',
     'results-data/size-flexibility/build_figure.py',
     'results-data/conformer-landscapes/build_figure.py',
     'results-data/cdpkit-pharmacophore-mixture/render.py',
     'results-data/qwen-size-representation/build_figures.py',
-    'plinder22-data/molecule-tracking/plot.py',
     'appendix-data/build.py',
     'results-data/torsional-diversity/render.py',
-    'results-data/generation-production/render.py',
-    'plinder22-data/plot_datasets.py',
 ]
+
+
+def pixels(pdf):
+    import pymupdf
+    with pymupdf.open(pdf) as document:
+        return [page.get_pixmap(dpi=144).digest for page in document]
 
 
 def main():
@@ -40,12 +47,14 @@ def main():
     shutil.copytree(frozen, work)
     logs = out / 'logs'
     logs.mkdir()
-    figures = sorted(x.relative_to(frozen) for x in (frozen / 'figures').rglob('*.pdf'))
+    manifest = json.loads((ROOT / 'paper/source-manifest.json').read_text())
+    figures = [Path(name) for name in manifest['figure_files']]
     # Rebuilt figures must actually be generated, not just copied from the snapshot.
     for path in (work / 'figures').rglob('*'):
-        if path.is_file():
+        if path.suffix in {'.pdf', '.svg', '.png'}:
             path.unlink()
-    before = {str(x.relative_to(work)): (x.read_bytes(), x.stat().st_mtime_ns) for x in (work / 'tables').glob('*.tex')}
+    before = {name: ((work / name).read_bytes(), (work / name).stat().st_mtime_ns)
+              for name in manifest['tex_files'] if name.startswith('tables/')}
     report = {'commands': [], 'figures': [], 'tables': []}
     env = {**os.environ, 'MPLBACKEND': 'Agg', 'MPLCONFIGDIR': str(out / 'mpl-cache')}
     for script in SCRIPTS:
@@ -54,15 +63,11 @@ def main():
                                  stdout=log, stderr=subprocess.STDOUT)
         report['commands'].append({'script': script, 'exit_code': run.returncode})
         print(script, run.returncode, flush=True)
-    # This plot writes beside its data, unlike the other renderers.
-    for ext in ('pdf', 'png', 'svg'):
-        path = work / f'plinder22-data/molecule-tracking/plinder22-molecule-tracking.{ext}'
-        # Only copy if its renderer actually succeeded.
-        if report['commands'][9]['exit_code'] == 0 and path.exists():
-            shutil.copy2(path, work / f'figures/figure-plinder-molecule-tracking.{ext}')
     for relative in figures:
         path = work / relative
         record = {'path': str(relative), 'rebuilt': path.exists()}
+        if path.exists():
+            record['same_pdf_pixels'] = pixels(path) == pixels(frozen / relative)
         png = relative.with_suffix('.png')
         if path.exists() and (frozen / png).exists() and (work / png).exists():
             from PIL import Image
@@ -83,7 +88,8 @@ def main():
     print('Rebuilt figures:', sum(x['rebuilt'] for x in report['figures']), '/', len(figures))
     print('Report:', out / 'report.json')
     return int(any(x['exit_code'] for x in report['commands']) or
-               any(not x['rebuilt'] for x in report['figures']))
+               any(not x.get('same_pdf_pixels') for x in report['figures']) or
+               any(not x['identical'] for x in report['tables']))
 
 
 if __name__ == '__main__':

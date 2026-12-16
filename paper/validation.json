@@ -1,99 +1,36 @@
 {
-  "date": "2026-12-14",
-  "manuscript_commit": "aa2724bcc6bb090c54c597e8f704e9e5395100b6",
+  "date": "2026-12-16",
+  "manuscript_commit": "0ca845133de85247cca6130f80019ade5151d6f2",
   "preservation": {
-    "files": 535,
-    "bytes": 65275412,
-    "experiment_groups": 14,
-    "tex_files": 38,
-    "included_figures": 21,
-    "all_import_hashes_verified": true,
-    "all_imports_staged_for_git": true,
-    "torsional_source_hashes_match_manuscript": true
+    "files": 642,
+    "bytes": 118732619,
+    "experiment_groups": 18,
+    "tex_files": 40,
+    "included_figures": 16
   },
-  "release_verifier": {
-    "command": "python scripts/verify_paper_release.py",
-    "status": "passed"
-  },
-  "original_verifiers": [
-    {
-      "script": "results-data/diversity-combined/verify.py",
-      "returncode": 0,
-      "stdout": "Verified all 32 scatter coordinates unchanged, seven threshold curves, figure hashes and manuscript inclusion.\n",
-      "stderr": ""
-    },
-    {
-      "script": "results-data/conformer-landscapes/verify.py",
-      "returncode": 0,
-      "stdout": "Verified two landscape examples, six source panels, canonical metric annotations, 42 reference clusterings, and source/artwork hashes.\n",
-      "stderr": ""
-    },
-    {
-      "script": "results-data/plinder-energy/verify.py",
-      "returncode": 0,
-      "stdout": "Verified 220 molecule records, 192,356 energies, 64 plotted values and rendering hashes.\n",
-      "stderr": ""
-    },
-    {
-      "script": "results-data/plinder-sampling/verify.py",
-      "returncode": 0,
-      "stdout": "Verified 88 full-pool COV-R/MAT-R pairs, 4,268 reference hit counts, all 63 budgets, monotonicity, weighting, and figure hashes.\n",
-      "stderr": ""
-    },
-    {
-      "script": "results-data/qwen-v2/verify.py",
-      "returncode": 1,
-      "stdout": "",
-      "stderr": "/casf-benchmark/.venv/lib/python3.13/site-packages/pandas/_testing/asserters.py\", line 1589, in assert_frame_equal\n    assert_series_equal(\n    ~~~~~~~~~~~~~~~~~~~^\n        lcol,\n        ^^^^^\n    ...<15 lines>...\n        check_flags=False,\n        ^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/mbedrosian/.codex/worktrees/main-consolidation/casf-benchmark/.venv/lib/python3.13/site-packages/pandas/util/_decorators.py\", line 192, in wrapper\n    return func(*args, **kwargs)\n  File \"/home/mbedrosian/.codex/worktrees/main-consolidation/casf-benchmark/.venv/lib/python3.13/site-packages/pandas/_testing/asserters.py\", line 1323, in assert_series_equal\n    _testing.assert_almost_equal(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        left._values,\n        ^^^^^^^^^^^^^\n    ...<5 lines>...\n        index_values=left.index,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"pandas/_libs/testing.pyx\", line 64, in pandas._libs.testing.assert_almost_equal\n  File \"pandas/_libs/testing.pyx\", line 227, in pandas._libs.testing.assert_almost_equal\n  File \"/home/mbedrosian/.codex/worktrees/main-consolidation/casf-benchmark/.venv/lib/python3.13/site-packages/pandas/_testing/asserters.py\", line 784, in raise_assert_detail\n    raise AssertionError(msg)\nAssertionError: DataFrame.iloc[:, 88] (column name=\"chembl_load_status\") are different\n\nDataFrame.iloc[:, 88] (column name=\"chembl_load_status\") values are different (100.0 %)\n[index]: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, ...]\n[left]:  [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, ...]\n[right]: [nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, ...]\nAt positional index 0, first diff: None != nan\n",
-      "interpretation": "Pandas live-SQLite versus CSV comparison treats None and NaN differently in this environment; subsequent checks were not reached."
-    },
-    {
-      "script": "results-data/ref-panel/verify.py",
-      "returncode": 1,
-      "stdout": "",
-      "stderr": "fatal: invalid object name 'ed8b4bf'.\nTraceback (most recent call last):\n  File \"/home/mbedrosian/.codex/worktrees/paper-release/casf-benchmark/paper/current/results-data/ref-panel/verify.py\", line 24, in <module>\n    old=list(csv.DictReader(io.StringIO(subprocess.check_output(['git','show',f'{BASELINE}:{path.relative_to(REPO)}'],cwd=REPO,text=True))))\n                                        ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/weka/mbedrosian/data/enveda-casmi-2026/CASMI_Experiment_028/uvpython/cpython-3.13.12-linux-x86_64-gnu/lib/python3.13/subprocess.py\", line 472, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               **kwargs).stdout\n               ^^^^^^^^^\n  File \"/mnt/weka/mbedrosian/data/enveda-casmi-2026/CASMI_Experiment_028/uvpython/cpython-3.13.12-linux-x86_64-gnu/lib/python3.13/subprocess.py\", line 577, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['git', 'show', 'ed8b4bf:current/results-data/three-dataset-tables/table1.csv']' returned non-zero exit status 128.\n",
-      "interpretation": "Requires historical commits in the separate manuscript Git repository; not portable into this Git history."
-    },
-    {
-      "script": "appendix-data/verify.py",
-      "returncode": 1,
-      "stdout": "",
-      "stderr": "Traceback (most recent call last):\n  File \"/home/mbedrosian/.codex/worktrees/paper-release/casf-benchmark/paper/current/appendix-data/verify.py\", line 57, in <module>\n    assert tables==expected_tables,tables\n           ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ['selection-counts', 'plinder23-screen', 'plinder23-statistics', 'plinder23-molecules', 'generators', 'qwen-training', 'supporting-ensemble-counts', 'energy-summary', 'pharmacophore-mixture', 'cdpkit-query-scope', 'cdpkit-endpoint-coverage', 'cdpkit-validity', 'cdpkit-shared-contrasts', 'saturation-policy', 'saturation-source-controls', 'saturation-coverage-sensitivity', 'production-accounting']\n",
-      "interpretation": "Current data dependencies are present; historical expected table order predates the moved/new supporting tables."
-    },
-    {
-      "script": "plinder22-data/verify.py",
-      "returncode": 1,
-      "stdout": "",
-      "stderr": "fatal: invalid object name 'c797287'.\nTraceback (most recent call last):\n  File \"/home/mbedrosian/.codex/worktrees/paper-release/casf-benchmark/paper/current/plinder22-data/verify.py\", line 64, in <module>\n    prior = subprocess.check_output(['git','show',f'c797287:{path}'],cwd=REPO,text=True)\n  File \"/mnt/weka/mbedrosian/data/enveda-casmi-2026/CASMI_Experiment_028/uvpython/cpython-3.13.12-linux-x86_64-gnu/lib/python3.13/subprocess.py\", line 472, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n               **kwargs).stdout\n               ^^^^^^^^^\n  File \"/mnt/weka/mbedrosian/data/enveda-casmi-2026/CASMI_Experiment_028/uvpython/cpython-3.13.12-linux-x86_64-gnu/lib/python3.13/subprocess.py\", line 577, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['git', 'show', 'c797287:jcim-overleaf/results-data/three-dataset-tables/table1.csv']' returned non-zero exit status 128.\n",
-      "interpretation": "Requires historical commits in the separate manuscript Git repository; not portable into this Git history."
-    },
-    {
-      "script": "results-data/cdpkit-pharmacophore-mixture/verify.py",
-      "returncode": 1,
-      "stdout": "",
-      "stderr": "Traceback (most recent call last):\n  File \"/home/mbedrosian/.codex/worktrees/paper-release/casf-benchmark/paper/current/results-data/cdpkit-pharmacophore-mixture/verify.py\", line 220, in <module>\n    main()\n    ~~~~^^\n  File \"/home/mbedrosian/.codex/worktrees/paper-release/casf-benchmark/paper/current/results-data/cdpkit-pharmacophore-mixture/verify.py\", line 179, in main\n    assert \"2,688\" in results and \"57,459\" in results\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
-      "interpretation": "Numerical/hash checks reach the obsolete prose assertions; full script fails because scope counts moved to supporting text."
-    },
-    {
-      "script": "results-data/torsional-diversity/verify.py",
-      "returncode": 0,
-      "interpretation": "Recovered from the other manuscript working copy. Passed reference identities, 3,000 angle records, canonical distances/recovery, windows/circular span, boundary checks, 22 descriptor counts, 116 bonds and artifact hashes."
+  "checks": {
+    "offline": "reproduction/reports/frozen-inputs.txt",
+    "render": "reproduction/reports/displays.json",
+    "tests": "reproduction/reports/pytest.txt",
+    "source_data": {
+      "index": "All 1,763,929 ordered SMILES and ID pairs matched the campaign input hash.",
+      "production": "Rejoined 1,763,929 structures. Overlap, size validity, strata, and 600 sampled structures matched all four CSV files byte for byte.",
+      "direct_rmsd_counts": {
+        "0-2": 6,
+        "3": 19,
+        "4": 311,
+        "5-6": 851,
+        "7-8": 914,
+        "9+": 7
+      },
+      "direct_rmsd_selection": "First ligand ID in lexical order per stratum, checked with check_production.py",
+      "zip_sha256": "Verified against chembl34-qwen-loqi-valid-10pct-plus-v3.zip.sha256",
+      "table_s17": "summarize_release.py on all 124,669,425 sample rows produced byte-identical release-summary.json."
     }
-  ],
-  "limitations": [
-    "No coordinate generation, expensive analysis rerun or manuscript compilation.",
-    "Existing raw-data paths and external source-version gaps remain documented.",
-    "Original source whitespace and line endings are preserved for checksum identity.",
-    "Ignored dashboard assets linked from the existing research checkout for tests; these are not new release data."
-  ],
-  "test_suite": {
-    "command": "PYTHONPATH=\"$PWD/src\" pytest -q",
-    "environment": "main-consolidation .venv, Python 3.13.12; release package selected via PYTHONPATH",
-    "passed": 813,
-    "skipped": 13,
-    "warnings": 13,
-    "duration_seconds": 45.37,
-    "initial_setup_failure": "Two dashboard-asset tests failed before linking existing ignored data; final full suite passed."
-  }
+  },
+  "limits": [
+    "Training, upstream inference and full production validation were not rerun.",
+    "Full coordinate downloads are external. See reproduction/README.md for benchmark replay differences.",
+    "Some historical standalone audit scripts require the original manuscript Git history."
+  ]
 }

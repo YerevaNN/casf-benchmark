@@ -1,56 +1,74 @@
 % Figures transferred from the working Results; sources are in results-data/.
 \newcommand{\diversityfigure}{%
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/figure-diversity-proximity.pdf}
-\caption{Geometric diversity and proximity to observed bound conformations. (A) PLINDER supplied ensembles: mean cluster count at 0.5 \AA{} versus MAT-R. (B,C) CASF core and ref at the ChEMBL-count target: mean cluster count at 0.5 \AA{} versus Best RMSD. Each point represents one pipeline or, on CASF, ChEMBL3D-PB. Lower matching distances indicate closer agreement with the references. Axes differ across datasets; dashed guides mark the stored ChEMBL3D-PB ensemble within each CASF panel.}
+\caption{Geometric diversity and recovery of bound conformations.
+(A) Mean number of clusters at 0.5~\AA{} versus MAT-R in the full PLINDER
+ensembles. (B,C) Cluster count versus Best RMSD on CASF core and PDBbind
+ref at the ChEMBL count. Each point represents one method. Dashed lines
+mark the stored ChEMBL3D-PB comparison. Axis ranges differ among panels.}
 \label{fig:diversity-recovery}
 \end{figure}}
 
 \newcommand{\energyfigure}{%
-\begin{figure}[p]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/figure-energy-dispersion.pdf}
-\caption{Geometric diversity and energy dispersion on PLINDER (A,B), CASF core (C,D), and CASF ref (E,F). Left: mean cluster count at 0.5 \AA{}. Right: median within-ensemble population energy SD. PLINDER clusters use full supplied pools and energies use their PoseBusters-passing subsets; both bars use 21 molecules for FlowR and 22 for the other methods. CASF uses retained ChEMBL-count ensembles. Panel B has a logarithmic axis; other axes are linear. Dashed lines separate ChEMBL3D-PB. Supporting Table~\ref{tab:energy-summary} gives energy summaries.}
+\includegraphics[width=\linewidth]{figures/figure-energy-dispersion.pdf}
+\caption{Geometric diversity and energy dispersion on PLINDER. Generators are ordered by mean cluster count in the supplied ensembles. Each dot shows the standard deviation of MMFF94s energies among PoseBusters-passing conformers for one ligand. Diamonds mark medians. The triangle marks one value below the plotted range. Both measures use 22 ligands except for FlowR, which had passing conformers for 21.}
 \label{fig:energy-dispersion}
 \end{figure}}
 
-\newcommand{\recoveryfigure}{%
-\begin{figure}[p]
-\centering
-\includegraphics[width=\linewidth,height=0.74\textheight,keepaspectratio]{figures/figure-3-sampling-budget.pdf}
-\caption{Recovery and diversity at two candidate targets on CASF core (A--B) and ref (C--D). Open circles denote the ChEMBL-count target, filled circles the 1,000-candidate target, and hexagons ChEMBL3D-PB. (A, C) Recovery at 0.75 \AA{}. (B, D) Mean cluster count at 0.5 \AA{}. Rows follow Table~\ref{tab:recovery}. Lines join the two evaluated targets.}
-\label{fig:recovery}
-\end{figure}}
-
 \newcommand{\sizefigure}{%
-\begin{figure}[p]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth,height=0.79\textheight,keepaspectratio]{figures/figure-4-size-flexibility.pdf}
-\caption{Recovery by molecular size and flexibility in CASF core (A--B) and ref (C--D), at 0.75 \AA{}. Cells show recovery percentages rounded to whole numbers at the 1,000-candidate target; color uses unrounded percentages. Group sizes appear below the panels; dashes denote empty groups. Dashed horizontal lines separate ChEMBL3D-PB. Asterisks mark groups with fewer than five entries. Exact recovered and total counts are retained in the companion data.}
+\includegraphics[width=0.94\linewidth,height=0.53\textheight,keepaspectratio]{figures/figure-4-size-flexibility.pdf}
+\caption{Recovery at 0.75~\AA{} by molecular size and flexibility in PDBbind ref (A--B) and CASF core (C--D). Generators were evaluated at the 1,000-candidate target. Dashed lines separate the stored ChEMBL3D-PB ensembles. Column headings give group sizes. Blue cells show whole-number recovery percentages, with shading based on unrounded values. Grey cells show recovered and total counts for groups with fewer than five ligands.}
 \label{fig:size}
 \end{figure}}
 
 \newcommand{\conformerlandscapefigure}{%
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth,height=0.76\textheight,keepaspectratio]{figures/figure-conformer-landscapes.pdf}
-\caption{Generated ensembles relative to experimental reference collections with contrasting geometric breadth. Panels compare LoQI (orange), FlowR (green), and Qwen (blue) for staurosporine (A--C) and actinonin (D--F). Grey diamonds denote cleaned references; darker shading indicates greater aligned heavy-atom RMSD to the nearest reference. Reference cluster counts average 20 greedy clustering orders at 0.5 \AA{}; $N$ is the supplied generated-conformer count. Panels use the same pooled landmark-MDS frame and axis limits within each molecule; frames and scales differ between molecules. COV-R and COV-P use the primary evaluation distances at 0.75 \AA{}, independently of the projection. The two axes retain 38.9\% and 38.8\% of the positive MDS eigenvalue sum for staurosporine and actinonin, respectively; projected overlap is not a recovery criterion.}
+\includegraphics[width=0.65\linewidth]{figures/figure-conformer-landscapes.pdf}
+\caption{Staurosporine (A,B) and actinonin (C,D) conformers generated by
+LoQI (orange) and Qwen (blue). Gray diamonds mark experimental references.
+Darker colors indicate greater RMSD to the nearest reference. Reference
+cluster counts at 0.5~\AA{} average over 20 random orderings. $N$ is the
+number of generated conformers. We calculated COV-R and COV-P at 0.75~\AA{}
+before projection. The two MDS axes are shared within each ligand and
+retain 38.9\% and 38.8\% of the positive eigenvalue sum for staurosporine
+and actinonin, respectively.}
 \label{fig:conformer-landscapes}
 \end{figure}}
 
+\newcommand{\pairedplinderfigure}{%
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/supporting/plinder-coverage-precision.pdf}
+\caption{Reference coverage and sample precision for Qwen and LoQI on PLINDER.
+(A) Number of ligands for which each generator scored higher or the two tied.
+(B) The two ligands with the largest absolute differences in coverage.
+For each ligand, the fractions report recovered references out of all
+references and matching conformers out of all supplied conformers.
+A single conformer can cover multiple references. Both panels use the full
+supplied pools and an aligned heavy-atom RMSD cutoff of 0.75~\AA{}.}
+\label{fig:plinder-coverage-precision}
+\end{figure}}
+
 \newcommand{\mixturepolicyfigure}{%
-\begin{figure*}[htbp]
+\begin{figure*}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/figure-pharmacophore-mixture.pdf}
-\caption{Primary pharmacophore coverage and geometric breadth across cached-conformer
-budgets. (A) Expected coverage of 601 shared-ligand queries from 19 molecules under
-the six-of-six, 0.5~\AA{} condition; shaded regions are 95\% molecule-bootstrap
-intervals. (B) Mean greedy cluster counts at a 0.5~\AA{} symmetry-aware heavy-atom
-RMSD threshold, averaged across 20 reproducible draws and 22 molecules. The main
-display includes the three evaluated mixtures between the pure sources and the
-stronger RDKit control for shared-ligand coverage. Cached entries that fail downstream
-validity gates consume budget and are not replaced. Coverage averages subsets within
-a parent, parents within a molecule, and then molecules equally.}
+\caption{Pharmacophore coverage and geometric diversity on PLINDER.
+(A) Expected coverage of 601 shared-ligand queries across 19 equally weighted
+ligands. A single valid conformer must match all six features within
+0.5~\AA{}. Cached conformers that fail validity checks still count toward
+the budget. (B) Coverage and mean cluster count at 1,000 cached conformers
+per ligand. Bars show greedy cluster counts at a symmetry-aware heavy-atom
+RMSD threshold of 0.5~\AA{}, averaged over 20 draws and all 22 ligands.
+Ratios give the proportions of Qwen and LoQI conformers, respectively.
+The highlighted row marks the selected mixture. Supporting
+Table~\ref{tab:cdpkit-shared-contrasts} reports paired 95\% bootstrap intervals.}
 \label{fig:pharmacophore-mixture}
 \end{figure*}}
