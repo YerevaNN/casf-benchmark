@@ -268,6 +268,20 @@ inside plotting code.
 
 ## Secondary analyses
 
+Stereochemistry sensitivity is secondary to the frozen strict endpoint. Report
+exact intersections from the per-conformer validation rows for: all primary
+checks; all checks except tetrahedral chirality; all checks except tetrahedral
+and double-bond stereochemistry; and the finite-coordinate/identity checks only.
+Do not derive these intersections by adding individual failure counts, because
+check failures overlap. Label the result that excludes stereochemical agreement
+as **non-stereo structural validity**, never as full validity of the intended
+stereoisomer. The tracked analysis is:
+
+```bash
+python -m casf_benchmark.validation.validity_sensitivity RESULTS_ROOT \
+  --output validity-sensitivity.json
+```
+
 Energy is not part of the primary validity composite. The PoseBusters energy-ratio
 module builds and minimizes a new 50-conformer UFF ensemble for each topology;
 for these large flexible molecules its runtime has an extreme long tail and the

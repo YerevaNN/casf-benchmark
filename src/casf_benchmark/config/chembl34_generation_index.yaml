@@ -1,0 +1,54 @@
+index_version: chembl34-parent-isomeric-v1
+source_release: ChEMBL 34
+
+# ChEMBL curation scope. Salt/solvate records are resolved through
+# molecule_hierarchy before these parent-level filters are applied.
+molecule_types:
+  - Small molecule
+structure_types:
+  - MOL
+  - BOTH
+
+# Intersection of the current Qwen-FSQ and LoQI inference element sets.
+allowed_elements:
+  - H
+  - B
+  - C
+  - N
+  - O
+  - F
+  - Si
+  - P
+  - S
+  - Cl
+  - As
+  - Se
+  - Br
+  - I
+
+# These are broad model-domain limits, not Rule-of-Five filters. QED, cLogP,
+# TPSA, and Ro5 violations remain annotations in the output.
+min_heavy_atoms: 5
+max_heavy_atoms: 70
+max_rotatable_bonds: 20
+max_molecular_weight: 1000.0
+
+# LoQI adds hydrogens before inference. Its size embedding has 256 entries,
+# therefore 255 is the largest safe atom count.
+max_total_atoms_with_hydrogen: 255
+loqi_allowed_atom_formal_charges:
+  - -2
+  - -1
+  - 0
+  - 1
+  - 2
+  - 3
+
+# The coordinate codec used by the Qwen 1.7B FSQ model was trained with this
+# hard token limit. The exact vocabulary is loaded from the model source at
+# index-build time and copied into the output provenance.
+qwen_fsq_max_tokens: 218
+
+reject_disconnected: true
+reject_radicals: true
+

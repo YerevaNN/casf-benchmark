@@ -36,6 +36,9 @@ dev = [
 ]
 
 [project.scripts]
+casf-build-chembl34-index = "casf_benchmark.cli.build_chembl34_index:main"
+casf-resolve-chembl34-stereo = "casf_benchmark.cli.resolve_chembl34_stereo:main"
+casf-complete-chembl34-stereo-strict = "casf_benchmark.cli.complete_chembl34_stereo_strict:main"
 casf-analyze-conformer-sets = "casf_benchmark.cli.analyze_conformer_sets:main"
 casf-analyze-conformer-budget-policy = "casf_benchmark.cli.analyze_conformer_budget_policy:main"
 casf-analyze-conformer-budget-retention = "casf_benchmark.cli.analyze_conformer_budget_retention:main"
@@ -63,7 +66,7 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools.package-data]
-"casf_benchmark" = ["py.typed", "config/*.yaml"]
+"casf_benchmark" = ["py.typed", "config/*.yaml", "validation/sample_release_readme.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
