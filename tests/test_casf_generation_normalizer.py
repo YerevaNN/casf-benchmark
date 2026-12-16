@@ -106,3 +106,31 @@ def test_validate_sampled_generation_root_accepts_empty_sdf_with_sidecar(tmp_pat
     manifest.to_csv(manifest_path, sep="\t", index=False)
 
     assert normalizer.validate_sampled_generation_root(generation_dir, manifest_path) == []
+
+
+def test_loader_restores_atom_order_without_moving_coordinates(tmp_path):
+    mol = Chem.MolFromSmiles("CCO")
+    conf = Chem.Conformer(3)
+    for i in range(3):
+        conf.SetAtomPosition(i, (1.4 * i, 0.0, 0.0))
+    mol.AddConformer(conf)
+    path = tmp_path / "pool.sdf"
+    with Chem.SDWriter(str(path)) as writer:
+        writer.write(mol)
+        writer.write(Chem.RenumberAtoms(mol, [2, 1, 0]))
+    loaded = normalizer.load_multi_record_sdf(path)
+    assert loaded.GetNumConformers() == 2
+    assert loaded.GetConformer(1).GetAtomPosition(2).x == 2.8
+    legacy = normalizer.load_multi_record_sdf(path, legacy_order=True)
+    assert legacy.GetConformer(1).GetAtomPosition(2).x == 0.0
+
+
+def test_loader_rejects_different_connectivity(tmp_path):
+    import pytest
+
+    path = tmp_path / "pool.sdf"
+    with Chem.SDWriter(str(path)) as writer:
+        writer.write(Chem.MolFromSmiles("CCCC"))
+        writer.write(Chem.MolFromSmiles("CC(C)C"))
+    with pytest.raises(ValueError, match="Incompatible molecular graphs"):
+        normalizer.load_multi_record_sdf(path)

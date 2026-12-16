@@ -117,7 +117,33 @@ def discover_fixed_source_pools(
     return pools
 
 
-def load_multi_record_sdf(path: Path) -> Chem.Mol:
+def _indexed_graph(mol: Chem.Mol) -> tuple:
+    atoms = tuple((a.GetAtomicNum(), a.GetFormalCharge(), a.GetIsotope()) for a in mol.GetAtoms())
+    edges = frozenset((min(b.GetBeginAtomIdx(), b.GetEndAtomIdx()),
+                       max(b.GetBeginAtomIdx(), b.GetEndAtomIdx()), b.GetBondType())
+                      for b in mol.GetBonds())
+    return atoms, edges
+
+
+def _map_record(record: Chem.Mol, template: Chem.Mol) -> Chem.Mol:
+    # A SMILES can be serialized in more than one order. Compare sanitized
+    # copies so different Kekulé forms alone do not cause a remapping.
+    source, target = Chem.Mol(record), Chem.Mol(template)
+    for mol in (source, target):
+        Chem.SanitizeMol(mol)
+        Chem.AssignStereochemistry(mol, cleanIt=True, force=True)
+    if _indexed_graph(source) == _indexed_graph(target):
+        return record
+    order = source.GetSubstructMatch(target, useChirality=True)
+    if not order or len(order) != source.GetNumAtoms() or source.GetNumBonds() != target.GetNumBonds():
+        raise ValueError("Incompatible molecular graphs in a conformer pool")
+    if _indexed_graph(Chem.RenumberAtoms(source, order)) != _indexed_graph(target):
+        raise ValueError("Atom mapping did not recover the template graph")
+    return Chem.RenumberAtoms(record, order)
+
+
+def load_multi_record_sdf(path: Path, *, legacy_order: bool = False) -> Chem.Mol:
+    """Map coordinates to the first graph. Use legacy_order only to audit frozen runs."""
     if not path.exists():
         raise FileNotFoundError(f"Missing fixed-pool SDF: {path}")
     if path.stat().st_size == 0:
@@ -131,9 +157,12 @@ def load_multi_record_sdf(path: Path) -> Chem.Mol:
     template.RemoveAllConformers()
     out = Chem.Mol(template)
     out.RemoveAllConformers()
+    graph = _indexed_graph(template)
     for conf_id, record in enumerate(records):
         if record.GetNumConformers() == 0:
             continue
+        if not legacy_order and _indexed_graph(record) != graph:
+            record = _map_record(record, records[0])
         conf = Chem.Conformer(record.GetConformer(0))
         conf.SetId(conf_id)
         out.AddConformer(conf, assignId=True)
