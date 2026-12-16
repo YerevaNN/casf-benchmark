@@ -134,3 +134,18 @@ def test_loader_rejects_different_connectivity(tmp_path):
         writer.write(Chem.MolFromSmiles("CC(C)C"))
     with pytest.raises(ValueError, match="Incompatible molecular graphs"):
         normalizer.load_multi_record_sdf(path)
+
+
+def test_order_mapping_preserves_opposite_geometry_for_validity_check():
+    from rdkit.Chem import AllChem
+
+    template = Chem.AddHs(Chem.MolFromSmiles("N[C@H](C)O"))
+    other = Chem.AddHs(Chem.MolFromSmiles("N[C@@H](C)O"))
+    assert AllChem.EmbedMolecule(other, randomSeed=42) == 0
+    shuffled = Chem.RenumberAtoms(other, list(reversed(range(other.GetNumAtoms()))))
+    mapped = normalizer._map_record(shuffled, template)
+    for i in range(4):
+        assert mapped.GetConformer().GetAtomPosition(i).Distance(other.GetConformer().GetAtomPosition(i)) == 0
+    Chem.AssignStereochemistryFrom3D(mapped)
+    assert Chem.MolToSmiles(mapped) == Chem.MolToSmiles(other)
+    assert Chem.MolToSmiles(mapped) != Chem.MolToSmiles(template)

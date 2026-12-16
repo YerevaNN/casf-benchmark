@@ -135,6 +135,11 @@ def _map_record(record: Chem.Mol, template: Chem.Mol) -> Chem.Mol:
     if _indexed_graph(source) == _indexed_graph(target):
         return record
     order = source.GetSubstructMatch(target, useChirality=True)
+    if not order:
+        # Stereo disagreements are per-candidate validity failures. Map by
+        # connectivity without reflecting or moving the 3D coordinates so
+        # PoseBusters can evaluate this draw against the requested molecule.
+        order = source.GetSubstructMatch(target, useChirality=False)
     if not order or len(order) != source.GetNumAtoms() or source.GetNumBonds() != target.GetNumBonds():
         raise ValueError("Incompatible molecular graphs in a conformer pool")
     if _indexed_graph(Chem.RenumberAtoms(source, order)) != _indexed_graph(target):
